@@ -1,0 +1,532 @@
+package mx.messaging
+{
+   import flash.events.TimerEvent;
+   import flash.net.Responder;
+   import flash.utils.Timer;
+   import mx.messaging.messages.ErrorMessage;
+   import mx.messaging.messages.IMessage;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   
+   public class MessageResponder extends Responder
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _requestTimedOut:Boolean;
+      
+      private var _requestTimer:Timer;
+      
+      private var resourceManager:IResourceManager;
+      
+      private var _agent:MessageAgent;
+      
+      private var _channel:Channel;
+      
+      private var _message:IMessage;
+      
+      public function MessageResponder(param1:MessageAgent, param2:IMessage, param3:Channel = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+            param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+            param QName(PackageNamespace("mx.messaging"),"Channel")
+            optional Null()
+            returns null
+            
+            body
+               maxstack 3
+               localcount 4
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                  callproperty QName(PackageNamespace(""),"getInstance"), 0
+                  initproperty QName(PrivateNamespace(null,"36"),"resourceManager")
+                  getlocal0
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"result")
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"status")
+                  constructsuper 2
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"36"),"_agent")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"36"),"_channel")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"36"),"_message")
+                  getlocal0
+                  pushfalse
+                  initproperty QName(PrivateNamespace(null,"36"),"_requestTimedOut")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get agent() : MessageAgent
+      {
+         trait getter QName(PackageNamespace(""),"agent")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace("mx.messaging"),"MessageAgent")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"36"),"_agent")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get channel() : Channel
+         {
+            trait getter QName(PackageNamespace(""),"channel")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("mx.messaging"),"Channel")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"36"),"_channel")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get message() : IMessage
+            {
+               trait getter QName(PackageNamespace(""),"message")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"36"),"_message")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set message(param1:IMessage) : void
+               {
+                  trait setter QName(PackageNamespace(""),"message")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"36"),"_message")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  final public function startRequestTimeout(param1:int) : void
+                  {
+                     trait method QName(PackageNamespace(""),"startRequestTimeout")
+                        flag FINAL
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"int")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 4
+                              localcount 2
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                                 getlocal1
+                                 pushshort 1000
+                                 multiply
+                                 pushbyte 1
+                                 constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                                 initproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                 getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                 getproperty QName(PackageNamespace(""),"TIMER")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"36"),"timeoutRequest")
+                                 callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                 callpropvoid QName(PackageNamespace(""),"start"), 0
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     final public function result(param1:IMessage) : void
+                     {
+                        trait method QName(PackageNamespace(""),"result")
+                           flag FINAL
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"36"),"_requestTimedOut")
+                                    iftrue ofs001e
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                    pushnull
+                                    ifeq ofs0018
+                                    getlocal0
+                                    callpropvoid QName(PrivateNamespace(null,"36"),"releaseTimer"), 0
+                           ofs0018:
+                                    getlocal0
+                                    getlocal1
+                                    callpropvoid QName(ProtectedNamespace("mx.messaging:MessageResponder"),"resultHandler"), 1
+                           ofs001e:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        final public function status(param1:IMessage) : void
+                        {
+                           trait method QName(PackageNamespace(""),"status")
+                              flag FINAL
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 2
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"36"),"_requestTimedOut")
+                                       iftrue ofs001e
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                       pushnull
+                                       ifeq ofs0018
+                                       getlocal0
+                                       callpropvoid QName(PrivateNamespace(null,"36"),"releaseTimer"), 0
+                              ofs0018:
+                                       getlocal0
+                                       getlocal1
+                                       callpropvoid QName(ProtectedNamespace("mx.messaging:MessageResponder"),"statusHandler"), 1
+                              ofs001e:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           protected function createRequestTimeoutErrorMessage() : ErrorMessage
+                           {
+                              trait method QName(ProtectedNamespace("mx.messaging:MessageResponder"),"createRequestTimeoutErrorMessage")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 2
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                          constructprop QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage"), 0
+                                          coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                          setlocal1
+                                          getlocal1
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"message")
+                                          getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                          setproperty QName(PackageNamespace(""),"correlationId")
+                                          getlocal1
+                                          pushstring "Client.Error.RequestTimeout"
+                                          setproperty QName(PackageNamespace(""),"faultCode")
+                                          getlocal1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"36"),"resourceManager")
+                                          pushstring "messaging"
+                                          pushstring "requestTimedOut"
+                                          callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                          setproperty QName(PackageNamespace(""),"faultString")
+                                          getlocal1
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"36"),"resourceManager")
+                                          pushstring "messaging"
+                                          pushstring "requestTimedOut.details"
+                                          callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                          setproperty QName(PackageNamespace(""),"faultDetail")
+                                          getlocal1
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              protected function resultHandler(param1:IMessage) : void
+                              {
+                                 trait method QName(ProtectedNamespace("mx.messaging:MessageResponder"),"resultHandler")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 2
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 protected function requestTimedOut() : void
+                                 {
+                                    trait method QName(ProtectedNamespace("mx.messaging:MessageResponder"),"requestTimedOut")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    protected function statusHandler(param1:IMessage) : void
+                                    {
+                                       trait method QName(ProtectedNamespace("mx.messaging:MessageResponder"),"statusHandler")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 2
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       private function timeoutRequest(param1:TimerEvent) : void
+                                       {
+                                          trait method QName(PrivateNamespace(null,"36"),"timeoutRequest")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 5
+                                                   maxscopedepth 6
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      pushtrue
+                                                      initproperty QName(PrivateNamespace(null,"36"),"_requestTimedOut")
+                                                      getlocal0
+                                                      callpropvoid QName(PrivateNamespace(null,"36"),"releaseTimer"), 0
+                                                      getlocal0
+                                                      callpropvoid QName(ProtectedNamespace("mx.messaging:MessageResponder"),"requestTimedOut"), 0
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          private function releaseTimer() : void
+                                          {
+                                             trait method QName(PrivateNamespace(null,"36"),"releaseTimer")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 1
+                                                      initscopedepth 5
+                                                      maxscopedepth 6
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                                         callpropvoid QName(PackageNamespace(""),"stop"), 0
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                                         getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                         getproperty QName(PackageNamespace(""),"TIMER")
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"36"),"timeoutRequest")
+                                                         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                         getlocal0
+                                                         pushnull
+                                                         initproperty QName(PrivateNamespace(null,"36"),"_requestTimer")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                          }
+                                       }
+                                       
+                                       method
+                                          name null
+                                          returns null
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 1
+                                             initscopedepth 1
+                                             maxscopedepth 4
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findpropstrict Multiname("MessageResponder",[PackageNamespace("mx.messaging")])
+                                                getlex QName(PackageNamespace(""),"Object")
+                                                pushscope
+                                                getlex QName(PackageNamespace("flash.net"),"Responder")
+                                                pushscope
+                                                getlex QName(PackageNamespace("flash.net"),"Responder")
+                                                newclass 178
+                                                popscope
+                                                popscope
+                                                initproperty QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                       

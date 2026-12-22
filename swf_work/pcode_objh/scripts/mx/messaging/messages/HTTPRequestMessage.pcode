@@ -1,0 +1,196 @@
+package mx.messaging.messages
+{
+   public class HTTPRequestMessage extends AbstractMessage
+   {
+      
+      public static const CONTENT_TYPE_XML:String = "application/xml";
+      
+      public static const CONTENT_TYPE_FORM:String = "application/x-www-form-urlencoded";
+      
+      public static const CONTENT_TYPE_SOAP_XML:String = "text/xml; charset=utf-8";
+      
+      public static const POST_METHOD:String = "POST";
+      
+      public static const GET_METHOD:String = "GET";
+      
+      public static const PUT_METHOD:String = "PUT";
+      
+      public static const HEAD_METHOD:String = "HEAD";
+      
+      public static const DELETE_METHOD:String = "DELETE";
+      
+      public static const OPTIONS_METHOD:String = "OPTIONS";
+      
+      public static const TRACE_METHOD:String = "TRACE";
+      
+      private static const VALID_METHODS:String = "POST,PUT,GET,HEAD,DELETE,OPTIONS,TRACE";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"CONTENT_TYPE_XML")
+               pushstring "application/xml"
+               initproperty QName(PackageNamespace(""),"CONTENT_TYPE_XML")
+               findproperty QName(PackageNamespace(""),"CONTENT_TYPE_FORM")
+               pushstring "application/x-www-form-urlencoded"
+               initproperty QName(PackageNamespace(""),"CONTENT_TYPE_FORM")
+               findproperty QName(PackageNamespace(""),"CONTENT_TYPE_SOAP_XML")
+               pushstring "text/xml; charset=utf-8"
+               initproperty QName(PackageNamespace(""),"CONTENT_TYPE_SOAP_XML")
+               findproperty QName(PackageNamespace(""),"POST_METHOD")
+               pushstring "POST"
+               initproperty QName(PackageNamespace(""),"POST_METHOD")
+               findproperty QName(PackageNamespace(""),"GET_METHOD")
+               pushstring "GET"
+               initproperty QName(PackageNamespace(""),"GET_METHOD")
+               findproperty QName(PackageNamespace(""),"PUT_METHOD")
+               pushstring "PUT"
+               initproperty QName(PackageNamespace(""),"PUT_METHOD")
+               findproperty QName(PackageNamespace(""),"HEAD_METHOD")
+               pushstring "HEAD"
+               initproperty QName(PackageNamespace(""),"HEAD_METHOD")
+               findproperty QName(PackageNamespace(""),"DELETE_METHOD")
+               pushstring "DELETE"
+               initproperty QName(PackageNamespace(""),"DELETE_METHOD")
+               findproperty QName(PackageNamespace(""),"OPTIONS_METHOD")
+               pushstring "OPTIONS"
+               initproperty QName(PackageNamespace(""),"OPTIONS_METHOD")
+               findproperty QName(PackageNamespace(""),"TRACE_METHOD")
+               pushstring "TRACE"
+               initproperty QName(PackageNamespace(""),"TRACE_METHOD")
+               findproperty QName(PrivateNamespace(null,"65"),"VALID_METHODS")
+               pushstring "POST,PUT,GET,HEAD,DELETE,OPTIONS,TRACE"
+               initproperty QName(PrivateNamespace(null,"65"),"VALID_METHODS")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var contentType:String;
+      
+      public var httpHeaders:Object;
+      
+      public var recordHeaders:Boolean;
+      
+      public var url:String;
+      
+      private var _method:String;
+      
+      public function HTTPRequestMessage()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlex QName(PackageNamespace(""),"GET_METHOD")
+                  initproperty QName(PrivateNamespace(null,"65"),"_method")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get method() : String
+      {
+         trait getter QName(PackageNamespace(""),"method")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"65"),"_method")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set method(param1:String) : void
+         {
+            trait setter QName(PackageNamespace(""),"method")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"65"),"_method")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("HTTPRequestMessage",[PackageNamespace("mx.messaging.messages")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+               pushscope
+               getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+               newclass 268
+               popscope
+               popscope
+               initproperty QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

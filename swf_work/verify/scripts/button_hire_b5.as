@@ -1,0 +1,15 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol696")]
+   public dynamic class button_hire_b5 extends MovieClip
+   {
+      
+      public function button_hire_b5()
+      {
+         super();
+      }
+   }
+}
+

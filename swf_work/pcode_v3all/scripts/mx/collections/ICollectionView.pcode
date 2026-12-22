@@ -1,0 +1,69 @@
+package mx.collections
+{
+   import flash.events.IEventDispatcher;
+   
+   public interface ICollectionView extends IEventDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 0
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 4
+            
+            code
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      function get length() : int;
+      
+      function get filterFunction() : Function;
+      
+      function set filterFunction(param1:Function) : void;
+      
+      function get sort() : ISort;
+      
+      function set sort(param1:ISort) : void;
+      
+      function createCursor() : IViewCursor;
+      
+      function contains(param1:Object) : Boolean;
+      
+      function disableAutoUpdate() : void;
+      
+      function enableAutoUpdate() : void;
+      
+      function itemUpdated(param1:Object, param2:Object = null, param3:Object = null, param4:Object = null) : void;
+      
+      function refresh() : Boolean;
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 2
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("ICollectionView",[PackageNamespace("mx.collections")])
+         pushnull
+         newclass 149
+         initproperty QName(PackageNamespace("mx.collections"),"ICollectionView")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

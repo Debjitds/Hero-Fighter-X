@@ -1,0 +1,163 @@
+package Data
+{
+   public class Pt
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var l:int = 1;
+      
+      public var j:int = 0;
+      
+      public var sx:int = 0;
+      
+      public var sy:int = 0;
+      
+      public var x:int = 0;
+      
+      public var y:int = 0;
+      
+      public var z:int = 0;
+      
+      public var o:Number = 0;
+      
+      public var ai:int = 0;
+      
+      public var facing:int = 0;
+      
+      public var vx:Number = 0;
+      
+      public var vy:Number = 0;
+      
+      public var vz:Number = 0;
+      
+      public var int1:int = 0;
+      
+      public var int2:int = 0;
+      
+      public var int3:int = 0;
+      
+      public var ref:int = -1;
+      
+      public var refName:String = null;
+      
+      public function Pt()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function CopyRefAttributes(param1:Pt, param2:Pt) : void
+      {
+         trait method QName(PackageNamespace(""),"CopyRefAttributes")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace("Data"),"Pt")
+               param QName(PackageNamespace("Data"),"Pt")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"facing")
+                     setproperty QName(PackageNamespace(""),"facing")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"vx")
+                     setproperty QName(PackageNamespace(""),"vx")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"vy")
+                     setproperty QName(PackageNamespace(""),"vy")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"vz")
+                     setproperty QName(PackageNamespace(""),"vz")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"int1")
+                     setproperty QName(PackageNamespace(""),"int1")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"int2")
+                     setproperty QName(PackageNamespace(""),"int2")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"int3")
+                     setproperty QName(PackageNamespace(""),"int3")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("Pt",[PackageNamespace("Data")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 34
+            popscope
+            initproperty QName(PackageNamespace("Data"),"Pt")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

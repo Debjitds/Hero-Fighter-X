@@ -1,0 +1,82 @@
+package Data
+{
+   public class PtWithName extends Pt
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var name:String = "no name";
+      
+      public var i:int = -1;
+      
+      public var str1:String = "";
+      
+      public function PtWithName()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("PtWithName",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace("Data"),"Pt")
+         pushscope
+         getlex QName(PackageNamespace("Data"),"Pt")
+         newclass 174
+         popscope
+         popscope
+         initproperty QName(PackageNamespace("Data"),"PtWithName")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

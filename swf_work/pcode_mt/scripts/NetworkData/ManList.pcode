@@ -1,0 +1,368 @@
+package NetworkData
+{
+   import Game.ObjH;
+   
+   public class ManList
+   {
+      
+      public static var sbm:Array;
+      
+      public static var sbmd:Array;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"sbm")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"sbm")
+               findproperty QName(PackageNamespace(""),"sbmd")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"sbmd")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var i:int = -1;
+      
+      public var cid:int = -1;
+      
+      public var con:int = -1;
+      
+      public var team:int = 0;
+      
+      public var charid:String = "";
+      
+      public var rand:Boolean = false;
+      
+      public var exist:Boolean = false;
+      
+      public var die:Boolean = false;
+      
+      public var shownUp:Boolean = false;
+      
+      public var id_string:String = null;
+      
+      public var time:int = 0;
+      
+      public var eff_time:int = 0;
+      
+      public var exp:int = 0;
+      
+      public var level:int = 1;
+      
+      public var lvup:int = 0;
+      
+      public var butpress:int = 0;
+      
+      public var number:int = 1;
+      
+      public var reserved:int = 0;
+      
+      public var commander:int = -1;
+      
+      public var reserved_remain:int = 0;
+      
+      public var ks:Array;
+      
+      public var kp:Array;
+      
+      public var kf:Array;
+      
+      public var km:Array;
+      
+      public var kn:Array;
+      
+      public var ki:Array;
+      
+      public var rpCheck:Array;
+      
+      public var klen:int;
+      
+      public var read:int;
+      
+      public var name:String = "";
+      
+      public var mlo:ObjH = null;
+      
+      public var mlos:Array;
+      
+      public var herokill:int = 0;
+      
+      public var soldierkill:int = 0;
+      
+      public var hpattack:int = 0;
+      
+      public var lost:int = 0;
+      
+      public var newly_take_over:Boolean = false;
+      
+      public function ManList(param1:int, param2:int, param3:int, param4:int, param5:String, param6:Boolean, param7:Boolean, param8:int = -1, param9:int = 4, param10:int = 8)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            optional Integer(-1)
+            optional Integer(4)
+            optional Integer(8)
+            returns null
+            
+            body
+               maxstack 9
+               localcount 11
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PackageNamespace(""),"mlos")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 4
+                  getlocal 5
+                  getlocal 6
+                  getlocal 7
+                  getlocal 8
+                  callpropvoid QName(PackageNamespace(""),"Init"), 8
+                  getlocal0
+                  getlocal 9
+                  initproperty QName(PackageNamespace(""),"number")
+                  getlocal0
+                  getlocal 10
+                  initproperty QName(PackageNamespace(""),"reserved")
+                  getlocal0
+                  callpropvoid QName(PackageNamespace(""),"ResetKey"), 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function ResetKey() : void
+      {
+         trait method QName(PackageNamespace(""),"ResetKey")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"ks")
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"kp")
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"kf")
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"km")
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"kn")
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"ki")
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"rpCheck")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function Init(param1:int, param2:int, param3:int, param4:int, param5:String, param6:Boolean, param7:Boolean, param8:int = 1, param9:int = -1) : void
+         {
+            trait method QName(PackageNamespace(""),"Init")
+               dispid 0
+               method
+                  name null
+                  flag HAS_OPTIONAL
+                  param QName(PackageNamespace(""),"int")
+                  param QName(PackageNamespace(""),"int")
+                  param QName(PackageNamespace(""),"int")
+                  param QName(PackageNamespace(""),"int")
+                  param QName(PackageNamespace(""),"String")
+                  param QName(PackageNamespace(""),"Boolean")
+                  param QName(PackageNamespace(""),"Boolean")
+                  param QName(PackageNamespace(""),"int")
+                  param QName(PackageNamespace(""),"int")
+                  optional Integer(1)
+                  optional Integer(-1)
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 10
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PackageNamespace(""),"i")
+                        getlocal0
+                        getlocal2
+                        initproperty QName(PackageNamespace(""),"cid")
+                        getlocal0
+                        getlocal3
+                        initproperty QName(PackageNamespace(""),"con")
+                        getlocal0
+                        getlocal 4
+                        initproperty QName(PackageNamespace(""),"team")
+                        getlocal0
+                        getlocal 5
+                        initproperty QName(PackageNamespace(""),"charid")
+                        getlocal0
+                        getlocal 6
+                        initproperty QName(PackageNamespace(""),"rand")
+                        getlocal0
+                        getlocal 7
+                        initproperty QName(PackageNamespace(""),"exist")
+                        getlocal0
+                        getlocal 8
+                        initproperty QName(PackageNamespace(""),"level")
+                        getlocal0
+                        getlocal 9
+                        initproperty QName(PackageNamespace(""),"commander")
+                        getlocal0
+                        pushnull
+                        initproperty QName(PackageNamespace(""),"mlo")
+                        getlocal0
+                        newarray 0
+                        initproperty QName(PackageNamespace(""),"mlos")
+                        getlocal0
+                        pushbyte 0
+                        initproperty QName(PackageNamespace(""),"klen")
+                        getlocal0
+                        pushbyte 0
+                        initproperty QName(PackageNamespace(""),"read")
+                        getlocal0
+                        pushstring ""
+                        initproperty QName(PackageNamespace(""),"name")
+                        getlocal0
+                        pushbyte 1
+                        initproperty QName(PackageNamespace(""),"number")
+                        getlocal0
+                        pushbyte 0
+                        initproperty QName(PackageNamespace(""),"reserved")
+                        getlocal0
+                        newarray 0
+                        initproperty QName(PackageNamespace(""),"rpCheck")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function ReleaseAll() : void
+            {
+               trait method QName(PackageNamespace(""),"ReleaseAll")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           pushnull
+                           initproperty QName(PackageNamespace(""),"ks")
+                           getlocal0
+                           pushnull
+                           initproperty QName(PackageNamespace(""),"kp")
+                           getlocal0
+                           pushnull
+                           initproperty QName(PackageNamespace(""),"kf")
+                           getlocal0
+                           pushnull
+                           initproperty QName(PackageNamespace(""),"km")
+                           getlocal0
+                           pushnull
+                           initproperty QName(PackageNamespace(""),"kn")
+                           getlocal0
+                           pushnull
+                           initproperty QName(PackageNamespace(""),"ki")
+                           getlocal0
+                           pushnull
+                           initproperty QName(PackageNamespace(""),"name")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 3
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("ManList",[PackageNamespace("NetworkData")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace(""),"Object")
+                  newclass 7
+                  popscope
+                  initproperty QName(PackageNamespace("NetworkData"),"ManList")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

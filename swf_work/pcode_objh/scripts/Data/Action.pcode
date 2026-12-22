@@ -1,0 +1,650 @@
+package Data
+{
+   public class Action
+   {
+      
+      public static var ActionOriginName:Array;
+      
+      public static var ActionOriginNameHeavyAndColumn:Array;
+      
+      public static var ActionOriginNameBlast:Array;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 64
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"ActionOriginName")
+               pushstring "STAND"
+               pushstring "WALK"
+               pushstring "//WALK_UP"
+               pushstring "//WALK_DOWN"
+               pushstring "RUN"
+               pushstring "//RUN_UP"
+               pushstring "//RUN_DOWN"
+               pushstring "RUN_STOP"
+               pushstring "JUMP_START"
+               pushstring "JUMP_FORWARD_START"
+               pushstring "JUMP"
+               pushstring "JUMP_FORWARD"
+               pushstring "JUMP_LAND"
+               pushstring "DASH_START"
+               pushstring "DASH_BACK_START"
+               pushstring "DASH"
+               pushstring "DASH_BACK"
+               pushstring "DASH_AIR"
+               pushstring "DASH_AIR_BACK"
+               pushstring "DASH_LAND"
+               pushstring "ROLL"
+               pushstring "SKY_ROLL"
+               pushstring "SOMERSAULT"
+               pushstring "SOMERSAULT2"
+               pushstring "ROTATE_END"
+               pushstring "FINAL_LAND"
+               pushstring "BASIC_GUARD"
+               pushstring "BASIC_CATCH"
+               pushstring "PICK_ITEM"
+               pushstring "PICKED_ITEM"
+               pushstring "KNEEL"
+               newarray 31
+               pushstring "HIT1"
+               pushstring "HIT2"
+               pushstring "HIT3"
+               pushstring "HIT1_BACK"
+               pushstring "HIT2_BACK"
+               pushstring "HIT3_BACK"
+               pushstring "FALL1"
+               pushstring "FALL2"
+               pushstring "FALL3"
+               pushstring "FALL4"
+               pushstring "FALL5"
+               pushstring "FALL6"
+               pushstring "FALL7"
+               pushstring "FALL8"
+               pushstring "//FALL9"
+               pushstring "//FALL10"
+               pushstring "FALL_BACK1"
+               pushstring "FALL_BACK2"
+               pushstring "//FALL_BACK3"
+               pushstring "//FALL_BACK4"
+               pushstring "//FALL_BACK5"
+               pushstring "//FALL_BACK6"
+               pushstring "//FALL_BACK7"
+               pushstring "//FALL_BACK8"
+               pushstring "//FALL_BACK9"
+               pushstring "//FALL_BACK10"
+               pushstring "FALL_SPIN1"
+               pushstring "FALL_SPIN2"
+               pushstring "FALL_SPIN3"
+               pushstring "BREAKFALL"
+               pushstring "//BREAKFALL_LAND"
+               pushstring "//BREAKFALL_BACK"
+               pushstring "//BREAKFALL_BACK_LAND"
+               pushstring "LIE"
+               pushstring "GETUP"
+               pushstring "//LIE_BACK"
+               pushstring "//GETUP_BACK"
+               pushstring "LIE_ROLL_UP"
+               pushstring "LIE_ROLL_DOWN"
+               pushstring "LIE_TURN"
+               pushstring "//LIE_BACK_ROLL_UP"
+               pushstring "//LIE_BACK_ROLL_DOWN"
+               pushstring "//LIE_BACK_TURN"
+               pushstring "LIE_HIT"
+               pushstring "//LIE_BACK_HIT"
+               pushstring "BREAKGUARD"
+               pushstring "BREAKGUARD_SKY"
+               pushstring "STEPBACK"
+               pushstring "//STEPFRONT"
+               pushstring "DIZZY"
+               pushstring "CAUGHT"
+               pushstring "CAUGHT_STRUGGLE"
+               pushstring "CAUGHT_HIT"
+               pushstring "FALL_HIT_WALL"
+               pushstring "//FALL_BACK_HIT_WALL"
+               pushstring "FALL_ICE"
+               pushstring "FALL_FIRE"
+               pushstring "FALL_THUNDER"
+               newarray 58
+               pushstring "ATTACK1"
+               pushstring "ATTACK2"
+               pushstring "ATTACK3"
+               pushstring "ATTACK4"
+               pushstring "UP_ATTACK"
+               pushstring "DOWN_ATTACK"
+               pushstring "FORWARD_ATTACK"
+               pushstring "JUMP_ATTACK"
+               pushstring "JUMP_UP_ATTACK"
+               pushstring "JUMP_DOWN_ATTACK"
+               pushstring "JUMP_FORWARD_ATTACK"
+               pushstring "DASH_ATTACK"
+               pushstring "DASH_UP_ATTACK"
+               pushstring "DASH_DOWN_ATTACK"
+               pushstring "DASH_FORWARD_ATTACK"
+               pushstring "DASH_BACK_ATTACK"
+               pushstring "RUN_ATTACK"
+               pushstring "------ROTATE"
+               pushstring "------BACK_ATTACK"
+               newarray 19
+               newarray 3
+               pushstring "_GUA_STAND"
+               pushstring "_GUA_WALK"
+               pushstring "//WALK_UP"
+               pushstring "//WALK_DOWN"
+               pushstring "_GUA_RUN"
+               pushstring "//RUN_UP"
+               pushstring "//RUN_DOWN"
+               pushstring "_GUA_RUN_STOP"
+               pushstring "_GUA_JUMP_START"
+               pushstring "_GUA_JUMP_FORWARD_START"
+               pushstring "_GUA_JUMP"
+               pushstring "_GUA_JUMP_FORWARD"
+               pushstring "_GUA_JUMP_LAND"
+               pushstring "_GUA_DASH_START"
+               pushstring "_GUA_DASH_BACK_START"
+               pushstring "_GUA_DASH"
+               pushstring "_GUA_DASH_BACK"
+               pushstring "//DASH_AIR"
+               pushstring "//DASH_AIR_BACK"
+               pushstring "_GUA_DASH_LAND"
+               pushstring "------ROLL"
+               pushstring "------SKY_ROLL"
+               pushstring "------SOMERSAULT"
+               pushstring "------SOMERSAULT2"
+               pushstring "------ROTATE_END"
+               pushstring "------FINAL_LAND"
+               pushstring "------BASIC_GUARD"
+               pushstring "------BASIC_CATCH"
+               pushstring "------PICK_ITEM"
+               pushstring "------PICKED_ITEM"
+               pushstring "------KNEEL"
+               newarray 31
+               pushstring "No hurt actions in this action group."
+               newarray 1
+               pushstring "No attack actions in this action group."
+               newarray 1
+               newarray 3
+               pushstring "_CAT_STAND"
+               pushstring "_CAT_WALK"
+               pushstring "//WALK_UP"
+               pushstring "//WALK_DOWN"
+               pushstring "_CAT_RUN"
+               pushstring "//RUN_UP"
+               pushstring "//RUN_DOWN"
+               pushstring "_CAT_RUN_STOP"
+               pushstring "_CAT_JUMP_START"
+               pushstring "_CAT_JUMP_FORWARD_START"
+               pushstring "_CAT_JUMP"
+               pushstring "_CAT_JUMP_FORWARD"
+               pushstring "_CAT_JUMP_LAND"
+               pushstring "_CAT_DASH_START"
+               pushstring "_CAT_DASH_BACK_START"
+               pushstring "_CAT_DASH"
+               pushstring "_CAT_DASH_BACK"
+               pushstring "------DASH_AIR"
+               pushstring "------DASH_AIR_BACK"
+               pushstring "_CAT_DASH_LAND"
+               pushstring "------ROLL"
+               pushstring "------SKY_ROLL"
+               pushstring "------SOMERSAULT"
+               pushstring "------SOMERSAULT2"
+               pushstring "_CAT_ROTATE_END"
+               pushstring "_CAT_FINAL_LAND"
+               pushstring "------BASIC_GUARD"
+               pushstring "------BASIC_CATCH"
+               pushstring "_CAT_PICK_ITEM"
+               pushstring "_CAT_PICKED_ITEM"
+               pushstring "------KNEEL"
+               newarray 31
+               pushstring "_CAT_HIT1"
+               pushstring "_CAT_HIT2"
+               pushstring "_CAT_HIT3"
+               pushstring "_CAT_HIT1_BACK"
+               pushstring "_CAT_HIT2_BACK"
+               pushstring "_CAT_HIT3_BACK"
+               pushstring "------FALL1"
+               pushstring "------FALL2"
+               pushstring "------FALL3"
+               pushstring "------FALL4"
+               pushstring "------FALL5"
+               pushstring "------FALL6"
+               pushstring "------FALL7"
+               pushstring "------FALL8"
+               pushstring "//FALL9"
+               pushstring "//FALL10"
+               pushstring "------FALL_BACK1"
+               pushstring "------FALL_BACK2"
+               pushstring "//FALL_BACK3"
+               pushstring "//FALL_BACK4"
+               pushstring "//FALL_BACK5"
+               pushstring "//FALL_BACK6"
+               pushstring "//FALL_BACK7"
+               pushstring "//FALL_BACK8"
+               pushstring "//FALL_BACK9"
+               pushstring "//FALL_BACK10"
+               pushstring "------FALL_SPIN1"
+               pushstring "------FALL_SPIN2"
+               pushstring "------FALL_SPIN3"
+               pushstring "------BREAKFALL"
+               pushstring "//BREAKFALL_LAND"
+               pushstring "//BREAKFALL_BACK"
+               pushstring "//BREAKFALL_BACK_LAND"
+               pushstring "------LIE"
+               pushstring "------GETUP"
+               pushstring "//LIE_BACK"
+               pushstring "//GETUP_BACK"
+               pushstring "------LIE_ROLL_UP"
+               pushstring "------LIE_ROLL_DOWN"
+               pushstring "------LIE_TURN"
+               pushstring "//LIE_BACK_ROLL_UP"
+               pushstring "//LIE_BACK_ROLL_DOWN"
+               pushstring "//LIE_BACK_TURN"
+               pushstring "------LIE_HIT"
+               pushstring "//LIE_BACK_HIT"
+               pushstring "------BREAKGUARD"
+               pushstring "------BREAKGUARD_SKY"
+               pushstring "------STEPBACK"
+               pushstring "//STEPFRONT"
+               pushstring "------DIZZY"
+               pushstring "------CAUGHT"
+               pushstring "------CAUGHT_STRUGGLE"
+               pushstring "------CAUGHT_HIT"
+               pushstring "------FALL_HIT_WALL"
+               pushstring "//FALL_BACK_HIT_WALL"
+               pushstring "------FALL_ICE"
+               pushstring "------FALL_FIRE"
+               pushstring "------FALL_THUNDER"
+               newarray 58
+               pushstring "_CAT_ATTACK1"
+               pushstring "------ATTACK2"
+               pushstring "------ATTACK3"
+               pushstring "------ATTACK4"
+               pushstring "_CAT_UP_ATTACK"
+               pushstring "_CAT_DOWN_ATTACK"
+               pushstring "_CAT_FORWARD_ATTACK"
+               pushstring "_CAT_JUMP_ATTACK"
+               pushstring "_CAT_JUMP_UP_ATTACK"
+               pushstring "_CAT_JUMP_DOWN_ATTACK"
+               pushstring "_CAT_JUMP_FORWARD_ATTACK"
+               pushstring "_CAT_DASH_ATTACK"
+               pushstring "_CAT_DASH_UP_ATTACK"
+               pushstring "_CAT_DASH_DOWN_ATTACK"
+               pushstring "_CAT_DASH_FORWARD_ATTACK"
+               pushstring "_CAT_DASH_BACK_ATTACK"
+               pushstring "_CAT_RUN_ATTACK"
+               pushstring "_CAT_ROTATE"
+               pushstring "------BACK_ATTACK"
+               newarray 19
+               newarray 3
+               pushstring "_HEA_STAND"
+               pushstring "_HEA_WALK"
+               pushstring "//WALK_UP"
+               pushstring "//WALK_DOWN"
+               pushstring "_HEA_RUN"
+               pushstring "//RUN_UP"
+               pushstring "//RUN_DOWN"
+               pushstring "_HEA_RUN_STOP"
+               pushstring "_HEA_JUMP_START"
+               pushstring "_HEA_JUMP_FORWARD_START"
+               pushstring "_HEA_JUMP"
+               pushstring "_HEA_JUMP_FORWARD"
+               pushstring "_HEA_JUMP_LAND"
+               pushstring "_HEA_DASH_START"
+               pushstring "_HEA_DASH_BACK_START"
+               pushstring "_HEA_DASH"
+               pushstring "_HEA_DASH_BACK"
+               pushstring "------DASH_AIR"
+               pushstring "------DASH_AIR_BACK"
+               pushstring "_HEA_DASH_LAND"
+               pushstring "------ROLL"
+               pushstring "------SKY_ROLL"
+               pushstring "------SOMERSAULT"
+               pushstring "------SOMERSAULT2"
+               pushstring "_HEA_ROTATE_END"
+               pushstring "_HEA_FINAL_LAND"
+               pushstring "------BASIC_GUARD"
+               pushstring "------BASIC_CATCH"
+               pushstring "_HEA_PICK_ITEM"
+               pushstring "_HEA_PICKED_ITEM"
+               pushstring "------KNEEL"
+               newarray 31
+               pushstring "_HEA_HIT1"
+               pushstring "_HEA_HIT2"
+               pushstring "_HEA_HIT3"
+               pushstring "_HEA_HIT1_BACK"
+               pushstring "_HEA_HIT2_BACK"
+               pushstring "_HEA_HIT3_BACK"
+               pushstring "------FALL1"
+               pushstring "------FALL2"
+               pushstring "------FALL3"
+               pushstring "------FALL4"
+               pushstring "------FALL5"
+               pushstring "------FALL6"
+               pushstring "------FALL7"
+               pushstring "------FALL8"
+               pushstring "//FALL9"
+               pushstring "//FALL10"
+               pushstring "------FALL_BACK1"
+               pushstring "------FALL_BACK2"
+               pushstring "//FALL_BACK3"
+               pushstring "//FALL_BACK4"
+               pushstring "//FALL_BACK5"
+               pushstring "//FALL_BACK6"
+               pushstring "//FALL_BACK7"
+               pushstring "//FALL_BACK8"
+               pushstring "//FALL_BACK9"
+               pushstring "//FALL_BACK10"
+               pushstring "------FALL_SPIN1"
+               pushstring "------FALL_SPIN2"
+               pushstring "------FALL_SPIN3"
+               pushstring "------BREAKFALL"
+               pushstring "//BREAKFALL_LAND"
+               pushstring "//BREAKFALL_BACK"
+               pushstring "//BREAKFALL_BACK_LAND"
+               pushstring "------LIE"
+               pushstring "------GETUP"
+               pushstring "//LIE_BACK"
+               pushstring "//GETUP_BACK"
+               pushstring "------LIE_ROLL_UP"
+               pushstring "------LIE_ROLL_DOWN"
+               pushstring "------LIE_TURN"
+               pushstring "//LIE_BACK_ROLL_UP"
+               pushstring "//LIE_BACK_ROLL_DOWN"
+               pushstring "//LIE_BACK_TURN"
+               pushstring "------LIE_HIT"
+               pushstring "//LIE_BACK_HIT"
+               pushstring "_HEA_BREAKGUARD"
+               pushstring "_HEA_BREAKGUARD_SKY"
+               pushstring "------STEPBACK"
+               pushstring "//STEPFRONT"
+               pushstring "------DIZZY"
+               pushstring "------CAUGHT"
+               pushstring "------CAUGHT_STRUGGLE"
+               pushstring "------CAUGHT_HIT"
+               pushstring "------FALL_HIT_WALL"
+               pushstring "//FALL_BACK_HIT_WALL"
+               pushstring "------FALL_ICE"
+               pushstring "------FALL_FIRE"
+               pushstring "------FALL_THUNDER"
+               newarray 58
+               pushstring "_HEA_ATTACK1"
+               pushstring "_HEA_ATTACK2"
+               pushstring "_HEA_ATTACK3"
+               pushstring "_HEA_ATTACK4"
+               pushstring "_HEA_UP_ATTACK"
+               pushstring "_HEA_DOWN_ATTACK"
+               pushstring "_HEA_FORWARD_ATTACK"
+               pushstring "_HEA_JUMP_ATTACK"
+               pushstring "_HEA_JUMP_UP_ATTACK"
+               pushstring "_HEA_JUMP_DOWN_ATTACK"
+               pushstring "_HEA_JUMP_FORWARD_ATTACK"
+               pushstring "_HEA_DASH_ATTACK"
+               pushstring "_HEA_DASH_UP_ATTACK"
+               pushstring "_HEA_DASH_DOWN_ATTACK"
+               pushstring "_HEA_DASH_FORWARD_ATTACK"
+               pushstring "_HEA_DASH_BACK_ATTACK"
+               pushstring "_HEA_RUN_ATTACK"
+               pushstring "_HEA_ROTATE"
+               pushstring "------BACK_ATTACK"
+               newarray 19
+               newarray 3
+               pushstring "_RID_STAND"
+               pushstring "_RID_WALK"
+               pushstring "------WALK_UP"
+               pushstring "------WALK_DOWN"
+               pushstring "------RUN"
+               pushstring "------RUN_UP"
+               pushstring "------RUN_DOWN"
+               pushstring "//_RID_ROLL"
+               pushstring "------JUMP_START"
+               pushstring "------JUMP_FORWARD_START"
+               pushstring "------JUMP"
+               pushstring "------JUMP_FORWARD"
+               pushstring "------JUMP_LAND"
+               pushstring "------DASH_START"
+               pushstring "------DASH_BACK_START"
+               pushstring "------DASH"
+               pushstring "------DASH_BACK"
+               pushstring "------DASH_AIR"
+               pushstring "------DASH_AIR_BACK"
+               pushstring "------DASH_LAND"
+               pushstring "------ROLL"
+               pushstring "------SKY_ROLL"
+               pushstring "------SOMERSAULT"
+               pushstring "------SOMERSAULT2"
+               pushstring "_RID_GET_ON"
+               pushstring "------FINAL_LAND"
+               pushstring "_RID_GUARD"
+               pushstring "_RID_CATCH"
+               pushstring "------PICK_ITEM"
+               pushstring "------PICKED_ITEM"
+               pushstring "------KNEEL"
+               newarray 31
+               pushstring "_RID_HIT1"
+               pushstring "_RID_HIT2"
+               pushstring "_RID_HIT3"
+               pushstring "_RID_HIT1_BACK"
+               pushstring "_RID_HIT2_BACK"
+               pushstring "_RID_HIT3_BACK"
+               pushstring "------FALL1"
+               pushstring "------FALL2"
+               pushstring "------FALL3"
+               pushstring "------FALL4"
+               pushstring "------FALL5"
+               pushstring "------FALL6"
+               pushstring "------FALL7"
+               pushstring "------FALL8"
+               pushstring "//FALL9"
+               pushstring "//FALL10"
+               pushstring "------FALL_BACK1"
+               pushstring "------FALL_BACK2"
+               pushstring "//FALL_BACK3"
+               pushstring "//FALL_BACK4"
+               pushstring "//FALL_BACK5"
+               pushstring "//FALL_BACK6"
+               pushstring "//FALL_BACK7"
+               pushstring "//FALL_BACK8"
+               pushstring "//FALL_BACK9"
+               pushstring "//FALL_BACK10"
+               pushstring "------FALL_SPIN1"
+               pushstring "------FALL_SPIN2"
+               pushstring "------FALL_SPIN3"
+               pushstring "------BREAKFALL"
+               pushstring "//BREAKFALL_LAND"
+               pushstring "//BREAKFALL_BACK"
+               pushstring "//BREAKFALL_BACK_LAND"
+               pushstring "------LIE"
+               pushstring "------GETUP"
+               pushstring "//LIE_BACK"
+               pushstring "//GETUP_BACK"
+               pushstring "------LIE_ROLL_UP"
+               pushstring "------LIE_ROLL_DOWN"
+               pushstring "------LIE_TURN"
+               pushstring "//LIE_BACK_ROLL_UP"
+               pushstring "//LIE_BACK_ROLL_DOWN"
+               pushstring "//LIE_BACK_TURN"
+               pushstring "------LIE_HIT"
+               pushstring "//LIE_BACK_HIT"
+               pushstring "_RID_BREAKGUARD"
+               pushstring "_RID_BREAKGUARD_SKY"
+               pushstring "------STEPBACK"
+               pushstring "//STEPFRONT"
+               pushstring "_RID_DIZZY"
+               pushstring "------CAUGHT"
+               pushstring "------CAUGHT_STRUGGLE"
+               pushstring "------CAUGHT_HIT"
+               pushstring "------FALL_HIT_WALL"
+               pushstring "//FALL_BACK_HIT_WALL"
+               pushstring "------FALL_ICE"
+               pushstring "------FALL_FIRE"
+               pushstring "------FALL_THUNDER"
+               newarray 58
+               pushstring "_RID_ATTACK1"
+               pushstring "_RID_ATTACK2"
+               pushstring "_RID_ATTACK3"
+               pushstring "_RID_ATTACK4"
+               pushstring "_RID_UP_ATTACK"
+               pushstring "_RID_DOWN_ATTACK"
+               pushstring "_RID_FORWARD_ATTACK"
+               pushstring "_RID_CATCH_ATTACK"
+               pushstring "_RID_CATCH_UP_ATTACK"
+               pushstring "_RID_CATCH_DOWN_ATTACK"
+               pushstring "_RID_CATCH_FORWARD_ATTACK"
+               pushstring "_RID_RUN_ATTACK"
+               pushstring "_RID_RUN_UP_ATTACK"
+               pushstring "_RID_RUN_DOWN_ATTACK"
+               pushstring "_RID_RUN_FORWARD_ATTACK"
+               pushstring "------DASH_BACK_ATTACK"
+               pushstring "------RUN_ATTACK"
+               pushstring "------ROTATE"
+               pushstring "_RID_BACK_ATTACK"
+               newarray 19
+               newarray 3
+               newarray 5
+               setproperty QName(PackageNamespace(""),"ActionOriginName")
+               findproperty QName(PackageNamespace(""),"ActionOriginNameHeavyAndColumn")
+               pushstring "GROUND"
+               pushstring "DROP"
+               pushstring "SKY"
+               pushstring "THROW"
+               pushstring "HELD"
+               pushstring "45"
+               pushstring "90"
+               newarray 7
+               setproperty QName(PackageNamespace(""),"ActionOriginNameHeavyAndColumn")
+               findproperty QName(PackageNamespace(""),"ActionOriginNameBlast")
+               pushstring "EXPLODE_GROUND"
+               pushstring "EXPLODE_ATTACK"
+               pushstring "SKY"
+               pushstring "BREAK_GROUND"
+               pushstring "BREAK_ATTACK"
+               pushstring "BREAK_HIT"
+               newarray 6
+               setproperty QName(PackageNamespace(""),"ActionOriginNameBlast")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var name:String = "";
+      
+      public var index:int = -1;
+      
+      public var type:int = -1;
+      
+      public var frame:Frame = null;
+      
+      public var frameIndex:int = -1;
+      
+      public var selfLoop:Boolean = true;
+      
+      public var allowTurnFace:Boolean = true;
+      
+      public var nextActionName:String = null;
+      
+      public var nextAi:int = -1;
+      
+      public var nextAti:int = -1;
+      
+      public var nextAgi:int = -1;
+      
+      public var landActionName:String = null;
+      
+      public var landAi:int = -1;
+      
+      public var landAti:int = -1;
+      
+      public var landAgi:int = -1;
+      
+      public var special:int = -1;
+      
+      public var a_keyTgr:Array = null;
+      
+      public var mpBurn:int = 0;
+      
+      public var aix1:int = 0;
+      
+      public var aix2:int = 0;
+      
+      public var aix1b:int = 0;
+      
+      public var aix2b:int = 0;
+      
+      public var aiz1:int = 0;
+      
+      public var aiz2:int = 0;
+      
+      public function Action(param1:String = "", param2:Boolean = true, param3:Boolean = true)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            optional Utf8("")
+            optional True()
+            optional True()
+            returns null
+            
+            body
+               maxstack 2
+               localcount 4
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"name")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PackageNamespace(""),"selfLoop")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PackageNamespace(""),"allowTurnFace")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("Action",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 29
+         popscope
+         initproperty QName(PackageNamespace("Data"),"Action")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

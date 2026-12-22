@@ -1,0 +1,628 @@
+package Data
+{
+   public class Bg_obsEdit
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var id:String;
+      
+      public var xDiv:int;
+      
+      public var xEnd:int;
+      
+      public var xRepeatNo:int = 0;
+      
+      public var pt:Array;
+      
+      public var bPt:Array;
+      
+      public var bx1:int;
+      
+      public var bx2:int;
+      
+      public var by1:int;
+      
+      public var by2:int;
+      
+      public var stand:Boolean = false;
+      
+      public var h:int = 9999;
+      
+      public var groupId:String = "0";
+      
+      public var forCamera:Boolean = false;
+      
+      public function Bg_obsEdit()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"pt")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"bPt")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function AddPt(param1:Bg_obsPt) : void
+      {
+         trait method QName(PackageNamespace(""),"AddPt")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("Data"),"Bg_obsPt")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 4
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                     setlocal2
+                     pushnan
+                     setlocal3
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"pt")
+                     pushnull
+                     ifne ofs001a
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"Array")
+                     constructprop QName(PackageNamespace(""),"Array"), 0
+                     initproperty QName(PackageNamespace(""),"pt")
+            ofs001a:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"pt")
+                     getlocal1
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"pt")
+                     getproperty QName(PackageNamespace(""),"length")
+                     pushbyte 1
+                     ifngt ofs00ae
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"pt")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"pt")
+                     getproperty QName(PackageNamespace(""),"length")
+                     pushbyte 2
+                     subtract
+                     getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                     getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                     astypelate
+                     coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                     setlocal2
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"y")
+                     subtract
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"y")
+                     subtract
+                     multiply
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"x")
+                     subtract
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"x")
+                     subtract
+                     multiply
+                     add
+                     callproperty QName(PackageNamespace(""),"sqrt"), 1
+                     convert_d
+                     setlocal3
+                     getlocal1
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"y")
+                     subtract
+                     getlocal3
+                     divide
+                     setproperty QName(PackageNamespace(""),"a")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"x")
+                     subtract
+                     getlocal3
+                     divide
+                     setproperty QName(PackageNamespace(""),"b")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"y")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"x")
+                     multiply
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"y")
+                     multiply
+                     subtract
+                     getlocal3
+                     divide
+                     setproperty QName(PackageNamespace(""),"c")
+            ofs00ae:
+                     getlocal0
+                     callpropvoid QName(PackageNamespace(""),"MeasureBB"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function AddBPt(param1:Bg_obsPt) : void
+         {
+            trait method QName(PackageNamespace(""),"AddBPt")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Data"),"Bg_obsPt")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"bPt")
+                        pushnull
+                        ifne ofs0014
+                        getlocal0
+                        findpropstrict QName(PackageNamespace(""),"Array")
+                        constructprop QName(PackageNamespace(""),"Array"), 0
+                        initproperty QName(PackageNamespace(""),"bPt")
+               ofs0014:
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"bPt")
+                        getlocal1
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                        getlocal0
+                        callpropvoid QName(PackageNamespace(""),"MeasureBB"), 0
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function MeasureBB() : void
+            {
+               trait method QName(PackageNamespace(""),"MeasureBB")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 6
+                        localcount 6
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushbyte 0
+                           setlocal1
+                           pushnull
+                           coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                           setlocal2
+                           pushnull
+                           coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                           setlocal3
+                           pushnan
+                           setlocal 4
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           greaterthan
+                           dup
+                           iftrue ofs002a
+                           pop
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           greaterthan
+                  ofs002a:
+                           iffalse ofs0264
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           ifngt ofs008b
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx1")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx2")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by1")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by2")
+                           jump ofs00e4
+                  ofs008b:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           ifngt ofs00e4
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx1")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx2")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by1")
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by2")
+                  ofs00e4:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 1
+                           ifngt ofs01df
+                           pushbyte 1
+                           setlocal1
+                           jump ofs01d3
+                  ofs00f8:
+                           label
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                           setlocal2
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bx2")
+                           ifngt ofs011b
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx2")
+                  ofs011b:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bx1")
+                           ifnlt ofs012f
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx1")
+                  ofs012f:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"by2")
+                           ifngt ofs0143
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by2")
+                  ofs0143:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"by1")
+                           ifnlt ofs0157
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by1")
+                  ofs0157:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           getlocal1
+                           decrement
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                           setlocal3
+                           getlex QName(PackageNamespace(""),"Math")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"y")
+                           subtract
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"y")
+                           subtract
+                           multiply
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           subtract
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           subtract
+                           multiply
+                           add
+                           callproperty QName(PackageNamespace(""),"sqrt"), 1
+                           convert_d
+                           setlocal 4
+                           getlocal2
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"y")
+                           subtract
+                           getlocal 4
+                           divide
+                           setproperty QName(PackageNamespace(""),"a")
+                           getlocal2
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           subtract
+                           getlocal 4
+                           divide
+                           setproperty QName(PackageNamespace(""),"b")
+                           getlocal2
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           multiply
+                           getlocal3
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           multiply
+                           subtract
+                           getlocal 4
+                           divide
+                           setproperty QName(PackageNamespace(""),"c")
+                           inclocal_i 1
+                  ofs01d3:
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"pt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           iflt ofs00f8
+                  ofs01df:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           ifngt ofs0260
+                           pushbyte 0
+                           setlocal1
+                           jump ofs0254
+                  ofs01f3:
+                           label
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"187"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"188"),PackageInternalNs("Data"),ProtectedNamespace("Data:Bg_obsEdit"),StaticProtectedNs("Data:Bg_obsEdit")])
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           astypelate
+                           coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                           setlocal2
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bx2")
+                           ifngt ofs0216
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx2")
+                  ofs0216:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bx1")
+                           ifnlt ofs022a
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"x")
+                           initproperty QName(PackageNamespace(""),"bx1")
+                  ofs022a:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"by2")
+                           ifngt ofs023e
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by2")
+                  ofs023e:
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"by1")
+                           ifnlt ofs0252
+                           getlocal0
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"y")
+                           initproperty QName(PackageNamespace(""),"by1")
+                  ofs0252:
+                           inclocal_i 1
+                  ofs0254:
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"bPt")
+                           getproperty QName(PackageNamespace(""),"length")
+                           iflt ofs01f3
+                  ofs0260:
+                           jump ofs028b
+                  ofs0264:
+                           getlocal0
+                           getlocal0
+                           getlocal0
+                           getlocal0
+                           pushbyte -1
+                           dup
+                           setlocal 5
+                           initproperty QName(PackageNamespace(""),"by2")
+                           getlocal 5
+                           kill 5
+                           dup
+                           setlocal 5
+                           initproperty QName(PackageNamespace(""),"by1")
+                           getlocal 5
+                           kill 5
+                           dup
+                           setlocal 5
+                           initproperty QName(PackageNamespace(""),"bx2")
+                           getlocal 5
+                           kill 5
+                           initproperty QName(PackageNamespace(""),"bx1")
+                  ofs028b:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 3
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("Bg_obsEdit",[PackageNamespace("Data")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace(""),"Object")
+                  newclass 65
+                  popscope
+                  initproperty QName(PackageNamespace("Data"),"Bg_obsEdit")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

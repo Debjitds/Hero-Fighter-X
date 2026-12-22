@@ -1,0 +1,157 @@
+package Data
+{
+   public class ActionGroup
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var name:String = "NoName";
+      
+      public var type:int = 0;
+      
+      public var index:int = -1;
+      
+      public var action:Array;
+      
+      public var actionIndex:Array;
+      
+      public var keyTrigger:Array;
+      
+      public var keyTriggerRef:ActionGroup = null;
+      
+      public var keyTriggerRefIndex:int = -1;
+      
+      public var speedXRate:Number = 1;
+      
+      public var speedYRate:Number = 1;
+      
+      public var shield0:Number = 0;
+      
+      public var shield1:Number = 0;
+      
+      public var mpBurn:int = 0;
+      
+      public var piece:Array;
+      
+      public var ite_dura:int = 0;
+      
+      public var ite_duraD:int = 0;
+      
+      public var ite_lifeTime:int = 0;
+      
+      public var ite_atk1:int = -1;
+      
+      public var ite_atk2:int = -1;
+      
+      public var ite_atkName1:String = "";
+      
+      public var ite_atkName2:String = "";
+      
+      public var ite_sfx1:int = 0;
+      
+      public var ite_sfx2:int = 0;
+      
+      public var ite_weight:Number = 1;
+      
+      public var ite_standable:Boolean = false;
+      
+      public var ite_reboundable:Boolean = false;
+      
+      public var ite_landBreak:Boolean = true;
+      
+      public var ite_blastBreak:Boolean = true;
+      
+      public var ite_hitable:Boolean = true;
+      
+      public var ite_obstacle:Boolean = false;
+      
+      public var ite_screen:Boolean = false;
+      
+      public var ite_gr:Number = 1;
+      
+      public var ite_vo:Number = 0;
+      
+      public var ite_lo:Number = 0;
+      
+      public function ActionGroup()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"action")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"actionIndex")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"keyTrigger")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"piece")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("ActionGroup",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 26
+         popscope
+         initproperty QName(PackageNamespace("Data"),"ActionGroup")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

@@ -1,0 +1,186 @@
+package Data
+{
+   import flash.geom.Matrix;
+   
+   public class LimbPose
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var limbPicIndex:int = 0;
+      
+      public var blurX:int = 0;
+      
+      public var blurY:int = 0;
+      
+      public var matrix:Matrix;
+      
+      public var j:Array;
+      
+      public var rotation:int = 0;
+      
+      public var xScale:Number = 1;
+      
+      public var yScale:Number = 1;
+      
+      public var dpx:int = 0;
+      
+      public var dpy:int = 0;
+      
+      public function LimbPose()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"j")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function IsLowerBody(param1:int) : Boolean
+      {
+         trait method QName(PackageNamespace(""),"IsLowerBody")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"int")
+               returns QName(PackageNamespace(""),"Boolean")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("Data"),"Limb")
+                     getlocal1
+                     callproperty QName(PackageNamespace(""),"LimbIsUpperBody"), 1
+                     not
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function CopyLimbPose(param1:LimbPose, param2:LimbPose) : void
+         {
+            trait method QName(PackageNamespace(""),"CopyLimbPose")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace("Data"),"LimbPose")
+                  param QName(PackageNamespace("Data"),"LimbPose")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 3
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"limbPicIndex")
+                        setproperty QName(PackageNamespace(""),"limbPicIndex")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"rotation")
+                        setproperty QName(PackageNamespace(""),"rotation")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"xScale")
+                        setproperty QName(PackageNamespace(""),"xScale")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"yScale")
+                        setproperty QName(PackageNamespace(""),"yScale")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"dpx")
+                        setproperty QName(PackageNamespace(""),"dpx")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"dpy")
+                        setproperty QName(PackageNamespace(""),"dpy")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"blurX")
+                        setproperty QName(PackageNamespace(""),"blurX")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"blurY")
+                        setproperty QName(PackageNamespace(""),"blurY")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 3
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("LimbPose",[PackageNamespace("Data")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace(""),"Object")
+               newclass 28
+               popscope
+               initproperty QName(PackageNamespace("Data"),"LimbPose")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

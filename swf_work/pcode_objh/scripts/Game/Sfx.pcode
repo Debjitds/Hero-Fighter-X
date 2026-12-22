@@ -1,0 +1,213 @@
+package Game
+{
+   import Data.G;
+   import flash.media.Sound;
+   import flash.media.SoundTransform;
+   
+   public class Sfx
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var t:Array;
+      
+      public var s:Array;
+      
+      public var total:int = 3;
+      
+      public var cur:int = 0;
+      
+      private var st:SoundTransform;
+      
+      public function Sfx(param1:Class, param2:int = 5)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"Class")
+            param QName(PackageNamespace(""),"int")
+            optional Integer(5)
+            returns null
+            
+            body
+               maxstack 5
+               localcount 4
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  pushbyte 0
+                  setlocal3
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"t")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"s")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PackageNamespace(""),"total")
+                  pushbyte 0
+                  setlocal3
+                  jump ofs004b
+         ofs0026:
+                  label
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"s")
+                  getlocal3
+                  getlocal1
+                  construct 0
+                  getlex QName(PackageNamespace("flash.media"),"Sound")
+                  astypelate
+                  setproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PrivateNamespace(null,"157"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Game:Sfx"),StaticProtectedNs("Game:Sfx")])
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"t")
+                  getlocal3
+                  findpropstrict QName(PackageNamespace("flash.media"),"SoundTransform")
+                  pushbyte 1
+                  pushbyte 0
+                  constructprop QName(PackageNamespace("flash.media"),"SoundTransform"), 2
+                  setproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PrivateNamespace(null,"157"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Game:Sfx"),StaticProtectedNs("Game:Sfx")])
+                  inclocal_i 3
+         ofs004b:
+                  getlocal3
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"total")
+                  iflt ofs0026
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function Play(param1:Number = 1, param2:Number = 0) : void
+      {
+         trait method QName(PackageNamespace(""),"Play")
+            dispid 0
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace(""),"Number")
+               param QName(PackageNamespace(""),"Number")
+               optional Integer(1)
+               optional Integer(0)
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 4
+                  localcount 5
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("Data"),"G")
+                     getproperty QName(PackageNamespace(""),"sfx_on")
+                     iftrue ofs000d
+                     returnvoid
+            ofs000d:
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"t")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"cur")
+                     getproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PrivateNamespace(null,"157"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Game:Sfx"),StaticProtectedNs("Game:Sfx")])
+                     getlex QName(PackageNamespace("flash.media"),"SoundTransform")
+                     astypelate
+                     initproperty QName(PrivateNamespace(null,"8"),"st")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"8"),"st")
+                     getlocal1
+                     setproperty QName(PackageNamespace(""),"volume")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"8"),"st")
+                     getlocal2
+                     setproperty QName(PackageNamespace(""),"pan")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"s")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"cur")
+                     getproperty MultinameL([PrivateNamespace(null,"8"),PackageNamespace(""),PrivateNamespace(null,"157"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Game:Sfx"),StaticProtectedNs("Game:Sfx")])
+                     getlex QName(PackageNamespace("flash.media"),"Sound")
+                     astypelate
+                     pushbyte 0
+                     dup
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"8"),"st")
+                     callpropvoid QName(PackageNamespace(""),"play"), 3
+                     getlocal0
+                     dup
+                     setlocal3
+                     getproperty QName(PackageNamespace(""),"cur")
+                     increment_i
+                     setlocal 4
+                     getlocal3
+                     getlocal 4
+                     setproperty QName(PackageNamespace(""),"cur")
+                     kill 4
+                     kill 3
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"cur")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"total")
+                     ifnge ofs006f
+                     getlocal0
+                     pushbyte 0
+                     initproperty QName(PackageNamespace(""),"cur")
+            ofs006f:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("Sfx",[PackageNamespace("Game")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 15
+            popscope
+            initproperty QName(PackageNamespace("Game"),"Sfx")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

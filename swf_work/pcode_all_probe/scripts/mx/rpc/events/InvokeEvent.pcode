@@ -1,0 +1,206 @@
+package mx.rpc.events
+{
+   import flash.events.Event;
+   import mx.messaging.messages.IMessage;
+   import mx.rpc.AsyncToken;
+   
+   public class InvokeEvent extends AbstractEvent
+   {
+      
+      public static const INVOKE:String = "invoke";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"INVOKE")
+               pushstring "invoke"
+               initproperty QName(PackageNamespace(""),"INVOKE")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function InvokeEvent(param1:String, param2:Boolean = false, param3:Boolean = false, param4:AsyncToken = null, param5:IMessage = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+            param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+            optional False()
+            optional False()
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 6
+               localcount 6
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 4
+                  getlocal 5
+                  constructsuper 5
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function createEvent(param1:AsyncToken = null, param2:IMessage = null) : InvokeEvent
+      {
+         trait method QName(PackageNamespace(""),"createEvent")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+               param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+               optional Null()
+               optional Null()
+               returns QName(PackageNamespace("mx.rpc.events"),"InvokeEvent")
+               
+               body
+                  maxstack 6
+                  localcount 3
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlex QName(PackageNamespace("mx.rpc.events"),"InvokeEvent")
+                     getproperty QName(PackageNamespace(""),"INVOKE")
+                     pushfalse
+                     pushfalse
+                     getlocal1
+                     getlocal2
+                     construct 5
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function clone() : Event
+         {
+            trait method QName(PackageNamespace(""),"clone")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("flash.events"),"Event")
+                  
+                  body
+                     maxstack 6
+                     localcount 1
+                     initscopedepth 7
+                     maxscopedepth 8
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict QName(PackageNamespace("mx.rpc.events"),"InvokeEvent")
+                        getlex QName(PackageNamespace(""),"type")
+                        getlex QName(PackageNamespace(""),"bubbles")
+                        getlex QName(PackageNamespace(""),"cancelable")
+                        getlex QName(PackageNamespace(""),"token")
+                        getlex QName(PackageNamespace(""),"message")
+                        constructprop QName(PackageNamespace("mx.rpc.events"),"InvokeEvent"), 5
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override public function toString() : String
+            {
+               trait method QName(PackageNamespace(""),"toString")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 7
+                        localcount 1
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace(""),"formatToString")
+                           pushstring "InvokeEvent"
+                           pushstring "messageId"
+                           pushstring "type"
+                           pushstring "bubbles"
+                           pushstring "cancelable"
+                           pushstring "eventPhase"
+                           callproperty QName(PackageNamespace(""),"formatToString"), 6
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("InvokeEvent",[PackageNamespace("mx.rpc.events")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace("flash.events"),"Event")
+                  pushscope
+                  getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                  pushscope
+                  getlex QName(PackageNamespace("mx.rpc.events"),"AbstractEvent")
+                  pushscope
+                  getlex QName(PackageNamespace("mx.rpc.events"),"AbstractEvent")
+                  newclass 299
+                  popscope
+                  popscope
+                  popscope
+                  popscope
+                  initproperty QName(PackageNamespace("mx.rpc.events"),"InvokeEvent")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

@@ -1,0 +1,1213 @@
+package Data
+{
+   import Game.*;
+   import flash.events.Event;
+   import flash.filesystem.*;
+   import flash.net.*;
+   import flash.utils.ByteArray;
+   import flash.utils.getTimer;
+   
+   public class BgInfoFile
+   {
+      
+      public static var loadingURL:String = null;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"loadingURL")
+               pushnull
+               setproperty QName(PackageNamespace(""),"loadingURL")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var bg:Array;
+      
+      public function BgInfoFile()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"bg")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function ReGenObs(param1:BgInfoFile) : void
+      {
+         trait method QName(PackageNamespace(""),"ReGenObs")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace("Data"),"BgInfoFile")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushbyte 0
+                     setlocal2
+                     getlocal1
+                     pushnull
+                     ifne ofs000c
+                     returnvoid
+            ofs000c:
+                     pushbyte 0
+                     setlocal2
+                     jump ofs0025
+            ofs0013:
+                     label
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"bg")
+                     getlocal2
+                     getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                     getlex QName(PackageNamespace("Data"),"Bg")
+                     astypelate
+                     callpropvoid QName(PackageNamespace(""),"GenObs"), 0
+                     inclocal_i 2
+            ofs0025:
+                     getlocal2
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"bg")
+                     getproperty QName(PackageNamespace(""),"length")
+                     iflt ofs0013
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function ReallocateLayersToGroup(param1:BgInfoFile) : void
+         {
+            trait method QName(PackageNamespace(""),"ReallocateLayersToGroup")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace("Data"),"BgInfoFile")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 3
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushbyte 0
+                        setlocal2
+                        getlocal1
+                        pushnull
+                        ifne ofs000c
+                        returnvoid
+               ofs000c:
+                        pushbyte 0
+                        setlocal2
+                        jump ofs0025
+               ofs0013:
+                        label
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"bg")
+                        getlocal2
+                        getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                        getlex QName(PackageNamespace("Data"),"Bg")
+                        astypelate
+                        callpropvoid QName(PackageNamespace(""),"ReallocateLayersToGroup"), 0
+                        inclocal_i 2
+               ofs0025:
+                        getlocal2
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"bg")
+                        getproperty QName(PackageNamespace(""),"length")
+                        iflt ofs0013
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function RegisterRequiredClasses() : void
+            {
+               trait method QName(PackageNamespace(""),"RegisterRequiredClasses")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_layer")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_layerGroup")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_workspace")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_workspaceCap")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_workspacePic")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_obsEdit")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_obs")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_region")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_team_ai")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg_keypoint")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           getlex QName(PackageNamespace("Data"),"AMF_util")
+                           getlex QName(PackageNamespace("Data"),"Bg")
+                           callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function LoadFromURL(param1:String) : void
+               {
+                  trait method QName(PackageNamespace(""),"LoadFromURL")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 7
+                           localcount 7
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"bgInfoFile")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              pushnull
+                              equals
+                              not
+                              dup
+                              iffalse ofs0022
+                              pop
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"bgInfoFile")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                              istypelate
+                     ofs0022:
+                              iffalse ofs0027
+                              returnvoid
+                     ofs0027:
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"startLoadTime")
+                              getlocal1
+                              findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+                              callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+                              setproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"reloadTrial")
+                              getlocal1
+                              getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              pushnull
+                              ifne ofs0057
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"reloadTrial")
+                              getlocal1
+                              pushbyte 0
+                              setproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              jump ofs0079
+                     ofs0057:
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"reloadTrial")
+                              dup
+                              setlocal 4
+                              getlocal1
+                              dup
+                              setlocal 5
+                              getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              increment
+                              setlocal 6
+                              getlocal 4
+                              getlocal 5
+                              getlocal 6
+                              setproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              kill 6
+                              kill 4
+                              kill 5
+                     ofs0079:
+                              findproperty QName(PackageNamespace(""),"loadingURL")
+                              getlocal1
+                              setproperty QName(PackageNamespace(""),"loadingURL")
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"bgInfoFile")
+                              getlocal1
+                              pushstring "loading..."
+                              setproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              findpropstrict QName(PackageNamespace("flash.net"),"URLStream")
+                              constructprop QName(PackageNamespace("flash.net"),"URLStream"), 0
+                              coerce QName(PackageNamespace("flash.net"),"URLStream")
+                              setlocal2
+                              getlocal2
+                              getlex QName(PackageNamespace("flash.events"),"Event")
+                              getproperty QName(PackageNamespace(""),"COMPLETE")
+                              getlex QName(PrivateNamespace(null,"114"),"LoadCompleteHandler")
+                              callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                              getlocal2
+                              getlex QName(PackageNamespace("flash.events"),"Event")
+                              getproperty QName(PackageNamespace(""),"COMPLETE")
+                              getlex QName(PrivateNamespace(null,"114"),"LoadCompleteHandler")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+                              getlocal1
+                              constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 1
+                              coerce QName(PackageNamespace("flash.net"),"URLRequest")
+                              setlocal3
+                              getlocal2
+                              getlocal3
+                              callpropvoid QName(PackageNamespace(""),"load"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private static function LoadCompleteHandler(param1:Event) : void
+                  {
+                     trait method QName(PrivateNamespace(null,"114"),"LoadCompleteHandler")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.events"),"Event")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 3
+                              initscopedepth 3
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict QName(PackageNamespace(""),"RegisterRequiredClasses")
+                                 callpropvoid QName(PackageNamespace(""),"RegisterRequiredClasses"), 0
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"target")
+                                 callproperty Multiname("readObject",[PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")]), 0
+                                 getlex QName(PackageNamespace("flash.utils"),"ByteArray")
+                                 astypelate
+                                 coerce QName(PackageNamespace("flash.utils"),"ByteArray")
+                                 setlocal2
+                                 getlocal2
+                                 callpropvoid QName(PackageNamespace(""),"uncompress"), 0
+                                 findpropstrict QName(PrivateNamespace(null,"114"),"LoadFromBytes")
+                                 getlocal2
+                                 getlex QName(PackageNamespace(""),"loadingURL")
+                                 callpropvoid QName(PrivateNamespace(null,"114"),"LoadFromBytes"), 2
+                                 findproperty QName(PackageNamespace(""),"loadingURL")
+                                 pushnull
+                                 setproperty QName(PackageNamespace(""),"loadingURL")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public static function LoadFromCompressedBytes(param1:ByteArray, param2:String) : BgInfoFile
+                     {
+                        trait method QName(PackageNamespace(""),"LoadFromCompressedBytes")
+                           flag FINAL
+                           dispid 8
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.utils"),"ByteArray")
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace("Data"),"BgInfoFile")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 4
+                                 initscopedepth 3
+                                 maxscopedepth 4
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(PackageNamespace("Data"),"Global")
+                                    getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                    getlocal2
+                                    getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                    pushnull
+                                    equals
+                                    not
+                                    dup
+                                    iffalse ofs0022
+                                    pop
+                                    getlex QName(PackageNamespace("Data"),"Global")
+                                    getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                    getlocal2
+                                    getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                    getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                    istypelate
+                           ofs0022:
+                                    iffalse ofs0031
+                                    getlex QName(PackageNamespace("Data"),"Global")
+                                    getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                    getlocal2
+                                    getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                    returnvalue
+                           ofs0031:
+                                    findpropstrict QName(PackageNamespace(""),"RegisterRequiredClasses")
+                                    callpropvoid QName(PackageNamespace(""),"RegisterRequiredClasses"), 0
+                                    getlocal1
+                                    callproperty QName(PackageNamespace(""),"readObject"), 0
+                                    getlex QName(PackageNamespace("flash.utils"),"ByteArray")
+                                    astypelate
+                                    coerce QName(PackageNamespace("flash.utils"),"ByteArray")
+                                    setlocal3
+                                    getlocal3
+                                    callpropvoid QName(PackageNamespace(""),"uncompress"), 0
+                                    findpropstrict QName(PrivateNamespace(null,"114"),"LoadFromBytes")
+                                    getlocal3
+                                    getlocal2
+                                    callproperty QName(PrivateNamespace(null,"114"),"LoadFromBytes"), 2
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        private static function LoadFromBytes(param1:ByteArray, param2:String) : BgInfoFile
+                        {
+                           trait method QName(PrivateNamespace(null,"114"),"LoadFromBytes")
+                              flag FINAL
+                              dispid 9
+                              method
+                                 name null
+                                 param QName(PackageNamespace("flash.utils"),"ByteArray")
+                                 param QName(PackageNamespace(""),"String")
+                                 returns QName(PackageNamespace("Data"),"BgInfoFile")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 13
+                                    initscopedepth 3
+                                    maxscopedepth 4
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushbyte 0
+                                       setlocal 4
+                                       pushbyte 0
+                                       setlocal 5
+                                       pushbyte 0
+                                       setlocal 6
+                                       pushnull
+                                       coerce QName(PackageNamespace("Data"),"Bg")
+                                       setlocal 8
+                                       pushnull
+                                       coerce QName(PackageNamespace("Data"),"Bg_layer")
+                                       setlocal 9
+                                       pushnull
+                                       coerce QName(PackageNamespace("Data"),"Bg_workspace")
+                                       setlocal 10
+                                       pushnull
+                                       coerce QName(PackageNamespace("Data"),"Bg_workspaceCap")
+                                       setlocal 11
+                                       pushnull
+                                       coerce QName(PackageNamespace("Data"),"Bg_workspacePic")
+                                       setlocal 12
+                                       getlex QName(PackageNamespace("Data"),"Global")
+                                       getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                       getlocal2
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       pushnull
+                                       equals
+                                       not
+                                       dup
+                                       iffalse ofs004a
+                                       pop
+                                       getlex QName(PackageNamespace("Data"),"Global")
+                                       getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                       getlocal2
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                       istypelate
+                              ofs004a:
+                                       iffalse ofs0059
+                                       getlex QName(PackageNamespace("Data"),"Global")
+                                       getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                       getlocal2
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       returnvalue
+                              ofs0059:
+                                       findpropstrict QName(PackageNamespace(""),"RegisterRequiredClasses")
+                                       callpropvoid QName(PackageNamespace(""),"RegisterRequiredClasses"), 0
+                                       pushnull
+                                       coerce QName(PackageNamespace("Data"),"BgInfoFile")
+                                       setlocal3
+                                       getlocal1
+                                       callproperty QName(PackageNamespace(""),"readUTF"), 0
+                                       coerce_s
+                                       dup
+                                       setlocal 7
+                                       pushstring "Bg"
+                                       equals
+                                       not
+                                       dup
+                                       iffalse ofs007e
+                                       pop
+                                       getlocal 7
+                                       pushstring "BgO"
+                                       equals
+                                       not
+                              ofs007e:
+                                       iffalse ofs0097
+                                       findpropstrict QName(PackageNamespace(""),"trace")
+                                       pushstring "loading BgO"
+                                       callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                       findpropstrict QName(PackageNamespace(""),"Error")
+                                       pushstring "Invalid Bg file."
+                                       constructprop QName(PackageNamespace(""),"Error"), 1
+                                       throw
+                              ofs0097:
+                                       getlocal 7
+                                       pushstring "Bg"
+                                       ifne ofs00ba
+                                       getlex QName(PackageNamespace("Data"),"AMF_util")
+                                       getlocal1
+                                       callproperty QName(PackageNamespace(""),"readObject"), 0
+                                       getlex QName(PackageNamespace("flash.utils"),"ByteArray")
+                                       astypelate
+                                       getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                       callproperty QName(PackageNamespace(""),"AMFbytesToObject"), 2
+                                       getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                       astypelate
+                                       coerce QName(PackageNamespace("Data"),"BgInfoFile")
+                                       setlocal3
+                                       jump ofs00ce
+                              ofs00ba:
+                                       getlex QName(PackageNamespace("Data"),"AMF_util")
+                                       getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                       callpropvoid QName(PackageNamespace(""),"RegisterClassAlias"), 1
+                                       getlocal1
+                                       callproperty QName(PackageNamespace(""),"readObject"), 0
+                                       getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                       astypelate
+                                       coerce QName(PackageNamespace("Data"),"BgInfoFile")
+                                       setlocal3
+                              ofs00ce:
+                                       getlocal2
+                                       pushnull
+                                       ifeq ofs00df
+                                       getlex QName(PackageNamespace("Data"),"Global")
+                                       getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                       getlocal2
+                                       getlocal3
+                                       setproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                              ofs00df:
+                                       pushbyte 0
+                                       setlocal 4
+                                       jump ofs022e
+                              ofs00e7:
+                                       label
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"bg")
+                                       getlocal 4
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       getlex QName(PackageNamespace("Data"),"Bg")
+                                       astypelate
+                                       coerce QName(PackageNamespace("Data"),"Bg")
+                                       setlocal 8
+                                       getlex QName(PackageNamespace("Data"),"Global")
+                                       getproperty QName(PackageNamespace(""),"bg")
+                                       getlocal 8
+                                       getproperty QName(PackageNamespace(""),"id")
+                                       getlocal 8
+                                       setproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       pushbyte 0
+                                       setlocal 5
+                                       jump ofs013a
+                              ofs0110:
+                                       label
+                                       getlocal 8
+                                       getproperty QName(PackageNamespace(""),"layer")
+                                       getlocal 5
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       getlex QName(PackageNamespace("Data"),"Bg_layer")
+                                       astypelate
+                                       coerce QName(PackageNamespace("Data"),"Bg_layer")
+                                       dup
+                                       setlocal 9
+                                       getproperty QName(PackageNamespace(""),"ssy")
+                                       pushbyte 0
+                                       ifne ofs0138
+                                       getlocal 9
+                                       getlocal 9
+                                       getproperty QName(PackageNamespace(""),"ss")
+                                       setproperty QName(PackageNamespace(""),"ssy")
+                              ofs0138:
+                                       inclocal_i 5
+                              ofs013a:
+                                       getlocal 5
+                                       getlocal 8
+                                       getproperty QName(PackageNamespace(""),"layer")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       iflt ofs0110
+                                       pushbyte 0
+                                       setlocal 5
+                                       jump ofs01f1
+                              ofs0150:
+                                       label
+                                       getlocal 8
+                                       getproperty QName(PackageNamespace(""),"workspace")
+                                       getlocal 5
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       getlex QName(PackageNamespace("Data"),"Bg_workspace")
+                                       astypelate
+                                       coerce QName(PackageNamespace("Data"),"Bg_workspace")
+                                       setlocal 10
+                                       pushbyte 0
+                                       setlocal 6
+                                       jump ofs0196
+                              ofs016c:
+                                       label
+                                       getlocal 10
+                                       getproperty QName(PackageNamespace(""),"cap")
+                                       getlocal 6
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       getlex QName(PackageNamespace("Data"),"Bg_workspaceCap")
+                                       astypelate
+                                       coerce QName(PackageNamespace("Data"),"Bg_workspaceCap")
+                                       dup
+                                       setlocal 11
+                                       getproperty QName(PackageNamespace(""),"ssy")
+                                       pushbyte 0
+                                       ifne ofs0194
+                                       getlocal 11
+                                       getlocal 11
+                                       getproperty QName(PackageNamespace(""),"ss")
+                                       setproperty QName(PackageNamespace(""),"ssy")
+                              ofs0194:
+                                       inclocal_i 6
+                              ofs0196:
+                                       getlocal 6
+                                       getlocal 10
+                                       getproperty QName(PackageNamespace(""),"cap")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       iflt ofs016c
+                                       pushbyte 0
+                                       setlocal 6
+                                       jump ofs01e1
+                              ofs01ac:
+                                       label
+                                       getlocal 10
+                                       getproperty QName(PackageNamespace(""),"pic")
+                                       getlocal 6
+                                       getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                       getlex QName(PackageNamespace("Data"),"Bg_workspacePic")
+                                       astypelate
+                                       coerce QName(PackageNamespace("Data"),"Bg_workspacePic")
+                                       dup
+                                       setlocal 12
+                                       getproperty QName(PackageNamespace(""),"bitmapPath")
+                                       pushnull
+                                       ifeq ofs01df
+                                       getlocal 12
+                                       getlocal 12
+                                       getproperty QName(PackageNamespace(""),"bitmapPath")
+                                       pushstring "\\"
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                       pushstring "/"
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                       setproperty QName(PackageNamespace(""),"bitmapPath")
+                              ofs01df:
+                                       inclocal_i 6
+                              ofs01e1:
+                                       getlocal 6
+                                       getlocal 10
+                                       getproperty QName(PackageNamespace(""),"pic")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       iflt ofs01ac
+                                       inclocal_i 5
+                              ofs01f1:
+                                       getlocal 5
+                                       getlocal 8
+                                       getproperty QName(PackageNamespace(""),"workspace")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       iflt ofs0150
+                                       getlocal 8
+                                       getproperty QName(PackageNamespace(""),"group")
+                                       pushnull
+                                       equals
+                                       dup
+                                       iftrue ofs0217
+                                       pop
+                                       getlocal 8
+                                       getproperty QName(PackageNamespace(""),"group")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       pushbyte 0
+                                       equals
+                              ofs0217:
+                                       iffalse ofs022c
+                                       getlocal 8
+                                       findpropstrict QName(PackageNamespace("Data"),"Bg_layerGroup")
+                                       pushstring "0"
+                                       constructprop QName(PackageNamespace("Data"),"Bg_layerGroup"), 1
+                                       newarray 1
+                                       setproperty QName(PackageNamespace(""),"group")
+                              ofs022c:
+                                       inclocal_i 4
+                              ofs022e:
+                                       getlocal 4
+                                       getlocal3
+                                       getproperty QName(PackageNamespace(""),"bg")
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       iflt ofs00e7
+                                       findpropstrict QName(PackageNamespace(""),"ReGenObs")
+                                       getlocal3
+                                       callpropvoid QName(PackageNamespace(""),"ReGenObs"), 1
+                                       findpropstrict QName(PackageNamespace(""),"ReallocateLayersToGroup")
+                                       getlocal3
+                                       callpropvoid QName(PackageNamespace(""),"ReallocateLayersToGroup"), 1
+                                       getlocal3
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public static function LoadFromFile(param1:File) : BgInfoFile
+                           {
+                              trait method QName(PackageNamespace(""),"LoadFromFile")
+                                 flag FINAL
+                                 dispid 10
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("flash.filesystem"),"File")
+                                    returns QName(PackageNamespace("Data"),"BgInfoFile")
+                                    
+                                    body
+                                       maxstack 3
+                                       localcount 5
+                                       initscopedepth 3
+                                       maxscopedepth 4
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict QName(PackageNamespace(""),"RegisterRequiredClasses")
+                                          callpropvoid QName(PackageNamespace(""),"RegisterRequiredClasses"), 0
+                                          getlocal1
+                                          getproperty QName(PackageNamespace(""),"nativePath")
+                                          getlex QName(PackageNamespace("flash.filesystem"),"File")
+                                          getproperty QName(PackageNamespace(""),"applicationDirectory")
+                                          getproperty QName(PackageNamespace(""),"nativePath")
+                                          pushstring "/"
+                                          add
+                                          pushstring ""
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                                          getlex QName(PackageNamespace("flash.filesystem"),"File")
+                                          getproperty QName(PackageNamespace(""),"applicationDirectory")
+                                          getproperty QName(PackageNamespace(""),"nativePath")
+                                          pushstring "\\"
+                                          add
+                                          pushstring ""
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                                          pushstring "\\"
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"split"), 1
+                                          pushstring "/"
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                          coerce_s
+                                          setlocal2
+                                          getlex QName(PackageNamespace("Data"),"Global")
+                                          getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                          getlocal2
+                                          getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                          pushnull
+                                          equals
+                                          not
+                                          dup
+                                          iffalse ofs0061
+                                          pop
+                                          getlex QName(PackageNamespace("Data"),"Global")
+                                          getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                          getlocal2
+                                          getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                          getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                          istypelate
+                                 ofs0061:
+                                          iffalse ofs0073
+                                          getlex QName(PackageNamespace("Data"),"Global")
+                                          getproperty QName(PackageNamespace(""),"bgInfoFile")
+                                          getlocal2
+                                          getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                          getlex QName(PackageNamespace("Data"),"BgInfoFile")
+                                          astypelate
+                                          returnvalue
+                                 ofs0073:
+                                          findpropstrict QName(PackageNamespace("flash.filesystem"),"FileStream")
+                                          constructprop QName(PackageNamespace("flash.filesystem"),"FileStream"), 0
+                                          coerce QName(PackageNamespace("flash.filesystem"),"FileStream")
+                                          setlocal3
+                                          getlocal3
+                                          getlocal1
+                                          getlex QName(PackageNamespace("flash.filesystem"),"FileMode")
+                                          getproperty QName(PackageNamespace(""),"READ")
+                                          callpropvoid QName(PackageNamespace(""),"open"), 2
+                                          getlocal3
+                                          callproperty QName(PackageNamespace(""),"readObject"), 0
+                                          getlex QName(PackageNamespace("flash.utils"),"ByteArray")
+                                          astypelate
+                                          coerce QName(PackageNamespace("flash.utils"),"ByteArray")
+                                          dup
+                                          setlocal 4
+                                          callpropvoid QName(PackageNamespace(""),"uncompress"), 0
+                                          getlocal3
+                                          callpropvoid QName(PackageNamespace(""),"close"), 0
+                                          findpropstrict QName(PrivateNamespace(null,"114"),"LoadFromBytes")
+                                          getlocal 4
+                                          getlocal2
+                                          callproperty QName(PrivateNamespace(null,"114"),"LoadFromBytes"), 2
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function ClearObs() : void
+                              {
+                                 trait method QName(PackageNamespace(""),"ClearObs")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 3
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushbyte 0
+                                             setlocal1
+                                             pushnull
+                                             coerce QName(PackageNamespace("Data"),"Bg")
+                                             setlocal2
+                                             pushbyte 0
+                                             setlocal1
+                                             jump ofs002d
+                                    ofs0010:
+                                             label
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"bg")
+                                             getlocal1
+                                             getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                             getlex QName(PackageNamespace("Data"),"Bg")
+                                             astypelate
+                                             coerce QName(PackageNamespace("Data"),"Bg")
+                                             setlocal2
+                                             getlocal2
+                                             newarray 0
+                                             setproperty QName(PackageNamespace(""),"obs")
+                                             getlocal2
+                                             newarray 0
+                                             setproperty QName(PackageNamespace(""),"obsCam")
+                                             inclocal_i 1
+                                    ofs002d:
+                                             getlocal1
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"bg")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             iflt ofs0010
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function ClearItemObj() : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"ClearItemObj")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 5
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                pushbyte 0
+                                                setlocal1
+                                                pushbyte 0
+                                                setlocal2
+                                                pushnull
+                                                coerce QName(PackageNamespace("Data"),"Bg")
+                                                setlocal3
+                                                pushnull
+                                                coerce QName(PackageNamespace("Data"),"Bg_layer")
+                                                setlocal 4
+                                                pushbyte 0
+                                                setlocal1
+                                                jump ofs0056
+                                       ofs0019:
+                                                label
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"bg")
+                                                getlocal1
+                                                getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                getlex QName(PackageNamespace("Data"),"Bg")
+                                                astypelate
+                                                coerce QName(PackageNamespace("Data"),"Bg")
+                                                setlocal3
+                                                pushbyte 0
+                                                setlocal2
+                                                jump ofs0048
+                                       ofs002f:
+                                                label
+                                                getlocal3
+                                                getproperty QName(PackageNamespace(""),"layer")
+                                                getlocal2
+                                                getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                getlex QName(PackageNamespace("Data"),"Bg_layer")
+                                                astypelate
+                                                coerce QName(PackageNamespace("Data"),"Bg_layer")
+                                                dup
+                                                setlocal 4
+                                                pushnull
+                                                setproperty QName(PackageNamespace(""),"itemObj")
+                                                inclocal_i 2
+                                       ofs0048:
+                                                getlocal2
+                                                getlocal3
+                                                getproperty QName(PackageNamespace(""),"layer")
+                                                getproperty QName(PackageNamespace(""),"length")
+                                                iflt ofs002f
+                                                inclocal_i 1
+                                       ofs0056:
+                                                getlocal1
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"bg")
+                                                getproperty QName(PackageNamespace(""),"length")
+                                                iflt ofs0019
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function ClearGroupLayers() : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"ClearGroupLayers")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 5
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   pushbyte 0
+                                                   setlocal1
+                                                   pushbyte 0
+                                                   setlocal2
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("Data"),"Bg")
+                                                   setlocal3
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("Data"),"Bg_layerGroup")
+                                                   setlocal 4
+                                                   pushbyte 0
+                                                   setlocal1
+                                                   jump ofs0057
+                                          ofs0019:
+                                                   label
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"bg")
+                                                   getlocal1
+                                                   getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                   getlex QName(PackageNamespace("Data"),"Bg")
+                                                   astypelate
+                                                   coerce QName(PackageNamespace("Data"),"Bg")
+                                                   setlocal3
+                                                   pushbyte 0
+                                                   setlocal2
+                                                   jump ofs0049
+                                          ofs002f:
+                                                   label
+                                                   getlocal3
+                                                   getproperty QName(PackageNamespace(""),"group")
+                                                   getlocal2
+                                                   getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                   getlex QName(PackageNamespace("Data"),"Bg_layerGroup")
+                                                   astypelate
+                                                   coerce QName(PackageNamespace("Data"),"Bg_layerGroup")
+                                                   dup
+                                                   setlocal 4
+                                                   newarray 0
+                                                   setproperty QName(PackageNamespace(""),"layer")
+                                                   inclocal_i 2
+                                          ofs0049:
+                                                   getlocal2
+                                                   getlocal3
+                                                   getproperty QName(PackageNamespace(""),"group")
+                                                   getproperty QName(PackageNamespace(""),"length")
+                                                   iflt ofs002f
+                                                   inclocal_i 1
+                                          ofs0057:
+                                                   getlocal1
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"bg")
+                                                   getproperty QName(PackageNamespace(""),"length")
+                                                   iflt ofs0019
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function ClearBm() : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"ClearBm")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 8
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      pushbyte 0
+                                                      setlocal1
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      pushbyte 0
+                                                      setlocal3
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Bg")
+                                                      setlocal 4
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Bg_workspace")
+                                                      setlocal 5
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Bg_workspaceCap")
+                                                      setlocal 6
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Bg_layer")
+                                                      setlocal 7
+                                                      pushbyte 0
+                                                      setlocal1
+                                                      jump ofs00ca
+                                             ofs0029:
+                                                      label
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bg")
+                                                      getlocal1
+                                                      getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                      getlex QName(PackageNamespace("Data"),"Bg")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Bg")
+                                                      dup
+                                                      setlocal 4
+                                                      pushnull
+                                                      setproperty QName(PackageNamespace(""),"snapshot")
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs008d
+                                             ofs0045:
+                                                      label
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"workspace")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                      getlex QName(PackageNamespace("Data"),"Bg_workspace")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Bg_workspace")
+                                                      dup
+                                                      setlocal 5
+                                                      pushnull
+                                                      setproperty QName(PackageNamespace(""),"bm")
+                                                      pushbyte 0
+                                                      setlocal3
+                                                      jump ofs007e
+                                             ofs0064:
+                                                      label
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"cap")
+                                                      getlocal3
+                                                      getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                      getlex QName(PackageNamespace("Data"),"Bg_workspaceCap")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Bg_workspaceCap")
+                                                      dup
+                                                      setlocal 6
+                                                      pushnull
+                                                      setproperty QName(PackageNamespace(""),"bitmap")
+                                                      inclocal_i 3
+                                             ofs007e:
+                                                      getlocal3
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"cap")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs0064
+                                                      inclocal_i 2
+                                             ofs008d:
+                                                      getlocal2
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"workspace")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs0045
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs00bb
+                                             ofs00a1:
+                                                      label
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"layer")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"114"),PackageNamespace(""),PrivateNamespace(null,"185"),PackageNamespace("Data"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Game"),PackageNamespace("flash.net"),PackageNamespace("flash.filesystem"),ProtectedNamespace("Data:BgInfoFile"),StaticProtectedNs("Data:BgInfoFile")])
+                                                      getlex QName(PackageNamespace("Data"),"Bg_layer")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Bg_layer")
+                                                      dup
+                                                      setlocal 7
+                                                      pushnull
+                                                      setproperty QName(PackageNamespace(""),"cap")
+                                                      inclocal_i 2
+                                             ofs00bb:
+                                                      getlocal2
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"layer")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs00a1
+                                                      inclocal_i 1
+                                             ofs00ca:
+                                                      getlocal1
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bg")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs0029
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                       }
+                                    }
+                                    
+                                    method
+                                       name null
+                                       returns null
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 1
+                                          initscopedepth 1
+                                          maxscopedepth 3
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findpropstrict Multiname("BgInfoFile",[PackageNamespace("Data")])
+                                             getlex QName(PackageNamespace(""),"Object")
+                                             pushscope
+                                             getlex QName(PackageNamespace(""),"Object")
+                                             newclass 62
+                                             popscope
+                                             initproperty QName(PackageNamespace("Data"),"BgInfoFile")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                    

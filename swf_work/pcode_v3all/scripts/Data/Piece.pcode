@@ -1,0 +1,93 @@
+package Data
+{
+   public class Piece
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var name:String = "";
+      
+      public var i:int = -1;
+      
+      public var fi:int = -1;
+      
+      public var vx1:int = 0;
+      
+      public var vx2:int = 0;
+      
+      public var vy1:int = 0;
+      
+      public var vy2:int = 0;
+      
+      public var vo1:int = 0;
+      
+      public var vo2:int = 0;
+      
+      public var num:int = 1;
+      
+      public function Piece()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("Piece",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 37
+         popscope
+         initproperty QName(PackageNamespace("Data"),"Piece")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

@@ -1,0 +1,83 @@
+package
+{
+   public final class Main
+   {
+      
+      public static var verticalScreen:Boolean = true;
+      
+      public static var fps:Number = 0;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"verticalScreen")
+               pushtrue
+               setproperty QName(PackageNamespace(""),"verticalScreen")
+               findproperty QName(PackageNamespace(""),"fps")
+               pushbyte 0
+               setproperty QName(PackageNamespace(""),"fps")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function Main()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("Main",[PackageNamespace("")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 21
+         popscope
+         initproperty QName(PackageNamespace(""),"Main")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

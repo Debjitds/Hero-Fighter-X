@@ -1,0 +1,270 @@
+package mx.messaging.events
+{
+   import flash.events.Event;
+   import mx.messaging.messages.AcknowledgeMessage;
+   import mx.messaging.messages.IMessage;
+   
+   public class MessageAckEvent extends MessageEvent
+   {
+      
+      public static const ACKNOWLEDGE:String = "acknowledge";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"ACKNOWLEDGE")
+               pushstring "acknowledge"
+               initproperty QName(PackageNamespace(""),"ACKNOWLEDGE")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var correlation:IMessage;
+      
+      public function MessageAckEvent(param1:String, param2:Boolean = false, param3:Boolean = false, param4:AcknowledgeMessage = null, param5:IMessage = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+            param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+            optional False()
+            optional False()
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 5
+               localcount 6
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 4
+                  constructsuper 4
+                  getlocal0
+                  getlocal 5
+                  initproperty QName(PackageNamespace(""),"correlation")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function createEvent(param1:AcknowledgeMessage = null, param2:IMessage = null) : MessageAckEvent
+      {
+         trait method QName(PackageNamespace(""),"createEvent")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+               param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+               optional Null()
+               optional Null()
+               returns QName(PackageNamespace("mx.messaging.events"),"MessageAckEvent")
+               
+               body
+                  maxstack 6
+                  localcount 3
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlex QName(PackageNamespace("mx.messaging.events"),"MessageAckEvent")
+                     getproperty QName(PackageNamespace(""),"ACKNOWLEDGE")
+                     pushfalse
+                     pushfalse
+                     getlocal1
+                     getlocal2
+                     construct 5
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get acknowledgeMessage() : AcknowledgeMessage
+         {
+            trait getter QName(PackageNamespace(""),"acknowledgeMessage")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace(""),"message")
+                        getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                        astypelate
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get correlationId() : String
+            {
+               trait getter QName(PackageNamespace(""),"correlationId")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"correlation")
+                           pushnull
+                           ifeq ofs0013
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"correlation")
+                           getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                           returnvalue
+                  ofs0013:
+                           pushnull
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override public function clone() : Event
+               {
+                  trait method QName(PackageNamespace(""),"clone")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("flash.events"),"Event")
+                        
+                        body
+                           maxstack 6
+                           localcount 1
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace("mx.messaging.events"),"MessageAckEvent")
+                              getlex QName(PackageNamespace(""),"type")
+                              getlex QName(PackageNamespace(""),"bubbles")
+                              getlex QName(PackageNamespace(""),"cancelable")
+                              getlex QName(PackageNamespace(""),"message")
+                              getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                              astypelate
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"correlation")
+                              constructprop QName(PackageNamespace("mx.messaging.events"),"MessageAckEvent"), 5
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override public function toString() : String
+                  {
+                     trait method QName(PackageNamespace(""),"toString")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"String")
+                           
+                           body
+                              maxstack 8
+                              localcount 1
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict QName(PackageNamespace(""),"formatToString")
+                                 pushstring "MessageAckEvent"
+                                 pushstring "messageId"
+                                 pushstring "correlationId"
+                                 pushstring "type"
+                                 pushstring "bubbles"
+                                 pushstring "cancelable"
+                                 pushstring "eventPhase"
+                                 callproperty QName(PackageNamespace(""),"formatToString"), 7
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("MessageAckEvent",[PackageNamespace("mx.messaging.events")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace("flash.events"),"Event")
+                        pushscope
+                        getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                        pushscope
+                        getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                        newclass 262
+                        popscope
+                        popscope
+                        popscope
+                        initproperty QName(PackageNamespace("mx.messaging.events"),"MessageAckEvent")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

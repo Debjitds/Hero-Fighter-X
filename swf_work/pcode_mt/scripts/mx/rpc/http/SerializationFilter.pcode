@@ -1,0 +1,332 @@
+package mx.rpc.http
+{
+   import mx.core.mx_internal;
+   
+   use namespace mx_internal;
+   
+   public class SerializationFilter
+   {
+      
+      mx_internal static var filterForResultFormatTable:Object;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"filterForResultFormatTable")
+               findpropstrict QName(PackageNamespace(""),"Object")
+               constructprop QName(PackageNamespace(""),"Object"), 0
+               setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"filterForResultFormatTable")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function SerializationFilter()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function registerFilterForResultFormat(param1:String, param2:SerializationFilter) : SerializationFilter
+      {
+         trait method QName(PackageNamespace(""),"registerFilterForResultFormat")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace("mx.rpc.http"),"SerializationFilter")
+               returns QName(PackageNamespace("mx.rpc.http"),"SerializationFilter")
+               
+               body
+                  maxstack 3
+                  localcount 4
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"filterForResultFormatTable")
+                     getlocal1
+                     getproperty MultinameL([PrivateNamespace(null,"190"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PackageNamespace(""),PrivateNamespace(null,"191"),PackageNamespace("mx.rpc.http"),PackageInternalNs("mx.rpc.http"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.rpc.http:SerializationFilter"),StaticProtectedNs("mx.rpc.http:SerializationFilter")])
+                     coerce QName(PackageNamespace("mx.rpc.http"),"SerializationFilter")
+                     setlocal3
+                     getlex QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"filterForResultFormatTable")
+                     getlocal1
+                     getlocal2
+                     setproperty MultinameL([PrivateNamespace(null,"190"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PackageNamespace(""),PrivateNamespace(null,"191"),PackageNamespace("mx.rpc.http"),PackageInternalNs("mx.rpc.http"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.rpc.http:SerializationFilter"),StaticProtectedNs("mx.rpc.http:SerializationFilter")])
+                     getlocal3
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function deserializeResult(param1:AbstractOperation, param2:Object) : Object
+         {
+            trait method QName(PackageNamespace(""),"deserializeResult")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("mx.rpc.http"),"AbstractOperation")
+                  param QName(PackageNamespace(""),"Object")
+                  returns QName(PackageNamespace(""),"Object")
+                  
+                  body
+                     maxstack 1
+                     localcount 3
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal2
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function getRequestContentType(param1:AbstractOperation, param2:Object, param3:String) : String
+            {
+               trait method QName(PackageNamespace(""),"getRequestContentType")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("mx.rpc.http"),"AbstractOperation")
+                     param QName(PackageNamespace(""),"Object")
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 1
+                        localcount 4
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal3
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function serializeParameters(param1:AbstractOperation, param2:Array) : Object
+               {
+                  trait method QName(PackageNamespace(""),"serializeParameters")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("mx.rpc.http"),"AbstractOperation")
+                        param QName(PackageNamespace(""),"Array")
+                        returns QName(PackageNamespace(""),"Object")
+                        
+                        body
+                           maxstack 4
+                           localcount 6
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"argumentNames")
+                              coerce QName(PackageNamespace(""),"Array")
+                              setlocal3
+                              getlocal2
+                              pushnull
+                              equals
+                              dup
+                              iftrue ofs0019
+                              pop
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"length")
+                              pushbyte 0
+                              equals
+                     ofs0019:
+                              iffalse ofs001f
+                              getlocal2
+                              returnvalue
+                     ofs001f:
+                              getlocal3
+                              pushnull
+                              equals
+                              dup
+                              iftrue ofs0032
+                              pop
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"length")
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"length")
+                              equals
+                              not
+                     ofs0032:
+                              iffalse ofs0062
+                              findpropstrict QName(PackageNamespace(""),"ArgumentError")
+                              pushstring "HTTPMultiService operation called with "
+                              getlocal3
+                              pushnull
+                              equals
+                              iffalse ofs004a
+                              pushbyte 0
+                              coerce_a
+                              jump ofs004f
+                     ofs004a:
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"length")
+                              coerce_a
+                     ofs004f:
+                              add
+                              pushstring " argumentNames and "
+                              add
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"length")
+                              add
+                              pushstring " number of parameters.  When argumentNames is specified, it must match the number of arguments passed to the invocation"
+                              add
+                              constructprop QName(PackageNamespace(""),"ArgumentError"), 1
+                              throw
+                     ofs0062:
+                              findpropstrict QName(PackageNamespace(""),"Object")
+                              constructprop QName(PackageNamespace(""),"Object"), 0
+                              coerce QName(PackageNamespace(""),"Object")
+                              setlocal 4
+                              pushbyte 0
+                              setlocal 5
+                              jump ofs0087
+                     ofs0073:
+                              label
+                              getlocal 4
+                              getlocal3
+                              getlocal 5
+                              getproperty MultinameL([PrivateNamespace(null,"190"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PackageNamespace(""),PrivateNamespace(null,"191"),PackageNamespace("mx.rpc.http"),PackageInternalNs("mx.rpc.http"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.rpc.http:SerializationFilter"),StaticProtectedNs("mx.rpc.http:SerializationFilter")])
+                              getlocal2
+                              getlocal 5
+                              getproperty MultinameL([PrivateNamespace(null,"190"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PackageNamespace(""),PrivateNamespace(null,"191"),PackageNamespace("mx.rpc.http"),PackageInternalNs("mx.rpc.http"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.rpc.http:SerializationFilter"),StaticProtectedNs("mx.rpc.http:SerializationFilter")])
+                              setproperty MultinameL([PrivateNamespace(null,"190"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PackageNamespace(""),PrivateNamespace(null,"191"),PackageNamespace("mx.rpc.http"),PackageInternalNs("mx.rpc.http"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.rpc.http:SerializationFilter"),StaticProtectedNs("mx.rpc.http:SerializationFilter")])
+                              inclocal_i 5
+                     ofs0087:
+                              getlocal 5
+                              getlocal3
+                              getproperty QName(PackageNamespace(""),"length")
+                              iflt ofs0073
+                              getlocal 4
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function serializeBody(param1:AbstractOperation, param2:Object) : Object
+                  {
+                     trait method QName(PackageNamespace(""),"serializeBody")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("mx.rpc.http"),"AbstractOperation")
+                           param QName(PackageNamespace(""),"Object")
+                           returns QName(PackageNamespace(""),"Object")
+                           
+                           body
+                              maxstack 1
+                              localcount 3
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal2
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function serializeURL(param1:AbstractOperation, param2:Object, param3:String) : String
+                     {
+                        trait method QName(PackageNamespace(""),"serializeURL")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("mx.rpc.http"),"AbstractOperation")
+                              param QName(PackageNamespace(""),"Object")
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace(""),"String")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 4
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal3
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 3
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("SerializationFilter",[PackageNamespace("mx.rpc.http")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace(""),"Object")
+                           newclass 69
+                           popscope
+                           initproperty QName(PackageNamespace("mx.rpc.http"),"SerializationFilter")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

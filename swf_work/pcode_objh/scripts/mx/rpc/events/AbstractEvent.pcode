@@ -1,0 +1,180 @@
+package mx.rpc.events
+{
+   import mx.core.mx_internal;
+   import mx.messaging.events.MessageEvent;
+   import mx.messaging.messages.IMessage;
+   import mx.rpc.AsyncToken;
+   
+   use namespace mx_internal;
+   
+   public class AbstractEvent extends MessageEvent
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _token:AsyncToken;
+      
+      public function AbstractEvent(param1:String, param2:Boolean = false, param3:Boolean = true, param4:AsyncToken = null, param5:IMessage = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+            param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+            optional False()
+            optional True()
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 5
+               localcount 6
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 5
+                  constructsuper 4
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"64"),"_token")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get token() : AsyncToken
+      {
+         trait getter QName(PackageNamespace(""),"token")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace("mx.rpc"),"AsyncToken")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"64"),"_token")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         mx_internal function setToken(param1:AsyncToken) : void
+         {
+            trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"setToken")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"64"),"_token")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            mx_internal function callTokenResponders() : void
+            {
+               trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"callTokenResponders")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("AbstractEvent",[PackageNamespace("mx.rpc.events")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace("flash.events"),"Event")
+                  pushscope
+                  getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                  pushscope
+                  getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                  newclass 261
+                  popscope
+                  popscope
+                  popscope
+                  initproperty QName(PackageNamespace("mx.rpc.events"),"AbstractEvent")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

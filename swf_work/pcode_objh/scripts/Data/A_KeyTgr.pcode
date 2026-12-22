@@ -1,0 +1,203 @@
+package Data
+{
+   public class A_KeyTgr
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var k:String = "";
+      
+      public var kr:String = "";
+      
+      public var kl:int = 0;
+      
+      public var ai:int = 0;
+      
+      public var ati:int = 0;
+      
+      public var agi:int = 0;
+      
+      public var mp:int = 0;
+      
+      public var hp:int = 0;
+      
+      public var pollhp:int = 0;
+      
+      public var rkt:Boolean = false;
+      
+      public var atf:Boolean = false;
+      
+      public function A_KeyTgr()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function SetAttributes(param1:String, param2:int, param3:int, param4:int, param5:int, param6:int, param7:int, param8:int, param9:Boolean, param10:Boolean) : void
+      {
+         trait method QName(PackageNamespace(""),"SetAttributes")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"Boolean")
+               param QName(PackageNamespace(""),"Boolean")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 13
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushbyte 0
+                     setlocal 11
+                     pushnull
+                     coerce_s
+                     setlocal 12
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PackageNamespace(""),"k")
+                     getlocal0
+                     getlocal2
+                     initproperty QName(PackageNamespace(""),"kl")
+                     getlocal0
+                     getlocal3
+                     initproperty QName(PackageNamespace(""),"ai")
+                     getlocal0
+                     getlocal 4
+                     initproperty QName(PackageNamespace(""),"ati")
+                     getlocal0
+                     getlocal 5
+                     initproperty QName(PackageNamespace(""),"agi")
+                     getlocal0
+                     getlocal 6
+                     initproperty QName(PackageNamespace(""),"mp")
+                     getlocal0
+                     getlocal 7
+                     initproperty QName(PackageNamespace(""),"hp")
+                     getlocal0
+                     getlocal 8
+                     initproperty QName(PackageNamespace(""),"pollhp")
+                     getlocal0
+                     getlocal 9
+                     initproperty QName(PackageNamespace(""),"rkt")
+                     getlocal0
+                     getlocal 10
+                     initproperty QName(PackageNamespace(""),"atf")
+                     getlocal0
+                     pushstring ""
+                     initproperty QName(PackageNamespace(""),"kr")
+                     pushbyte 0
+                     setlocal 11
+                     jump ofs0089
+            ofs0051:
+                     label
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"k")
+                     getlocal 11
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"charAt"), 1
+                     coerce_s
+                     dup
+                     setlocal 12
+                     pushstring "r"
+                     ifne ofs006f
+                     pushstring "l"
+                     setlocal 12
+                     jump ofs007c
+            ofs006f:
+                     getlocal 12
+                     pushstring "l"
+                     ifne ofs007c
+                     pushstring "r"
+                     setlocal 12
+            ofs007c:
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"kr")
+                     getlocal 12
+                     add
+                     initproperty QName(PackageNamespace(""),"kr")
+                     inclocal_i 11
+            ofs0089:
+                     getlocal 11
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"k")
+                     getproperty QName(PackageNamespace(""),"length")
+                     iflt ofs0051
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("A_KeyTgr",[PackageNamespace("Data")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 32
+            popscope
+            initproperty QName(PackageNamespace("Data"),"A_KeyTgr")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

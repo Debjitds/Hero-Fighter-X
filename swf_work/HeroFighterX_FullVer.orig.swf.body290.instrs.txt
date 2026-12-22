@@ -1,0 +1,86 @@
+0	0	getlocal0	
+1	1	pushscope	
+2	2	findpropertymultinameIndex(U30)	[5488]
+3	5	getlocal1	
+4	6	getpropertymultinameIndex(U30)	[1916]
+5	9	pushstringstringIndex(U30)	[5693]
+6	12	getpropertymultinameIndex(U30)	[7787]
+7	15	setpropertymultinameIndex(U30)	[5488]
+8	18	getlexmultinameIndex(U30)	[5488]
+9	21	pushnull	
+10	22	equals	
+11	23	not	
+12	24	dup	
+13	25	iffalseoffset(S24)	[10]
+14	29	pop	
+15	30	getlexmultinameIndex(U30)	[5488]
+16	33	getpropertymultinameIndex(U30)	[2834]
+17	36	pushbyteS8	[0]
+18	38	greaterthan	
+19	39	iffalseoffset(S24)	[160]
+20	43	findpropertymultinameIndex(U30)	[5376]
+21	46	pushfalse	
+22	47	setpropertymultinameIndex(U30)	[5376]
+23	50	findpropertymultinameIndex(U30)	[6002]
+24	53	pushbyteS8	[0]
+25	55	setpropertymultinameIndex(U30)	[6002]
+26	58	jumpoffset(S24)	[47]
+27	62	label	
+28	63	getlexmultinameIndex(U30)	[5488]
+29	66	getlexmultinameIndex(U30)	[6002]
+30	69	getpropertymultinameIndex(U30)	[7787]
+31	72	pushshortS16	[999]
+32	75	ifngtoffset(S24)	[11]
+33	79	findpropertymultinameIndex(U30)	[5376]
+34	82	pushtrue	
+35	83	setpropertymultinameIndex(U30)	[5376]
+36	86	jumpoffset(S24)	[32]
+37	90	findpropstrictmultinameIndex(U30)	[6002]
+38	93	dup	
+39	94	setlocal2	
+40	95	getpropertymultinameIndex(U30)	[6002]
+41	98	increment_i	
+42	99	setlocal3	
+43	100	getlocal2	
+44	101	getlocal3	
+45	102	setpropertymultinameIndex(U30)	[6002]
+46	105	killlocalRegIndex(U30)	[3]
+47	107	killlocalRegIndex(U30)	[2]
+48	109	getlexmultinameIndex(U30)	[6002]
+49	112	getlexmultinameIndex(U30)	[5488]
+50	115	getpropertymultinameIndex(U30)	[2834]
+51	118	ifltoffset(S24)	[-60]
+52	122	getlexmultinameIndex(U30)	[5376]
+53	125	iffalseoffset(S24)	[74]
+54	129	findpropertymultinameIndex(U30)	[6002]
+55	132	pushbyteS8	[0]
+56	134	setpropertymultinameIndex(U30)	[6002]
+57	137	jumpoffset(S24)	[31]
+58	141	label	
+59	142	getlexmultinameIndex(U30)	[5488]
+60	145	getlexmultinameIndex(U30)	[6002]
+61	148	pushbyteS8	[0]
+62	150	setpropertymultinameIndex(U30)	[7787]
+63	153	findpropstrictmultinameIndex(U30)	[6002]
+64	156	dup	
+65	157	setlocal2	
+66	158	getpropertymultinameIndex(U30)	[6002]
+67	161	increment_i	
+68	162	setlocal3	
+69	163	getlocal2	
+70	164	getlocal3	
+71	165	setpropertymultinameIndex(U30)	[6002]
+72	168	killlocalRegIndex(U30)	[3]
+73	170	killlocalRegIndex(U30)	[2]
+74	172	getlexmultinameIndex(U30)	[6002]
+75	175	getlexmultinameIndex(U30)	[5488]
+76	178	getpropertymultinameIndex(U30)	[2834]
+77	181	ifltoffset(S24)	[-44]
+78	185	getlocal1	
+79	186	getpropertymultinameIndex(U30)	[1916]
+80	189	pushstringstringIndex(U30)	[5693]
+81	192	getlexmultinameIndex(U30)	[5488]
+82	195	setpropertymultinameIndex(U30)	[7787]
+83	198	getlocal1	
+84	199	callpropvoidmultinameIndex(U30)argCount(U30)	[1541, 0]
+85	203	returnvoid	

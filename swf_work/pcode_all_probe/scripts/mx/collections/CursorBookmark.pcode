@@ -1,0 +1,242 @@
+package mx.collections
+{
+   import mx.core.mx_internal;
+   
+   use namespace mx_internal;
+   
+   public class CursorBookmark
+   {
+      
+      mx_internal static const VERSION:String = "4.6.0.23201";
+      
+      private static var _first:CursorBookmark;
+      
+      private static var _last:CursorBookmark;
+      
+      private static var _current:CursorBookmark;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               pushstring "4.6.0.23201"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _value:Object;
+      
+      public function CursorBookmark(param1:Object)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"Object")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"17"),"_value")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function get FIRST() : CursorBookmark
+      {
+         trait getter QName(PackageNamespace(""),"FIRST")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace("mx.collections"),"CursorBookmark")
+               
+               body
+                  maxstack 3
+                  localcount 1
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PrivateNamespace(null,"17"),"_first")
+                     iftrue ofs0015
+                     findproperty QName(PrivateNamespace(null,"17"),"_first")
+                     getlocal0
+                     pushstring "${F}"
+                     construct 1
+                     setproperty QName(PrivateNamespace(null,"17"),"_first")
+            ofs0015:
+                     getlex QName(PrivateNamespace(null,"17"),"_first")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function get LAST() : CursorBookmark
+         {
+            trait getter QName(PackageNamespace(""),"LAST")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  returns QName(PackageNamespace("mx.collections"),"CursorBookmark")
+                  
+                  body
+                     maxstack 3
+                     localcount 1
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PrivateNamespace(null,"17"),"_last")
+                        iftrue ofs0015
+                        findproperty QName(PrivateNamespace(null,"17"),"_last")
+                        getlocal0
+                        pushstring "${L}"
+                        construct 1
+                        setproperty QName(PrivateNamespace(null,"17"),"_last")
+               ofs0015:
+                        getlex QName(PrivateNamespace(null,"17"),"_last")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function get CURRENT() : CursorBookmark
+            {
+               trait getter QName(PackageNamespace(""),"CURRENT")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace("mx.collections"),"CursorBookmark")
+                     
+                     body
+                        maxstack 3
+                        localcount 1
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PrivateNamespace(null,"17"),"_current")
+                           iftrue ofs0015
+                           findproperty QName(PrivateNamespace(null,"17"),"_current")
+                           getlocal0
+                           pushstring "${C}"
+                           construct 1
+                           setproperty QName(PrivateNamespace(null,"17"),"_current")
+                  ofs0015:
+                           getlex QName(PrivateNamespace(null,"17"),"_current")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get value() : Object
+               {
+                  trait getter QName(PackageNamespace(""),"value")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Object")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"17"),"_value")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function getViewIndex() : int
+                  {
+                     trait method QName(PackageNamespace(""),"getViewIndex")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"int")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushbyte -1
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 3
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("CursorBookmark",[PackageNamespace("mx.collections")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace(""),"Object")
+                        newclass 84
+                        popscope
+                        initproperty QName(PackageNamespace("mx.collections"),"CursorBookmark")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

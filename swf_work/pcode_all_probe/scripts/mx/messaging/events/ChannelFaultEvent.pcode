@@ -1,0 +1,308 @@
+package mx.messaging.events
+{
+   import flash.events.Event;
+   import mx.messaging.Channel;
+   import mx.messaging.messages.ErrorMessage;
+   
+   public class ChannelFaultEvent extends ChannelEvent
+   {
+      
+      public static const FAULT:String = "channelFault";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"FAULT")
+               pushstring "channelFault"
+               initproperty QName(PackageNamespace(""),"FAULT")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var faultCode:String;
+      
+      public var faultDetail:String;
+      
+      public var faultString:String;
+      
+      public var rootCause:Object;
+      
+      public function ChannelFaultEvent(param1:String, param2:Boolean = false, param3:Boolean = false, param4:Channel = null, param5:Boolean = false, param6:String = null, param7:String = null, param8:String = null, param9:Boolean = false, param10:Boolean = false)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("mx.messaging"),"Channel")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            optional False()
+            optional False()
+            optional Null()
+            optional False()
+            optional Null()
+            optional Null()
+            optional Null()
+            optional False()
+            optional False()
+            returns null
+            
+            body
+               maxstack 8
+               localcount 11
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 4
+                  getlocal 5
+                  getlocal 9
+                  getlocal 10
+                  constructsuper 7
+                  getlocal0
+                  getlocal 6
+                  initproperty QName(PackageNamespace(""),"faultCode")
+                  getlocal0
+                  getlocal 7
+                  initproperty QName(PackageNamespace(""),"faultString")
+                  getlocal0
+                  getlocal 8
+                  initproperty QName(PackageNamespace(""),"faultDetail")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function createEvent(param1:Channel, param2:Boolean = false, param3:String = null, param4:String = null, param5:String = null, param6:Boolean = false, param7:Boolean = false) : ChannelFaultEvent
+      {
+         trait method QName(PackageNamespace(""),"createEvent")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace("mx.messaging"),"Channel")
+               param QName(PackageNamespace(""),"Boolean")
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace(""),"Boolean")
+               param QName(PackageNamespace(""),"Boolean")
+               optional False()
+               optional Null()
+               optional Null()
+               optional Null()
+               optional False()
+               optional False()
+               returns QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+               
+               body
+                  maxstack 11
+                  localcount 8
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlex QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                     getproperty QName(PackageNamespace(""),"FAULT")
+                     pushfalse
+                     pushfalse
+                     getlocal1
+                     getlocal2
+                     getlocal3
+                     getlocal 4
+                     getlocal 5
+                     getlocal 6
+                     getlocal 7
+                     construct 10
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function clone() : Event
+         {
+            trait method QName(PackageNamespace(""),"clone")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("flash.events"),"Event")
+                  
+                  body
+                     maxstack 11
+                     localcount 2
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                        getlex QName(PackageNamespace(""),"type")
+                        getlex QName(PackageNamespace(""),"bubbles")
+                        getlex QName(PackageNamespace(""),"cancelable")
+                        getlex QName(PackageNamespace(""),"channel")
+                        getlex QName(PackageNamespace(""),"reconnecting")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"faultCode")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"faultString")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"faultDetail")
+                        getlex QName(PackageNamespace(""),"rejected")
+                        getlex QName(PackageNamespace(""),"connected")
+                        constructprop QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent"), 10
+                        coerce QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                        setlocal1
+                        getlocal1
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"rootCause")
+                        setproperty QName(PackageNamespace(""),"rootCause")
+                        getlocal1
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override public function toString() : String
+            {
+               trait method QName(PackageNamespace(""),"toString")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 10
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace(""),"formatToString")
+                           pushstring "ChannelFaultEvent"
+                           pushstring "faultCode"
+                           pushstring "faultString"
+                           pushstring "faultDetail"
+                           pushstring "channelId"
+                           pushstring "type"
+                           pushstring "bubbles"
+                           pushstring "cancelable"
+                           pushstring "eventPhase"
+                           callproperty QName(PackageNamespace(""),"formatToString"), 9
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function createErrorMessage() : ErrorMessage
+               {
+                  trait method QName(PackageNamespace(""),"createErrorMessage")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                              constructprop QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage"), 0
+                              coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                              setlocal1
+                              getlocal1
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"faultCode")
+                              setproperty QName(PackageNamespace(""),"faultCode")
+                              getlocal1
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"faultString")
+                              setproperty QName(PackageNamespace(""),"faultString")
+                              getlocal1
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"faultDetail")
+                              setproperty QName(PackageNamespace(""),"faultDetail")
+                              getlocal1
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"rootCause")
+                              setproperty QName(PackageNamespace(""),"rootCause")
+                              getlocal1
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("ChannelFaultEvent",[PackageNamespace("mx.messaging.events")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging.events"),"ChannelEvent")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging.events"),"ChannelEvent")
+                     newclass 263
+                     popscope
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

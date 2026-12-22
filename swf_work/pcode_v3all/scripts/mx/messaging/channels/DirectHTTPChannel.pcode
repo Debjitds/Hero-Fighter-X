@@ -1,0 +1,1295 @@
+package mx.messaging.channels
+{
+   import flash.events.ErrorEvent;
+   import flash.events.Event;
+   import flash.events.HTTPStatusEvent;
+   import flash.events.IOErrorEvent;
+   import flash.events.SecurityErrorEvent;
+   import flash.events.TimerEvent;
+   import flash.net.URLLoader;
+   import flash.net.URLRequest;
+   import flash.net.URLRequestHeader;
+   import flash.net.URLVariables;
+   import mx.core.mx_internal;
+   import mx.messaging.Channel;
+   import mx.messaging.MessageAgent;
+   import mx.messaging.MessageResponder;
+   import mx.messaging.config.LoaderConfig;
+   import mx.messaging.errors.ChannelError;
+   import mx.messaging.errors.InvalidChannelError;
+   import mx.messaging.errors.MessageSerializationError;
+   import mx.messaging.messages.HTTPRequestMessage;
+   import mx.messaging.messages.IMessage;
+   import mx.netmon.NetworkMonitor;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   
+   use namespace mx_internal;
+   
+   public class DirectHTTPChannel extends Channel
+   {
+      
+      private static var clientCounter:uint;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      mx_internal var clientId:String;
+      
+      private var resourceManager:IResourceManager;
+      
+      public function DirectHTTPChannel(param1:String, param2:String = "")
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            optional Utf8("")
+            returns null
+            
+            body
+               maxstack 5
+               localcount 6
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  pushnull
+                  coerce_s
+                  setlocal3
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                  callproperty QName(PackageNamespace(""),"getInstance"), 0
+                  initproperty QName(PrivateNamespace(null,"85"),"resourceManager")
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  constructsuper 2
+                  getlocal2
+                  getproperty QName(PackageNamespace(""),"length")
+                  pushbyte 0
+                  ifngt ofs0038
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"85"),"resourceManager")
+                  pushstring "messaging"
+                  pushstring "noURIAllowed"
+                  callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                  coerce_s
+                  setlocal3
+                  findpropstrict QName(PackageNamespace("mx.messaging.errors"),"InvalidChannelError")
+                  getlocal3
+                  constructprop QName(PackageNamespace("mx.messaging.errors"),"InvalidChannelError"), 1
+                  throw
+         ofs0038:
+                  getlocal0
+                  pushstring "DirectHTTPChannel"
+                  findpropstrict QName(PrivateNamespace(null,"85"),"clientCounter")
+                  dup
+                  setlocal 4
+                  getproperty QName(PrivateNamespace(null,"85"),"clientCounter")
+                  convert_d
+                  dup
+                  increment
+                  setlocal 5
+                  getlocal 4
+                  getlocal 5
+                  setproperty QName(PrivateNamespace(null,"85"),"clientCounter")
+                  kill 5
+                  kill 4
+                  add
+                  initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"clientId")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function get connected() : Boolean
+      {
+         trait getter QName(PackageNamespace(""),"connected")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"Boolean")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushtrue
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function get protocol() : String
+         {
+            trait getter QName(PackageNamespace(""),"protocol")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"String")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushstring "http"
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override mx_internal function get realtime() : Boolean
+            {
+               trait getter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"realtime")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushfalse
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override protected function connectTimeoutHandler(param1:TimerEvent) : void
+               {
+                  trait method QName(ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),"connectTimeoutHandler")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("flash.events"),"TimerEvent")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 2
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override protected function getMessageResponder(param1:MessageAgent, param2:IMessage) : MessageResponder
+                  {
+                     trait method QName(ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),"getMessageResponder")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                           param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                           returns QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                           
+                           body
+                              maxstack 5
+                              localcount 3
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findpropstrict QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder")
+                                 getlocal1
+                                 getlocal2
+                                 getlocal0
+                                 findpropstrict QName(PackageNamespace("flash.net"),"URLLoader")
+                                 constructprop QName(PackageNamespace("flash.net"),"URLLoader"), 0
+                                 constructprop QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder"), 4
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override protected function internalConnect() : void
+                     {
+                        trait method QName(ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),"internalConnect")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findpropstrict QName(ProtectedNamespace("mx.messaging:Channel"),"connectSuccess")
+                                    callpropvoid QName(ProtectedNamespace("mx.messaging:Channel"),"connectSuccess"), 0
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        override protected function internalSend(param1:MessageResponder) : void
+                        {
+                           trait method QName(ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),"internalSend")
+                              flag OVERRIDE
+                              dispid 0
+                              method
+                                 name null
+                                 flag NEED_ACTIVATION
+                                 param QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 4
+                                    initscopedepth 7
+                                    maxscopedepth 12
+                                    trait slot QName(PackageInternalNs("mx.messaging.channels"),"msgResp")
+                                       slotid 1
+                                       type QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                    end ; trait
+                                    trait slot QName(PackageInternalNs("mx.messaging.channels"),"httpMsgResp")
+                                       slotid 2
+                                       type QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder")
+                                    end ; trait
+                                    trait slot QName(PackageInternalNs("mx.messaging.channels"),"urlRequest")
+                                       slotid 3
+                                       type QName(PackageNamespace("flash.net"),"URLRequest")
+                                    end ; trait
+                                    trait slot QName(PackageInternalNs("mx.messaging.channels"),"urlLoader")
+                                       slotid 4
+                                       type QName(PackageNamespace("flash.net"),"URLLoader")
+                                    end ; trait
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       newactivation
+                                       dup
+                                       setlocal2
+                                       pushscope
+                                       getscopeobject 1
+                                       pushnull
+                                       coerce QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder")
+                                       setslot 2
+                                       getscopeobject 1
+                                       pushnull
+                                       coerce QName(PackageNamespace("flash.net"),"URLRequest")
+                                       setslot 3
+                                       getscopeobject 1
+                                       getlocal1
+                                       setslot 1
+                                       getscopeobject 1
+                                       findpropstrict QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder")
+                                       getscopeobject 1
+                                       getslot 1
+                                       callproperty QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder"), 1
+                                       coerce QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder")
+                                       setslot 2
+                              ofs002c:
+                                       getscopeobject 1
+                                       getlocal0
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"message")
+                                       callproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"createURLRequest"), 1
+                                       coerce QName(PackageNamespace("flash.net"),"URLRequest")
+                                       setslot 3
+                              ofs003e:
+                                       jump ofs006c
+                              ofs0042:
+                                       getlocal0
+                                       pushscope
+                                       getlocal2
+                                       pushscope
+                                       newcatch 0
+                                       dup
+                                       setlocal3
+                                       dup
+                                       pushscope
+                                       swap
+                                       setslot 1
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"agent")
+                                       getscopeobject 2
+                                       getslot 1
+                                       getproperty QName(PackageNamespace(""),"fault")
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"message")
+                                       callpropvoid QName(PackageNamespace(""),"fault"), 2
+                                       returnvoid
+                                       popscope
+                                       kill 3
+                              ofs006c:
+                                       getscopeobject 1
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"urlLoader")
+                                       coerce QName(PackageNamespace("flash.net"),"URLLoader")
+                                       setslot 4
+                                       getscopeobject 1
+                                       getslot 4
+                                       getlex QName(PackageNamespace("flash.events"),"ErrorEvent")
+                                       getproperty QName(PackageNamespace(""),"ERROR")
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"errorHandler")
+                                       callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                       getscopeobject 1
+                                       getslot 4
+                                       getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                       getproperty QName(PackageNamespace(""),"IO_ERROR")
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"errorHandler")
+                                       callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                       getscopeobject 1
+                                       getslot 4
+                                       getlex QName(PackageNamespace("flash.events"),"SecurityErrorEvent")
+                                       getproperty QName(PackageNamespace(""),"SECURITY_ERROR")
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"securityErrorHandler")
+                                       callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                       getscopeobject 1
+                                       getslot 4
+                                       getlex QName(PackageNamespace("flash.events"),"Event")
+                                       getproperty QName(PackageNamespace(""),"COMPLETE")
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"completeHandler")
+                                       callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                       getscopeobject 1
+                                       getslot 4
+                                       getlex QName(PackageNamespace("flash.events"),"HTTPStatusEvent")
+                                       getproperty QName(PackageNamespace(""),"HTTP_STATUS")
+                                       getscopeobject 1
+                                       getslot 2
+                                       getproperty QName(PackageNamespace(""),"httpStatusHandler")
+                                       callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                       getscopeobject 1
+                                       getslot 4
+                                       getscopeobject 1
+                                       getslot 3
+                                       callpropvoid QName(PackageNamespace(""),"load"), 1
+                                       returnvoid
+                                    end ; code
+                                    try from ofs002c to ofs003e target ofs0042 type QName(PackageNamespace("mx.messaging.errors"),"MessageSerializationError") name QName(PackageNamespace(""),"e") end
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           mx_internal function createURLRequest(param1:IMessage) : URLRequest
+                           {
+                              trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"createURLRequest")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                    returns QName(PackageNamespace("flash.net"),"URLRequest")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 16
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushnull
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          setlocal 8
+                                          pushnull
+                                          coerce QName(PackageNamespace("flash.net"),"URLRequestHeader")
+                                          setlocal 9
+                                          pushnull
+                                          coerce_s
+                                          setlocal 10
+                                          pushnull
+                                          coerce QName(PackageNamespace("flash.net"),"URLVariables")
+                                          setlocal 11
+                                          pushnull
+                                          coerce QName(PackageNamespace(""),"Object")
+                                          setlocal 12
+                                          pushnull
+                                          coerce_s
+                                          setlocal 13
+                                          findpropstrict QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                          getlocal1
+                                          callproperty QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage"), 1
+                                          coerce QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                          setlocal2
+                                          findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+                                          constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 0
+                                          coerce QName(PackageNamespace("flash.net"),"URLRequest")
+                                          setlocal3
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"url")
+                                          coerce_s
+                                          setlocal 4
+                                          pushnull
+                                          coerce_s
+                                          setlocal 5
+                                          pushstring "idleTimeout"
+                                          getlocal3
+                                          in
+                                          dup
+                                          iffalse ofs0050
+                                          pop
+                                          getlex QName(PackageNamespace(""),"requestTimeout")
+                                          pushbyte 0
+                                          greaterthan
+                                 ofs0050:
+                                          iffalse ofs0062
+                                          getlocal3
+                                          pushstring "idleTimeout"
+                                          getlex QName(PackageNamespace(""),"requestTimeout")
+                                          pushshort 1000
+                                          multiply
+                                          setproperty MultinameL([PrivateNamespace(null,"85"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                 ofs0062:
+                                          getlocal3
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"contentType")
+                                          setproperty QName(PackageNamespace(""),"contentType")
+                                          getlocal3
+                                          getproperty QName(PackageNamespace(""),"contentType")
+                                          getlex QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                          getproperty QName(PackageNamespace(""),"CONTENT_TYPE_XML")
+                                          equals
+                                          dup
+                                          iftrue ofs0086
+                                          pop
+                                          getlocal3
+                                          getproperty QName(PackageNamespace(""),"contentType")
+                                          getlex QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                          getproperty QName(PackageNamespace(""),"CONTENT_TYPE_SOAP_XML")
+                                          equals
+                                 ofs0086:
+                                          convert_b
+                                          setlocal 6
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"httpHeaders")
+                                          coerce QName(PackageNamespace(""),"Object")
+                                          dup
+                                          setlocal 7
+                                          iffalse ofs00e0
+                                          newarray 0
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          setlocal 8
+                                          pushbyte 0
+                                          setlocal 14
+                                          getlocal 7
+                                          coerce_a
+                                          setlocal 15
+                                          jump ofs00cf
+                                 ofs00a9:
+                                          label
+                                          getlocal 15
+                                          getlocal 14
+                                          nextname
+                                          coerce_s
+                                          setlocal 10
+                                          findpropstrict QName(PackageNamespace("flash.net"),"URLRequestHeader")
+                                          getlocal 10
+                                          getlocal 7
+                                          getlocal 10
+                                          getproperty MultinameL([PrivateNamespace(null,"85"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                          constructprop QName(PackageNamespace("flash.net"),"URLRequestHeader"), 2
+                                          coerce QName(PackageNamespace("flash.net"),"URLRequestHeader")
+                                          setlocal 9
+                                          getlocal 8
+                                          getlocal 9
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                 ofs00cf:
+                                          hasnext2 15, 14
+                                          iftrue ofs00a9
+                                          kill 15
+                                          kill 14
+                                          getlocal3
+                                          getlocal 8
+                                          setproperty QName(PackageNamespace(""),"requestHeaders")
+                                 ofs00e0:
+                                          getlocal 6
+                                          iftrue ofs0134
+                                          findpropstrict QName(PackageNamespace("flash.net"),"URLVariables")
+                                          constructprop QName(PackageNamespace("flash.net"),"URLVariables"), 0
+                                          coerce QName(PackageNamespace("flash.net"),"URLVariables")
+                                          setlocal 11
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"body")
+                                          coerce QName(PackageNamespace(""),"Object")
+                                          setlocal 12
+                                          pushbyte 0
+                                          setlocal 14
+                                          getlocal 12
+                                          coerce_a
+                                          setlocal 15
+                                          jump ofs0120
+                                 ofs0107:
+                                          label
+                                          getlocal 15
+                                          getlocal 14
+                                          nextname
+                                          coerce_s
+                                          setlocal 13
+                                          getlocal 11
+                                          getlocal 13
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"body")
+                                          getlocal 13
+                                          getproperty MultinameL([PrivateNamespace(null,"85"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                          setproperty MultinameL([PrivateNamespace(null,"85"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                 ofs0120:
+                                          hasnext2 15, 14
+                                          iftrue ofs0107
+                                          kill 15
+                                          kill 14
+                                          getlocal 11
+                                          callproperty QName(PackageNamespace(""),"toString"), 0
+                                          coerce_s
+                                          setlocal 5
+                                 ofs0134:
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"method")
+                                          getlex QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                          getproperty QName(PackageNamespace(""),"POST_METHOD")
+                                          equals
+                                          dup
+                                          iftrue ofs0148
+                                          pop
+                                          getlocal 6
+                                          convert_b
+                                 ofs0148:
+                                          iffalse ofs01a4
+                                          getlocal3
+                                          pushstring "POST"
+                                          setproperty QName(PackageNamespace(""),"method")
+                                          getlocal3
+                                          getproperty QName(PackageNamespace(""),"contentType")
+                                          getlex QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                          getproperty QName(PackageNamespace(""),"CONTENT_TYPE_FORM")
+                                          ifne ofs016b
+                                          getlocal3
+                                          getlocal 5
+                                          setproperty QName(PackageNamespace(""),"data")
+                                          jump ofs01a0
+                                 ofs016b:
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"body")
+                                          pushnull
+                                          equals
+                                          not
+                                          dup
+                                          iffalse ofs017f
+                                          pop
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"body")
+                                          getlex QName(PackageNamespace(""),"XML")
+                                          istypelate
+                                 ofs017f:
+                                          iffalse ofs0198
+                                          getlocal3
+                                          findpropstrict QName(PackageNamespace(""),"XML")
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"body")
+                                          callproperty QName(PackageNamespace(""),"XML"), 1
+                                          callproperty Multiname("toXMLString",[PrivateNamespace(null,"85"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging.channels:DirectHTTPChannel"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                          setproperty QName(PackageNamespace(""),"data")
+                                          jump ofs01a0
+                                 ofs0198:
+                                          getlocal3
+                                          getlocal2
+                                          getproperty QName(PackageNamespace(""),"body")
+                                          setproperty QName(PackageNamespace(""),"data")
+                                 ofs01a0:
+                                          jump ofs01df
+                                 ofs01a4:
+                                          getlocal 5
+                                          convert_b
+                                          dup
+                                          iffalse ofs01b3
+                                          pop
+                                          getlocal 5
+                                          pushstring ""
+                                          equals
+                                          not
+                                 ofs01b3:
+                                          iffalse ofs01df
+                                          getlocal 4
+                                          getlocal 4
+                                          pushstring "?"
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                          pushbyte -1
+                                          ifngt ofs01d0
+                                          pushstring "&"
+                                          coerce_a
+                                          jump ofs01d4
+                                 ofs01d0:
+                                          pushstring "?"
+                                          coerce_a
+                                 ofs01d4:
+                                          add
+                                          coerce_s
+                                          dup
+                                          setlocal 4
+                                          getlocal 5
+                                          add
+                                          coerce_s
+                                          setlocal 4
+                                 ofs01df:
+                                          getlocal3
+                                          getlocal 4
+                                          setproperty QName(PackageNamespace(""),"url")
+                                          getlex QName(PackageNamespace("mx.netmon"),"NetworkMonitor")
+                                          callproperty QName(PackageNamespace(""),"isMonitoring"), 0
+                                          iffalse ofs0202
+                                          getlex QName(PackageNamespace("mx.netmon"),"NetworkMonitor")
+                                          getlocal3
+                                          getlex QName(PackageNamespace("mx.messaging.config"),"LoaderConfig")
+                                          getproperty QName(PackageNamespace(""),"url")
+                                          getlocal1
+                                          getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                          callpropvoid QName(PackageNamespace(""),"adjustURLRequest"), 3
+                                 ofs0202:
+                                          getlocal3
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              override public function setCredentials(param1:String, param2:MessageAgent = null, param3:String = null) : void
+                              {
+                                 trait method QName(PackageNamespace(""),"setCredentials")
+                                    flag OVERRIDE
+                                    dispid 0
+                                    method
+                                       name null
+                                       flag HAS_OPTIONAL
+                                       param QName(PackageNamespace(""),"String")
+                                       param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                       param QName(PackageNamespace(""),"String")
+                                       optional Null()
+                                       optional Null()
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 5
+                                          initscopedepth 6
+                                          maxscopedepth 7
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"85"),"resourceManager")
+                                             pushstring "messaging"
+                                             pushstring "authenticationNotSupported"
+                                             callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                             coerce_s
+                                             setlocal 4
+                                             findpropstrict QName(PackageNamespace("mx.messaging.errors"),"ChannelError")
+                                             getlocal 4
+                                             constructprop QName(PackageNamespace("mx.messaging.errors"),"ChannelError"), 1
+                                             throw
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                              }
+                           }
+                           
+                           import flash.events.ErrorEvent;
+                           import flash.events.Event;
+                           import flash.events.HTTPStatusEvent;
+                           import flash.events.IOErrorEvent;
+                           import flash.events.SecurityErrorEvent;
+                           import flash.net.URLLoader;
+                           import mx.core.mx_internal;
+                           import mx.messaging.MessageAgent;
+                           import mx.messaging.MessageResponder;
+                           import mx.messaging.channels.DirectHTTPChannel;
+                           import mx.messaging.messages.AbstractMessage;
+                           import mx.messaging.messages.AcknowledgeMessage;
+                           import mx.messaging.messages.ErrorMessage;
+                           import mx.messaging.messages.HTTPRequestMessage;
+                           import mx.messaging.messages.IMessage;
+                           import mx.resources.IResourceManager;
+                           import mx.resources.ResourceManager;
+                           
+                           use namespace mx_internal;
+                           
+                           class DirectHTTPMessageResponder extends MessageResponder
+                           {
+                              
+                              method
+                                 name null
+                                 returns null
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                              
+                              private var clientId:String;
+                              
+                              private var lastStatus:int;
+                              
+                              private var resourceManager:IResourceManager;
+                              
+                              public var urlLoader:URLLoader;
+                              
+                              public function DirectHTTPMessageResponder(param1:MessageAgent, param2:IMessage, param3:DirectHTTPChannel, param4:URLLoader)
+                              {
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                    param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                    param QName(PackageNamespace("mx.messaging.channels"),"DirectHTTPChannel")
+                                    param QName(PackageNamespace("flash.net"),"URLLoader")
+                                    returns null
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 5
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                                          callproperty QName(PackageNamespace(""),"getInstance"), 0
+                                          initproperty QName(PrivateNamespace(null,"87"),"resourceManager")
+                                          getlocal0
+                                          getlocal1
+                                          getlocal2
+                                          getlocal3
+                                          constructsuper 3
+                                          getlocal0
+                                          getlocal 4
+                                          initproperty QName(PackageNamespace(""),"urlLoader")
+                                          getlocal0
+                                          getlocal3
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"clientId")
+                                          initproperty QName(PrivateNamespace(null,"87"),"clientId")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function errorHandler(param1:Event) : void
+                              {
+                                 trait method QName(PackageNamespace(""),"errorHandler")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("flash.events"),"Event")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 5
+                                          localcount 5
+                                          initscopedepth 6
+                                          maxscopedepth 7
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findpropstrict QName(PackageNamespace(""),"status")
+                                             pushnull
+                                             callpropvoid QName(PackageNamespace(""),"status"), 1
+                                             findpropstrict QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                             constructprop QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage"), 0
+                                             coerce QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                             setlocal2
+                                             getlocal2
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"87"),"clientId")
+                                             setproperty QName(PackageNamespace(""),"clientId")
+                                             getlocal2
+                                             getlex QName(PackageNamespace(""),"message")
+                                             getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                             setproperty QName(PackageNamespace(""),"correlationId")
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"headers")
+                                             getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                             getproperty QName(PackageNamespace(""),"ERROR_HINT_HEADER")
+                                             pushtrue
+                                             setproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"87"),ProtectedNamespace("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                             getlex QName(PackageNamespace(""),"agent")
+                                             getlocal2
+                                             getlex QName(PackageNamespace(""),"message")
+                                             callpropvoid QName(PackageNamespace(""),"acknowledge"), 2
+                                             findpropstrict QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                             constructprop QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage"), 0
+                                             coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                             setlocal3
+                                             getlocal3
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"87"),"clientId")
+                                             setproperty QName(PackageNamespace(""),"clientId")
+                                             getlocal3
+                                             getlex QName(PackageNamespace(""),"message")
+                                             getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                             setproperty QName(PackageNamespace(""),"correlationId")
+                                             getlocal3
+                                             pushstring "Server.Error.Request"
+                                             setproperty QName(PackageNamespace(""),"faultCode")
+                                             getlocal3
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"87"),"resourceManager")
+                                             pushstring "messaging"
+                                             pushstring "httpRequestError"
+                                             callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                             setproperty QName(PackageNamespace(""),"faultString")
+                                             getlocal1
+                                             callproperty QName(PackageNamespace(""),"toString"), 0
+                                             coerce_s
+                                             setlocal 4
+                                             getlex QName(PackageNamespace(""),"message")
+                                             getlex QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                             istypelate
+                                             iffalse ofs009c
+                                             getlocal 4
+                                             pushstring ". URL: "
+                                             add
+                                             dup
+                                             setlocal 4
+                                             findpropstrict QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage")
+                                             getlex QName(PackageNamespace(""),"message")
+                                             callproperty QName(PackageNamespace("mx.messaging.messages"),"HTTPRequestMessage"), 1
+                                             getproperty QName(PackageNamespace(""),"url")
+                                             add
+                                             coerce_s
+                                             setlocal 4
+                                    ofs009c:
+                                             getlocal3
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"87"),"resourceManager")
+                                             pushstring "messaging"
+                                             pushstring "httpRequestError.details"
+                                             getlocal 4
+                                             newarray 1
+                                             callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 3
+                                             setproperty QName(PackageNamespace(""),"faultDetail")
+                                             getlocal3
+                                             getlocal1
+                                             setproperty QName(PackageNamespace(""),"rootCause")
+                                             getlocal3
+                                             findpropstrict QName(PackageNamespace("flash.net"),"URLLoader")
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"target")
+                                             callproperty QName(PackageNamespace("flash.net"),"URLLoader"), 1
+                                             getproperty QName(PackageNamespace(""),"data")
+                                             setproperty QName(PackageNamespace(""),"body")
+                                             getlocal3
+                                             getproperty QName(PackageNamespace(""),"headers")
+                                             getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                                             getproperty QName(PackageNamespace(""),"STATUS_CODE_HEADER")
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"87"),"lastStatus")
+                                             setproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"87"),ProtectedNamespace("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                             getlex QName(PackageNamespace(""),"agent")
+                                             getlocal3
+                                             getlex QName(PackageNamespace(""),"message")
+                                             callpropvoid QName(PackageNamespace(""),"fault"), 2
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function securityErrorHandler(param1:Event) : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"securityErrorHandler")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace("flash.events"),"Event")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 5
+                                             localcount 4
+                                             initscopedepth 6
+                                             maxscopedepth 7
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findpropstrict QName(PackageNamespace(""),"status")
+                                                pushnull
+                                                callpropvoid QName(PackageNamespace(""),"status"), 1
+                                                findpropstrict QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                constructprop QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage"), 0
+                                                coerce QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                setlocal2
+                                                getlocal2
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"87"),"clientId")
+                                                setproperty QName(PackageNamespace(""),"clientId")
+                                                getlocal2
+                                                getlex QName(PackageNamespace(""),"message")
+                                                getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                                setproperty QName(PackageNamespace(""),"correlationId")
+                                                getlocal2
+                                                getproperty QName(PackageNamespace(""),"headers")
+                                                getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                getproperty QName(PackageNamespace(""),"ERROR_HINT_HEADER")
+                                                pushtrue
+                                                setproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"87"),ProtectedNamespace("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                                getlex QName(PackageNamespace(""),"agent")
+                                                getlocal2
+                                                getlex QName(PackageNamespace(""),"message")
+                                                callpropvoid QName(PackageNamespace(""),"acknowledge"), 2
+                                                findpropstrict QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                constructprop QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage"), 0
+                                                coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                setlocal3
+                                                getlocal3
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"87"),"clientId")
+                                                setproperty QName(PackageNamespace(""),"clientId")
+                                                getlocal3
+                                                getlex QName(PackageNamespace(""),"message")
+                                                getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                                setproperty QName(PackageNamespace(""),"correlationId")
+                                                getlocal3
+                                                pushstring "Channel.Security.Error"
+                                                setproperty QName(PackageNamespace(""),"faultCode")
+                                                getlocal3
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"87"),"resourceManager")
+                                                pushstring "messaging"
+                                                pushstring "securityError"
+                                                callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                setproperty QName(PackageNamespace(""),"faultString")
+                                                getlocal3
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"87"),"resourceManager")
+                                                pushstring "messaging"
+                                                pushstring "securityError.details"
+                                                getlex QName(PackageNamespace(""),"message")
+                                                getproperty QName(Namespace("mx.messaging.messages:IMessage"),"destination")
+                                                newarray 1
+                                                callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 3
+                                                setproperty QName(PackageNamespace(""),"faultDetail")
+                                                getlocal3
+                                                getlocal1
+                                                setproperty QName(PackageNamespace(""),"rootCause")
+                                                getlocal3
+                                                findpropstrict QName(PackageNamespace("flash.net"),"URLLoader")
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"target")
+                                                callproperty QName(PackageNamespace("flash.net"),"URLLoader"), 1
+                                                getproperty QName(PackageNamespace(""),"data")
+                                                setproperty QName(PackageNamespace(""),"body")
+                                                getlocal3
+                                                getproperty QName(PackageNamespace(""),"headers")
+                                                getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                                                getproperty QName(PackageNamespace(""),"STATUS_CODE_HEADER")
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"87"),"lastStatus")
+                                                setproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"87"),ProtectedNamespace("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                                getlex QName(PackageNamespace(""),"agent")
+                                                getlocal3
+                                                getlex QName(PackageNamespace(""),"message")
+                                                callpropvoid QName(PackageNamespace(""),"fault"), 2
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function completeHandler(param1:Event) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"completeHandler")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("flash.events"),"Event")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 3
+                                                initscopedepth 6
+                                                maxscopedepth 7
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict QName(PackageNamespace(""),"result")
+                                                   pushnull
+                                                   callpropvoid QName(PackageNamespace(""),"result"), 1
+                                                   findpropstrict QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                   constructprop QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage"), 0
+                                                   coerce QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                   setlocal2
+                                                   getlocal2
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"87"),"clientId")
+                                                   setproperty QName(PackageNamespace(""),"clientId")
+                                                   getlocal2
+                                                   getlex QName(PackageNamespace(""),"message")
+                                                   getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                                   setproperty QName(PackageNamespace(""),"correlationId")
+                                                   getlocal2
+                                                   findpropstrict QName(PackageNamespace("flash.net"),"URLLoader")
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"target")
+                                                   callproperty QName(PackageNamespace("flash.net"),"URLLoader"), 1
+                                                   getproperty QName(PackageNamespace(""),"data")
+                                                   setproperty QName(PackageNamespace(""),"body")
+                                                   getlocal2
+                                                   getproperty QName(PackageNamespace(""),"headers")
+                                                   getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                                                   getproperty QName(PackageNamespace(""),"STATUS_CODE_HEADER")
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"87"),"lastStatus")
+                                                   setproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"87"),ProtectedNamespace("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                                   getlex QName(PackageNamespace(""),"agent")
+                                                   getlocal2
+                                                   getlex QName(PackageNamespace(""),"message")
+                                                   callpropvoid QName(PackageNamespace(""),"acknowledge"), 2
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function httpStatusHandler(param1:HTTPStatusEvent) : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"httpStatusHandler")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("flash.events"),"HTTPStatusEvent")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 6
+                                                   maxscopedepth 7
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"status")
+                                                      initproperty QName(PrivateNamespace(null,"87"),"lastStatus")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          override protected function requestTimedOut() : void
+                                          {
+                                             trait method QName(ProtectedNamespace("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),"requestTimedOut")
+                                                flag OVERRIDE
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 2
+                                                      initscopedepth 6
+                                                      maxscopedepth 7
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"urlLoader")
+                                                         getlex QName(PackageNamespace("flash.events"),"ErrorEvent")
+                                                         getproperty QName(PackageNamespace(""),"ERROR")
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"errorHandler")
+                                                         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"urlLoader")
+                                                         getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                                         getproperty QName(PackageNamespace(""),"IO_ERROR")
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"errorHandler")
+                                                         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"urlLoader")
+                                                         getlex QName(PackageNamespace("flash.events"),"SecurityErrorEvent")
+                                                         getproperty QName(PackageNamespace(""),"SECURITY_ERROR")
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"securityErrorHandler")
+                                                         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"urlLoader")
+                                                         getlex QName(PackageNamespace("flash.events"),"Event")
+                                                         getproperty QName(PackageNamespace(""),"COMPLETE")
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"completeHandler")
+                                                         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"urlLoader")
+                                                         getlex QName(PackageNamespace("flash.events"),"HTTPStatusEvent")
+                                                         getproperty QName(PackageNamespace(""),"HTTP_STATUS")
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"httpStatusHandler")
+                                                         callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"urlLoader")
+                                                         callpropvoid QName(PackageNamespace(""),"close"), 0
+                                                         findpropstrict QName(PackageNamespace(""),"status")
+                                                         pushnull
+                                                         callpropvoid QName(PackageNamespace(""),"status"), 1
+                                                         findpropstrict QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                         constructprop QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage"), 0
+                                                         coerce QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                         setlocal1
+                                                         getlocal1
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"87"),"clientId")
+                                                         setproperty QName(PackageNamespace(""),"clientId")
+                                                         getlocal1
+                                                         getlex QName(PackageNamespace(""),"message")
+                                                         getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                                         setproperty QName(PackageNamespace(""),"correlationId")
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"headers")
+                                                         getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                         getproperty QName(PackageNamespace(""),"ERROR_HINT_HEADER")
+                                                         pushtrue
+                                                         setproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"86"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"87"),ProtectedNamespace("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("DirectHTTPChannel.as$152:DirectHTTPMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                                         getlex QName(PackageNamespace(""),"agent")
+                                                         getlocal1
+                                                         getlex QName(PackageNamespace(""),"message")
+                                                         callpropvoid QName(PackageNamespace(""),"acknowledge"), 2
+                                                         getlex QName(PackageNamespace(""),"agent")
+                                                         findpropstrict QName(ProtectedNamespace("mx.messaging:MessageResponder"),"createRequestTimeoutErrorMessage")
+                                                         callproperty QName(ProtectedNamespace("mx.messaging:MessageResponder"),"createRequestTimeoutErrorMessage"), 0
+                                                         getlex QName(PackageNamespace(""),"message")
+                                                         callpropvoid QName(PackageNamespace(""),"fault"), 2
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                          }
+                                          
+                                          method
+                                             name null
+                                             returns null
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 1
+                                                initscopedepth 1
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict Multiname("DirectHTTPChannel",[PackageNamespace("mx.messaging.channels")])
+                                                   getlex QName(PackageNamespace(""),"Object")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("mx.messaging"),"Channel")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("mx.messaging"),"Channel")
+                                                   newclass 393
+                                                   popscope
+                                                   popscope
+                                                   popscope
+                                                   initproperty QName(PackageNamespace("mx.messaging.channels"),"DirectHTTPChannel")
+                                                   findpropstrict Multiname("DirectHTTPMessageResponder",[PrivateNamespace(null,"86")])
+                                                   getlex QName(PackageNamespace(""),"Object")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("flash.net"),"Responder")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                                   newclass 394
+                                                   popscope
+                                                   popscope
+                                                   popscope
+                                                   initproperty QName(PrivateNamespace(null,"86"),"DirectHTTPMessageResponder")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                          

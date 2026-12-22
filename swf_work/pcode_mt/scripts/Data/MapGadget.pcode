@@ -1,0 +1,898 @@
+package Data
+{
+   import flash.display.BitmapData;
+   import flash.display.Shape;
+   import flash.geom.Rectangle;
+   
+   public class MapGadget
+   {
+      
+      public static const this_width:int = 340;
+      
+      public static const this_height:int = 120;
+      
+      public static const this_height_25:int = 30;
+      
+      public static const this_height_75:int = 90;
+      
+      public static var bm:BitmapData = null;
+      
+      public static var bm0:BitmapData = null;
+      
+      public static var bmNew:BitmapData = null;
+      
+      public static var r1:Rectangle;
+      
+      public static var r2:Rectangle;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 7
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"this_width")
+               pushshort 340
+               initproperty QName(PackageNamespace(""),"this_width")
+               findproperty QName(PackageNamespace(""),"this_height")
+               pushbyte 120
+               initproperty QName(PackageNamespace(""),"this_height")
+               findproperty QName(PackageNamespace(""),"this_height_25")
+               getlex QName(PackageNamespace(""),"this_height")
+               pushdouble 0.25
+               multiply
+               initproperty QName(PackageNamespace(""),"this_height_25")
+               findproperty QName(PackageNamespace(""),"this_height_75")
+               getlex QName(PackageNamespace(""),"this_height")
+               pushdouble 0.75
+               multiply
+               initproperty QName(PackageNamespace(""),"this_height_75")
+               findproperty QName(PackageNamespace(""),"bm")
+               pushnull
+               setproperty QName(PackageNamespace(""),"bm")
+               findproperty QName(PackageNamespace(""),"bm0")
+               pushnull
+               setproperty QName(PackageNamespace(""),"bm0")
+               findproperty QName(PackageNamespace(""),"bmNew")
+               pushnull
+               setproperty QName(PackageNamespace(""),"bmNew")
+               findproperty QName(PackageNamespace(""),"r1")
+               findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+               pushbyte 0
+               dup
+               getlex QName(PackageNamespace(""),"this_width")
+               getlex QName(PackageNamespace(""),"this_height")
+               constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+               setproperty QName(PackageNamespace(""),"r1")
+               findproperty QName(PackageNamespace(""),"r2")
+               findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+               pushbyte 1
+               dup
+               getlex QName(PackageNamespace(""),"this_width")
+               decrement
+               getlex QName(PackageNamespace(""),"this_height")
+               decrement
+               constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+               setproperty QName(PackageNamespace(""),"r2")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function MapGadget()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function OnLoad() : void
+      {
+         trait method QName(PackageNamespace(""),"OnLoad")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 6
+                  localcount 1
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findproperty QName(PackageNamespace(""),"bm")
+                     findpropstrict QName(PackageNamespace("flash.display"),"BitmapData")
+                     getlex QName(PackageNamespace(""),"this_width")
+                     getlex QName(PackageNamespace(""),"this_height")
+                     pushtrue
+                     pushbyte 0
+                     constructprop QName(PackageNamespace("flash.display"),"BitmapData"), 4
+                     setproperty QName(PackageNamespace(""),"bm")
+                     findproperty QName(PackageNamespace(""),"bmNew")
+                     findpropstrict QName(PackageNamespace("flash.display"),"BitmapData")
+                     getlex QName(PackageNamespace(""),"this_width")
+                     getlex QName(PackageNamespace(""),"this_height")
+                     pushtrue
+                     pushbyte 0
+                     constructprop QName(PackageNamespace("flash.display"),"BitmapData"), 4
+                     setproperty QName(PackageNamespace(""),"bmNew")
+                     findproperty QName(PackageNamespace(""),"bm0")
+                     findpropstrict QName(PackageNamespace("flash.display"),"BitmapData")
+                     getlex QName(PackageNamespace(""),"this_width")
+                     getlex QName(PackageNamespace(""),"this_height")
+                     pushtrue
+                     pushbyte 0
+                     constructprop QName(PackageNamespace("flash.display"),"BitmapData"), 4
+                     setproperty QName(PackageNamespace(""),"bm0")
+                     findpropstrict QName(PackageNamespace(""),"ClearMap")
+                     callpropvoid QName(PackageNamespace(""),"ClearMap"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function ClearMap() : void
+         {
+            trait method QName(PackageNamespace(""),"ClearMap")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 1
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace(""),"bm0")
+                        getlex QName(PackageNamespace(""),"r1")
+                        pushbyte 0
+                        callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                        getlex QName(PackageNamespace(""),"bm0")
+                        getlex QName(PackageNamespace(""),"r1")
+                        pushdouble 2583691263
+                        callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                        getlex QName(PackageNamespace(""),"bm0")
+                        getlex QName(PackageNamespace(""),"r2")
+                        pushint 858993459
+                        callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                        getlex QName(PackageNamespace(""),"bm")
+                        getlex QName(PackageNamespace(""),"r1")
+                        pushbyte 0
+                        callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                        getlex QName(PackageNamespace(""),"bm")
+                        getlex QName(PackageNamespace(""),"bm0")
+                        callpropvoid QName(PackageNamespace(""),"draw"), 1
+                        getlex QName(PackageNamespace(""),"bmNew")
+                        getlex QName(PackageNamespace(""),"r1")
+                        pushbyte 0
+                        callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                        getlex QName(PackageNamespace(""),"bmNew")
+                        getlex QName(PackageNamespace(""),"bm0")
+                        callpropvoid QName(PackageNamespace(""),"draw"), 1
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function ClearMap0() : void
+            {
+               trait method QName(PackageNamespace(""),"ClearMap0")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 1
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace(""),"bm")
+                           getlex QName(PackageNamespace(""),"r1")
+                           pushbyte 0
+                           callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                           getlex QName(PackageNamespace(""),"bm")
+                           getlex QName(PackageNamespace(""),"bmNew")
+                           callpropvoid QName(PackageNamespace(""),"draw"), 1
+                           getlex QName(PackageNamespace(""),"bmNew")
+                           getlex QName(PackageNamespace(""),"r1")
+                           pushbyte 0
+                           callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                           getlex QName(PackageNamespace(""),"bmNew")
+                           getlex QName(PackageNamespace(""),"bm0")
+                           callpropvoid QName(PackageNamespace(""),"draw"), 1
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function InitMiniMapBg(param1:Bg) : void
+               {
+                  trait method QName(PackageNamespace(""),"InitMiniMapBg")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        param QName(PackageNamespace("Data"),"Bg")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 8
+                           localcount 12
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushbyte 0
+                              setlocal2
+                              pushbyte 0
+                              setlocal3
+                              pushnan
+                              setlocal 4
+                              pushnan
+                              setlocal 5
+                              pushnan
+                              setlocal 6
+                              pushnan
+                              setlocal 7
+                              pushnull
+                              coerce QName(PackageNamespace("Data"),"Bg_obs")
+                              setlocal 8
+                              pushnull
+                              coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                              setlocal 9
+                              pushnull
+                              coerce QName(PackageNamespace("flash.display"),"Shape")
+                              setlocal 10
+                              pushnull
+                              coerce QName(PackageNamespace("Data"),"Bg_layer")
+                              setlocal 11
+                              getlex QName(PackageNamespace(""),"bm0")
+                              getlex QName(PackageNamespace(""),"r1")
+                              pushint 858993459
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"id")
+                              pushbyte 0
+                              pushbyte 7
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                              pushstring "battle2"
+                              ifne ofs0096
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              pushbyte 0
+                              dup
+                              getlex QName(PackageNamespace(""),"this_width")
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlex QName(PackageNamespace(""),"this_height")
+                              pushdouble 0.35
+                              multiply
+                              callproperty QName(PackageNamespace(""),"ceil"), 1
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 2904892709
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              pushbyte 0
+                              getlex QName(PackageNamespace(""),"this_height")
+                              pushdouble 0.97
+                              multiply
+                              getlex QName(PackageNamespace(""),"this_width")
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlex QName(PackageNamespace(""),"this_height")
+                              pushdouble 0.03
+                              multiply
+                              callproperty QName(PackageNamespace(""),"ceil"), 1
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 2904892709
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              jump ofs0268
+                     ofs0096:
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"obsCam")
+                              pushnull
+                              equals
+                              not
+                              dup
+                              iffalse ofs00ad
+                              pop
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"obsCam")
+                              getproperty QName(PackageNamespace(""),"length")
+                              pushbyte 0
+                              greaterthan
+                     ofs00ad:
+                              iffalse ofs0268
+                              pushbyte 0
+                              setlocal2
+                              jump ofs025c
+                     ofs00b8:
+                              label
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"obsCam")
+                              getlocal2
+                              getproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"161"),PackageInternalNs("Data"),ProtectedNamespace("Data:MapGadget"),StaticProtectedNs("Data:MapGadget")])
+                              getlex QName(PackageNamespace("Data"),"Bg_obs")
+                              astypelate
+                              coerce QName(PackageNamespace("Data"),"Bg_obs")
+                              dup
+                              setlocal 8
+                              getproperty QName(PackageNamespace(""),"stand")
+                              iffalse ofs00d6
+                              jump ofs025a
+                     ofs00d6:
+                              findpropstrict QName(PackageNamespace("flash.display"),"Shape")
+                              constructprop QName(PackageNamespace("flash.display"),"Shape"), 0
+                              coerce QName(PackageNamespace("flash.display"),"Shape")
+                              dup
+                              setlocal 10
+                              getproperty QName(PackageNamespace(""),"graphics")
+                              pushint 2434341
+                              pushdouble 0.6
+                              callpropvoid QName(PackageNamespace(""),"beginFill"), 2
+                              pushbyte 0
+                              setlocal3
+                              jump ofs023b
+                     ofs00f6:
+                              label
+                              getlocal 8
+                              getproperty QName(PackageNamespace(""),"pt")
+                              getlocal3
+                              getproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"161"),PackageInternalNs("Data"),ProtectedNamespace("Data:MapGadget"),StaticProtectedNs("Data:MapGadget")])
+                              getlex QName(PackageNamespace("Data"),"Bg_obsPt")
+                              astypelate
+                              coerce QName(PackageNamespace("Data"),"Bg_obsPt")
+                              dup
+                              setlocal 9
+                              getproperty QName(PackageNamespace(""),"x")
+                              convert_d
+                              setlocal 4
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"y")
+                              convert_d
+                              setlocal 5
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 7
+                              equals
+                              dup
+                              iftrue ofs012c
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 4
+                              equals
+                     ofs012c:
+                              dup
+                              iftrue ofs013a
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 1
+                              equals
+                     ofs013a:
+                              iffalse ofs014e
+                              getlocal 4
+                              pushshort 480
+                              pushbyte 30
+                              add
+                              subtract
+                              convert_d
+                              setlocal 4
+                              jump ofs0182
+                     ofs014e:
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 9
+                              equals
+                              dup
+                              iftrue ofs0164
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 6
+                              equals
+                     ofs0164:
+                              dup
+                              iftrue ofs0172
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 3
+                              equals
+                     ofs0172:
+                              iffalse ofs0182
+                              getlocal 4
+                              pushshort 480
+                              pushbyte 30
+                              add
+                              add
+                              convert_d
+                              setlocal 4
+                     ofs0182:
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 7
+                              equals
+                              dup
+                              iftrue ofs0198
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 8
+                              equals
+                     ofs0198:
+                              dup
+                              iftrue ofs01a6
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 9
+                              equals
+                     ofs01a6:
+                              iffalse ofs01ba
+                              getlocal 5
+                              pushshort 270
+                              pushbyte 30
+                              add
+                              subtract
+                              convert_d
+                              setlocal 5
+                              jump ofs01ee
+                     ofs01ba:
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 1
+                              equals
+                              dup
+                              iftrue ofs01d0
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 2
+                              equals
+                     ofs01d0:
+                              dup
+                              iftrue ofs01de
+                              pop
+                              getlocal 9
+                              getproperty QName(PackageNamespace(""),"t")
+                              pushbyte 3
+                              equals
+                     ofs01de:
+                              iffalse ofs01ee
+                              getlocal 5
+                              pushshort 270
+                              pushbyte 30
+                              add
+                              add
+                              convert_d
+                              setlocal 5
+                     ofs01ee:
+                              getlocal 4
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"w")
+                              pushbyte 2
+                              multiply
+                              divide
+                              getlex QName(PackageNamespace(""),"this_width")
+                              multiply
+                              convert_d
+                              setlocal 6
+                              getlocal 5
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"h")
+                              pushbyte 2
+                              multiply
+                              divide
+                              getlex QName(PackageNamespace(""),"this_height_75")
+                              multiply
+                              getlex QName(PackageNamespace(""),"this_height_25")
+                              add
+                              convert_d
+                              setlocal 7
+                              getlocal3
+                              pushbyte 0
+                              ifne ofs022c
+                              getlocal 10
+                              getproperty QName(PackageNamespace(""),"graphics")
+                              getlocal 6
+                              getlocal 7
+                              callpropvoid QName(PackageNamespace(""),"moveTo"), 2
+                              jump ofs0239
+                     ofs022c:
+                              getlocal 10
+                              getproperty QName(PackageNamespace(""),"graphics")
+                              getlocal 6
+                              getlocal 7
+                              callpropvoid QName(PackageNamespace(""),"lineTo"), 2
+                     ofs0239:
+                              inclocal_i 3
+                     ofs023b:
+                              getlocal3
+                              getlocal 8
+                              getproperty QName(PackageNamespace(""),"pt")
+                              getproperty QName(PackageNamespace(""),"length")
+                              iflt ofs00f6
+                              getlocal 10
+                              getproperty QName(PackageNamespace(""),"graphics")
+                              callpropvoid QName(PackageNamespace(""),"endFill"), 0
+                              getlex QName(PackageNamespace(""),"bm0")
+                              getlocal 10
+                              callpropvoid QName(PackageNamespace(""),"draw"), 1
+                     ofs025a:
+                              inclocal_i 2
+                     ofs025c:
+                              getlocal2
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"obsCam")
+                              getproperty QName(PackageNamespace(""),"length")
+                              iflt ofs00b8
+                     ofs0268:
+                              pushbyte 0
+                              setlocal2
+                              jump ofs0442
+                     ofs026f:
+                              label
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"layer")
+                              getlocal2
+                              getproperty MultinameL([PrivateNamespace(null,"160"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"161"),PackageInternalNs("Data"),ProtectedNamespace("Data:MapGadget"),StaticProtectedNs("Data:MapGadget")])
+                              getlex QName(PackageNamespace("Data"),"Bg_layer")
+                              astypelate
+                              coerce QName(PackageNamespace("Data"),"Bg_layer")
+                              dup
+                              setlocal 11
+                              getproperty QName(PackageNamespace(""),"isItem")
+                              convert_b
+                              dup
+                              iffalse ofs02a4
+                              pop
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"id")
+                              pushstring "gate"
+                              equals
+                              dup
+                              iftrue ofs02a4
+                              pop
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"id")
+                              pushstring "fence"
+                              equals
+                     ofs02a4:
+                              iffalse ofs0306
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"w")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_width")
+                              multiply
+                              convert_d
+                              setlocal 6
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"z")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"botY")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_height_75")
+                              multiply
+                              getlex QName(PackageNamespace(""),"this_height_25")
+                              add
+                              convert_d
+                              setlocal 7
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              getlocal 6
+                              pushbyte 4
+                              subtract
+                              getlocal 7
+                              decrement
+                              pushbyte 8
+                              pushbyte 2
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 4283902208
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              getlocal 6
+                              decrement
+                              getlocal 7
+                              pushbyte 4
+                              subtract
+                              pushbyte 2
+                              pushbyte 8
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 4283902208
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              jump ofs0440
+                     ofs0306:
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"isItem")
+                              convert_b
+                              dup
+                              iffalse ofs031b
+                              pop
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"id")
+                              pushstring "goldmine"
+                              equals
+                     ofs031b:
+                              iffalse ofs0371
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"w")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_width")
+                              multiply
+                              convert_d
+                              setlocal 6
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"z")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"botY")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_height_75")
+                              multiply
+                              getlex QName(PackageNamespace(""),"this_height_25")
+                              add
+                              convert_d
+                              setlocal 7
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              getlocal 6
+                              pushbyte 4
+                              subtract
+                              getlocal 7
+                              pushbyte 8
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"h")
+                              pushshort 2296
+                              divide
+                              multiply
+                              subtract
+                              pushbyte 3
+                              subtract
+                              pushbyte 12
+                              pushbyte 9
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 4294967040
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              jump ofs0440
+                     ofs0371:
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"isItem")
+                              convert_b
+                              dup
+                              iffalse ofs0386
+                              pop
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"id")
+                              pushstring "camp"
+                              equals
+                     ofs0386:
+                              iffalse ofs03dc
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"w")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_width")
+                              multiply
+                              convert_d
+                              setlocal 6
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"z")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"botY")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_height_75")
+                              multiply
+                              getlex QName(PackageNamespace(""),"this_height_25")
+                              add
+                              convert_d
+                              setlocal 7
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              getlocal 6
+                              pushbyte 4
+                              subtract
+                              getlocal 7
+                              pushbyte 8
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"h")
+                              pushshort 2296
+                              divide
+                              multiply
+                              subtract
+                              pushbyte 3
+                              subtract
+                              pushbyte 12
+                              pushbyte 9
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 4294937851
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              jump ofs0440
+                     ofs03dc:
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"isItem")
+                              convert_b
+                              dup
+                              iffalse ofs03f1
+                              pop
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"id")
+                              pushstring "castle"
+                              equals
+                     ofs03f1:
+                              iffalse ofs0440
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"x")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"w")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_width")
+                              multiply
+                              convert_d
+                              setlocal 6
+                              getlocal 11
+                              getproperty QName(PackageNamespace(""),"z")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"botY")
+                              divide
+                              getlex QName(PackageNamespace(""),"this_height_75")
+                              multiply
+                              getlex QName(PackageNamespace(""),"this_height_25")
+                              add
+                              convert_d
+                              setlocal 7
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              getlocal 6
+                              pushbyte 6
+                              subtract
+                              getlocal 7
+                              pushbyte 2
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"h")
+                              pushshort 2296
+                              divide
+                              multiply
+                              subtract
+                              pushbyte 20
+                              pushbyte 16
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 4288914339
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                     ofs0440:
+                              inclocal_i 2
+                     ofs0442:
+                              getlocal2
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"layer")
+                              getproperty QName(PackageNamespace(""),"length")
+                              iflt ofs026f
+                              getlex QName(PackageNamespace(""),"bm0")
+                              findpropstrict QName(PackageNamespace("flash.geom"),"Rectangle")
+                              pushbyte 0
+                              dup
+                              getlex QName(PackageNamespace(""),"this_width")
+                              getlex QName(PackageNamespace(""),"Math")
+                              getlex QName(PackageNamespace(""),"this_height_25")
+                              callproperty QName(PackageNamespace(""),"ceil"), 1
+                              constructprop QName(PackageNamespace("flash.geom"),"Rectangle"), 4
+                              pushdouble 2904892709
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              findpropstrict QName(PackageNamespace("flash.display"),"Shape")
+                              constructprop QName(PackageNamespace("flash.display"),"Shape"), 0
+                              coerce QName(PackageNamespace("flash.display"),"Shape")
+                              dup
+                              setlocal 10
+                              getproperty QName(PackageNamespace(""),"graphics")
+                              pushbyte 1
+                              pushint 16777215
+                              pushdouble 0.56
+                              callpropvoid QName(PackageNamespace(""),"lineStyle"), 3
+                              getlocal 10
+                              getproperty QName(PackageNamespace(""),"graphics")
+                              pushbyte 0
+                              dup
+                              getlex QName(PackageNamespace(""),"this_width")
+                              decrement
+                              getlex QName(PackageNamespace(""),"this_height")
+                              decrement
+                              callpropvoid QName(PackageNamespace(""),"drawRect"), 4
+                              getlex QName(PackageNamespace(""),"bm0")
+                              getlocal 10
+                              callpropvoid QName(PackageNamespace(""),"draw"), 1
+                              getlex QName(PackageNamespace(""),"bm")
+                              getlex QName(PackageNamespace(""),"r1")
+                              pushbyte 0
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              getlex QName(PackageNamespace(""),"bm")
+                              getlex QName(PackageNamespace(""),"bm0")
+                              callpropvoid QName(PackageNamespace(""),"draw"), 1
+                              getlex QName(PackageNamespace(""),"bmNew")
+                              getlex QName(PackageNamespace(""),"r1")
+                              pushbyte 0
+                              callpropvoid QName(PackageNamespace(""),"fillRect"), 2
+                              getlex QName(PackageNamespace(""),"bmNew")
+                              getlex QName(PackageNamespace(""),"bm0")
+                              callpropvoid QName(PackageNamespace(""),"draw"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 3
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("MapGadget",[PackageNamespace("Data")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace(""),"Object")
+                     newclass 18
+                     popscope
+                     initproperty QName(PackageNamespace("Data"),"MapGadget")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

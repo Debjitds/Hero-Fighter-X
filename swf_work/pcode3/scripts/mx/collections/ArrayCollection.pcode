@@ -1,0 +1,248 @@
+package mx.collections
+{
+   import flash.utils.IDataInput;
+   import flash.utils.IDataOutput;
+   import flash.utils.IExternalizable;
+   import mx.core.mx_internal;
+   
+   use namespace mx_internal;
+   
+   public class ArrayCollection extends ListCollectionView implements IExternalizable
+   {
+      
+      mx_internal static const VERSION:String = "4.6.0.23201";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               pushstring "4.6.0.23201"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function ArrayCollection(param1:Array = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"Array")
+            optional Null()
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"source")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get source() : Array
+      {
+         trait getter QName(PackageNamespace(""),"source")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"Array")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace(""),"list")
+                     convert_b
+                     dup
+                     iffalse ofs0013
+                     pop
+                     getlex QName(PackageNamespace(""),"list")
+                     getlex QName(PackageNamespace("mx.collections"),"ArrayList")
+                     istypelate
+            ofs0013:
+                     iffalse ofs0025
+                     findpropstrict QName(PackageNamespace("mx.collections"),"ArrayList")
+                     getlex QName(PackageNamespace(""),"list")
+                     callproperty QName(PackageNamespace("mx.collections"),"ArrayList"), 1
+                     getproperty QName(PackageNamespace(""),"source")
+                     returnvalue
+            ofs0025:
+                     pushnull
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set source(param1:Array) : void
+         {
+            trait setter QName(PackageNamespace(""),"source")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Array")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findproperty QName(PackageNamespace(""),"list")
+                        findpropstrict QName(PackageNamespace("mx.collections"),"ArrayList")
+                        getlocal1
+                        constructprop QName(PackageNamespace("mx.collections"),"ArrayList"), 1
+                        initproperty QName(PackageNamespace(""),"list")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function readExternal(param1:IDataInput) : void
+            {
+               trait method QName(PackageNamespace(""),"readExternal")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.utils"),"IDataInput")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 2
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace(""),"list")
+                           getlex QName(PackageNamespace("flash.utils"),"IExternalizable")
+                           istypelate
+                           iffalse ofs0020
+                           findpropstrict QName(PackageNamespace("flash.utils"),"IExternalizable")
+                           getlex QName(PackageNamespace(""),"list")
+                           callproperty QName(PackageNamespace("flash.utils"),"IExternalizable"), 1
+                           getlocal1
+                           callpropvoid QName(Namespace("flash.utils:IExternalizable"),"readExternal"), 1
+                           jump ofs002c
+                  ofs0020:
+                           getlocal0
+                           getlocal1
+                           callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                           getlex QName(PackageNamespace(""),"Array")
+                           astypelate
+                           initproperty QName(PackageNamespace(""),"source")
+                  ofs002c:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function writeExternal(param1:IDataOutput) : void
+               {
+                  trait method QName(PackageNamespace(""),"writeExternal")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("flash.utils"),"IDataOutput")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PackageNamespace(""),"list")
+                              getlex QName(PackageNamespace("flash.utils"),"IExternalizable")
+                              istypelate
+                              iffalse ofs0020
+                              findpropstrict QName(PackageNamespace("flash.utils"),"IExternalizable")
+                              getlex QName(PackageNamespace(""),"list")
+                              callproperty QName(PackageNamespace("flash.utils"),"IExternalizable"), 1
+                              getlocal1
+                              callpropvoid QName(Namespace("flash.utils:IExternalizable"),"writeExternal"), 1
+                              jump ofs0029
+                     ofs0020:
+                              getlocal1
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"source")
+                              callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                     ofs0029:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getscopeobject 0
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.utils"),"Proxy")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.collections"),"ListCollectionView")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.collections"),"ListCollectionView")
+                     newclass 296
+                     popscope
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("mx.collections"),"ArrayCollection")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

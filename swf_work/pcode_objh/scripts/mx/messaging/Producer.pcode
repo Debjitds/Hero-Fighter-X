@@ -1,0 +1,305 @@
+package mx.messaging
+{
+   import mx.core.mx_internal;
+   import mx.events.PropertyChangeEvent;
+   import mx.logging.Log;
+   import mx.messaging.messages.AbstractMessage;
+   import mx.messaging.messages.AsyncMessage;
+   import mx.messaging.messages.IMessage;
+   
+   use namespace mx_internal;
+   
+   public class Producer extends AbstractProducer
+   {
+      
+      public static const DEFAULT_PRIORITY:int = 4;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"DEFAULT_PRIORITY")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"DEFAULT_PRIORITY")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _subtopic:String = "";
+      
+      public function Producer()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 3
+               localcount 1
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  findproperty QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_log")
+                  getlex QName(PackageNamespace("mx.logging"),"Log")
+                  pushstring "mx.messaging.Producer"
+                  callproperty QName(PackageNamespace(""),"getLogger"), 1
+                  initproperty QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_log")
+                  findproperty QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_agentType")
+                  pushstring "producer"
+                  initproperty QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_agentType")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get subtopic() : String
+      {
+         trait getter QName(PackageNamespace(""),"subtopic")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"92"),"_subtopic")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set subtopic(param1:String) : void
+         {
+            trait setter QName(PackageNamespace(""),"subtopic")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 3
+                     initscopedepth 7
+                     maxscopedepth 8
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"92"),"_subtopic")
+                        getlocal1
+                        ifeq ofs0037
+                        getlocal1
+                        pushnull
+                        ifne ofs0018
+                        pushstring ""
+                        setlocal1
+               ofs0018:
+                        getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        getlocal0
+                        pushstring "subtopic"
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"92"),"_subtopic")
+                        getlocal1
+                        callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                        coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        setlocal2
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"92"),"_subtopic")
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        getlocal2
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+               ofs0037:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override protected function internalSend(param1:IMessage, param2:Boolean = true) : void
+            {
+               trait method QName(ProtectedNamespace("mx.messaging:Producer"),"internalSend")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     flag HAS_OPTIONAL
+                     param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                     param QName(PackageNamespace(""),"Boolean")
+                     optional True()
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 3
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"subtopic")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           ifngt ofs0020
+                           getlocal1
+                           getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                           getlex QName(PackageNamespace("mx.messaging.messages"),"AsyncMessage")
+                           getproperty QName(PackageNamespace(""),"SUBTOPIC_HEADER")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"subtopic")
+                           setproperty MultinameL([PrivateNamespace(null,"92"),PackageNamespace(""),PrivateNamespace(null,"253"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                  ofs0020:
+                           getlocal0
+                           getlocal1
+                           callpropvoid QName(PrivateNamespace(null,"92"),"handlePriority"), 1
+                           getlocal0
+                           getlocal1
+                           getlocal2
+                           callsupervoid QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend"), 2
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               private function handlePriority(param1:IMessage) : void
+               {
+                  trait method QName(PrivateNamespace(null,"92"),"handlePriority")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 7
+                           maxscopedepth 8
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushbyte 0
+                              setlocal2
+                              getlocal1
+                              getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                              getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                              getproperty QName(PackageNamespace(""),"PRIORITY_HEADER")
+                              getproperty MultinameL([PrivateNamespace(null,"92"),PackageNamespace(""),PrivateNamespace(null,"253"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                              pushnull
+                              ifeq ofs005a
+                              getlocal1
+                              getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                              getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                              getproperty QName(PackageNamespace(""),"PRIORITY_HEADER")
+                              getproperty MultinameL([PrivateNamespace(null,"92"),PackageNamespace(""),PrivateNamespace(null,"253"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                              convert_i
+                              setlocal2
+                              getlocal2
+                              pushbyte 0
+                              ifnlt ofs0040
+                              getlocal1
+                              getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                              getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                              getproperty QName(PackageNamespace(""),"PRIORITY_HEADER")
+                              pushbyte 0
+                              setproperty MultinameL([PrivateNamespace(null,"92"),PackageNamespace(""),PrivateNamespace(null,"253"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                              jump ofs0056
+                     ofs0040:
+                              getlocal2
+                              pushbyte 9
+                              ifngt ofs0056
+                              getlocal1
+                              getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                              getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                              getproperty QName(PackageNamespace(""),"PRIORITY_HEADER")
+                              pushbyte 9
+                              setproperty MultinameL([PrivateNamespace(null,"92"),PackageNamespace(""),PrivateNamespace(null,"253"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                     ofs0056:
+                              jump ofs0073
+                     ofs005a:
+                              getlex QName(PackageNamespace(""),"priority")
+                              pushbyte -1
+                              ifngt ofs0073
+                              getlocal1
+                              getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                              getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                              getproperty QName(PackageNamespace(""),"PRIORITY_HEADER")
+                              getlex QName(PackageNamespace(""),"priority")
+                              setproperty MultinameL([PrivateNamespace(null,"92"),PackageNamespace(""),PrivateNamespace(null,"253"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                     ofs0073:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("Producer",[PackageNamespace("mx.messaging")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging"),"AbstractProducer")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging"),"AbstractProducer")
+                     newclass 522
+                     popscope
+                     popscope
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("mx.messaging"),"Producer")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

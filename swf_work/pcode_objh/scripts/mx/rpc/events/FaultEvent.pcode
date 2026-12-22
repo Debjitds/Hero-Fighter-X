@@ -1,0 +1,437 @@
+package mx.rpc.events
+{
+   import flash.events.Event;
+   import mx.core.mx_internal;
+   import mx.messaging.events.MessageFaultEvent;
+   import mx.messaging.messages.AbstractMessage;
+   import mx.messaging.messages.IMessage;
+   import mx.rpc.AsyncToken;
+   import mx.rpc.Fault;
+   
+   use namespace mx_internal;
+   
+   public class FaultEvent extends AbstractEvent
+   {
+      
+      public static const FAULT:String = "fault";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"FAULT")
+               pushstring "fault"
+               initproperty QName(PackageNamespace(""),"FAULT")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _fault:Fault;
+      
+      private var _headers:Object;
+      
+      private var _statusCode:int;
+      
+      public function FaultEvent(param1:String, param2:Boolean = false, param3:Boolean = true, param4:Fault = null, param5:AsyncToken = null, param6:IMessage = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("mx.rpc"),"Fault")
+            param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+            param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+            optional False()
+            optional True()
+            optional Null()
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 6
+               localcount 7
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  getlocal 5
+                  getlocal 6
+                  constructsuper 5
+                  getlocal 6
+                  pushnull
+                  equals
+                  not
+                  dup
+                  iffalse ofs001f
+                  pop
+                  getlocal 6
+                  getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                  pushnull
+                  equals
+                  not
+         ofs001f:
+                  iffalse ofs0038
+                  getlocal0
+                  getlocal 6
+                  getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                  getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                  getproperty QName(PackageNamespace(""),"STATUS_CODE_HEADER")
+                  getproperty MultinameL([PrivateNamespace(null,"83"),PackageNamespace(""),PackageNamespace("mx.rpc.events"),PrivateNamespace(null,"248"),PackageInternalNs("mx.rpc.events"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc.events:FaultEvent"),StaticProtectedNs("mx.rpc.events:FaultEvent"),StaticProtectedNs("mx.rpc.events:AbstractEvent"),StaticProtectedNs("mx.messaging.events:MessageEvent"),StaticProtectedNs("flash.events:Event")])
+                  getlex QName(PackageNamespace(""),"int")
+                  astypelate
+                  initproperty QName(PrivateNamespace(null,"83"),"_statusCode")
+         ofs0038:
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"83"),"_fault")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function createEventFromMessageFault(param1:MessageFaultEvent, param2:AsyncToken = null) : FaultEvent
+      {
+         trait method QName(PackageNamespace(""),"createEventFromMessageFault")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace("mx.messaging.events"),"MessageFaultEvent")
+               param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+               optional Null()
+               returns QName(PackageNamespace("mx.rpc.events"),"FaultEvent")
+               
+               body
+                  maxstack 7
+                  localcount 4
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict QName(PackageNamespace("mx.rpc"),"Fault")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"faultCode")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"faultString")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"faultDetail")
+                     constructprop QName(PackageNamespace("mx.rpc"),"Fault"), 3
+                     coerce QName(PackageNamespace("mx.rpc"),"Fault")
+                     setlocal3
+                     getlocal3
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"rootCause")
+                     setproperty QName(PackageNamespace(""),"rootCause")
+                     getlocal0
+                     getlex QName(PackageNamespace("mx.rpc.events"),"FaultEvent")
+                     getproperty QName(PackageNamespace(""),"FAULT")
+                     pushfalse
+                     pushtrue
+                     getlocal3
+                     getlocal2
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"message")
+                     construct 6
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function createEvent(param1:Fault, param2:AsyncToken = null, param3:IMessage = null) : FaultEvent
+         {
+            trait method QName(PackageNamespace(""),"createEvent")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  flag HAS_OPTIONAL
+                  param QName(PackageNamespace("mx.rpc"),"Fault")
+                  param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                  param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                  optional Null()
+                  optional Null()
+                  returns QName(PackageNamespace("mx.rpc.events"),"FaultEvent")
+                  
+                  body
+                     maxstack 7
+                     localcount 4
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlex QName(PackageNamespace("mx.rpc.events"),"FaultEvent")
+                        getproperty QName(PackageNamespace(""),"FAULT")
+                        pushfalse
+                        pushtrue
+                        getlocal1
+                        getlocal2
+                        getlocal3
+                        construct 6
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get fault() : Fault
+            {
+               trait getter QName(PackageNamespace(""),"fault")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("mx.rpc"),"Fault")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"83"),"_fault")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get headers() : Object
+               {
+                  trait getter QName(PackageNamespace(""),"headers")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Object")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 7
+                           maxscopedepth 8
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"83"),"_headers")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function set headers(param1:Object) : void
+                  {
+                     trait setter QName(PackageNamespace(""),"headers")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"Object")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 7
+                              maxscopedepth 8
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getlocal1
+                                 initproperty QName(PrivateNamespace(null,"83"),"_headers")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get statusCode() : int
+                     {
+                        trait getter QName(PackageNamespace(""),"statusCode")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"int")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 7
+                                 maxscopedepth 8
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"83"),"_statusCode")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        override public function clone() : Event
+                        {
+                           trait method QName(PackageNamespace(""),"clone")
+                              flag OVERRIDE
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace("flash.events"),"Event")
+                                 
+                                 body
+                                    maxstack 7
+                                    localcount 1
+                                    initscopedepth 7
+                                    maxscopedepth 8
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict QName(PackageNamespace("mx.rpc.events"),"FaultEvent")
+                                       getlex QName(PackageNamespace(""),"type")
+                                       getlex QName(PackageNamespace(""),"bubbles")
+                                       getlex QName(PackageNamespace(""),"cancelable")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"fault")
+                                       getlex QName(PackageNamespace(""),"token")
+                                       getlex QName(PackageNamespace(""),"message")
+                                       constructprop QName(PackageNamespace("mx.rpc.events"),"FaultEvent"), 6
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           override public function toString() : String
+                           {
+                              trait method QName(PackageNamespace(""),"toString")
+                                 flag OVERRIDE
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"String")
+                                    
+                                    body
+                                       maxstack 8
+                                       localcount 1
+                                       initscopedepth 7
+                                       maxscopedepth 8
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict QName(PackageNamespace(""),"formatToString")
+                                          pushstring "FaultEvent"
+                                          pushstring "fault"
+                                          pushstring "messageId"
+                                          pushstring "type"
+                                          pushstring "bubbles"
+                                          pushstring "cancelable"
+                                          pushstring "eventPhase"
+                                          callproperty QName(PackageNamespace(""),"formatToString"), 7
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              override mx_internal function callTokenResponders() : void
+                              {
+                                 trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"callTokenResponders")
+                                    flag OVERRIDE
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 1
+                                          initscopedepth 7
+                                          maxscopedepth 8
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlex QName(PackageNamespace(""),"token")
+                                             pushnull
+                                             ifeq ofs0012
+                                             getlex QName(PackageNamespace(""),"token")
+                                             getlocal0
+                                             callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"applyFault"), 1
+                                    ofs0012:
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                              }
+                           }
+                           
+                           method
+                              name null
+                              returns null
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 1
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findpropstrict Multiname("FaultEvent",[PackageNamespace("mx.rpc.events")])
+                                    getlex QName(PackageNamespace(""),"Object")
+                                    pushscope
+                                    getlex QName(PackageNamespace("flash.events"),"Event")
+                                    pushscope
+                                    getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                                    pushscope
+                                    getlex QName(PackageNamespace("mx.rpc.events"),"AbstractEvent")
+                                    pushscope
+                                    getlex QName(PackageNamespace("mx.rpc.events"),"AbstractEvent")
+                                    newclass 298
+                                    popscope
+                                    popscope
+                                    popscope
+                                    popscope
+                                    initproperty QName(PackageNamespace("mx.rpc.events"),"FaultEvent")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                           

@@ -1,0 +1,270 @@
+package mx.messaging
+{
+   import flash.events.EventDispatcher;
+   import mx.core.mx_internal;
+   import mx.events.PropertyChangeEvent;
+   
+   use namespace mx_internal;
+   
+   public class FlexClient extends EventDispatcher
+   {
+      
+      mx_internal static const NULL_FLEXCLIENT_ID:String = "nil";
+      
+      private static var _instance:FlexClient;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"NULL_FLEXCLIENT_ID")
+               pushstring "nil"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"NULL_FLEXCLIENT_ID")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _id:String;
+      
+      private var _waitForFlexClientId:Boolean = false;
+      
+      public function FlexClient()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function getInstance() : FlexClient
+      {
+         trait method QName(PackageNamespace(""),"getInstance")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace("mx.messaging"),"FlexClient")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PrivateNamespace(null,"50"),"_instance")
+                     pushnull
+                     ifne ofs0013
+                     findproperty QName(PrivateNamespace(null,"50"),"_instance")
+                     getlocal0
+                     construct 0
+                     setproperty QName(PrivateNamespace(null,"50"),"_instance")
+            ofs0013:
+                     getlex QName(PrivateNamespace(null,"50"),"_instance")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get id() : String
+         {
+            trait getter QName(PackageNamespace(""),"id")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"String")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"50"),"_id")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function set id(param1:String) : void
+            {
+               trait setter QName(PackageNamespace(""),"id")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 5
+                        localcount 3
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushnull
+                           coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                           setlocal2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"50"),"_id")
+                           getlocal1
+                           ifeq ofs002e
+                           getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                           getlocal0
+                           pushstring "id"
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"50"),"_id")
+                           getlocal1
+                           callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                           coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                           setlocal2
+                           getlocal0
+                           getlocal1
+                           initproperty QName(PrivateNamespace(null,"50"),"_id")
+                           findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                           getlocal2
+                           callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                  ofs002e:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               mx_internal function get waitForFlexClientId() : Boolean
+               {
+                  trait getter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"waitForFlexClientId")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Boolean")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"50"),"_waitForFlexClientId")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  mx_internal function set waitForFlexClientId(param1:Boolean) : void
+                  {
+                     trait setter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"waitForFlexClientId")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"Boolean")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 5
+                              localcount 3
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                 setlocal2
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"50"),"_waitForFlexClientId")
+                                 getlocal1
+                                 ifeq ofs002e
+                                 getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                 getlocal0
+                                 pushstring "waitForFlexClientId"
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"50"),"_waitForFlexClientId")
+                                 getlocal1
+                                 callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                                 coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                 setlocal2
+                                 getlocal0
+                                 getlocal1
+                                 initproperty QName(PrivateNamespace(null,"50"),"_waitForFlexClientId")
+                                 findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                 getlocal2
+                                 callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                        ofs002e:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("FlexClient",[PackageNamespace("mx.messaging")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                        pushscope
+                        getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                        newclass 240
+                        popscope
+                        popscope
+                        initproperty QName(PackageNamespace("mx.messaging"),"FlexClient")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

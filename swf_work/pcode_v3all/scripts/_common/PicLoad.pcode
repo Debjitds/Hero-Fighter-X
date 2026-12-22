@@ -1,0 +1,639 @@
+package _common
+{
+   import flash.display.*;
+   import flash.events.Event;
+   import flash.events.IOErrorEvent;
+   import flash.geom.Matrix;
+   import flash.net.URLRequest;
+   import flash.utils.getTimer;
+   
+   public class PicLoad
+   {
+      
+      private static var i:int;
+      
+      private static var picLoad:Array;
+      
+      public static var bmp:Array;
+      
+      public static var ToDo:Array;
+      
+      public static var Doing:Array;
+      
+      public static var MaxDownload:int = 3;
+      
+      public static var matrix:Matrix;
+      
+      public static var tempscale:Number;
+      
+      public static var tempw:Number;
+      
+      public static var temph:Number;
+      
+      public static var tempq:String;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"10"),"picLoad")
+               newarray 0
+               setproperty QName(PrivateNamespace(null,"10"),"picLoad")
+               findproperty QName(PackageNamespace(""),"bmp")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"bmp")
+               findproperty QName(PackageNamespace(""),"ToDo")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"ToDo")
+               findproperty QName(PackageNamespace(""),"Doing")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"Doing")
+               findproperty QName(PackageNamespace(""),"MaxDownload")
+               pushbyte 3
+               setproperty QName(PackageNamespace(""),"MaxDownload")
+               findproperty QName(PackageNamespace(""),"matrix")
+               findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+               constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+               setproperty QName(PackageNamespace(""),"matrix")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var startTime:uint;
+      
+      public var trial:int = -1;
+      
+      public var done:Boolean = false;
+      
+      public var error:Boolean = false;
+      
+      private var urlRequest:URLRequest;
+      
+      private var loader:Loader;
+      
+      private var url:String;
+      
+      public function PicLoad(param1:String)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"10"),"url")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function init() : void
+      {
+         trait method QName(PackageNamespace(""),"init")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function Load(param1:String) : void
+         {
+            trait method QName(PackageNamespace(""),"Load")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 3
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushundefined
+                        coerce_a
+                        setlocal2
+                        getlocal1
+                        pushnull
+                        equals
+                        dup
+                        iftrue ofs0012
+                        pop
+                        getlocal1
+                        pushstring ""
+                        equals
+               ofs0012:
+                        iffalse ofs0017
+                        returnvoid
+               ofs0017:
+                        getlex QName(PackageNamespace("_common"),"PicLoad")
+                        getproperty QName(PackageNamespace(""),"bmp")
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                        pushnull
+                        equals
+                        dup
+                        iftrue ofs0037
+                        pop
+                        getlex QName(PackageNamespace("_common"),"PicLoad")
+                        getproperty QName(PackageNamespace(""),"bmp")
+                        getlocal1
+                        getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                        pushstring "error"
+                        equals
+               ofs0037:
+                        iffalse ofs0049
+                        getlocal0
+                        getlocal1
+                        construct 1
+                        coerce_a
+                        setlocal2
+                        getlex QName(PackageNamespace(""),"ToDo")
+                        getlocal2
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+               ofs0049:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function Run() : void
+            {
+               trait method QName(PackageNamespace(""),"Run")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 3
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace(""),"ToDo")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           greaterthan
+                           dup
+                           iffalse ofs001b
+                           pop
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getproperty QName(PackageNamespace(""),"length")
+                           getlex QName(PackageNamespace(""),"MaxDownload")
+                           lessthan
+                  ofs001b:
+                           iffalse ofs0049
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PackageNamespace(""),"ToDo")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           getlex QName(PackageNamespace("_common"),"PicLoad")
+                           astypelate
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlex QName(PackageNamespace(""),"ToDo")
+                           pushbyte 0
+                           getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           getlex QName(PackageNamespace("_common"),"PicLoad")
+                           astypelate
+                           callpropvoid QName(PackageNamespace(""),"StartLoad"), 0
+                           getlex QName(PackageNamespace(""),"ToDo")
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"shift"), 0
+                  ofs0049:
+                           findproperty QName(PrivateNamespace(null,"10"),"i")
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getproperty QName(PackageNamespace(""),"length")
+                           decrement
+                           setproperty QName(PrivateNamespace(null,"10"),"i")
+                           jump ofs00e8
+                  ofs005a:
+                           label
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           getlex QName(PackageNamespace("_common"),"PicLoad")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"done")
+                           iffalse ofs0090
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           getlex QName(PackageNamespace("_common"),"PicLoad")
+                           astypelate
+                           callpropvoid QName(PackageNamespace(""),"Release"), 0
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           pushbyte 1
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+                           jump ofs00d5
+                  ofs0090:
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           getlex QName(PackageNamespace("_common"),"PicLoad")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"error")
+                           iffalse ofs00d5
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           getlex QName(PackageNamespace("_common"),"PicLoad")
+                           astypelate
+                           callpropvoid QName(PackageNamespace(""),"Release"), 0
+                           getlex QName(PackageNamespace(""),"ToDo")
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           getlex QName(PackageNamespace("_common"),"PicLoad")
+                           astypelate
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlex QName(PackageNamespace(""),"Doing")
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           pushbyte 1
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+                  ofs00d5:
+                           findpropstrict QName(PrivateNamespace(null,"10"),"i")
+                           dup
+                           setlocal1
+                           getproperty QName(PrivateNamespace(null,"10"),"i")
+                           decrement_i
+                           setlocal2
+                           getlocal1
+                           getlocal2
+                           setproperty QName(PrivateNamespace(null,"10"),"i")
+                           kill 2
+                           kill 1
+                  ofs00e8:
+                           getlex QName(PrivateNamespace(null,"10"),"i")
+                           pushbyte 0
+                           ifge ofs005a
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function StartLoad() : void
+               {
+                  trait method QName(PackageNamespace(""),"StartLoad")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PackageNamespace("_common"),"PicLoad")
+                              getproperty QName(PackageNamespace(""),"bmp")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"url")
+                              getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                              pushnull
+                              equals
+                              dup
+                              iftrue ofs0028
+                              pop
+                              getlex QName(PackageNamespace("_common"),"PicLoad")
+                              getproperty QName(PackageNamespace(""),"bmp")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"url")
+                              getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                              pushstring "error"
+                              equals
+                     ofs0028:
+                              iffalse ofs00a8
+                              getlocal0
+                              dup
+                              setlocal1
+                              getproperty QName(PackageNamespace(""),"trial")
+                              increment_i
+                              setlocal2
+                              getlocal1
+                              getlocal2
+                              setproperty QName(PackageNamespace(""),"trial")
+                              kill 2
+                              kill 1
+                              getlex QName(PackageNamespace("_common"),"PicLoad")
+                              getproperty QName(PackageNamespace(""),"bmp")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"url")
+                              pushstring "loading"
+                              setproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                              getlocal0
+                              findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+                              callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+                              initproperty QName(PackageNamespace(""),"startTime")
+                              getlocal0
+                              findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"url")
+                              constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 1
+                              initproperty QName(PrivateNamespace(null,"10"),"urlRequest")
+                              getlocal0
+                              findpropstrict QName(PackageNamespace("flash.display"),"Loader")
+                              constructprop QName(PackageNamespace("flash.display"),"Loader"), 0
+                              initproperty QName(PrivateNamespace(null,"10"),"loader")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"loader")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"urlRequest")
+                              callpropvoid QName(PackageNamespace(""),"load"), 1
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"loader")
+                              getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                              getlex QName(PackageNamespace("flash.events"),"Event")
+                              getproperty QName(PackageNamespace(""),"COMPLETE")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"PicLoaded")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"loader")
+                              getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                              getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                              getproperty QName(PackageNamespace(""),"IO_ERROR")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"10"),"PicError")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              jump ofs00ad
+                     ofs00a8:
+                              getlocal0
+                              pushtrue
+                              initproperty QName(PackageNamespace(""),"done")
+                     ofs00ad:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function PicLoaded(param1:Event) : void
+                  {
+                     trait method QName(PrivateNamespace(null,"10"),"PicLoaded")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.events"),"Event")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 4
+                              localcount 6
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushfalse
+                                 setlocal2
+                                 pushbyte 0
+                                 setlocal3
+                                 pushnull
+                                 coerce QName(PackageNamespace("flash.display"),"BitmapData")
+                                 setlocal 4
+                                 pushnull
+                                 coerce QName(PackageNamespace("flash.display"),"BitmapData")
+                                 setlocal 5
+                                 getlex QName(PackageNamespace("_common"),"PicLoad")
+                                 getproperty QName(PackageNamespace(""),"bmp")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"10"),"url")
+                                 getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                                 pushnull
+                                 equals
+                                 dup
+                                 iftrue ofs0037
+                                 pop
+                                 getlex QName(PackageNamespace("_common"),"PicLoad")
+                                 getproperty QName(PackageNamespace(""),"bmp")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"10"),"url")
+                                 getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                                 getlex QName(PackageNamespace("flash.display"),"BitmapData")
+                                 istypelate
+                                 not
+                        ofs0037:
+                                 iffalse ofs0074
+                                 findpropstrict QName(PackageNamespace("flash.display"),"BitmapData")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"10"),"loader")
+                                 getproperty QName(PackageNamespace(""),"content")
+                                 getproperty QName(PackageNamespace(""),"width")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"10"),"loader")
+                                 getproperty QName(PackageNamespace(""),"content")
+                                 getproperty QName(PackageNamespace(""),"height")
+                                 pushtrue
+                                 constructprop QName(PackageNamespace("flash.display"),"BitmapData"), 3
+                                 coerce QName(PackageNamespace("flash.display"),"BitmapData")
+                                 dup
+                                 setlocal 4
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"10"),"loader")
+                                 getproperty QName(PackageNamespace(""),"content")
+                                 callpropvoid QName(PackageNamespace(""),"draw"), 1
+                                 getlex QName(PackageNamespace("_common"),"PicLoad")
+                                 getproperty QName(PackageNamespace(""),"bmp")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"10"),"url")
+                                 getlocal 4
+                                 setproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                        ofs0074:
+                                 getlocal0
+                                 pushtrue
+                                 initproperty QName(PackageNamespace(""),"done")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private function PicError(param1:Event) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"10"),"PicError")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.events"),"Event")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 4
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.display"),"BitmapData")
+                                    setlocal2
+                                    pushnull
+                                    coerce QName(PackageNamespace("flash.display"),"BitmapData")
+                                    setlocal3
+                                    getlex QName(PackageNamespace("_common"),"PicLoad")
+                                    getproperty QName(PackageNamespace(""),"bmp")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"10"),"url")
+                                    getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                                    pushnull
+                                    equals
+                                    dup
+                                    iftrue ofs0030
+                                    pop
+                                    getlex QName(PackageNamespace("_common"),"PicLoad")
+                                    getproperty QName(PackageNamespace(""),"bmp")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"10"),"url")
+                                    getproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                                    getlex QName(PackageNamespace("flash.display"),"BitmapData")
+                                    istypelate
+                                    not
+                           ofs0030:
+                                    iffalse ofs0044
+                                    getlex QName(PackageNamespace("_common"),"PicLoad")
+                                    getproperty QName(PackageNamespace(""),"bmp")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"10"),"url")
+                                    pushstring "error"
+                                    setproperty MultinameL([PrivateNamespace(null,"10"),PackageNamespace(""),PackageNamespace("_common"),PrivateNamespace(null,"162"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("flash.display"),ProtectedNamespace("_common:PicLoad"),StaticProtectedNs("_common:PicLoad")])
+                           ofs0044:
+                                    getlocal0
+                                    pushtrue
+                                    initproperty QName(PackageNamespace(""),"done")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function Release() : void
+                        {
+                           trait method QName(PackageNamespace(""),"Release")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"10"),"loader")
+                                       pushnull
+                                       ifeq ofs0033
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"10"),"loader")
+                                       getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                                       getlex QName(PackageNamespace("flash.events"),"Event")
+                                       getproperty QName(PackageNamespace(""),"COMPLETE")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"10"),"PicLoaded")
+                                       callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"10"),"loader")
+                                       getproperty QName(PackageNamespace(""),"contentLoaderInfo")
+                                       getlex QName(PackageNamespace("flash.events"),"IOErrorEvent")
+                                       getproperty QName(PackageNamespace(""),"IO_ERROR")
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"10"),"PicError")
+                                       callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                              ofs0033:
+                                       getlocal0
+                                       pushnull
+                                       initproperty QName(PrivateNamespace(null,"10"),"loader")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                        }
+                     }
+                     
+                     method
+                        name null
+                        returns null
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 1
+                           maxscopedepth 3
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict Multiname("PicLoad",[PackageNamespace("_common")])
+                              getlex QName(PackageNamespace(""),"Object")
+                              pushscope
+                              getlex QName(PackageNamespace(""),"Object")
+                              newclass 20
+                              popscope
+                              initproperty QName(PackageNamespace("_common"),"PicLoad")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                     

@@ -1,0 +1,505 @@
+package _common
+{
+   import flash.net.SharedObject;
+   import flash.net.URLRequest;
+   import flash.net.navigateToURL;
+   
+   public class Announcement
+   {
+      
+      public static var ver:int = 0;
+      
+      public static var texts:Array;
+      
+      public static var links:Array;
+      
+      public static var land_URLs:Array;
+      
+      public static var isAvailable:Boolean = false;
+      
+      public static var so:SharedObject;
+      
+      public static var show_i:int = 0;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"ver")
+               pushbyte 0
+               setproperty QName(PackageNamespace(""),"ver")
+               findproperty QName(PackageNamespace(""),"texts")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"texts")
+               findproperty QName(PackageNamespace(""),"links")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"links")
+               findproperty QName(PackageNamespace(""),"land_URLs")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"land_URLs")
+               findproperty QName(PackageNamespace(""),"isAvailable")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"isAvailable")
+               findproperty QName(PackageNamespace(""),"show_i")
+               pushbyte 0
+               setproperty QName(PackageNamespace(""),"show_i")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function Announcement()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function init(param1:SharedObject) : void
+      {
+         trait method QName(PackageNamespace(""),"init")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace("flash.net"),"SharedObject")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 5
+                  localcount 4
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace(""),"Array")
+                     setlocal2
+                     pushbyte 0
+                     setlocal3
+                     findproperty QName(PackageNamespace(""),"so")
+                     getlocal1
+                     setproperty QName(PackageNamespace(""),"so")
+                     getlex QName(PackageNamespace(""),"so")
+                     getproperty QName(PackageNamespace(""),"data")
+                     pushstring "ann"
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     getlex QName(PackageNamespace(""),"Array")
+                     astypelate
+                     coerce QName(PackageNamespace(""),"Array")
+                     setlocal2
+                     getlex QName(PackageNamespace(""),"so")
+                     getproperty QName(PackageNamespace(""),"data")
+                     pushstring "ann"
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     getlex QName(PackageNamespace(""),"undefined")
+                     ifeq ofs00e3
+                     pushbyte 2
+                     setlocal3
+                     jump ofs00a0
+            ofs003c:
+                     label
+                     getlex QName(PackageNamespace(""),"texts")
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal3
+                     pushbyte 2
+                     subtract
+                     pushbyte 3
+                     divide
+                     callproperty QName(PackageNamespace(""),"floor"), 1
+                     getlocal2
+                     getlocal3
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")]), 0
+                     setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     getlex QName(PackageNamespace(""),"links")
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal3
+                     pushbyte 2
+                     subtract
+                     pushbyte 3
+                     divide
+                     callproperty QName(PackageNamespace(""),"floor"), 1
+                     getlocal2
+                     getlocal3
+                     pushbyte 1
+                     add
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")]), 0
+                     setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     getlex QName(PackageNamespace(""),"land_URLs")
+                     getlex QName(PackageNamespace(""),"Math")
+                     getlocal3
+                     pushbyte 2
+                     subtract
+                     pushbyte 3
+                     divide
+                     callproperty QName(PackageNamespace(""),"floor"), 1
+                     getlocal2
+                     getlocal3
+                     pushbyte 2
+                     add
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")]), 0
+                     setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     getlocal3
+                     pushbyte 3
+                     add
+                     convert_i
+                     setlocal3
+            ofs00a0:
+                     getlocal3
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"length")
+                     iflt ofs003c
+                     getlocal2
+                     pushbyte 0
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     pushnull
+                     ifeq ofs00c4
+                     findproperty QName(PackageNamespace(""),"show_i")
+                     getlocal2
+                     pushbyte 0
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     setproperty QName(PackageNamespace(""),"show_i")
+                     jump ofs00cc
+            ofs00c4:
+                     findproperty QName(PackageNamespace(""),"show_i")
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"show_i")
+            ofs00cc:
+                     getlocal2
+                     pushbyte 1
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     pushnull
+                     ifeq ofs00e3
+                     findproperty QName(PackageNamespace(""),"ver")
+                     getlocal2
+                     pushbyte 1
+                     getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                     setproperty QName(PackageNamespace(""),"ver")
+            ofs00e3:
+                     getlex QName(PackageNamespace(""),"texts")
+                     getproperty QName(PackageNamespace(""),"length")
+                     pushbyte 0
+                     ifngt ofs00f6
+                     findproperty QName(PackageNamespace(""),"isAvailable")
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"isAvailable")
+            ofs00f6:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function ClearVer() : void
+         {
+            trait method QName(PackageNamespace(""),"ClearVer")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 2
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace(""),"Array")
+                        setlocal1
+                        getlex QName(PackageNamespace(""),"so")
+                        getproperty QName(PackageNamespace(""),"data")
+                        pushstring "ann"
+                        getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                        getlex QName(PackageNamespace(""),"Array")
+                        astypelate
+                        coerce QName(PackageNamespace(""),"Array")
+                        setlocal1
+                        getlex QName(PackageNamespace(""),"so")
+                        getproperty QName(PackageNamespace(""),"data")
+                        pushstring "ann"
+                        getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                        getlex QName(PackageNamespace(""),"undefined")
+                        ifeq ofs0047
+                        getlocal1
+                        pushbyte 1
+                        pushbyte 0
+                        setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                        getlex QName(PackageNamespace(""),"so")
+                        getproperty QName(PackageNamespace(""),"data")
+                        pushstring "ann"
+                        getlocal1
+                        setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                        getlex QName(PackageNamespace(""),"so")
+                        callpropvoid QName(PackageNamespace(""),"flush"), 0
+               ofs0047:
+                        getlocal1
+                        pushnull
+                        ifeq ofs0059
+                        findproperty QName(PackageNamespace(""),"ver")
+                        getlocal1
+                        pushbyte 1
+                        getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                        setproperty QName(PackageNamespace(""),"ver")
+               ofs0059:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function Save() : void
+            {
+               trait method QName(PackageNamespace(""),"Save")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 3
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushbyte 0
+                           setlocal1
+                           pushnull
+                           coerce QName(PackageNamespace(""),"Array")
+                           setlocal2
+                           newarray 0
+                           coerce QName(PackageNamespace(""),"Array")
+                           setlocal2
+                           getlocal2
+                           pushbyte 0
+                           getlex QName(PackageNamespace(""),"show_i")
+                           setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                           getlocal2
+                           pushbyte 1
+                           getlex QName(PackageNamespace(""),"ver")
+                           setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                           pushbyte 0
+                           setlocal1
+                           jump ofs0057
+                  ofs0027:
+                           label
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"texts")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                           getlex QName(PackageNamespace(""),"String")
+                           astypelate
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"links")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                           getlex QName(PackageNamespace(""),"String")
+                           astypelate
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           getlocal2
+                           getlex QName(PackageNamespace(""),"land_URLs")
+                           getlocal1
+                           getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                           getlex QName(PackageNamespace(""),"String")
+                           astypelate
+                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                           inclocal_i 1
+                  ofs0057:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"texts")
+                           getproperty QName(PackageNamespace(""),"length")
+                           iflt ofs0027
+                           getlex QName(PackageNamespace(""),"so")
+                           getproperty QName(PackageNamespace(""),"data")
+                           pushstring "ann"
+                           getlocal2
+                           setproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                           getlex QName(PackageNamespace(""),"so")
+                           callpropvoid QName(PackageNamespace(""),"flush"), 0
+                           getlex QName(PackageNamespace(""),"land_URLs")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           ifngt ofs008d
+                           findproperty QName(PackageNamespace(""),"isAvailable")
+                           pushtrue
+                           setproperty QName(PackageNamespace(""),"isAvailable")
+                           jump ofs0094
+                  ofs008d:
+                           findproperty QName(PackageNamespace(""),"isAvailable")
+                           pushfalse
+                           setproperty QName(PackageNamespace(""),"isAvailable")
+                  ofs0094:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function Next() : void
+               {
+                  trait method QName(PackageNamespace(""),"Next")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 3
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace(""),"show_i")
+                              dup
+                              setlocal1
+                              getproperty QName(PackageNamespace(""),"show_i")
+                              increment_i
+                              setlocal2
+                              getlocal1
+                              getlocal2
+                              setproperty QName(PackageNamespace(""),"show_i")
+                              kill 2
+                              kill 1
+                              findpropstrict QName(PackageNamespace(""),"Save")
+                              callpropvoid QName(PackageNamespace(""),"Save"), 0
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public static function GetLink() : String
+                  {
+                     trait method QName(PackageNamespace(""),"GetLink")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"String")
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 3
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(PackageNamespace(""),"land_URLs")
+                                 getlex QName(PackageNamespace(""),"show_i")
+                                 getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                                 getlex QName(PackageNamespace(""),"String")
+                                 astypelate
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public static function Click() : void
+                     {
+                        trait method QName(PackageNamespace(""),"Click")
+                           flag FINAL
+                           dispid 8
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 2
+                                 initscopedepth 3
+                                 maxscopedepth 4
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findpropstrict QName(PackageNamespace("flash.net"),"URLRequest")
+                                    getlex QName(PackageNamespace(""),"land_URLs")
+                                    getlex QName(PackageNamespace(""),"show_i")
+                                    getproperty MultinameL([PrivateNamespace(null,"154"),PackageNamespace(""),PrivateNamespace(null,"155"),PackageNamespace("_common"),PackageInternalNs("_common"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("_common:Announcement"),StaticProtectedNs("_common:Announcement")])
+                                    getlex QName(PackageNamespace(""),"String")
+                                    astypelate
+                                    constructprop QName(PackageNamespace("flash.net"),"URLRequest"), 1
+                                    coerce QName(PackageNamespace("flash.net"),"URLRequest")
+                                    setlocal1
+                                    findpropstrict QName(PackageNamespace("flash.net"),"navigateToURL")
+                                    getlocal1
+                                    callpropvoid QName(PackageNamespace("flash.net"),"navigateToURL"), 1
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 3
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("Announcement",[PackageNamespace("_common")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace(""),"Object")
+                           newclass 12
+                           popscope
+                           initproperty QName(PackageNamespace("_common"),"Announcement")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

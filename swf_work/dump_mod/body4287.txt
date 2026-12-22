@@ -1,0 +1,1074 @@
+# BODY=4287 class=QName(PackageNamespace("HeroFighterX_fla"),"MainTimeline") method=QName(PackageNamespace(""),"AlertRun") codeLen=2279 codeStart=34854529
+0	0	34854529	D0	getlocal0	
+1	1	34854530	30	pushscope	
+2	2	34854531	D0	getlocal0	
+3	3	34854532	25 D7 36	pushshortS16	[6999]
+4	6	34854535	D1	getlocal1	
+5	7	34854536	A0	add	
+6	8	34854537	68 CF 02	initpropertymultinameIndex(U30)	[335]
+7	11	34854540	D0	getlocal0	
+8	12	34854541	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+9	15	34854544	D0	getlocal0	
+10	16	34854545	66 CF 02	getpropertymultinameIndex(U30)	[335]
+11	19	34854548	66 99 49	getpropertymultinameIndex(U30)	[9369]
+12	22	34854551	20	pushnull	
+13	23	34854552	14 71 01 00	ifneoffset(S24)	[369]
+14	27	34854556	D0	getlocal0	
+15	28	34854557	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+16	31	34854560	D0	getlocal0	
+17	32	34854561	66 CF 02	getpropertymultinameIndex(U30)	[335]
+18	35	34854564	5D 10	findpropstrictmultinameIndex(U30)	[16]
+19	37	34854566	60 E3 3B	getlexmultinameIndex(U30)	[7651]
+20	40	34854569	D0	getlocal0	
+21	41	34854570	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+22	44	34854573	2F 27	pushdoubledoubleIndex(U30)	[39]
+23	46	34854575	A2	multiply	
+24	47	34854576	46 93 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7699, 1]
+25	51	34854580	60 E3 3B	getlexmultinameIndex(U30)	[7651]
+26	54	34854583	D0	getlocal0	
+27	55	34854584	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+28	58	34854587	2F 27	pushdoubledoubleIndex(U30)	[39]
+29	60	34854589	A2	multiply	
+30	61	34854590	46 93 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7699, 1]
+31	65	34854594	27	pushfalse	
+32	66	34854595	24 00	pushbyteS8	[0]
+33	68	34854597	4A 10 04	constructpropmultinameIndex(U30)argCount(U30)	[16, 4]
+34	71	34854600	61 99 49	setpropertymultinameIndex(U30)	[9369]
+35	74	34854603	D0	getlocal0	
+36	75	34854604	5D FB 23	findpropstrictmultinameIndex(U30)	[4603]
+37	78	34854607	4A FB 23 00	constructpropmultinameIndex(U30)argCount(U30)	[4603, 0]
+38	82	34854611	68 9D 20	initpropertymultinameIndex(U30)	[4125]
+39	85	34854614	D0	getlocal0	
+40	86	34854615	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+41	89	34854618	4F 94 3C 00	callpropvoidmultinameIndex(U30)argCount(U30)	[7700, 0]
+42	93	34854622	D0	getlocal0	
+43	94	34854623	D0	getlocal0	
+44	95	34854624	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+45	98	34854627	D0	getlocal0	
+46	99	34854628	66 CF 02	getpropertymultinameIndex(U30)	[335]
+47	102	34854631	66 99 49	getpropertymultinameIndex(U30)	[9369]
+48	105	34854634	60 10	getlexmultinameIndex(U30)	[16]
+49	107	34854636	87	astypelate	
+50	108	34854637	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+51	111	34854640	D0	getlocal0	
+52	112	34854641	66 9D 20	getpropertymultinameIndex(U30)	[4125]
+53	115	34854644	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+54	118	34854647	A3	divide	
+55	119	34854648	2F 23	pushdoubledoubleIndex(U30)	[35]
+56	121	34854650	A2	multiply	
+57	122	34854651	68 AD 20	initpropertymultinameIndex(U30)	[4141]
+58	125	34854654	D0	getlocal0	
+59	126	34854655	D0	getlocal0	
+60	127	34854656	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+61	130	34854659	D0	getlocal0	
+62	131	34854660	66 CF 02	getpropertymultinameIndex(U30)	[335]
+63	134	34854663	66 99 49	getpropertymultinameIndex(U30)	[9369]
+64	137	34854666	60 10	getlexmultinameIndex(U30)	[16]
+65	139	34854668	87	astypelate	
+66	140	34854669	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+67	143	34854672	D0	getlocal0	
+68	144	34854673	66 9D 20	getpropertymultinameIndex(U30)	[4125]
+69	147	34854676	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+70	150	34854679	A3	divide	
+71	151	34854680	2F 23	pushdoubledoubleIndex(U30)	[35]
+72	153	34854682	A2	multiply	
+73	154	34854683	68 AF 20	initpropertymultinameIndex(U30)	[4143]
+74	157	34854686	D0	getlocal0	
+75	158	34854687	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+76	161	34854690	D0	getlocal0	
+77	162	34854691	66 AD 20	getpropertymultinameIndex(U30)	[4141]
+78	165	34854694	D0	getlocal0	
+79	166	34854695	66 AF 20	getpropertymultinameIndex(U30)	[4143]
+80	169	34854698	4F FC 04 02	callpropvoidmultinameIndex(U30)argCount(U30)	[636, 2]
+81	173	34854702	D0	getlocal0	
+82	174	34854703	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+83	177	34854706	D0	getlocal0	
+84	178	34854707	66 CF 02	getpropertymultinameIndex(U30)	[335]
+85	181	34854710	66 99 49	getpropertymultinameIndex(U30)	[9369]
+86	184	34854713	60 10	getlexmultinameIndex(U30)	[16]
+87	186	34854715	87	astypelate	
+88	187	34854716	D0	getlocal0	
+89	188	34854717	66 9D 20	getpropertymultinameIndex(U30)	[4125]
+90	191	34854720	D0	getlocal0	
+91	192	34854721	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+92	195	34854724	4F 8E 3C 02	callpropvoidmultinameIndex(U30)argCount(U30)	[7694, 2]
+93	199	34854728	D0	getlocal0	
+94	200	34854729	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+95	203	34854732	D0	getlocal0	
+96	204	34854733	66 CF 02	getpropertymultinameIndex(U30)	[335]
+97	207	34854736	5D A1 01	findpropstrictmultinameIndex(U30)	[161]
+98	210	34854739	D0	getlocal0	
+99	211	34854740	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+100	214	34854743	D0	getlocal0	
+101	215	34854744	66 CF 02	getpropertymultinameIndex(U30)	[335]
+102	218	34854747	66 99 49	getpropertymultinameIndex(U30)	[9369]
+103	221	34854750	60 10	getlexmultinameIndex(U30)	[16]
+104	223	34854752	87	astypelate	
+105	224	34854753	4A A1 01 01	constructpropmultinameIndex(U30)argCount(U30)	[161, 1]
+106	228	34854757	61 99 49	setpropertymultinameIndex(U30)	[9369]
+107	231	34854760	D0	getlocal0	
+108	232	34854761	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+109	235	34854764	D0	getlocal0	
+110	236	34854765	66 CF 02	getpropertymultinameIndex(U30)	[335]
+111	239	34854768	66 99 49	getpropertymultinameIndex(U30)	[9369]
+112	242	34854771	60 A1 01	getlexmultinameIndex(U30)	[161]
+113	245	34854774	87	astypelate	
+114	246	34854775	2F 04	pushdoubledoubleIndex(U30)	[4]
+115	248	34854777	61 BB 3E	setpropertymultinameIndex(U30)	[7995]
+116	251	34854780	D0	getlocal0	
+117	252	34854781	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+118	255	34854784	D0	getlocal0	
+119	256	34854785	66 CF 02	getpropertymultinameIndex(U30)	[335]
+120	259	34854788	66 99 49	getpropertymultinameIndex(U30)	[9369]
+121	262	34854791	60 A1 01	getlexmultinameIndex(U30)	[161]
+122	265	34854794	87	astypelate	
+123	266	34854795	26	pushtrue	
+124	267	34854796	61 95 3C	setpropertymultinameIndex(U30)	[7701]
+125	270	34854799	D0	getlocal0	
+126	271	34854800	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+127	274	34854803	D0	getlocal0	
+128	275	34854804	66 CF 02	getpropertymultinameIndex(U30)	[335]
+129	278	34854807	66 99 49	getpropertymultinameIndex(U30)	[9369]
+130	281	34854810	60 A1 01	getlexmultinameIndex(U30)	[161]
+131	284	34854813	87	astypelate	
+132	285	34854814	24 00	pushbyteS8	[0]
+133	287	34854816	61 B4 01	setpropertymultinameIndex(U30)	[180]
+134	290	34854819	D0	getlocal0	
+135	291	34854820	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+136	294	34854823	D0	getlocal0	
+137	295	34854824	66 CF 02	getpropertymultinameIndex(U30)	[335]
+138	298	34854827	66 99 49	getpropertymultinameIndex(U30)	[9369]
+139	301	34854830	60 A1 01	getlexmultinameIndex(U30)	[161]
+140	304	34854833	87	astypelate	
+141	305	34854834	24 00	pushbyteS8	[0]
+142	307	34854836	61 B6 01	setpropertymultinameIndex(U30)	[182]
+143	310	34854839	D0	getlocal0	
+144	311	34854840	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+145	314	34854843	D0	getlocal0	
+146	315	34854844	66 CF 02	getpropertymultinameIndex(U30)	[335]
+147	318	34854847	66 99 49	getpropertymultinameIndex(U30)	[9369]
+148	321	34854850	60 A1 01	getlexmultinameIndex(U30)	[161]
+149	324	34854853	87	astypelate	
+150	325	34854854	D0	getlocal0	
+151	326	34854855	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+152	329	34854858	D0	getlocal0	
+153	330	34854859	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+154	333	34854862	D0	getlocal0	
+155	334	34854863	66 CF 02	getpropertymultinameIndex(U30)	[335]
+156	337	34854866	66 99 49	getpropertymultinameIndex(U30)	[9369]
+157	340	34854869	60 10	getlexmultinameIndex(U30)	[16]
+158	342	34854871	87	astypelate	
+159	343	34854872	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+160	346	34854875	A3	divide	
+161	347	34854876	2F 09	pushdoubledoubleIndex(U30)	[9]
+162	349	34854878	A2	multiply	
+163	350	34854879	61 E4 0A	setpropertymultinameIndex(U30)	[1380]
+164	353	34854882	D0	getlocal0	
+165	354	34854883	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+166	357	34854886	D0	getlocal0	
+167	358	34854887	66 CF 02	getpropertymultinameIndex(U30)	[335]
+168	361	34854890	66 99 49	getpropertymultinameIndex(U30)	[9369]
+169	364	34854893	60 A1 01	getlexmultinameIndex(U30)	[161]
+170	367	34854896	87	astypelate	
+171	368	34854897	D0	getlocal0	
+172	369	34854898	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+173	372	34854901	D0	getlocal0	
+174	373	34854902	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+175	376	34854905	D0	getlocal0	
+176	377	34854906	66 CF 02	getpropertymultinameIndex(U30)	[335]
+177	380	34854909	66 99 49	getpropertymultinameIndex(U30)	[9369]
+178	383	34854912	60 10	getlexmultinameIndex(U30)	[16]
+179	385	34854914	87	astypelate	
+180	386	34854915	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+181	389	34854918	A3	divide	
+182	390	34854919	2F 09	pushdoubledoubleIndex(U30)	[9]
+183	392	34854921	A2	multiply	
+184	393	34854922	61 E5 0A	setpropertymultinameIndex(U30)	[1381]
+185	396	34854925	D0	getlocal0	
+186	397	34854926	D0	getlocal0	
+187	398	34854927	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+188	401	34854930	D0	getlocal0	
+189	402	34854931	66 CF 02	getpropertymultinameIndex(U30)	[335]
+190	405	34854934	66 99 49	getpropertymultinameIndex(U30)	[9369]
+191	408	34854937	60 A1 01	getlexmultinameIndex(U30)	[161]
+192	411	34854940	87	astypelate	
+193	412	34854941	24 7B	pushbyteS8	[123]
+194	414	34854943	4F A8 22 02	callpropvoidmultinameIndex(U30)argCount(U30)	[4392, 2]
+195	418	34854947	D0	getlocal0	
+196	419	34854948	66 D9 1E	getpropertymultinameIndex(U30)	[3929]
+197	422	34854951	25 DA 36	pushshortS16	[7002]
+198	425	34854954	D1	getlocal1	
+199	426	34854955	A0	add	
+200	427	34854956	66 99 49	getpropertymultinameIndex(U30)	[9369]
+201	430	34854959	20	pushnull	
+202	431	34854960	14 72 02 00	ifneoffset(S24)	[626]
+203	435	34854964	D0	getlocal0	
+204	436	34854965	2C 01	pushstringstringIndex(U30)	[1]
+205	438	34854967	68 B5 20	initpropertymultinameIndex(U30)	[4149]
+206	441	34854970	D0	getlocal0	
+207	442	34854971	66 80 23	getpropertymultinameIndex(U30)	[4480]
+208	445	34854974	20	pushnull	
+209	446	34854975	AB	equals	
+210	447	34854976	96	not	
+211	448	34854977	2A	dup	
+212	449	34854978	12 0B 00 00	iffalseoffset(S24)	[11]
+213	453	34854982	29	pop	
+214	454	34854983	D0	getlocal0	
+215	455	34854984	66 80 23	getpropertymultinameIndex(U30)	[4480]
+216	458	34854987	66 92 16	getpropertymultinameIndex(U30)	[2834]
+217	461	34854990	24 00	pushbyteS8	[0]
+218	463	34854992	AF	greaterthan	
+219	464	34854993	12 0D 00 00	iffalseoffset(S24)	[13]
+220	468	34854997	D0	getlocal0	
+221	469	34854998	D0	getlocal0	
+222	470	34854999	66 80 23	getpropertymultinameIndex(U30)	[4480]
+223	473	34855002	24 00	pushbyteS8	[0]
+224	475	34855004	66 99 49	getpropertymultinameIndex(U30)	[9369]
+225	478	34855007	68 B5 20	initpropertymultinameIndex(U30)	[4149]
+226	481	34855010	D0	getlocal0	
+227	482	34855011	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+228	485	34855014	66 92 16	getpropertymultinameIndex(U30)	[2834]
+229	488	34855017	24 00	pushbyteS8	[0]
+230	490	34855019	AF	greaterthan	
+231	491	34855020	2A	dup	
+232	492	34855021	12 0F 00 00	iffalseoffset(S24)	[15]
+233	496	34855025	29	pop	
+234	497	34855026	D0	getlocal0	
+235	498	34855027	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+236	501	34855030	24 00	pushbyteS8	[0]
+237	503	34855032	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+238	507	34855036	2C 91 3E	pushstringstringIndex(U30)	[7953]
+239	510	34855039	AB	equals	
+240	511	34855040	12 04 00 00	iffalseoffset(S24)	[4]
+241	515	34855044	10 52 00 00	jumpoffset(S24)	[82]
+242	519	34855048	D0	getlocal0	
+243	520	34855049	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+244	523	34855052	66 92 16	getpropertymultinameIndex(U30)	[2834]
+245	526	34855055	24 00	pushbyteS8	[0]
+246	528	34855057	AF	greaterthan	
+247	529	34855058	2A	dup	
+248	530	34855059	12 0F 00 00	iffalseoffset(S24)	[15]
+249	534	34855063	29	pop	
+250	535	34855064	D0	getlocal0	
+251	536	34855065	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+252	539	34855068	24 00	pushbyteS8	[0]
+253	541	34855070	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+254	545	34855074	2C BA 33	pushstringstringIndex(U30)	[6586]
+255	548	34855077	AB	equals	
+256	549	34855078	12 11 00 00	iffalseoffset(S24)	[17]
+257	553	34855082	60 BB 02	getlexmultinameIndex(U30)	[315]
+258	556	34855085	60 BB 02	getlexmultinameIndex(U30)	[315]
+259	559	34855088	66 DA 28	getpropertymultinameIndex(U30)	[5210]
+260	562	34855091	4F E9 07 01	callpropvoidmultinameIndex(U30)argCount(U30)	[1001, 1]
+261	566	34855095	10 1F 00 00	jumpoffset(S24)	[31]
+262	570	34855099	60 BB 02	getlexmultinameIndex(U30)	[315]
+263	573	34855102	66 D4 08	getpropertymultinameIndex(U30)	[1108]
+264	576	34855105	60 BB 02	getlexmultinameIndex(U30)	[315]
+265	579	34855108	66 C7 29	getpropertymultinameIndex(U30)	[5319]
+266	582	34855111	66 99 49	getpropertymultinameIndex(U30)	[9369]
+267	585	34855114	60 A7 04	getlexmultinameIndex(U30)	[551]
+268	588	34855117	87	astypelate	
+269	589	34855118	60 A2 04	getlexmultinameIndex(U30)	[546]
+270	592	34855121	66 A0 2C	getpropertymultinameIndex(U30)	[5664]
+271	595	34855124	24 00	pushbyteS8	[0]
+272	597	34855126	4F AE 04 02	callpropvoidmultinameIndex(U30)argCount(U30)	[558, 2]
+273	601	34855130	D0	getlocal0	
+274	602	34855131	D0	getlocal0	
+275	603	34855132	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+276	606	34855135	2C F1 3F	pushstringstringIndex(U30)	[8177]
+277	609	34855138	46 FA 3B 01	callpropertymultinameIndex(U30)argCount(U30)	[7674, 1]
+278	613	34855142	68 87 23	initpropertymultinameIndex(U30)	[4487]
+279	616	34855145	D0	getlocal0	
+280	617	34855146	25 DA 36	pushshortS16	[7002]
+281	620	34855149	D1	getlocal1	
+282	621	34855150	A0	add	
+283	622	34855151	68 CF 02	initpropertymultinameIndex(U30)	[335]
+284	625	34855154	D0	getlocal0	
+285	626	34855155	D0	getlocal0	
+286	627	34855156	66 CF 02	getpropertymultinameIndex(U30)	[335]
+287	630	34855159	D0	getlocal0	
+288	631	34855160	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+289	634	34855163	66 92 16	getpropertymultinameIndex(U30)	[2834]
+290	637	34855166	24 00	pushbyteS8	[0]
+291	639	34855168	AF	greaterthan	
+292	640	34855169	2A	dup	
+293	641	34855170	12 4B 00 00	iffalseoffset(S24)	[75]
+294	645	34855174	29	pop	
+295	646	34855175	D0	getlocal0	
+296	647	34855176	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+297	650	34855179	24 00	pushbyteS8	[0]
+298	652	34855181	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+299	656	34855185	2C 91 3E	pushstringstringIndex(U30)	[7953]
+300	659	34855188	AB	equals	
+301	660	34855189	2A	dup	
+302	661	34855190	11 0F 00 00	iftrueoffset(S24)	[15]
+303	665	34855194	29	pop	
+304	666	34855195	D0	getlocal0	
+305	667	34855196	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+306	670	34855199	24 00	pushbyteS8	[0]
+307	672	34855201	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+308	676	34855205	2C BA 33	pushstringstringIndex(U30)	[6586]
+309	679	34855208	AB	equals	
+310	680	34855209	2A	dup	
+311	681	34855210	11 0F 00 00	iftrueoffset(S24)	[15]
+312	685	34855214	29	pop	
+313	686	34855215	D0	getlocal0	
+314	687	34855216	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+315	690	34855219	24 00	pushbyteS8	[0]
+316	692	34855221	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+317	696	34855225	2C A0 5B	pushstringstringIndex(U30)	[11680]
+318	699	34855228	AB	equals	
+319	700	34855229	2A	dup	
+320	701	34855230	11 0F 00 00	iftrueoffset(S24)	[15]
+321	705	34855234	29	pop	
+322	706	34855235	D0	getlocal0	
+323	707	34855236	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+324	710	34855239	24 00	pushbyteS8	[0]
+325	712	34855241	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+326	716	34855245	2C B5 33	pushstringstringIndex(U30)	[6581]
+327	719	34855248	AB	equals	
+328	720	34855249	12 17 00 00	iffalseoffset(S24)	[23]
+329	724	34855253	D0	getlocal0	
+330	725	34855254	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+331	728	34855257	24 01	pushbyteS8	[1]
+332	730	34855259	D0	getlocal0	
+333	731	34855260	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+334	734	34855263	66 92 16	getpropertymultinameIndex(U30)	[2834]
+335	737	34855266	93	decrement	
+336	738	34855267	46 9D 3C 02	callpropertymultinameIndex(U30)argCount(U30)	[7709, 2]
+337	742	34855271	85	coerce_s	
+338	743	34855272	10 05 00 00	jumpoffset(S24)	[5]
+339	747	34855276	D0	getlocal0	
+340	748	34855277	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+341	751	34855280	85	coerce_s	
+342	752	34855281	24 00	pushbyteS8	[0]
+343	754	34855283	2A	dup	
+344	755	34855284	2A	dup	
+345	756	34855285	D0	getlocal0	
+346	757	34855286	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+347	760	34855289	2F 25	pushdoubledoubleIndex(U30)	[37]
+348	762	34855291	A2	multiply	
+349	763	34855292	D0	getlocal0	
+350	764	34855293	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+351	767	34855296	2F B9 01	pushdoubledoubleIndex(U30)	[185]
+352	770	34855299	A2	multiply	
+353	771	34855300	D0	getlocal0	
+354	772	34855301	66 87 23	getpropertymultinameIndex(U30)	[4487]
+355	775	34855304	66 92 16	getpropertymultinameIndex(U30)	[2834]
+356	778	34855307	A2	multiply	
+357	779	34855308	2C 93 0A	pushstringstringIndex(U30)	[1299]
+358	782	34855311	4F 87 22 08	callpropvoidmultinameIndex(U30)argCount(U30)	[4359, 8]
+359	786	34855315	D0	getlocal0	
+360	787	34855316	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+361	790	34855319	66 92 16	getpropertymultinameIndex(U30)	[2834]
+362	793	34855322	24 00	pushbyteS8	[0]
+363	795	34855324	AF	greaterthan	
+364	796	34855325	2A	dup	
+365	797	34855326	12 23 00 00	iffalseoffset(S24)	[35]
+366	801	34855330	29	pop	
+367	802	34855331	D0	getlocal0	
+368	803	34855332	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+369	806	34855335	24 00	pushbyteS8	[0]
+370	808	34855337	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+371	812	34855341	2C A0 5B	pushstringstringIndex(U30)	[11680]
+372	815	34855344	AB	equals	
+373	816	34855345	2A	dup	
+374	817	34855346	11 0F 00 00	iftrueoffset(S24)	[15]
+375	821	34855350	29	pop	
+376	822	34855351	D0	getlocal0	
+377	823	34855352	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+378	826	34855355	24 00	pushbyteS8	[0]
+379	828	34855357	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+380	832	34855361	2C B5 33	pushstringstringIndex(U30)	[6581]
+381	835	34855364	AB	equals	
+382	836	34855365	12 DD 00 00	iffalseoffset(S24)	[221]
+383	840	34855369	D0	getlocal0	
+384	841	34855370	25 DC 36	pushshortS16	[7004]
+385	844	34855373	D1	getlocal1	
+386	845	34855374	A0	add	
+387	846	34855375	68 CF 02	initpropertymultinameIndex(U30)	[335]
+388	849	34855378	D0	getlocal0	
+389	850	34855379	66 B5 20	getpropertymultinameIndex(U30)	[4149]
+390	853	34855382	24 00	pushbyteS8	[0]
+391	855	34855384	46 9C 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7708, 1]
+392	859	34855388	2C A0 5B	pushstringstringIndex(U30)	[11680]
+393	862	34855391	14 0F 00 00	ifneoffset(S24)	[15]
+394	866	34855395	D0	getlocal0	
+395	867	34855396	5D 96 25	findpropstrictmultinameIndex(U30)	[4758]
+396	870	34855399	4A 96 25 00	constructpropmultinameIndex(U30)argCount(U30)	[4758, 0]
+397	874	34855403	68 9D 20	initpropertymultinameIndex(U30)	[4125]
+398	877	34855406	10 0B 00 00	jumpoffset(S24)	[11]
+399	881	34855410	D0	getlocal0	
+400	882	34855411	5D 95 25	findpropstrictmultinameIndex(U30)	[4757]
+401	885	34855414	4A 95 25 00	constructpropmultinameIndex(U30)argCount(U30)	[4757, 0]
+402	889	34855418	68 9D 20	initpropertymultinameIndex(U30)	[4125]
+403	892	34855421	D0	getlocal0	
+404	893	34855422	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+405	896	34855425	4F 94 3C 00	callpropvoidmultinameIndex(U30)argCount(U30)	[7700, 0]
+406	900	34855429	D0	getlocal0	
+407	901	34855430	D0	getlocal0	
+408	902	34855431	66 D9 1E	getpropertymultinameIndex(U30)	[3929]
+409	905	34855434	25 DA 36	pushshortS16	[7002]
+410	908	34855437	D1	getlocal1	
+411	909	34855438	A0	add	
+412	910	34855439	66 99 49	getpropertymultinameIndex(U30)	[9369]
+413	913	34855442	60 13	getlexmultinameIndex(U30)	[19]
+414	915	34855444	87	astypelate	
+415	916	34855445	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+416	919	34855448	D0	getlocal0	
+417	920	34855449	66 9D 20	getpropertymultinameIndex(U30)	[4125]
+418	923	34855452	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+419	926	34855455	A3	divide	
+420	927	34855456	68 97 20	initpropertymultinameIndex(U30)	[4119]
+421	930	34855459	D0	getlocal0	
+422	931	34855460	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+423	934	34855463	D0	getlocal0	
+424	935	34855464	66 97 20	getpropertymultinameIndex(U30)	[4119]
+425	938	34855467	D0	getlocal0	
+426	939	34855468	66 97 20	getpropertymultinameIndex(U30)	[4119]
+427	942	34855471	4F FC 04 02	callpropvoidmultinameIndex(U30)argCount(U30)	[636, 2]
+428	946	34855475	D0	getlocal0	
+429	947	34855476	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+430	950	34855479	D0	getlocal0	
+431	951	34855480	66 CF 02	getpropertymultinameIndex(U30)	[335]
+432	954	34855483	5D 10	findpropstrictmultinameIndex(U30)	[16]
+433	956	34855485	60 E3 3B	getlexmultinameIndex(U30)	[7651]
+434	959	34855488	D0	getlocal0	
+435	960	34855489	66 9D 20	getpropertymultinameIndex(U30)	[4125]
+436	963	34855492	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+437	966	34855495	D0	getlocal0	
+438	967	34855496	66 97 20	getpropertymultinameIndex(U30)	[4119]
+439	970	34855499	A2	multiply	
+440	971	34855500	46 93 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7699, 1]
+441	975	34855504	60 E3 3B	getlexmultinameIndex(U30)	[7651]
+442	978	34855507	D0	getlocal0	
+443	979	34855508	66 9D 20	getpropertymultinameIndex(U30)	[4125]
+444	982	34855511	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+445	985	34855514	D0	getlocal0	
+446	986	34855515	66 97 20	getpropertymultinameIndex(U30)	[4119]
+447	989	34855518	A2	multiply	
+448	990	34855519	46 93 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7699, 1]
+449	994	34855523	26	pushtrue	
+450	995	34855524	24 00	pushbyteS8	[0]
+451	997	34855526	4A 10 04	constructpropmultinameIndex(U30)argCount(U30)	[16, 4]
+452	1000	34855529	61 99 49	setpropertymultinameIndex(U30)	[9369]
+453	1003	34855532	D0	getlocal0	
+454	1004	34855533	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+455	1007	34855536	D0	getlocal0	
+456	1008	34855537	66 CF 02	getpropertymultinameIndex(U30)	[335]
+457	1011	34855540	66 99 49	getpropertymultinameIndex(U30)	[9369]
+458	1014	34855543	60 10	getlexmultinameIndex(U30)	[16]
+459	1016	34855545	87	astypelate	
+460	1017	34855546	D0	getlocal0	
+461	1018	34855547	66 9D 20	getpropertymultinameIndex(U30)	[4125]
+462	1021	34855550	D0	getlocal0	
+463	1022	34855551	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+464	1025	34855554	4F 8E 3C 02	callpropvoidmultinameIndex(U30)argCount(U30)	[7694, 2]
+465	1029	34855558	D0	getlocal0	
+466	1030	34855559	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+467	1033	34855562	D0	getlocal0	
+468	1034	34855563	66 CF 02	getpropertymultinameIndex(U30)	[335]
+469	1037	34855566	5D A1 01	findpropstrictmultinameIndex(U30)	[161]
+470	1040	34855569	D0	getlocal0	
+471	1041	34855570	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+472	1044	34855573	D0	getlocal0	
+473	1045	34855574	66 CF 02	getpropertymultinameIndex(U30)	[335]
+474	1048	34855577	66 99 49	getpropertymultinameIndex(U30)	[9369]
+475	1051	34855580	60 10	getlexmultinameIndex(U30)	[16]
+476	1053	34855582	87	astypelate	
+477	1054	34855583	4A A1 01 01	constructpropmultinameIndex(U30)argCount(U30)	[161, 1]
+478	1058	34855587	61 99 49	setpropertymultinameIndex(U30)	[9369]
+479	1061	34855590	D0	getlocal0	
+480	1062	34855591	D0	getlocal0	
+481	1063	34855592	66 D9 1E	getpropertymultinameIndex(U30)	[3929]
+482	1066	34855595	25 DA 36	pushshortS16	[7002]
+483	1069	34855598	D1	getlocal1	
+484	1070	34855599	A0	add	
+485	1071	34855600	66 99 49	getpropertymultinameIndex(U30)	[9369]
+486	1074	34855603	60 13	getlexmultinameIndex(U30)	[19]
+487	1076	34855605	87	astypelate	
+488	1077	34855606	68 FD 22	initpropertymultinameIndex(U30)	[4477]
+489	1080	34855609	D0	getlocal0	
+490	1081	34855610	25 D9 36	pushshortS16	[7001]
+491	1084	34855613	D1	getlocal1	
+492	1085	34855614	A0	add	
+493	1086	34855615	68 CF 02	initpropertymultinameIndex(U30)	[335]
+494	1089	34855618	D0	getlocal0	
+495	1090	34855619	66 D2 1E	getpropertymultinameIndex(U30)	[3922]
+496	1093	34855622	D0	getlocal0	
+497	1094	34855623	66 CF 02	getpropertymultinameIndex(U30)	[335]
+498	1097	34855626	66 99 49	getpropertymultinameIndex(U30)	[9369]
+499	1100	34855629	60 A1 01	getlexmultinameIndex(U30)	[161]
+500	1103	34855632	87	astypelate	
+501	1104	34855633	20	pushnull	
+502	1105	34855634	14 E4 00 00	ifneoffset(S24)	[228]
+503	1109	34855638	D0	getlocal0	
+504	1110	34855639	D0	getlocal0	
+505	1111	34855640	66 CF 02	getpropertymultinameIndex(U30)	[335]
+506	1114	34855643	60 93 24	getlexmultinameIndex(U30)	[4627]
+507	1117	34855646	24 28	pushbyteS8	[40]
+508	1119	34855648	D0	getlocal0	
+509	1120	34855649	66 AD 1E	getpropertymultinameIndex(U30)	[3885]
+510	1123	34855652	24 64	pushbyteS8	[100]
+511	1125	34855654	A2	multiply	
+512	1126	34855655	2F 0A	pushdoubledoubleIndex(U30)	[10]
+513	1128	34855657	A2	multiply	
+514	1129	34855658	4F A3 22 04	callpropvoidmultinameIndex(U30)argCount(U30)	[4387, 4]
+515	1133	34855662	D0	getlocal0	
+516	1134	34855663	D0	getlocal0	
+517	1135	34855664	D0	getlocal0	
+518	1136	34855665	66 D4 1E	getpropertymultinameIndex(U30)	[3924]
+519	1139	34855668	D0	getlocal0	
+520	1140	34855669	66 CF 02	getpropertymultinameIndex(U30)	[335]
+521	1143	34855672	66 99 49	getpropertymultinameIndex(U30)	[9369]
+522	1146	34855675	60 10	getlexmultinameIndex(U30)	[16]
+523	1148	34855677	87	astypelate	
+524	1149	34855678	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+525	1152	34855681	2F 16	pushdoubledoubleIndex(U30)	[22]
+526	1154	34855683	A2	multiply	
+527	1155	34855684	D0	getlocal0	
+528	1156	34855685	66 D4 1E	getpropertymultinameIndex(U30)	[3924]
+529	1159	34855688	D0	getlocal0	
+530	1160	34855689	66 CF 02	getpropertymultinameIndex(U30)	[335]
+531	1163	34855692	66 99 49	getpropertymultinameIndex(U30)	[9369]
+532	1166	34855695	60 10	getlexmultinameIndex(U30)	[16]
+533	1168	34855697	87	astypelate	
+534	1169	34855698	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+535	1172	34855701	2F 12	pushdoubledoubleIndex(U30)	[18]
+536	1174	34855703	A2	multiply	
+537	1175	34855704	D0	getlocal0	
+538	1176	34855705	66 DF 1E	getpropertymultinameIndex(U30)	[3935]
+539	1179	34855708	2C F4 65	pushstringstringIndex(U30)	[13044]
+540	1182	34855711	66 99 49	getpropertymultinameIndex(U30)	[9369]
+541	1185	34855714	D0	getlocal0	
+542	1186	34855715	66 DF 1E	getpropertymultinameIndex(U30)	[3935]
+543	1189	34855718	2C F4 3F	pushstringstringIndex(U30)	[8180]
+544	1192	34855721	66 99 49	getpropertymultinameIndex(U30)	[9369]
+545	1195	34855724	2D 0A	pushintintIndex(U30)	[10]
+546	1197	34855726	20	pushnull	
+547	1198	34855727	46 9E 22 06	callpropertymultinameIndex(U30)argCount(U30)	[4382, 6]
+548	1202	34855731	68 83 20	initpropertymultinameIndex(U30)	[4099]
+549	1205	34855734	D0	getlocal0	
+550	1206	34855735	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+551	1209	34855738	4F 94 3C 00	callpropvoidmultinameIndex(U30)argCount(U30)	[7700, 0]
+552	1213	34855742	D0	getlocal0	
+553	1214	34855743	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+554	1217	34855746	D0	getlocal0	
+555	1218	34855747	66 D4 1E	getpropertymultinameIndex(U30)	[3924]
+556	1221	34855750	D0	getlocal0	
+557	1222	34855751	66 CF 02	getpropertymultinameIndex(U30)	[335]
+558	1225	34855754	66 99 49	getpropertymultinameIndex(U30)	[9369]
+559	1228	34855757	60 10	getlexmultinameIndex(U30)	[16]
+560	1230	34855759	87	astypelate	
+561	1231	34855760	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+562	1234	34855763	2F 05	pushdoubledoubleIndex(U30)	[5]
+563	1236	34855765	A2	multiply	
+564	1237	34855766	D0	getlocal0	
+565	1238	34855767	66 83 20	getpropertymultinameIndex(U30)	[4099]
+566	1241	34855770	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+567	1244	34855773	24 02	pushbyteS8	[2]
+568	1246	34855775	A3	divide	
+569	1247	34855776	A1	subtract	
+570	1248	34855777	D0	getlocal0	
+571	1249	34855778	66 D4 1E	getpropertymultinameIndex(U30)	[3924]
+572	1252	34855781	D0	getlocal0	
+573	1253	34855782	66 CF 02	getpropertymultinameIndex(U30)	[335]
+574	1256	34855785	66 99 49	getpropertymultinameIndex(U30)	[9369]
+575	1259	34855788	60 10	getlexmultinameIndex(U30)	[16]
+576	1261	34855790	87	astypelate	
+577	1262	34855791	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+578	1265	34855794	2F 9D 01	pushdoubledoubleIndex(U30)	[157]
+579	1268	34855797	A2	multiply	
+580	1269	34855798	D0	getlocal0	
+581	1270	34855799	66 83 20	getpropertymultinameIndex(U30)	[4099]
+582	1273	34855802	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+583	1276	34855805	2F 9D 01	pushdoubledoubleIndex(U30)	[157]
+584	1279	34855808	A2	multiply	
+585	1280	34855809	A1	subtract	
+586	1281	34855810	4F 86 3C 02	callpropvoidmultinameIndex(U30)argCount(U30)	[7686, 2]
+587	1285	34855814	D0	getlocal0	
+588	1286	34855815	66 D4 1E	getpropertymultinameIndex(U30)	[3924]
+589	1289	34855818	D0	getlocal0	
+590	1290	34855819	66 CF 02	getpropertymultinameIndex(U30)	[335]
+591	1293	34855822	66 99 49	getpropertymultinameIndex(U30)	[9369]
+592	1296	34855825	60 10	getlexmultinameIndex(U30)	[16]
+593	1298	34855827	87	astypelate	
+594	1299	34855828	D0	getlocal0	
+595	1300	34855829	66 83 20	getpropertymultinameIndex(U30)	[4099]
+596	1303	34855832	D0	getlocal0	
+597	1304	34855833	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+598	1307	34855836	4F 8E 3C 02	callpropvoidmultinameIndex(U30)argCount(U30)	[7694, 2]
+599	1311	34855840	D0	getlocal0	
+600	1312	34855841	66 D3 1E	getpropertymultinameIndex(U30)	[3923]
+601	1315	34855844	D0	getlocal0	
+602	1316	34855845	66 CF 02	getpropertymultinameIndex(U30)	[335]
+603	1319	34855848	66 99 49	getpropertymultinameIndex(U30)	[9369]
+604	1322	34855851	60 10	getlexmultinameIndex(U30)	[16]
+605	1324	34855853	87	astypelate	
+606	1325	34855854	D0	getlocal0	
+607	1326	34855855	66 83 20	getpropertymultinameIndex(U30)	[4099]
+608	1329	34855858	D0	getlocal0	
+609	1330	34855859	66 FE 08	getpropertymultinameIndex(U30)	[1150]
+610	1333	34855862	4F 8E 3C 02	callpropvoidmultinameIndex(U30)argCount(U30)	[7694, 2]
+611	1337	34855866	D0	getlocal0	
+612	1338	34855867	D0	getlocal0	
+613	1339	34855868	66 D2 1E	getpropertymultinameIndex(U30)	[3922]
+614	1342	34855871	D0	getlocal0	
+615	1343	34855872	66 CF 02	getpropertymultinameIndex(U30)	[335]
+616	1346	34855875	66 99 49	getpropertymultinameIndex(U30)	[9369]
+617	1349	34855878	60 A1 01	getlexmultinameIndex(U30)	[161]
+618	1352	34855881	87	astypelate	
+619	1353	34855882	68 FE 22	initpropertymultinameIndex(U30)	[4478]
+620	1356	34855885	D0	getlocal0	
+621	1357	34855886	25 D8 36	pushshortS16	[7000]
+622	1360	34855889	D1	getlocal1	
+623	1361	34855890	A0	add	
+624	1362	34855891	68 CF 02	initpropertymultinameIndex(U30)	[335]
+625	1365	34855894	D0	getlocal0	
+626	1366	34855895	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+627	1369	34855898	D0	getlocal0	
+628	1370	34855899	66 CF 02	getpropertymultinameIndex(U30)	[335]
+629	1373	34855902	66 99 49	getpropertymultinameIndex(U30)	[9369]
+630	1376	34855905	20	pushnull	
+631	1377	34855906	14 62 01 00	ifneoffset(S24)	[354]
+632	1381	34855910	D0	getlocal0	
+633	1382	34855911	D0	getlocal0	
+634	1383	34855912	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+635	1386	34855915	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+636	1389	34855918	68 9F 20	initpropertymultinameIndex(U30)	[4127]
+637	1392	34855921	D0	getlocal0	
+638	1393	34855922	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+639	1396	34855925	25 DC 36	pushshortS16	[7004]
+640	1399	34855928	D1	getlocal1	
+641	1400	34855929	A0	add	
+642	1401	34855930	66 99 49	getpropertymultinameIndex(U30)	[9369]
+643	1404	34855933	20	pushnull	
+644	1405	34855934	13 1F 00 00	ifeqoffset(S24)	[31]
+645	1409	34855938	D0	getlocal0	
+646	1410	34855939	D0	getlocal0	
+647	1411	34855940	66 9F 20	getpropertymultinameIndex(U30)	[4127]
+648	1414	34855943	D0	getlocal0	
+649	1415	34855944	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+650	1418	34855947	25 DC 36	pushshortS16	[7004]
+651	1421	34855950	D1	getlocal1	
+652	1422	34855951	A0	add	
+653	1423	34855952	66 99 49	getpropertymultinameIndex(U30)	[9369]
+654	1426	34855955	60 A1 01	getlexmultinameIndex(U30)	[161]
+655	1429	34855958	87	astypelate	
+656	1430	34855959	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+657	1433	34855962	2F 19	pushdoubledoubleIndex(U30)	[25]
+658	1435	34855964	A2	multiply	
+659	1436	34855965	A0	add	
+660	1437	34855966	68 9F 20	initpropertymultinameIndex(U30)	[4127]
+661	1440	34855969	D0	getlocal0	
+662	1441	34855970	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+663	1444	34855973	D0	getlocal0	
+664	1445	34855974	66 CF 02	getpropertymultinameIndex(U30)	[335]
+665	1448	34855977	5D 10	findpropstrictmultinameIndex(U30)	[16]
+666	1450	34855979	60 E3 3B	getlexmultinameIndex(U30)	[7651]
+667	1453	34855982	D0	getlocal0	
+668	1454	34855983	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+669	1457	34855986	2F 27	pushdoubledoubleIndex(U30)	[39]
+670	1459	34855988	A2	multiply	
+671	1460	34855989	46 93 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7699, 1]
+672	1464	34855993	D0	getlocal0	
+673	1465	34855994	66 9F 20	getpropertymultinameIndex(U30)	[4127]
+674	1468	34855997	D0	getlocal0	
+675	1469	34855998	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+676	1472	34856001	2F 05	pushdoubledoubleIndex(U30)	[5]
+677	1474	34856003	A2	multiply	
+678	1475	34856004	AF	greaterthan	
+679	1476	34856005	12 09 00 00	iffalseoffset(S24)	[9]
+680	1480	34856009	D0	getlocal0	
+681	1481	34856010	66 9F 20	getpropertymultinameIndex(U30)	[4127]
+682	1484	34856013	82	coerce_a	
+683	1485	34856014	10 08 00 00	jumpoffset(S24)	[8]
+684	1489	34856018	D0	getlocal0	
+685	1490	34856019	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+686	1493	34856022	2F 05	pushdoubledoubleIndex(U30)	[5]
+687	1495	34856024	A2	multiply	
+688	1496	34856025	82	coerce_a	
+689	1497	34856026	A0	add	
+690	1498	34856027	60 E3 3B	getlexmultinameIndex(U30)	[7651]
+691	1501	34856030	D0	getlocal0	
+692	1502	34856031	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+693	1505	34856034	2F 27	pushdoubledoubleIndex(U30)	[39]
+694	1507	34856036	A2	multiply	
+695	1508	34856037	46 93 3C 01	callpropertymultinameIndex(U30)argCount(U30)	[7699, 1]
+696	1512	34856041	D0	getlocal0	
+697	1513	34856042	66 FE 22	getpropertymultinameIndex(U30)	[4478]
+698	1516	34856045	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+699	1519	34856048	A0	add	
+700	1520	34856049	D0	getlocal0	
+701	1521	34856050	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+702	1524	34856053	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+703	1527	34856056	A0	add	
+704	1528	34856057	27	pushfalse	
+705	1529	34856058	24 00	pushbyteS8	[0]
+706	1531	34856060	4A 10 04	constructpropmultinameIndex(U30)argCount(U30)	[16, 4]
+707	1534	34856063	61 99 49	setpropertymultinameIndex(U30)	[9369]
+708	1537	34856066	D0	getlocal0	
+709	1538	34856067	D0	getlocal0	
+710	1539	34856068	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+711	1542	34856071	D0	getlocal0	
+712	1543	34856072	66 CF 02	getpropertymultinameIndex(U30)	[335]
+713	1546	34856075	66 99 49	getpropertymultinameIndex(U30)	[9369]
+714	1549	34856078	60 10	getlexmultinameIndex(U30)	[16]
+715	1551	34856080	87	astypelate	
+716	1552	34856081	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+717	1555	34856084	D0	getlocal0	
+718	1556	34856085	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+719	1559	34856088	D0	getlocal0	
+720	1560	34856089	66 CF 02	getpropertymultinameIndex(U30)	[335]
+721	1563	34856092	66 99 49	getpropertymultinameIndex(U30)	[9369]
+722	1566	34856095	60 10	getlexmultinameIndex(U30)	[16]
+723	1568	34856097	87	astypelate	
+724	1569	34856098	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+725	1572	34856101	D0	getlocal0	
+726	1573	34856102	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+727	1576	34856105	D0	getlocal0	
+728	1577	34856106	66 CF 02	getpropertymultinameIndex(U30)	[335]
+729	1580	34856109	66 99 49	getpropertymultinameIndex(U30)	[9369]
+730	1583	34856112	60 10	getlexmultinameIndex(U30)	[16]
+731	1585	34856114	87	astypelate	
+732	1586	34856115	4F 89 22 03	callpropvoidmultinameIndex(U30)argCount(U30)	[4361, 3]
+733	1590	34856119	D0	getlocal0	
+734	1591	34856120	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+735	1594	34856123	D0	getlocal0	
+736	1595	34856124	66 CF 02	getpropertymultinameIndex(U30)	[335]
+737	1598	34856127	5D A1 01	findpropstrictmultinameIndex(U30)	[161]
+738	1601	34856130	D0	getlocal0	
+739	1602	34856131	66 D8 1E	getpropertymultinameIndex(U30)	[3928]
+740	1605	34856134	D0	getlocal0	
+741	1606	34856135	66 CF 02	getpropertymultinameIndex(U30)	[335]
+742	1609	34856138	66 99 49	getpropertymultinameIndex(U30)	[9369]
+743	1612	34856141	60 10	getlexmultinameIndex(U30)	[16]
+744	1614	34856143	87	astypelate	
+745	1615	34856144	4A A1 01 01	constructpropmultinameIndex(U30)argCount(U30)	[161, 1]
+746	1619	34856148	61 99 49	setpropertymultinameIndex(U30)	[9369]
+747	1622	34856151	D0	getlocal0	
+748	1623	34856152	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+749	1626	34856155	D0	getlocal0	
+750	1627	34856156	66 CF 02	getpropertymultinameIndex(U30)	[335]
+751	1630	34856159	66 99 49	getpropertymultinameIndex(U30)	[9369]
+752	1633	34856162	60 A1 01	getlexmultinameIndex(U30)	[161]
+753	1636	34856165	87	astypelate	
+754	1637	34856166	D0	getlocal0	
+755	1638	34856167	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+756	1641	34856170	24 02	pushbyteS8	[2]
+757	1643	34856172	A3	divide	
+758	1644	34856173	D0	getlocal0	
+759	1645	34856174	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+760	1648	34856177	D0	getlocal0	
+761	1649	34856178	66 CF 02	getpropertymultinameIndex(U30)	[335]
+762	1652	34856181	66 99 49	getpropertymultinameIndex(U30)	[9369]
+763	1655	34856184	60 A1 01	getlexmultinameIndex(U30)	[161]
+764	1658	34856187	87	astypelate	
+765	1659	34856188	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+766	1662	34856191	24 02	pushbyteS8	[2]
+767	1664	34856193	A3	divide	
+768	1665	34856194	A1	subtract	
+769	1666	34856195	61 B4 01	setpropertymultinameIndex(U30)	[180]
+770	1669	34856198	D0	getlocal0	
+771	1670	34856199	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+772	1673	34856202	D0	getlocal0	
+773	1674	34856203	66 CF 02	getpropertymultinameIndex(U30)	[335]
+774	1677	34856206	66 99 49	getpropertymultinameIndex(U30)	[9369]
+775	1680	34856209	60 A1 01	getlexmultinameIndex(U30)	[161]
+776	1683	34856212	87	astypelate	
+777	1684	34856213	D0	getlocal0	
+778	1685	34856214	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+779	1688	34856217	24 02	pushbyteS8	[2]
+780	1690	34856219	A3	divide	
+781	1691	34856220	D0	getlocal0	
+782	1692	34856221	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+783	1695	34856224	D0	getlocal0	
+784	1696	34856225	66 CF 02	getpropertymultinameIndex(U30)	[335]
+785	1699	34856228	66 99 49	getpropertymultinameIndex(U30)	[9369]
+786	1702	34856231	60 A1 01	getlexmultinameIndex(U30)	[161]
+787	1705	34856234	87	astypelate	
+788	1706	34856235	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+789	1709	34856238	24 02	pushbyteS8	[2]
+790	1711	34856240	A3	divide	
+791	1712	34856241	A1	subtract	
+792	1713	34856242	61 B6 01	setpropertymultinameIndex(U30)	[182]
+793	1716	34856245	D0	getlocal0	
+794	1717	34856246	D0	getlocal0	
+795	1718	34856247	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+796	1721	34856250	D0	getlocal0	
+797	1722	34856251	66 CF 02	getpropertymultinameIndex(U30)	[335]
+798	1725	34856254	66 99 49	getpropertymultinameIndex(U30)	[9369]
+799	1728	34856257	60 A1 01	getlexmultinameIndex(U30)	[161]
+800	1731	34856260	87	astypelate	
+801	1732	34856261	68 FC 22	initpropertymultinameIndex(U30)	[4476]
+802	1735	34856264	D0	getlocal0	
+803	1736	34856265	D0	getlocal0	
+804	1737	34856266	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+805	1740	34856269	D0	getlocal0	
+806	1741	34856270	66 CF 02	getpropertymultinameIndex(U30)	[335]
+807	1744	34856273	66 99 49	getpropertymultinameIndex(U30)	[9369]
+808	1747	34856276	60 A1 01	getlexmultinameIndex(U30)	[161]
+809	1750	34856279	87	astypelate	
+810	1751	34856280	24 7B	pushbyteS8	[123]
+811	1753	34856282	4F A8 22 02	callpropvoidmultinameIndex(U30)argCount(U30)	[4392, 2]
+812	1757	34856286	D0	getlocal0	
+813	1758	34856287	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+814	1761	34856290	25 DC 36	pushshortS16	[7004]
+815	1764	34856293	D1	getlocal1	
+816	1765	34856294	A0	add	
+817	1766	34856295	66 99 49	getpropertymultinameIndex(U30)	[9369]
+818	1769	34856298	20	pushnull	
+819	1770	34856299	13 4B 00 00	ifeqoffset(S24)	[75]
+820	1774	34856303	D0	getlocal0	
+821	1775	34856304	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+822	1778	34856307	D0	getlocal0	
+823	1779	34856308	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+824	1782	34856311	24 02	pushbyteS8	[2]
+825	1784	34856313	A3	divide	
+826	1785	34856314	D0	getlocal0	
+827	1786	34856315	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+828	1789	34856318	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+829	1792	34856321	24 02	pushbyteS8	[2]
+830	1794	34856323	A3	divide	
+831	1795	34856324	A1	subtract	
+832	1796	34856325	D0	getlocal0	
+833	1797	34856326	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+834	1800	34856329	25 DC 36	pushshortS16	[7004]
+835	1803	34856332	D1	getlocal1	
+836	1804	34856333	A0	add	
+837	1805	34856334	66 99 49	getpropertymultinameIndex(U30)	[9369]
+838	1808	34856337	60 A1 01	getlexmultinameIndex(U30)	[161]
+839	1811	34856340	87	astypelate	
+840	1812	34856341	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+841	1815	34856344	2F 28	pushdoubledoubleIndex(U30)	[40]
+842	1817	34856346	A2	multiply	
+843	1818	34856347	A1	subtract	
+844	1819	34856348	D0	getlocal0	
+845	1820	34856349	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+846	1823	34856352	25 DC 36	pushshortS16	[7004]
+847	1826	34856355	D1	getlocal1	
+848	1827	34856356	A0	add	
+849	1828	34856357	66 99 49	getpropertymultinameIndex(U30)	[9369]
+850	1831	34856360	60 A1 01	getlexmultinameIndex(U30)	[161]
+851	1834	34856363	87	astypelate	
+852	1835	34856364	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+853	1838	34856367	2F 19	pushdoubledoubleIndex(U30)	[25]
+854	1840	34856369	A2	multiply	
+855	1841	34856370	A0	add	
+856	1842	34856371	61 B4 01	setpropertymultinameIndex(U30)	[180]
+857	1845	34856374	10 19 00 00	jumpoffset(S24)	[25]
+858	1849	34856378	D0	getlocal0	
+859	1850	34856379	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+860	1853	34856382	D0	getlocal0	
+861	1854	34856383	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+862	1857	34856386	24 02	pushbyteS8	[2]
+863	1859	34856388	A3	divide	
+864	1860	34856389	D0	getlocal0	
+865	1861	34856390	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+866	1864	34856393	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+867	1867	34856396	24 02	pushbyteS8	[2]
+868	1869	34856398	A3	divide	
+869	1870	34856399	A1	subtract	
+870	1871	34856400	61 B4 01	setpropertymultinameIndex(U30)	[180]
+871	1874	34856403	D0	getlocal0	
+872	1875	34856404	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+873	1878	34856407	D0	getlocal0	
+874	1879	34856408	66 FC 22	getpropertymultinameIndex(U30)	[4476]
+875	1882	34856411	66 B6 01	getpropertymultinameIndex(U30)	[182]
+876	1885	34856414	D0	getlocal0	
+877	1886	34856415	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+878	1889	34856418	2F 79	pushdoubledoubleIndex(U30)	[121]
+879	1891	34856420	A2	multiply	
+880	1892	34856421	A0	add	
+881	1893	34856422	61 B6 01	setpropertymultinameIndex(U30)	[182]
+882	1896	34856425	D0	getlocal0	
+883	1897	34856426	D0	getlocal0	
+884	1898	34856427	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+885	1901	34856430	24 7B	pushbyteS8	[123]
+886	1903	34856432	4F A8 22 02	callpropvoidmultinameIndex(U30)argCount(U30)	[4392, 2]
+887	1907	34856436	D0	getlocal0	
+888	1908	34856437	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+889	1911	34856440	25 DC 36	pushshortS16	[7004]
+890	1914	34856443	D1	getlocal1	
+891	1915	34856444	A0	add	
+892	1916	34856445	66 99 49	getpropertymultinameIndex(U30)	[9369]
+893	1919	34856448	20	pushnull	
+894	1920	34856449	13 8F 00 00	ifeqoffset(S24)	[143]
+895	1924	34856453	D0	getlocal0	
+896	1925	34856454	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+897	1928	34856457	25 DC 36	pushshortS16	[7004]
+898	1931	34856460	D1	getlocal1	
+899	1932	34856461	A0	add	
+900	1933	34856462	66 99 49	getpropertymultinameIndex(U30)	[9369]
+901	1936	34856465	60 A1 01	getlexmultinameIndex(U30)	[161]
+902	1939	34856468	87	astypelate	
+903	1940	34856469	D0	getlocal0	
+904	1941	34856470	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+905	1944	34856473	24 02	pushbyteS8	[2]
+906	1946	34856475	A3	divide	
+907	1947	34856476	D0	getlocal0	
+908	1948	34856477	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+909	1951	34856480	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+910	1954	34856483	24 02	pushbyteS8	[2]
+911	1956	34856485	A3	divide	
+912	1957	34856486	A1	subtract	
+913	1958	34856487	D0	getlocal0	
+914	1959	34856488	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+915	1962	34856491	25 DC 36	pushshortS16	[7004]
+916	1965	34856494	D1	getlocal1	
+917	1966	34856495	A0	add	
+918	1967	34856496	66 99 49	getpropertymultinameIndex(U30)	[9369]
+919	1970	34856499	60 A1 01	getlexmultinameIndex(U30)	[161]
+920	1973	34856502	87	astypelate	
+921	1974	34856503	66 9B 1C	getpropertymultinameIndex(U30)	[3611]
+922	1977	34856506	2F 28	pushdoubledoubleIndex(U30)	[40]
+923	1979	34856508	A2	multiply	
+924	1980	34856509	A1	subtract	
+925	1981	34856510	61 B4 01	setpropertymultinameIndex(U30)	[180]
+926	1984	34856513	D0	getlocal0	
+927	1985	34856514	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+928	1988	34856517	25 DC 36	pushshortS16	[7004]
+929	1991	34856520	D1	getlocal1	
+930	1992	34856521	A0	add	
+931	1993	34856522	66 99 49	getpropertymultinameIndex(U30)	[9369]
+932	1996	34856525	60 A1 01	getlexmultinameIndex(U30)	[161]
+933	1999	34856528	87	astypelate	
+934	2000	34856529	D0	getlocal0	
+935	2001	34856530	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+936	2004	34856533	66 B6 01	getpropertymultinameIndex(U30)	[182]
+937	2007	34856536	D0	getlocal0	
+938	2008	34856537	66 FD 22	getpropertymultinameIndex(U30)	[4477]
+939	2011	34856540	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+940	2014	34856543	24 02	pushbyteS8	[2]
+941	2016	34856545	A3	divide	
+942	2017	34856546	A0	add	
+943	2018	34856547	D0	getlocal0	
+944	2019	34856548	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+945	2022	34856551	25 DC 36	pushshortS16	[7004]
+946	2025	34856554	D1	getlocal1	
+947	2026	34856555	A0	add	
+948	2027	34856556	66 99 49	getpropertymultinameIndex(U30)	[9369]
+949	2030	34856559	60 A1 01	getlexmultinameIndex(U30)	[161]
+950	2033	34856562	87	astypelate	
+951	2034	34856563	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+952	2037	34856566	24 02	pushbyteS8	[2]
+953	2039	34856568	A3	divide	
+954	2040	34856569	A1	subtract	
+955	2041	34856570	61 B6 01	setpropertymultinameIndex(U30)	[182]
+956	2044	34856573	D0	getlocal0	
+957	2045	34856574	D0	getlocal0	
+958	2046	34856575	66 D7 1E	getpropertymultinameIndex(U30)	[3927]
+959	2049	34856578	25 DC 36	pushshortS16	[7004]
+960	2052	34856581	D1	getlocal1	
+961	2053	34856582	A0	add	
+962	2054	34856583	66 99 49	getpropertymultinameIndex(U30)	[9369]
+963	2057	34856586	60 A1 01	getlexmultinameIndex(U30)	[161]
+964	2060	34856589	87	astypelate	
+965	2061	34856590	24 7B	pushbyteS8	[123]
+966	2063	34856592	4F A8 22 02	callpropvoidmultinameIndex(U30)argCount(U30)	[4392, 2]
+967	2067	34856596	D0	getlocal0	
+968	2068	34856597	66 D5 1E	getpropertymultinameIndex(U30)	[3925]
+969	2071	34856600	25 D9 36	pushshortS16	[7001]
+970	2074	34856603	D1	getlocal1	
+971	2075	34856604	A0	add	
+972	2076	34856605	D0	getlocal0	
+973	2077	34856606	66 BE 1F	getpropertymultinameIndex(U30)	[4030]
+974	2080	34856609	24 02	pushbyteS8	[2]
+975	2082	34856611	A3	divide	
+976	2083	34856612	61 99 49	setpropertymultinameIndex(U30)	[9369]
+977	2086	34856615	D0	getlocal0	
+978	2087	34856616	66 D6 1E	getpropertymultinameIndex(U30)	[3926]
+979	2090	34856619	25 D9 36	pushshortS16	[7001]
+980	2093	34856622	D1	getlocal1	
+981	2094	34856623	A0	add	
+982	2095	34856624	D0	getlocal0	
+983	2096	34856625	66 FC 22	getpropertymultinameIndex(U30)	[4476]
+984	2099	34856628	66 B6 01	getpropertymultinameIndex(U30)	[182]
+985	2102	34856631	D0	getlocal0	
+986	2103	34856632	66 FC 22	getpropertymultinameIndex(U30)	[4476]
+987	2106	34856635	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+988	2109	34856638	A0	add	
+989	2110	34856639	D0	getlocal0	
+990	2111	34856640	66 BF 1F	getpropertymultinameIndex(U30)	[4031]
+991	2114	34856643	2F 79	pushdoubledoubleIndex(U30)	[121]
+992	2116	34856645	A2	multiply	
+993	2117	34856646	A1	subtract	
+994	2118	34856647	D0	getlocal0	
+995	2119	34856648	66 FE 22	getpropertymultinameIndex(U30)	[4478]
+996	2122	34856651	66 9D 1C	getpropertymultinameIndex(U30)	[3613]
+997	2125	34856654	24 02	pushbyteS8	[2]
+998	2127	34856656	A3	divide	
+999	2128	34856657	A1	subtract	
+1000	2129	34856658	61 99 49	setpropertymultinameIndex(U30)	[9369]
+1001	2132	34856661	D0	getlocal0	
+1002	2133	34856662	25 D9 36	pushshortS16	[7001]
+1003	2136	34856665	D1	getlocal1	
+1004	2137	34856666	A0	add	
+1005	2138	34856667	4F A7 22 01	callpropvoidmultinameIndex(U30)argCount(U30)	[4391, 1]
+1006	2142	34856671	D0	getlocal0	
+1007	2143	34856672	D0	getlocal0	
+1008	2144	34856673	66 FE 22	getpropertymultinameIndex(U30)	[4478]
+1009	2147	34856676	24 7B	pushbyteS8	[123]
+1010	2149	34856678	4F A8 22 02	callpropvoidmultinameIndex(U30)argCount(U30)	[4392, 2]
+1011	2153	34856682	D0	getlocal0	
+1012	2154	34856683	25 D9 36	pushshortS16	[7001]
+1013	2157	34856686	D1	getlocal1	
+1014	2158	34856687	A0	add	
+1015	2159	34856688	27	pushfalse	
+1016	2160	34856689	2F 24	pushdoubledoubleIndex(U30)	[36]
+1017	2162	34856691	26	pushtrue	
+1018	2163	34856692	20	pushnull	
+1019	2164	34856693	26	pushtrue	
+1020	2165	34856694	60 BB 02	getlexmultinameIndex(U30)	[315]
+1021	2168	34856697	66 D5 28	getpropertymultinameIndex(U30)	[5205]
+1022	2171	34856700	26	pushtrue	
+1023	2172	34856701	46 A6 22 08	callpropertymultinameIndex(U30)argCount(U30)	[4390, 8]
+1024	2176	34856705	76	convert_b	
+1025	2177	34856706	2A	dup	
+1026	2178	34856707	11 0C 00 00	iftrueoffset(S24)	[12]
+1027	2182	34856711	29	pop	
+1028	2183	34856712	D0	getlocal0	
+1029	2184	34856713	66 BB 21	getpropertymultinameIndex(U30)	[4283]
+1030	2187	34856716	24 0D	pushbyteS8	[13]
+1031	2189	34856718	66 99 49	getpropertymultinameIndex(U30)	[9369]
+1032	2192	34856721	26	pushtrue	
+1033	2193	34856722	AB	equals	
+1034	2194	34856723	12 50 00 00	iffalseoffset(S24)	[80]
+1035	2198	34856727	D0	getlocal0	
+1036	2199	34856728	66 80 23	getpropertymultinameIndex(U30)	[4480]
+1037	2202	34856731	4F B8 3C 00	callpropvoidmultinameIndex(U30)argCount(U30)	[7736, 0]
+1038	2206	34856735	D0	getlocal0	
+1039	2207	34856736	4F 81 23 00	callpropvoidmultinameIndex(U30)argCount(U30)	[4481, 0]
+1040	2211	34856740	D0	getlocal0	
+1041	2212	34856741	66 BB 21	getpropertymultinameIndex(U30)	[4283]
+1042	2215	34856744	24 0D	pushbyteS8	[13]
+1043	2217	34856746	20	pushnull	
+1044	2218	34856747	61 99 49	setpropertymultinameIndex(U30)	[9369]
+1045	2221	34856750	D0	getlocal0	
+1046	2222	34856751	25 D7 36	pushshortS16	[6999]
+1047	2225	34856754	D1	getlocal1	
+1048	2226	34856755	A0	add	
+1049	2227	34856756	4F 9F 22 01	callpropvoidmultinameIndex(U30)argCount(U30)	[4383, 1]
+1050	2231	34856760	D0	getlocal0	
+1051	2232	34856761	25 D7 36	pushshortS16	[6999]
+1052	2235	34856764	D1	getlocal1	
+1053	2236	34856765	A0	add	
+1054	2237	34856766	4F A0 22 01	callpropvoidmultinameIndex(U30)argCount(U30)	[4384, 1]
+1055	2241	34856770	D0	getlocal0	
+1056	2242	34856771	25 D7 36	pushshortS16	[6999]
+1057	2245	34856774	D1	getlocal1	
+1058	2246	34856775	A0	add	
+1059	2247	34856776	4F A1 22 01	callpropvoidmultinameIndex(U30)argCount(U30)	[4385, 1]
+1060	2251	34856780	D0	getlocal0	
+1061	2252	34856781	66 80 23	getpropertymultinameIndex(U30)	[4480]
+1062	2255	34856784	66 92 16	getpropertymultinameIndex(U30)	[2834]
+1063	2258	34856787	24 00	pushbyteS8	[0]
+1064	2260	34856789	14 0D 00 00	ifneoffset(S24)	[13]
+1065	2264	34856793	D0	getlocal0	
+1066	2265	34856794	66 F2 1D	getpropertymultinameIndex(U30)	[3826]
+1067	2268	34856797	12 05 00 00	iffalseoffset(S24)	[5]
+1068	2272	34856801	D0	getlocal0	
+1069	2273	34856802	27	pushfalse	
+1070	2274	34856803	68 F2 1D	initpropertymultinameIndex(U30)	[3826]
+1071	2277	34856806	47	returnvoid	
+1072	2278	34856807	47	returnvoid	

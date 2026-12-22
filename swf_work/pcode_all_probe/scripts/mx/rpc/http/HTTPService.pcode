@@ -1,0 +1,1669 @@
+package mx.rpc.http
+{
+   import mx.core.mx_internal;
+   import mx.messaging.ChannelSet;
+   import mx.messaging.config.LoaderConfig;
+   import mx.rpc.AbstractInvoker;
+   import mx.rpc.AsyncRequest;
+   import mx.rpc.AsyncToken;
+   import mx.utils.URLUtil;
+   
+   use namespace mx_internal;
+   
+   public class HTTPService extends AbstractInvoker
+   {
+      
+      public static const RESULT_FORMAT_E4X:String = "e4x";
+      
+      public static const RESULT_FORMAT_FLASHVARS:String = "flashvars";
+      
+      public static const RESULT_FORMAT_OBJECT:String = "object";
+      
+      public static const RESULT_FORMAT_ARRAY:String = "array";
+      
+      public static const RESULT_FORMAT_TEXT:String = "text";
+      
+      public static const RESULT_FORMAT_XML:String = "xml";
+      
+      public static const CONTENT_TYPE_XML:String = "application/xml";
+      
+      public static const CONTENT_TYPE_FORM:String = "application/x-www-form-urlencoded";
+      
+      public static const DEFAULT_DESTINATION_HTTP:String = "DefaultHTTP";
+      
+      public static const DEFAULT_DESTINATION_HTTPS:String = "DefaultHTTPS";
+      
+      public static const ERROR_URL_REQUIRED:String = "Client.URLRequired";
+      
+      public static const ERROR_DECODING:String = "Client.CouldNotDecode";
+      
+      public static const ERROR_ENCODING:String = "Client.CouldNotEncode";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"RESULT_FORMAT_E4X")
+               pushstring "e4x"
+               initproperty QName(PackageNamespace(""),"RESULT_FORMAT_E4X")
+               findproperty QName(PackageNamespace(""),"RESULT_FORMAT_FLASHVARS")
+               pushstring "flashvars"
+               initproperty QName(PackageNamespace(""),"RESULT_FORMAT_FLASHVARS")
+               findproperty QName(PackageNamespace(""),"RESULT_FORMAT_OBJECT")
+               pushstring "object"
+               initproperty QName(PackageNamespace(""),"RESULT_FORMAT_OBJECT")
+               findproperty QName(PackageNamespace(""),"RESULT_FORMAT_ARRAY")
+               pushstring "array"
+               initproperty QName(PackageNamespace(""),"RESULT_FORMAT_ARRAY")
+               findproperty QName(PackageNamespace(""),"RESULT_FORMAT_TEXT")
+               pushstring "text"
+               initproperty QName(PackageNamespace(""),"RESULT_FORMAT_TEXT")
+               findproperty QName(PackageNamespace(""),"RESULT_FORMAT_XML")
+               pushstring "xml"
+               initproperty QName(PackageNamespace(""),"RESULT_FORMAT_XML")
+               findproperty QName(PackageNamespace(""),"CONTENT_TYPE_XML")
+               pushstring "application/xml"
+               initproperty QName(PackageNamespace(""),"CONTENT_TYPE_XML")
+               findproperty QName(PackageNamespace(""),"CONTENT_TYPE_FORM")
+               pushstring "application/x-www-form-urlencoded"
+               initproperty QName(PackageNamespace(""),"CONTENT_TYPE_FORM")
+               findproperty QName(PackageNamespace(""),"DEFAULT_DESTINATION_HTTP")
+               pushstring "DefaultHTTP"
+               initproperty QName(PackageNamespace(""),"DEFAULT_DESTINATION_HTTP")
+               findproperty QName(PackageNamespace(""),"DEFAULT_DESTINATION_HTTPS")
+               pushstring "DefaultHTTPS"
+               initproperty QName(PackageNamespace(""),"DEFAULT_DESTINATION_HTTPS")
+               findproperty QName(PackageNamespace(""),"ERROR_URL_REQUIRED")
+               pushstring "Client.URLRequired"
+               initproperty QName(PackageNamespace(""),"ERROR_URL_REQUIRED")
+               findproperty QName(PackageNamespace(""),"ERROR_DECODING")
+               pushstring "Client.CouldNotDecode"
+               initproperty QName(PackageNamespace(""),"ERROR_DECODING")
+               findproperty QName(PackageNamespace(""),"ERROR_ENCODING")
+               pushstring "Client.CouldNotEncode"
+               initproperty QName(PackageNamespace(""),"ERROR_ENCODING")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      mx_internal var operation:AbstractOperation;
+      
+      public function HTTPService(param1:String = null, param2:String = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 3
+               localcount 3
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  findpropstrict QName(PrivateNamespace(null,"100"),"HTTPOperation")
+                  getlocal0
+                  constructprop QName(PrivateNamespace(null,"100"),"HTTPOperation"), 1
+                  initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                  getlocal0
+                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                  pushtrue
+                  setproperty QName(PackageNamespace(""),"makeObjectsBindable")
+                  getlocal0
+                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                  getlocal1
+                  setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_rootURL")
+                  getlocal2
+                  pushnull
+                  ifne ofs0054
+                  getlex QName(PackageNamespace("mx.utils"),"URLUtil")
+                  getlex QName(PackageNamespace("mx.messaging.config"),"LoaderConfig")
+                  getproperty QName(PackageNamespace(""),"url")
+                  callproperty QName(PackageNamespace(""),"isHttpsURL"), 1
+                  iffalse ofs0046
+                  getlocal0
+                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                  getlex QName(PackageNamespace(""),"DEFAULT_DESTINATION_HTTPS")
+                  setproperty QName(PackageNamespace(""),"destination")
+                  jump ofs0050
+         ofs0046:
+                  getlocal0
+                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                  getlex QName(PackageNamespace(""),"DEFAULT_DESTINATION_HTTP")
+                  setproperty QName(PackageNamespace(""),"destination")
+         ofs0050:
+                  jump ofs0061
+         ofs0054:
+                  getlocal0
+                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                  getlocal2
+                  setproperty QName(PackageNamespace(""),"destination")
+                  getlocal0
+                  pushtrue
+                  initproperty QName(PackageNamespace(""),"useProxy")
+         ofs0061:
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function addEventListener(param1:String, param2:Function, param3:Boolean = false, param4:int = 0, param5:Boolean = false) : void
+      {
+         trait method QName(PackageNamespace(""),"addEventListener")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace(""),"Function")
+               param QName(PackageNamespace(""),"Boolean")
+               param QName(PackageNamespace(""),"int")
+               param QName(PackageNamespace(""),"Boolean")
+               optional False()
+               optional Integer(0)
+               optional False()
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 6
+                  localcount 6
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                     getlocal1
+                     getlocal2
+                     getlocal3
+                     getlocal 4
+                     getlocal 5
+                     callpropvoid QName(PackageNamespace(""),"addEventListener"), 5
+                     getlocal0
+                     getlocal1
+                     getlocal2
+                     getlocal3
+                     getlocal 4
+                     getlocal 5
+                     callsupervoid QName(PackageNamespace(""),"addEventListener"), 5
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function removeEventListener(param1:String, param2:Function, param3:Boolean = false) : void
+         {
+            trait method QName(PackageNamespace(""),"removeEventListener")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  flag HAS_OPTIONAL
+                  param QName(PackageNamespace(""),"String")
+                  param QName(PackageNamespace(""),"Function")
+                  param QName(PackageNamespace(""),"Boolean")
+                  optional False()
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 4
+                     localcount 4
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                        getlocal1
+                        getlocal2
+                        getlocal3
+                        callpropvoid QName(PackageNamespace(""),"removeEventListener"), 3
+                        getlocal0
+                        getlocal1
+                        getlocal2
+                        getlocal3
+                        callsupervoid QName(PackageNamespace(""),"removeEventListener"), 3
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override mx_internal function set asyncRequest(param1:AsyncRequest) : void
+            {
+               trait setter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("mx.rpc"),"AsyncRequest")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                           getlocal1
+                           setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override mx_internal function get asyncRequest() : AsyncRequest
+               {
+                  trait getter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace("mx.rpc"),"AsyncRequest")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                              getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get channelSet() : ChannelSet
+                  {
+                     trait getter QName(PackageNamespace(""),"channelSet")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                 getproperty QName(PackageNamespace(""),"channelSet")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function set channelSet(param1:ChannelSet) : void
+                     {
+                        trait setter QName(PackageNamespace(""),"channelSet")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    pushtrue
+                                    initproperty QName(PackageNamespace(""),"useProxy")
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                    getlocal1
+                                    setproperty QName(PackageNamespace(""),"channelSet")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get contentType() : String
+                        {
+                           trait getter QName(PackageNamespace(""),"contentType")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"String")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 6
+                                    maxscopedepth 7
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                       getproperty QName(PackageNamespace(""),"contentType")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function set contentType(param1:String) : void
+                           {
+                              trait setter QName(PackageNamespace(""),"contentType")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"String")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 2
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                          getlocal1
+                                          setproperty QName(PackageNamespace(""),"contentType")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get concurrency() : String
+                              {
+                                 trait getter QName(PackageNamespace(""),"concurrency")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"String")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 6
+                                          maxscopedepth 7
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                             getproperty QName(PackageNamespace(""),"concurrency")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function set concurrency(param1:String) : void
+                                 {
+                                    trait setter QName(PackageNamespace(""),"concurrency")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"String")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 2
+                                             initscopedepth 6
+                                             maxscopedepth 7
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                getlocal1
+                                                setproperty QName(PackageNamespace(""),"concurrency")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function get destination() : String
+                                    {
+                                       trait getter QName(PackageNamespace(""),"destination")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"String")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 1
+                                                initscopedepth 6
+                                                maxscopedepth 7
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                   getproperty QName(PackageNamespace(""),"destination")
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function set destination(param1:String) : void
+                                       {
+                                          trait setter QName(PackageNamespace(""),"destination")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"String")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 6
+                                                   maxscopedepth 7
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      pushtrue
+                                                      initproperty QName(PackageNamespace(""),"useProxy")
+                                                      getlocal0
+                                                      getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                      getlocal1
+                                                      setproperty QName(PackageNamespace(""),"destination")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          override public function get makeObjectsBindable() : Boolean
+                                          {
+                                             trait getter QName(PackageNamespace(""),"makeObjectsBindable")
+                                                flag OVERRIDE
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"Boolean")
+                                                   
+                                                   body
+                                                      maxstack 1
+                                                      localcount 1
+                                                      initscopedepth 6
+                                                      maxscopedepth 7
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                         getproperty QName(PackageNamespace(""),"makeObjectsBindable")
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             override public function set makeObjectsBindable(param1:Boolean) : void
+                                             {
+                                                trait setter QName(PackageNamespace(""),"makeObjectsBindable")
+                                                   flag OVERRIDE
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace(""),"Boolean")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 2
+                                                         initscopedepth 6
+                                                         maxscopedepth 7
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                            getlocal1
+                                                            setproperty QName(PackageNamespace(""),"makeObjectsBindable")
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function get headers() : Object
+                                                {
+                                                   trait getter QName(PackageNamespace(""),"headers")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"Object")
+                                                         
+                                                         body
+                                                            maxstack 1
+                                                            localcount 1
+                                                            initscopedepth 6
+                                                            maxscopedepth 7
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                               getproperty QName(PackageNamespace(""),"headers")
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function set headers(param1:Object) : void
+                                                   {
+                                                      trait setter QName(PackageNamespace(""),"headers")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            param QName(PackageNamespace(""),"Object")
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 2
+                                                               localcount 2
+                                                               initscopedepth 6
+                                                               maxscopedepth 7
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                  getlocal1
+                                                                  setproperty QName(PackageNamespace(""),"headers")
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function get method() : String
+                                                      {
+                                                         trait getter QName(PackageNamespace(""),"method")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"String")
+                                                               
+                                                               body
+                                                                  maxstack 1
+                                                                  localcount 1
+                                                                  initscopedepth 6
+                                                                  maxscopedepth 7
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                     getproperty QName(PackageNamespace(""),"method")
+                                                                     returnvalue
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function set method(param1:String) : void
+                                                         {
+                                                            trait setter QName(PackageNamespace(""),"method")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  param QName(PackageNamespace(""),"String")
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 2
+                                                                     localcount 2
+                                                                     initscopedepth 6
+                                                                     maxscopedepth 7
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                        getlocal1
+                                                                        setproperty QName(PackageNamespace(""),"method")
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function get request() : Object
+                                                            {
+                                                               trait getter QName(PackageNamespace(""),"request")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace(""),"Object")
+                                                                     
+                                                                     body
+                                                                        maxstack 1
+                                                                        localcount 1
+                                                                        initscopedepth 6
+                                                                        maxscopedepth 7
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                           getproperty QName(PackageNamespace(""),"request")
+                                                                           returnvalue
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function set request(param1:Object) : void
+                                                               {
+                                                                  trait setter QName(PackageNamespace(""),"request")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace(""),"Object")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 2
+                                                                           localcount 2
+                                                                           initscopedepth 6
+                                                                           maxscopedepth 7
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                              getlocal1
+                                                                              setproperty QName(PackageNamespace(""),"request")
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public function get resultFormat() : String
+                                                                  {
+                                                                     trait getter QName(PackageNamespace(""),"resultFormat")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           returns QName(PackageNamespace(""),"String")
+                                                                           
+                                                                           body
+                                                                              maxstack 1
+                                                                              localcount 1
+                                                                              initscopedepth 6
+                                                                              maxscopedepth 7
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlocal0
+                                                                                 getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                 getproperty QName(PackageNamespace(""),"resultFormat")
+                                                                                 returnvalue
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public function set resultFormat(param1:String) : void
+                                                                     {
+                                                                        trait setter QName(PackageNamespace(""),"resultFormat")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              param QName(PackageNamespace(""),"String")
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 2
+                                                                                 localcount 2
+                                                                                 initscopedepth 6
+                                                                                 maxscopedepth 7
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                    getlocal1
+                                                                                    setproperty QName(PackageNamespace(""),"resultFormat")
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        public function get rootURL() : String
+                                                                        {
+                                                                           trait getter QName(PackageNamespace(""),"rootURL")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 returns QName(PackageNamespace(""),"String")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 1
+                                                                                    localcount 1
+                                                                                    initscopedepth 6
+                                                                                    maxscopedepth 7
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlocal0
+                                                                                       getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                       getproperty QName(PackageNamespace(""),"rootURL")
+                                                                                       returnvalue
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           public function set rootURL(param1:String) : void
+                                                                           {
+                                                                              trait setter QName(PackageNamespace(""),"rootURL")
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    param QName(PackageNamespace(""),"String")
+                                                                                    returns QName(PackageNamespace(""),"void")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 2
+                                                                                       localcount 2
+                                                                                       initscopedepth 6
+                                                                                       maxscopedepth 7
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          getlocal0
+                                                                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                          getlocal1
+                                                                                          setproperty QName(PackageNamespace(""),"rootURL")
+                                                                                          returnvoid
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                              
+                                                                              public function get showBusyCursor() : Boolean
+                                                                              {
+                                                                                 trait getter QName(PackageNamespace(""),"showBusyCursor")
+                                                                                    dispid 0
+                                                                                    method
+                                                                                       name null
+                                                                                       returns QName(PackageNamespace(""),"Boolean")
+                                                                                       
+                                                                                       body
+                                                                                          maxstack 1
+                                                                                          localcount 1
+                                                                                          initscopedepth 6
+                                                                                          maxscopedepth 7
+                                                                                          
+                                                                                          code
+                                                                                             getlocal0
+                                                                                             pushscope
+                                                                                             getlocal0
+                                                                                             getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                             getproperty QName(PackageNamespace(""),"showBusyCursor")
+                                                                                             returnvalue
+                                                                                          end ; code
+                                                                                       end ; body
+                                                                                    end ; method
+                                                                                 }
+                                                                                 
+                                                                                 public function set showBusyCursor(param1:Boolean) : void
+                                                                                 {
+                                                                                    trait setter QName(PackageNamespace(""),"showBusyCursor")
+                                                                                       dispid 0
+                                                                                       method
+                                                                                          name null
+                                                                                          param QName(PackageNamespace(""),"Boolean")
+                                                                                          returns QName(PackageNamespace(""),"void")
+                                                                                          
+                                                                                          body
+                                                                                             maxstack 2
+                                                                                             localcount 2
+                                                                                             initscopedepth 6
+                                                                                             maxscopedepth 7
+                                                                                             
+                                                                                             code
+                                                                                                getlocal0
+                                                                                                pushscope
+                                                                                                getlocal0
+                                                                                                getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                getlocal1
+                                                                                                setproperty QName(PackageNamespace(""),"showBusyCursor")
+                                                                                                returnvoid
+                                                                                             end ; code
+                                                                                          end ; body
+                                                                                       end ; method
+                                                                                    }
+                                                                                    
+                                                                                    public function get serializationFilter() : SerializationFilter
+                                                                                    {
+                                                                                       trait getter QName(PackageNamespace(""),"serializationFilter")
+                                                                                          dispid 0
+                                                                                          method
+                                                                                             name null
+                                                                                             returns QName(PackageNamespace("mx.rpc.http"),"SerializationFilter")
+                                                                                             
+                                                                                             body
+                                                                                                maxstack 1
+                                                                                                localcount 1
+                                                                                                initscopedepth 6
+                                                                                                maxscopedepth 7
+                                                                                                
+                                                                                                code
+                                                                                                   getlocal0
+                                                                                                   pushscope
+                                                                                                   getlocal0
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                   getproperty QName(PackageNamespace(""),"serializationFilter")
+                                                                                                   returnvalue
+                                                                                                end ; code
+                                                                                             end ; body
+                                                                                          end ; method
+                                                                                       }
+                                                                                       
+                                                                                       public function set serializationFilter(param1:SerializationFilter) : void
+                                                                                       {
+                                                                                          trait setter QName(PackageNamespace(""),"serializationFilter")
+                                                                                             dispid 0
+                                                                                             method
+                                                                                                name null
+                                                                                                param QName(PackageNamespace("mx.rpc.http"),"SerializationFilter")
+                                                                                                returns QName(PackageNamespace(""),"void")
+                                                                                                
+                                                                                                body
+                                                                                                   maxstack 2
+                                                                                                   localcount 2
+                                                                                                   initscopedepth 6
+                                                                                                   maxscopedepth 7
+                                                                                                   
+                                                                                                   code
+                                                                                                      getlocal0
+                                                                                                      pushscope
+                                                                                                      getlocal0
+                                                                                                      getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                      getlocal1
+                                                                                                      setproperty QName(PackageNamespace(""),"serializationFilter")
+                                                                                                      returnvoid
+                                                                                                   end ; code
+                                                                                                end ; body
+                                                                                             end ; method
+                                                                                          }
+                                                                                          
+                                                                                          public function get url() : String
+                                                                                          {
+                                                                                             trait getter QName(PackageNamespace(""),"url")
+                                                                                                dispid 0
+                                                                                                method
+                                                                                                   name null
+                                                                                                   returns QName(PackageNamespace(""),"String")
+                                                                                                   
+                                                                                                   body
+                                                                                                      maxstack 1
+                                                                                                      localcount 1
+                                                                                                      initscopedepth 6
+                                                                                                      maxscopedepth 7
+                                                                                                      
+                                                                                                      code
+                                                                                                         getlocal0
+                                                                                                         pushscope
+                                                                                                         getlocal0
+                                                                                                         getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                         getproperty QName(PackageNamespace(""),"url")
+                                                                                                         returnvalue
+                                                                                                      end ; code
+                                                                                                   end ; body
+                                                                                                end ; method
+                                                                                             }
+                                                                                             
+                                                                                             public function set url(param1:String) : void
+                                                                                             {
+                                                                                                trait setter QName(PackageNamespace(""),"url")
+                                                                                                   dispid 0
+                                                                                                   method
+                                                                                                      name null
+                                                                                                      param QName(PackageNamespace(""),"String")
+                                                                                                      returns QName(PackageNamespace(""),"void")
+                                                                                                      
+                                                                                                      body
+                                                                                                         maxstack 2
+                                                                                                         localcount 2
+                                                                                                         initscopedepth 6
+                                                                                                         maxscopedepth 7
+                                                                                                         
+                                                                                                         code
+                                                                                                            getlocal0
+                                                                                                            pushscope
+                                                                                                            getlocal0
+                                                                                                            getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                            getlocal1
+                                                                                                            setproperty QName(PackageNamespace(""),"url")
+                                                                                                            returnvoid
+                                                                                                         end ; code
+                                                                                                      end ; body
+                                                                                                   end ; method
+                                                                                                }
+                                                                                                
+                                                                                                public function get useProxy() : Boolean
+                                                                                                {
+                                                                                                   trait getter QName(PackageNamespace(""),"useProxy")
+                                                                                                      dispid 0
+                                                                                                      method
+                                                                                                         name null
+                                                                                                         returns QName(PackageNamespace(""),"Boolean")
+                                                                                                         
+                                                                                                         body
+                                                                                                            maxstack 1
+                                                                                                            localcount 1
+                                                                                                            initscopedepth 6
+                                                                                                            maxscopedepth 7
+                                                                                                            
+                                                                                                            code
+                                                                                                               getlocal0
+                                                                                                               pushscope
+                                                                                                               getlocal0
+                                                                                                               getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                               getproperty QName(PackageNamespace(""),"useProxy")
+                                                                                                               returnvalue
+                                                                                                            end ; code
+                                                                                                         end ; body
+                                                                                                      end ; method
+                                                                                                   }
+                                                                                                   
+                                                                                                   public function set useProxy(param1:Boolean) : void
+                                                                                                   {
+                                                                                                      trait setter QName(PackageNamespace(""),"useProxy")
+                                                                                                         dispid 0
+                                                                                                         method
+                                                                                                            name null
+                                                                                                            param QName(PackageNamespace(""),"Boolean")
+                                                                                                            returns QName(PackageNamespace(""),"void")
+                                                                                                            
+                                                                                                            body
+                                                                                                               maxstack 2
+                                                                                                               localcount 2
+                                                                                                               initscopedepth 6
+                                                                                                               maxscopedepth 7
+                                                                                                               
+                                                                                                               code
+                                                                                                                  getlocal0
+                                                                                                                  pushscope
+                                                                                                                  getlocal0
+                                                                                                                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                  getlocal1
+                                                                                                                  setproperty QName(PackageNamespace(""),"useProxy")
+                                                                                                                  returnvoid
+                                                                                                               end ; code
+                                                                                                            end ; body
+                                                                                                         end ; method
+                                                                                                      }
+                                                                                                      
+                                                                                                      public function get xmlDecode() : Function
+                                                                                                      {
+                                                                                                         trait getter QName(PackageNamespace(""),"xmlDecode")
+                                                                                                            dispid 0
+                                                                                                            method
+                                                                                                               name null
+                                                                                                               returns QName(PackageNamespace(""),"Function")
+                                                                                                               
+                                                                                                               body
+                                                                                                                  maxstack 1
+                                                                                                                  localcount 1
+                                                                                                                  initscopedepth 6
+                                                                                                                  maxscopedepth 7
+                                                                                                                  
+                                                                                                                  code
+                                                                                                                     getlocal0
+                                                                                                                     pushscope
+                                                                                                                     getlocal0
+                                                                                                                     getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                     getproperty QName(PackageNamespace(""),"xmlDecode")
+                                                                                                                     returnvalue
+                                                                                                                  end ; code
+                                                                                                               end ; body
+                                                                                                            end ; method
+                                                                                                         }
+                                                                                                         
+                                                                                                         public function set xmlDecode(param1:Function) : void
+                                                                                                         {
+                                                                                                            trait setter QName(PackageNamespace(""),"xmlDecode")
+                                                                                                               dispid 0
+                                                                                                               method
+                                                                                                                  name null
+                                                                                                                  param QName(PackageNamespace(""),"Function")
+                                                                                                                  returns QName(PackageNamespace(""),"void")
+                                                                                                                  
+                                                                                                                  body
+                                                                                                                     maxstack 2
+                                                                                                                     localcount 2
+                                                                                                                     initscopedepth 6
+                                                                                                                     maxscopedepth 7
+                                                                                                                     
+                                                                                                                     code
+                                                                                                                        getlocal0
+                                                                                                                        pushscope
+                                                                                                                        getlocal0
+                                                                                                                        getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                        getlocal1
+                                                                                                                        setproperty QName(PackageNamespace(""),"xmlDecode")
+                                                                                                                        returnvoid
+                                                                                                                     end ; code
+                                                                                                                  end ; body
+                                                                                                               end ; method
+                                                                                                            }
+                                                                                                            
+                                                                                                            public function get xmlEncode() : Function
+                                                                                                            {
+                                                                                                               trait getter QName(PackageNamespace(""),"xmlEncode")
+                                                                                                                  dispid 0
+                                                                                                                  method
+                                                                                                                     name null
+                                                                                                                     returns QName(PackageNamespace(""),"Function")
+                                                                                                                     
+                                                                                                                     body
+                                                                                                                        maxstack 1
+                                                                                                                        localcount 1
+                                                                                                                        initscopedepth 6
+                                                                                                                        maxscopedepth 7
+                                                                                                                        
+                                                                                                                        code
+                                                                                                                           getlocal0
+                                                                                                                           pushscope
+                                                                                                                           getlocal0
+                                                                                                                           getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                           getproperty QName(PackageNamespace(""),"xmlEncode")
+                                                                                                                           returnvalue
+                                                                                                                        end ; code
+                                                                                                                     end ; body
+                                                                                                                  end ; method
+                                                                                                               }
+                                                                                                               
+                                                                                                               public function set xmlEncode(param1:Function) : void
+                                                                                                               {
+                                                                                                                  trait setter QName(PackageNamespace(""),"xmlEncode")
+                                                                                                                     dispid 0
+                                                                                                                     method
+                                                                                                                        name null
+                                                                                                                        param QName(PackageNamespace(""),"Function")
+                                                                                                                        returns QName(PackageNamespace(""),"void")
+                                                                                                                        
+                                                                                                                        body
+                                                                                                                           maxstack 2
+                                                                                                                           localcount 2
+                                                                                                                           initscopedepth 6
+                                                                                                                           maxscopedepth 7
+                                                                                                                           
+                                                                                                                           code
+                                                                                                                              getlocal0
+                                                                                                                              pushscope
+                                                                                                                              getlocal0
+                                                                                                                              getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                              getlocal1
+                                                                                                                              setproperty QName(PackageNamespace(""),"xmlEncode")
+                                                                                                                              returnvoid
+                                                                                                                           end ; code
+                                                                                                                        end ; body
+                                                                                                                     end ; method
+                                                                                                                  }
+                                                                                                                  
+                                                                                                                  override public function get lastResult() : Object
+                                                                                                                  {
+                                                                                                                     trait getter QName(PackageNamespace(""),"lastResult")
+                                                                                                                        flag OVERRIDE
+                                                                                                                        dispid 0
+                                                                                                                        method
+                                                                                                                           name null
+                                                                                                                           returns QName(PackageNamespace(""),"Object")
+                                                                                                                           
+                                                                                                                           body
+                                                                                                                              maxstack 1
+                                                                                                                              localcount 1
+                                                                                                                              initscopedepth 6
+                                                                                                                              maxscopedepth 7
+                                                                                                                              
+                                                                                                                              code
+                                                                                                                                 getlocal0
+                                                                                                                                 pushscope
+                                                                                                                                 getlocal0
+                                                                                                                                 getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                                 getproperty QName(PackageNamespace(""),"lastResult")
+                                                                                                                                 returnvalue
+                                                                                                                              end ; code
+                                                                                                                           end ; body
+                                                                                                                        end ; method
+                                                                                                                     }
+                                                                                                                     
+                                                                                                                     override public function clearResult(param1:Boolean = true) : void
+                                                                                                                     {
+                                                                                                                        trait method QName(PackageNamespace(""),"clearResult")
+                                                                                                                           flag OVERRIDE
+                                                                                                                           dispid 0
+                                                                                                                           method
+                                                                                                                              name null
+                                                                                                                              flag HAS_OPTIONAL
+                                                                                                                              param QName(PackageNamespace(""),"Boolean")
+                                                                                                                              optional True()
+                                                                                                                              returns QName(PackageNamespace(""),"void")
+                                                                                                                              
+                                                                                                                              body
+                                                                                                                                 maxstack 2
+                                                                                                                                 localcount 2
+                                                                                                                                 initscopedepth 6
+                                                                                                                                 maxscopedepth 7
+                                                                                                                                 
+                                                                                                                                 code
+                                                                                                                                    getlocal0
+                                                                                                                                    pushscope
+                                                                                                                                    getlocal0
+                                                                                                                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                                    getlocal1
+                                                                                                                                    callpropvoid QName(PackageNamespace(""),"clearResult"), 1
+                                                                                                                                    returnvoid
+                                                                                                                                 end ; code
+                                                                                                                              end ; body
+                                                                                                                           end ; method
+                                                                                                                        }
+                                                                                                                        
+                                                                                                                        public function get requestTimeout() : int
+                                                                                                                        {
+                                                                                                                           trait getter QName(PackageNamespace(""),"requestTimeout")
+                                                                                                                              dispid 0
+                                                                                                                              method
+                                                                                                                                 name null
+                                                                                                                                 returns QName(PackageNamespace(""),"int")
+                                                                                                                                 
+                                                                                                                                 body
+                                                                                                                                    maxstack 1
+                                                                                                                                    localcount 1
+                                                                                                                                    initscopedepth 6
+                                                                                                                                    maxscopedepth 7
+                                                                                                                                    
+                                                                                                                                    code
+                                                                                                                                       getlocal0
+                                                                                                                                       pushscope
+                                                                                                                                       getlocal0
+                                                                                                                                       getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                                                                                                       getproperty QName(PackageNamespace(""),"requestTimeout")
+                                                                                                                                       returnvalue
+                                                                                                                                    end ; code
+                                                                                                                                 end ; body
+                                                                                                                              end ; method
+                                                                                                                           }
+                                                                                                                           
+                                                                                                                           public function set requestTimeout(param1:int) : void
+                                                                                                                           {
+                                                                                                                              trait setter QName(PackageNamespace(""),"requestTimeout")
+                                                                                                                                 dispid 0
+                                                                                                                                 method
+                                                                                                                                    name null
+                                                                                                                                    param QName(PackageNamespace(""),"int")
+                                                                                                                                    returns QName(PackageNamespace(""),"void")
+                                                                                                                                    
+                                                                                                                                    body
+                                                                                                                                       maxstack 2
+                                                                                                                                       localcount 2
+                                                                                                                                       initscopedepth 6
+                                                                                                                                       maxscopedepth 7
+                                                                                                                                       
+                                                                                                                                       code
+                                                                                                                                          getlocal0
+                                                                                                                                          pushscope
+                                                                                                                                          getlocal0
+                                                                                                                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                                                                                                          getproperty QName(PackageNamespace(""),"requestTimeout")
+                                                                                                                                          getlocal1
+                                                                                                                                          ifeq ofs0026
+                                                                                                                                          getlocal0
+                                                                                                                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                                                                                                          getlocal1
+                                                                                                                                          setproperty QName(PackageNamespace(""),"requestTimeout")
+                                                                                                                                          getlocal0
+                                                                                                                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                                          iffalse ofs0026
+                                                                                                                                          getlocal0
+                                                                                                                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                                          getlocal1
+                                                                                                                                          setproperty QName(PackageNamespace(""),"requestTimeout")
+                                                                                                                                 ofs0026:
+                                                                                                                                          returnvoid
+                                                                                                                                       end ; code
+                                                                                                                                    end ; body
+                                                                                                                                 end ; method
+                                                                                                                              }
+                                                                                                                              
+                                                                                                                              public function logout() : void
+                                                                                                                              {
+                                                                                                                                 trait method QName(PackageNamespace(""),"logout")
+                                                                                                                                    dispid 0
+                                                                                                                                    method
+                                                                                                                                       name null
+                                                                                                                                       returns QName(PackageNamespace(""),"void")
+                                                                                                                                       
+                                                                                                                                       body
+                                                                                                                                          maxstack 1
+                                                                                                                                          localcount 1
+                                                                                                                                          initscopedepth 6
+                                                                                                                                          maxscopedepth 7
+                                                                                                                                          
+                                                                                                                                          code
+                                                                                                                                             getlocal0
+                                                                                                                                             pushscope
+                                                                                                                                             getlocal0
+                                                                                                                                             getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                                                                                                             callpropvoid QName(PackageNamespace(""),"logout"), 0
+                                                                                                                                             returnvoid
+                                                                                                                                          end ; code
+                                                                                                                                       end ; body
+                                                                                                                                    end ; method
+                                                                                                                                 }
+                                                                                                                                 
+                                                                                                                                 public function send(param1:Object = null) : AsyncToken
+                                                                                                                                 {
+                                                                                                                                    trait method QName(PackageNamespace(""),"send")
+                                                                                                                                       dispid 0
+                                                                                                                                       method
+                                                                                                                                          name null
+                                                                                                                                          flag HAS_OPTIONAL
+                                                                                                                                          param QName(PackageNamespace(""),"Object")
+                                                                                                                                          optional Null()
+                                                                                                                                          returns QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                                                                                                                                          
+                                                                                                                                          body
+                                                                                                                                             maxstack 2
+                                                                                                                                             localcount 2
+                                                                                                                                             initscopedepth 6
+                                                                                                                                             maxscopedepth 7
+                                                                                                                                             
+                                                                                                                                             code
+                                                                                                                                                getlocal0
+                                                                                                                                                pushscope
+                                                                                                                                                getlocal1
+                                                                                                                                                pushnull
+                                                                                                                                                ifne ofs000f
+                                                                                                                                                getlocal0
+                                                                                                                                                getproperty QName(PackageNamespace(""),"request")
+                                                                                                                                                coerce QName(PackageNamespace(""),"Object")
+                                                                                                                                                setlocal1
+                                                                                                                                       ofs000f:
+                                                                                                                                                getlocal0
+                                                                                                                                                getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                                                getlocal1
+                                                                                                                                                callproperty QName(PackageNamespace(""),"sendBody"), 1
+                                                                                                                                                returnvalue
+                                                                                                                                             end ; code
+                                                                                                                                          end ; body
+                                                                                                                                       end ; method
+                                                                                                                                    }
+                                                                                                                                    
+                                                                                                                                    public function disconnect() : void
+                                                                                                                                    {
+                                                                                                                                       trait method QName(PackageNamespace(""),"disconnect")
+                                                                                                                                          dispid 0
+                                                                                                                                          method
+                                                                                                                                             name null
+                                                                                                                                             returns QName(PackageNamespace(""),"void")
+                                                                                                                                             
+                                                                                                                                             body
+                                                                                                                                                maxstack 1
+                                                                                                                                                localcount 1
+                                                                                                                                                initscopedepth 6
+                                                                                                                                                maxscopedepth 7
+                                                                                                                                                
+                                                                                                                                                code
+                                                                                                                                                   getlocal0
+                                                                                                                                                   pushscope
+                                                                                                                                                   getlocal0
+                                                                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                                                                                                                   callpropvoid QName(PackageNamespace(""),"disconnect"), 0
+                                                                                                                                                   returnvoid
+                                                                                                                                                end ; code
+                                                                                                                                             end ; body
+                                                                                                                                          end ; method
+                                                                                                                                       }
+                                                                                                                                       
+                                                                                                                                       public function setCredentials(param1:String, param2:String, param3:String = null) : void
+                                                                                                                                       {
+                                                                                                                                          trait method QName(PackageNamespace(""),"setCredentials")
+                                                                                                                                             dispid 0
+                                                                                                                                             method
+                                                                                                                                                name null
+                                                                                                                                                flag HAS_OPTIONAL
+                                                                                                                                                param QName(PackageNamespace(""),"String")
+                                                                                                                                                param QName(PackageNamespace(""),"String")
+                                                                                                                                                param QName(PackageNamespace(""),"String")
+                                                                                                                                                optional Null()
+                                                                                                                                                returns QName(PackageNamespace(""),"void")
+                                                                                                                                                
+                                                                                                                                                body
+                                                                                                                                                   maxstack 4
+                                                                                                                                                   localcount 4
+                                                                                                                                                   initscopedepth 6
+                                                                                                                                                   maxscopedepth 7
+                                                                                                                                                   
+                                                                                                                                                   code
+                                                                                                                                                      getlocal0
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlocal0
+                                                                                                                                                      getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                                                                                                                      getlocal1
+                                                                                                                                                      getlocal2
+                                                                                                                                                      getlocal3
+                                                                                                                                                      callpropvoid QName(PackageNamespace(""),"setCredentials"), 3
+                                                                                                                                                      returnvoid
+                                                                                                                                                   end ; code
+                                                                                                                                                end ; body
+                                                                                                                                             end ; method
+                                                                                                                                          }
+                                                                                                                                          
+                                                                                                                                          public function setRemoteCredentials(param1:String, param2:String, param3:String = null) : void
+                                                                                                                                          {
+                                                                                                                                             trait method QName(PackageNamespace(""),"setRemoteCredentials")
+                                                                                                                                                dispid 0
+                                                                                                                                                method
+                                                                                                                                                   name null
+                                                                                                                                                   flag HAS_OPTIONAL
+                                                                                                                                                   param QName(PackageNamespace(""),"String")
+                                                                                                                                                   param QName(PackageNamespace(""),"String")
+                                                                                                                                                   param QName(PackageNamespace(""),"String")
+                                                                                                                                                   optional Null()
+                                                                                                                                                   returns QName(PackageNamespace(""),"void")
+                                                                                                                                                   
+                                                                                                                                                   body
+                                                                                                                                                      maxstack 4
+                                                                                                                                                      localcount 4
+                                                                                                                                                      initscopedepth 6
+                                                                                                                                                      maxscopedepth 7
+                                                                                                                                                      
+                                                                                                                                                      code
+                                                                                                                                                         getlocal0
+                                                                                                                                                         pushscope
+                                                                                                                                                         getlocal0
+                                                                                                                                                         getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"asyncRequest")
+                                                                                                                                                         getlocal1
+                                                                                                                                                         getlocal2
+                                                                                                                                                         getlocal3
+                                                                                                                                                         callpropvoid QName(PackageNamespace(""),"setRemoteCredentials"), 3
+                                                                                                                                                         returnvoid
+                                                                                                                                                      end ; code
+                                                                                                                                                   end ; body
+                                                                                                                                                end ; method
+                                                                                                                                             }
+                                                                                                                                             
+                                                                                                                                             override public function cancel(param1:String = null) : AsyncToken
+                                                                                                                                             {
+                                                                                                                                                trait method QName(PackageNamespace(""),"cancel")
+                                                                                                                                                   flag OVERRIDE
+                                                                                                                                                   dispid 0
+                                                                                                                                                   method
+                                                                                                                                                      name null
+                                                                                                                                                      flag HAS_OPTIONAL
+                                                                                                                                                      param QName(PackageNamespace(""),"String")
+                                                                                                                                                      optional Null()
+                                                                                                                                                      returns QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                                                                                                                                                      
+                                                                                                                                                      body
+                                                                                                                                                         maxstack 2
+                                                                                                                                                         localcount 2
+                                                                                                                                                         initscopedepth 6
+                                                                                                                                                         maxscopedepth 7
+                                                                                                                                                         
+                                                                                                                                                         code
+                                                                                                                                                            getlocal0
+                                                                                                                                                            pushscope
+                                                                                                                                                            getlocal0
+                                                                                                                                                            getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"operation")
+                                                                                                                                                            getlocal1
+                                                                                                                                                            callproperty QName(PackageNamespace(""),"cancel"), 1
+                                                                                                                                                            returnvalue
+                                                                                                                                                         end ; code
+                                                                                                                                                      end ; body
+                                                                                                                                                   end ; method
+                                                                                                                                                }
+                                                                                                                                             }
+                                                                                                                                          }
+                                                                                                                                          
+                                                                                                                                          import mx.core.mx_internal;
+                                                                                                                                          import mx.rpc.events.AbstractEvent;
+                                                                                                                                          import mx.rpc.http.AbstractOperation;
+                                                                                                                                          import mx.rpc.http.HTTPService;
+                                                                                                                                          
+                                                                                                                                          use namespace mx_internal;
+                                                                                                                                          
+                                                                                                                                          class HTTPOperation extends AbstractOperation
+                                                                                                                                          {
+                                                                                                                                             
+                                                                                                                                             method
+                                                                                                                                                name null
+                                                                                                                                                returns null
+                                                                                                                                                
+                                                                                                                                                body
+                                                                                                                                                   maxstack 1
+                                                                                                                                                   localcount 1
+                                                                                                                                                   initscopedepth 7
+                                                                                                                                                   maxscopedepth 8
+                                                                                                                                                   
+                                                                                                                                                   code
+                                                                                                                                                      getlocal0
+                                                                                                                                                      pushscope
+                                                                                                                                                      returnvoid
+                                                                                                                                                   end ; code
+                                                                                                                                                end ; body
+                                                                                                                                             end ; method
+                                                                                                                                             
+                                                                                                                                             private var httpService:HTTPService;
+                                                                                                                                             
+                                                                                                                                             public function HTTPOperation(param1:HTTPService, param2:String = null)
+                                                                                                                                             {
+                                                                                                                                                method
+                                                                                                                                                   name null
+                                                                                                                                                   flag HAS_OPTIONAL
+                                                                                                                                                   param QName(PackageNamespace("mx.rpc.http"),"HTTPService")
+                                                                                                                                                   param QName(PackageNamespace(""),"String")
+                                                                                                                                                   optional Null()
+                                                                                                                                                   returns null
+                                                                                                                                                   
+                                                                                                                                                   body
+                                                                                                                                                      maxstack 3
+                                                                                                                                                      localcount 3
+                                                                                                                                                      initscopedepth 8
+                                                                                                                                                      maxscopedepth 9
+                                                                                                                                                      
+                                                                                                                                                      code
+                                                                                                                                                         getlocal0
+                                                                                                                                                         pushscope
+                                                                                                                                                         getlocal0
+                                                                                                                                                         pushnull
+                                                                                                                                                         getlocal2
+                                                                                                                                                         constructsuper 2
+                                                                                                                                                         getlocal0
+                                                                                                                                                         getlocal1
+                                                                                                                                                         initproperty QName(PrivateNamespace(null,"101"),"httpService")
+                                                                                                                                                         returnvoid
+                                                                                                                                                      end ; code
+                                                                                                                                                   end ; body
+                                                                                                                                                end ; method
+                                                                                                                                             }
+                                                                                                                                             
+                                                                                                                                             override mx_internal function dispatchRpcEvent(param1:AbstractEvent) : void
+                                                                                                                                             {
+                                                                                                                                                trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"dispatchRpcEvent")
+                                                                                                                                                   flag OVERRIDE
+                                                                                                                                                   dispid 0
+                                                                                                                                                   method
+                                                                                                                                                      name null
+                                                                                                                                                      param QName(PackageNamespace("mx.rpc.events"),"AbstractEvent")
+                                                                                                                                                      returns QName(PackageNamespace(""),"void")
+                                                                                                                                                      
+                                                                                                                                                      body
+                                                                                                                                                         maxstack 2
+                                                                                                                                                         localcount 2
+                                                                                                                                                         initscopedepth 8
+                                                                                                                                                         maxscopedepth 9
+                                                                                                                                                         
+                                                                                                                                                         code
+                                                                                                                                                            getlocal0
+                                                                                                                                                            pushscope
+                                                                                                                                                            findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                                                                                                                                                            getlocal1
+                                                                                                                                                            getproperty QName(PackageNamespace(""),"type")
+                                                                                                                                                            callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                                                                                                                                                            iffalse ofs002b
+                                                                                                                                                            getlocal1
+                                                                                                                                                            callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"callTokenResponders"), 0
+                                                                                                                                                            getlocal1
+                                                                                                                                                            callproperty QName(PackageNamespace(""),"isDefaultPrevented"), 0
+                                                                                                                                                            iftrue ofs0027
+                                                                                                                                                            findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                                                                                                                            getlocal1
+                                                                                                                                                            callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                                                                                   ofs0027:
+                                                                                                                                                            jump ofs0046
+                                                                                                                                                   ofs002b:
+                                                                                                                                                            getlocal0
+                                                                                                                                                            getproperty QName(PrivateNamespace(null,"101"),"httpService")
+                                                                                                                                                            pushnull
+                                                                                                                                                            ifeq ofs0041
+                                                                                                                                                            getlocal0
+                                                                                                                                                            getproperty QName(PrivateNamespace(null,"101"),"httpService")
+                                                                                                                                                            getlocal1
+                                                                                                                                                            callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"dispatchRpcEvent"), 1
+                                                                                                                                                            jump ofs0046
+                                                                                                                                                   ofs0041:
+                                                                                                                                                            getlocal1
+                                                                                                                                                            callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"callTokenResponders"), 0
+                                                                                                                                                   ofs0046:
+                                                                                                                                                            returnvoid
+                                                                                                                                                         end ; code
+                                                                                                                                                      end ; body
+                                                                                                                                                   end ; method
+                                                                                                                                                }
+                                                                                                                                             }
+                                                                                                                                             
+                                                                                                                                             method
+                                                                                                                                                name null
+                                                                                                                                                returns null
+                                                                                                                                                
+                                                                                                                                                body
+                                                                                                                                                   maxstack 2
+                                                                                                                                                   localcount 1
+                                                                                                                                                   initscopedepth 1
+                                                                                                                                                   maxscopedepth 7
+                                                                                                                                                   
+                                                                                                                                                   code
+                                                                                                                                                      getlocal0
+                                                                                                                                                      pushscope
+                                                                                                                                                      findpropstrict Multiname("HTTPService",[PackageNamespace("mx.rpc.http")])
+                                                                                                                                                      getlex QName(PackageNamespace(""),"Object")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("mx.rpc"),"AbstractInvoker")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("mx.rpc"),"AbstractInvoker")
+                                                                                                                                                      newclass 530
+                                                                                                                                                      popscope
+                                                                                                                                                      popscope
+                                                                                                                                                      popscope
+                                                                                                                                                      initproperty QName(PackageNamespace("mx.rpc.http"),"HTTPService")
+                                                                                                                                                      findpropstrict Multiname("HTTPOperation",[PrivateNamespace(null,"100")])
+                                                                                                                                                      getlex QName(PackageNamespace(""),"Object")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("mx.rpc"),"AbstractInvoker")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("mx.rpc"),"AbstractOperation")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("mx.rpc.http"),"AbstractOperation")
+                                                                                                                                                      pushscope
+                                                                                                                                                      getlex QName(PackageNamespace("mx.rpc.http"),"AbstractOperation")
+                                                                                                                                                      newclass 531
+                                                                                                                                                      popscope
+                                                                                                                                                      popscope
+                                                                                                                                                      popscope
+                                                                                                                                                      popscope
+                                                                                                                                                      popscope
+                                                                                                                                                      initproperty QName(PrivateNamespace(null,"100"),"HTTPOperation")
+                                                                                                                                                      returnvoid
+                                                                                                                                                   end ; code
+                                                                                                                                                end ; body
+                                                                                                                                             end ; method
+                                                                                                                                             

@@ -1,0 +1,1086 @@
+package mx.messaging.messages
+{
+   public class MessagePerformanceUtils
+   {
+      
+      public static const MPI_HEADER_IN:String = "DSMPII";
+      
+      public static const MPI_HEADER_OUT:String = "DSMPIO";
+      
+      public static const MPI_HEADER_PUSH:String = "DSMPIP";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"MPI_HEADER_IN")
+               pushstring "DSMPII"
+               initproperty QName(PackageNamespace(""),"MPI_HEADER_IN")
+               findproperty QName(PackageNamespace(""),"MPI_HEADER_OUT")
+               pushstring "DSMPIO"
+               initproperty QName(PackageNamespace(""),"MPI_HEADER_OUT")
+               findproperty QName(PackageNamespace(""),"MPI_HEADER_PUSH")
+               pushstring "DSMPIP"
+               initproperty QName(PackageNamespace(""),"MPI_HEADER_PUSH")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var mpii:MessagePerformanceInfo;
+      
+      public var mpio:MessagePerformanceInfo;
+      
+      public var mpip:MessagePerformanceInfo;
+      
+      public function MessagePerformanceUtils(param1:Object)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"Object")
+            returns QName(PackageNamespace(""),"void")
+            
+            body
+               maxstack 3
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  getproperty Multiname("headers",[PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  getlex QName(PackageNamespace(""),"MPI_HEADER_IN")
+                  getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  getlex QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceInfo")
+                  astypelate
+                  initproperty QName(PackageNamespace(""),"mpii")
+                  getlocal0
+                  getlocal1
+                  getproperty Multiname("headers",[PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  getlex QName(PackageNamespace(""),"MPI_HEADER_OUT")
+                  getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  getlex QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceInfo")
+                  astypelate
+                  initproperty QName(PackageNamespace(""),"mpio")
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"mpio")
+                  pushnull
+                  equals
+                  dup
+                  iftrue ofs004d
+                  pop
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"mpii")
+                  pushnull
+                  equals
+                  dup
+                  iffalse ofs004d
+                  pop
+                  getlocal1
+                  getproperty Multiname("headers",[PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  getlex QName(PackageNamespace(""),"MPI_HEADER_PUSH")
+                  getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  pushnull
+                  equals
+         ofs004d:
+                  iffalse ofs005c
+                  findpropstrict QName(PackageNamespace(""),"Error")
+                  pushstring "Message is missing MPI headers.  Verify that all participants have it enabled."
+                  constructprop QName(PackageNamespace(""),"Error"), 1
+                  throw
+         ofs005c:
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"pushedMessageFlag")
+                  iffalse ofs0076
+                  getlocal0
+                  getlocal1
+                  getproperty Multiname("headers",[PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  getlex QName(PackageNamespace(""),"MPI_HEADER_PUSH")
+                  getproperty MultinameL([PrivateNamespace(null,"18"),PackageNamespace(""),PrivateNamespace(null,"198"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:MessagePerformanceUtils"),StaticProtectedNs("mx.messaging.messages:MessagePerformanceUtils")])
+                  getlex QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceInfo")
+                  astypelate
+                  initproperty QName(PackageNamespace(""),"mpip")
+         ofs0076:
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get totalTime() : Number
+      {
+         trait getter QName(PackageNamespace(""),"totalTime")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"Number")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"mpii")
+                     pushnull
+                     ifne ofs000e
+                     pushbyte 0
+                     returnvalue
+            ofs000e:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"mpio")
+                     getproperty QName(PackageNamespace(""),"receiveTime")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"mpii")
+                     getproperty QName(PackageNamespace(""),"sendTime")
+                     subtract
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get serverProcessingTime() : Number
+         {
+            trait getter QName(PackageNamespace(""),"serverProcessingTime")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Number")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"pushedMessageFlag")
+                        iffalse ofs001a
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"mpip")
+                        getproperty QName(PackageNamespace(""),"serverPrePushTime")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"mpip")
+                        getproperty QName(PackageNamespace(""),"receiveTime")
+                        subtract
+                        returnvalue
+               ofs001a:
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"mpio")
+                        getproperty QName(PackageNamespace(""),"sendTime")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"mpii")
+                        getproperty QName(PackageNamespace(""),"receiveTime")
+                        subtract
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get serverPrePushTime() : Number
+            {
+               trait getter QName(PackageNamespace(""),"serverPrePushTime")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Number")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"mpii")
+                           pushnull
+                           ifne ofs000e
+                           pushbyte 0
+                           returnvalue
+                  ofs000e:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"mpii")
+                           getproperty QName(PackageNamespace(""),"serverPrePushTime")
+                           pushbyte 0
+                           ifne ofs0020
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"serverProcessingTime")
+                           returnvalue
+                  ofs0020:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"mpii")
+                           getproperty QName(PackageNamespace(""),"serverPrePushTime")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"mpii")
+                           getproperty QName(PackageNamespace(""),"receiveTime")
+                           subtract
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get serverAdapterTime() : Number
+               {
+                  trait getter QName(PackageNamespace(""),"serverAdapterTime")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Number")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"pushedMessageFlag")
+                              iffalse ofs004b
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpip")
+                              pushnull
+                              ifne ofs0016
+                              pushbyte 0
+                              returnvalue
+                     ofs0016:
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpip")
+                              getproperty QName(PackageNamespace(""),"serverPreAdapterTime")
+                              pushbyte 0
+                              equals
+                              dup
+                              iftrue ofs0030
+                              pop
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpip")
+                              getproperty QName(PackageNamespace(""),"serverPostAdapterTime")
+                              pushbyte 0
+                              equals
+                     ofs0030:
+                              iffalse ofs0037
+                              pushbyte 0
+                              returnvalue
+                     ofs0037:
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpip")
+                              getproperty QName(PackageNamespace(""),"serverPostAdapterTime")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpip")
+                              getproperty QName(PackageNamespace(""),"serverPreAdapterTime")
+                              subtract
+                              returnvalue
+                              jump ofs004b
+                     ofs004b:
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpii")
+                              pushnull
+                              ifne ofs0057
+                              pushbyte 0
+                              returnvalue
+                     ofs0057:
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpii")
+                              getproperty QName(PackageNamespace(""),"serverPreAdapterTime")
+                              pushbyte 0
+                              equals
+                              dup
+                              iftrue ofs0071
+                              pop
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpii")
+                              getproperty QName(PackageNamespace(""),"serverPostAdapterTime")
+                              pushbyte 0
+                              equals
+                     ofs0071:
+                              iffalse ofs0078
+                              pushbyte 0
+                              returnvalue
+                     ofs0078:
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpii")
+                              getproperty QName(PackageNamespace(""),"serverPostAdapterTime")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"mpii")
+                              getproperty QName(PackageNamespace(""),"serverPreAdapterTime")
+                              subtract
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get serverAdapterExternalTime() : Number
+                  {
+                     trait getter QName(PackageNamespace(""),"serverAdapterExternalTime")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Number")
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"pushedMessageFlag")
+                                 iffalse ofs004b
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpip")
+                                 pushnull
+                                 ifne ofs0016
+                                 pushbyte 0
+                                 returnvalue
+                        ofs0016:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpip")
+                                 getproperty QName(PackageNamespace(""),"serverPreAdapterExternalTime")
+                                 pushbyte 0
+                                 equals
+                                 dup
+                                 iftrue ofs0030
+                                 pop
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpip")
+                                 getproperty QName(PackageNamespace(""),"serverPostAdapterExternalTime")
+                                 pushbyte 0
+                                 equals
+                        ofs0030:
+                                 iffalse ofs0037
+                                 pushbyte 0
+                                 returnvalue
+                        ofs0037:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpip")
+                                 getproperty QName(PackageNamespace(""),"serverPostAdapterExternalTime")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpip")
+                                 getproperty QName(PackageNamespace(""),"serverPreAdapterExternalTime")
+                                 subtract
+                                 returnvalue
+                                 jump ofs004b
+                        ofs004b:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpii")
+                                 pushnull
+                                 ifne ofs0057
+                                 pushbyte 0
+                                 returnvalue
+                        ofs0057:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpii")
+                                 getproperty QName(PackageNamespace(""),"serverPreAdapterExternalTime")
+                                 pushbyte 0
+                                 equals
+                                 dup
+                                 iftrue ofs0071
+                                 pop
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpii")
+                                 getproperty QName(PackageNamespace(""),"serverPostAdapterExternalTime")
+                                 pushbyte 0
+                                 equals
+                        ofs0071:
+                                 iffalse ofs0078
+                                 pushbyte 0
+                                 returnvalue
+                        ofs0078:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpii")
+                                 getproperty QName(PackageNamespace(""),"serverPostAdapterExternalTime")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"mpii")
+                                 getproperty QName(PackageNamespace(""),"serverPreAdapterExternalTime")
+                                 subtract
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get serverPollDelay() : Number
+                     {
+                        trait getter QName(PackageNamespace(""),"serverPollDelay")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"Number")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"mpip")
+                                    pushnull
+                                    ifne ofs000e
+                                    pushbyte 0
+                                    returnvalue
+                           ofs000e:
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"mpip")
+                                    getproperty QName(PackageNamespace(""),"serverPrePushTime")
+                                    pushbyte 0
+                                    equals
+                                    dup
+                                    iftrue ofs0028
+                                    pop
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"mpio")
+                                    getproperty QName(PackageNamespace(""),"sendTime")
+                                    pushbyte 0
+                                    equals
+                           ofs0028:
+                                    iffalse ofs002f
+                                    pushbyte 0
+                                    returnvalue
+                           ofs002f:
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"mpio")
+                                    getproperty QName(PackageNamespace(""),"sendTime")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"mpip")
+                                    getproperty QName(PackageNamespace(""),"serverPrePushTime")
+                                    subtract
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get serverNonAdapterTime() : Number
+                        {
+                           trait getter QName(PackageNamespace(""),"serverNonAdapterTime")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"Number")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"serverProcessingTime")
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"serverAdapterTime")
+                                       subtract
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get networkRTT() : Number
+                           {
+                              trait getter QName(PackageNamespace(""),"networkRTT")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"Number")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"pushedMessageFlag")
+                                          iftrue ofs0014
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"totalTime")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"serverProcessingTime")
+                                          subtract
+                                          returnvalue
+                                 ofs0014:
+                                          pushbyte 0
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get serverSendTime() : Number
+                              {
+                                 trait getter QName(PackageNamespace(""),"serverSendTime")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"Number")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"mpio")
+                                             getproperty QName(PackageNamespace(""),"sendTime")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get clientReceiveTime() : Number
+                                 {
+                                    trait getter QName(PackageNamespace(""),"clientReceiveTime")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Number")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"mpio")
+                                                getproperty QName(PackageNamespace(""),"receiveTime")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function get messageSize() : int
+                                    {
+                                       trait getter QName(PackageNamespace(""),"messageSize")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"int")
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 1
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"mpii")
+                                                   pushnull
+                                                   ifne ofs000e
+                                                   pushbyte 0
+                                                   returnvalue
+                                          ofs000e:
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"mpii")
+                                                   getproperty QName(PackageNamespace(""),"messageSize")
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get responseMessageSize() : int
+                                       {
+                                          trait getter QName(PackageNamespace(""),"responseMessageSize")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"int")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"mpio")
+                                                      getproperty QName(PackageNamespace(""),"messageSize")
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function get pushedMessageFlag() : Boolean
+                                          {
+                                             trait getter QName(PackageNamespace(""),"pushedMessageFlag")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"Boolean")
+                                                   
+                                                   body
+                                                      maxstack 1
+                                                      localcount 1
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PackageNamespace(""),"mpio")
+                                                         getproperty QName(PackageNamespace(""),"pushedFlag")
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function get totalPushTime() : Number
+                                             {
+                                                trait getter QName(PackageNamespace(""),"totalPushTime")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace(""),"Number")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 1
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getproperty QName(PackageNamespace(""),"clientReceiveTime")
+                                                            getlocal0
+                                                            getproperty QName(PackageNamespace(""),"originatingMessageSentTime")
+                                                            subtract
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"18"),"pushedOverheadTime")
+                                                            subtract
+                                                            returnvalue
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function get pushOneWayTime() : Number
+                                                {
+                                                   trait getter QName(PackageNamespace(""),"pushOneWayTime")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"Number")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 1
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getproperty QName(PackageNamespace(""),"clientReceiveTime")
+                                                               getlocal0
+                                                               getproperty QName(PackageNamespace(""),"serverSendTime")
+                                                               subtract
+                                                               returnvalue
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function get originatingMessageSentTime() : Number
+                                                   {
+                                                      trait getter QName(PackageNamespace(""),"originatingMessageSentTime")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"Number")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 1
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  getproperty QName(PackageNamespace(""),"mpip")
+                                                                  getproperty QName(PackageNamespace(""),"sendTime")
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function get originatingMessageSize() : Number
+                                                      {
+                                                         trait getter QName(PackageNamespace(""),"originatingMessageSize")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"Number")
+                                                               
+                                                               body
+                                                                  maxstack 1
+                                                                  localcount 1
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"mpip")
+                                                                     getproperty QName(PackageNamespace(""),"messageSize")
+                                                                     returnvalue
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function prettyPrint() : String
+                                                         {
+                                                            trait method QName(PackageNamespace(""),"prettyPrint")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"String")
+                                                                  
+                                                                  body
+                                                                     maxstack 4
+                                                                     localcount 2
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        findpropstrict QName(PackageNamespace(""),"String")
+                                                                        pushstring ""
+                                                                        constructprop QName(PackageNamespace(""),"String"), 1
+                                                                        coerce_s
+                                                                        setlocal1
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"messageSize")
+                                                                        pushbyte 0
+                                                                        ifeq ofs0025
+                                                                        getlocal1
+                                                                        pushstring "Original message size(B): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"messageSize")
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs0025:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"responseMessageSize")
+                                                                        pushbyte 0
+                                                                        ifeq ofs003f
+                                                                        getlocal1
+                                                                        pushstring "Response message size(B): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"responseMessageSize")
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs003f:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"totalTime")
+                                                                        pushbyte 0
+                                                                        ifeq ofs005d
+                                                                        getlocal1
+                                                                        pushstring "Total time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"totalTime")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs005d:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"networkRTT")
+                                                                        pushbyte 0
+                                                                        ifeq ofs007b
+                                                                        getlocal1
+                                                                        pushstring "Network Roundtrip time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"networkRTT")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs007b:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverProcessingTime")
+                                                                        pushbyte 0
+                                                                        ifeq ofs0099
+                                                                        getlocal1
+                                                                        pushstring "Server processing time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverProcessingTime")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs0099:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverAdapterTime")
+                                                                        pushbyte 0
+                                                                        ifeq ofs00b7
+                                                                        getlocal1
+                                                                        pushstring "Server adapter time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverAdapterTime")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs00b7:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverNonAdapterTime")
+                                                                        pushbyte 0
+                                                                        ifeq ofs00d5
+                                                                        getlocal1
+                                                                        pushstring "Server non-adapter time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverNonAdapterTime")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs00d5:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverAdapterExternalTime")
+                                                                        pushbyte 0
+                                                                        ifeq ofs00f3
+                                                                        getlocal1
+                                                                        pushstring "Server adapter external time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverAdapterExternalTime")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs00f3:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"pushedMessageFlag")
+                                                                        iffalse ofs0175
+                                                                        getlocal1
+                                                                        pushstring "PUSHED MESSAGE INFORMATION:\n"
+                                                                        add
+                                                                        setlocal1
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"totalPushTime")
+                                                                        pushbyte 0
+                                                                        ifeq ofs011f
+                                                                        getlocal1
+                                                                        pushstring "Total push time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"totalPushTime")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs011f:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"pushOneWayTime")
+                                                                        pushbyte 0
+                                                                        ifeq ofs013d
+                                                                        getlocal1
+                                                                        pushstring "Push one way time (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"pushOneWayTime")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs013d:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"originatingMessageSize")
+                                                                        pushbyte 0
+                                                                        ifeq ofs0157
+                                                                        getlocal1
+                                                                        pushstring "Originating Message size (B): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"originatingMessageSize")
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs0157:
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverPollDelay")
+                                                                        pushbyte 0
+                                                                        ifeq ofs0175
+                                                                        getlocal1
+                                                                        pushstring "Server poll delay (s): "
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"serverPollDelay")
+                                                                        pushshort 1000
+                                                                        divide
+                                                                        add
+                                                                        pushstring "\n"
+                                                                        add
+                                                                        add
+                                                                        coerce_s
+                                                                        setlocal1
+                                                               ofs0175:
+                                                                        getlocal1
+                                                                        returnvalue
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            private function get pushedOverheadTime() : Number
+                                                            {
+                                                               trait getter QName(PrivateNamespace(null,"18"),"pushedOverheadTime")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace(""),"Number")
+                                                                     
+                                                                     body
+                                                                        maxstack 1
+                                                                        localcount 1
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getproperty QName(PackageNamespace(""),"mpip")
+                                                                           getproperty QName(PackageNamespace(""),"overheadTime")
+                                                                           returnvalue
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                            }
+                                                         }
+                                                         
+                                                         method
+                                                            name null
+                                                            returns null
+                                                            
+                                                            body
+                                                               maxstack 2
+                                                               localcount 1
+                                                               initscopedepth 1
+                                                               maxscopedepth 3
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  findpropstrict Multiname("MessagePerformanceUtils",[PackageNamespace("mx.messaging.messages")])
+                                                                  getlex QName(PackageNamespace(""),"Object")
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace(""),"Object")
+                                                                  newclass 91
+                                                                  popscope
+                                                                  initproperty QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceUtils")
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                         

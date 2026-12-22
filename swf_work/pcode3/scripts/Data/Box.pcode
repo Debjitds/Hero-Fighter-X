@@ -1,0 +1,241 @@
+package Data
+{
+   public class Box
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var l:int = 1;
+      
+      public var j:int = 0;
+      
+      public var x1:int = 0;
+      
+      public var x2:int = 150;
+      
+      public var y1:int = 0;
+      
+      public var y2:int = 150;
+      
+      public var z1:int = 60;
+      
+      public var z2:int;
+      
+      public var ref:int = -1;
+      
+      public var refName:String = null;
+      
+      public function Box()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function CopyAttackAttributes(param1:Box, param2:Attack) : void
+      {
+         trait method QName(PackageNamespace(""),"CopyAttackAttributes")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace("Data"),"Box")
+               param QName(PackageNamespace("Data"),"Attack")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 3
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"l")
+                     setproperty QName(PackageNamespace(""),"l")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"j")
+                     setproperty QName(PackageNamespace(""),"j")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x1")
+                     setproperty QName(PackageNamespace(""),"x1")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"x2")
+                     setproperty QName(PackageNamespace(""),"x2")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"y1")
+                     setproperty QName(PackageNamespace(""),"y1")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"y2")
+                     setproperty QName(PackageNamespace(""),"y2")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"z1")
+                     setproperty QName(PackageNamespace(""),"z1")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"z2")
+                     setproperty QName(PackageNamespace(""),"z2")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"ref")
+                     setproperty QName(PackageNamespace(""),"ref")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"ref")
+                     pushbyte -1
+                     ifngt ofs006f
+                     getlocal1
+                     getlex QName(PackageNamespace("Data"),"Global")
+                     getproperty QName(PackageNamespace(""),"attack")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"ref")
+                     getproperty MultinameL([PrivateNamespace(null,"166"),PackageNamespace(""),PackageNamespace("Data"),PrivateNamespace(null,"167"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Data:Box"),StaticProtectedNs("Data:Box")])
+                     getlex QName(PackageNamespace("Data"),"Attack")
+                     astypelate
+                     getproperty QName(PackageNamespace(""),"name")
+                     setproperty QName(PackageNamespace(""),"refName")
+                     jump ofs0074
+            ofs006f:
+                     getlocal1
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"refName")
+            ofs0074:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function CopyBoxAttributes(param1:Box, param2:Box) : void
+         {
+            trait method QName(PackageNamespace(""),"CopyBoxAttributes")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  param QName(PackageNamespace("Data"),"Box")
+                  param QName(PackageNamespace("Data"),"Box")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 3
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"l")
+                        setproperty QName(PackageNamespace(""),"l")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"j")
+                        setproperty QName(PackageNamespace(""),"j")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"x1")
+                        setproperty QName(PackageNamespace(""),"x1")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"x2")
+                        setproperty QName(PackageNamespace(""),"x2")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"y1")
+                        setproperty QName(PackageNamespace(""),"y1")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"y2")
+                        setproperty QName(PackageNamespace(""),"y2")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"z1")
+                        setproperty QName(PackageNamespace(""),"z1")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"z2")
+                        setproperty QName(PackageNamespace(""),"z2")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"ref")
+                        setproperty QName(PackageNamespace(""),"ref")
+                        getlocal1
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"refName")
+                        setproperty QName(PackageNamespace(""),"refName")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 3
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("Box",[PackageNamespace("Data")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace(""),"Object")
+               newclass 35
+               popscope
+               initproperty QName(PackageNamespace("Data"),"Box")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

@@ -1,0 +1,116 @@
+# BODY=186 class=(static/script) method=QName(PackageNamespace(""),"RunUI") codeLen=235 codeStart=34128272
+0	0	34128272	D0	getlocal0	
+1	1	34128273	30	pushscope	
+2	2	34128274	20	pushnull	
+3	3	34128275	80 1A	coercemultinameIndex(U30)	[26]
+4	5	34128277	63 07	setlocallocalRegIndex(U30)	[7]
+5	7	34128279	60 F6 2D	getlexmultinameIndex(U30)	[5878]
+6	10	34128282	D1	getlocal1	
+7	11	34128283	66 EB 3C	getpropertymultinameIndex(U30)	[7787]
+8	14	34128286	20	pushnull	
+9	15	34128287	14 03 00 00	ifneoffset(S24)	[3]
+10	19	34128291	62 05	getlocallocalRegIndex(U30)	[5]
+11	21	34128293	48	returnvalue	
+12	22	34128294	24 00	pushbyteS8	[0]
+13	24	34128296	63 08	setlocallocalRegIndex(U30)	[8]
+14	26	34128298	60 F6 2D	getlexmultinameIndex(U30)	[5878]
+15	29	34128301	D1	getlocal1	
+16	30	34128302	66 EB 3C	getpropertymultinameIndex(U30)	[7787]
+17	33	34128305	82	coerce_a	
+18	34	34128306	63 09	setlocallocalRegIndex(U30)	[9]
+19	36	34128308	10 B5 00 00	jumpoffset(S24)	[181]
+20	40	34128312	09	label	
+21	41	34128313	62 09	getlocallocalRegIndex(U30)	[9]
+22	43	34128315	62 08	getlocallocalRegIndex(U30)	[8]
+23	45	34128317	23	nextvalue	
+24	46	34128318	80 1A	coercemultinameIndex(U30)	[26]
+25	48	34128320	2A	dup	
+26	49	34128321	63 07	setlocallocalRegIndex(U30)	[7]
+27	51	34128323	66 FF 3C	getpropertymultinameIndex(U30)	[7807]
+28	54	34128326	24 00	pushbyteS8	[0]
+29	56	34128328	0E 16 00 00	ifngtoffset(S24)	[22]
+30	60	34128332	62 07	getlocallocalRegIndex(U30)	[7]
+31	62	34128334	2A	dup	
+32	63	34128335	63 0A	setlocallocalRegIndex(U30)	[10]
+33	65	34128337	66 FF 3C	getpropertymultinameIndex(U30)	[7807]
+34	68	34128340	93	decrement	
+35	69	34128341	63 0B	setlocallocalRegIndex(U30)	[11]
+36	71	34128343	62 0A	getlocallocalRegIndex(U30)	[10]
+37	73	34128345	62 0B	getlocallocalRegIndex(U30)	[11]
+38	75	34128347	61 FF 3C	setpropertymultinameIndex(U30)	[7807]
+39	78	34128350	08 0B	killlocalRegIndex(U30)	[11]
+40	80	34128352	08 0A	killlocalRegIndex(U30)	[10]
+41	82	34128354	62 07	getlocallocalRegIndex(U30)	[7]
+42	84	34128356	66 80 3D	getpropertymultinameIndex(U30)	[7808]
+43	87	34128359	2C D2 50	pushstringstringIndex(U30)	[10322]
+44	90	34128362	14 7F 00 00	ifneoffset(S24)	[127]
+45	94	34128366	62 05	getlocallocalRegIndex(U30)	[5]
+46	96	34128368	24 FF	pushbyteS8	[-1]
+47	98	34128370	AB	equals	
+48	99	34128371	96	not	
+49	100	34128372	2A	dup	
+50	101	34128373	12 09 00 00	iffalseoffset(S24)	[9]
+51	105	34128377	29	pop	
+52	106	34128378	62 05	getlocallocalRegIndex(U30)	[5]
+53	108	34128380	62 07	getlocallocalRegIndex(U30)	[7]
+54	110	34128382	66 81 3D	getpropertymultinameIndex(U30)	[7809]
+55	113	34128385	B0	greaterequals	
+56	114	34128386	2A	dup	
+57	115	34128387	12 0F 00 00	iffalseoffset(S24)	[15]
+58	119	34128391	29	pop	
+59	120	34128392	62 05	getlocallocalRegIndex(U30)	[5]
+60	122	34128394	62 07	getlocallocalRegIndex(U30)	[7]
+61	124	34128396	66 81 3D	getpropertymultinameIndex(U30)	[7809]
+62	127	34128399	62 07	getlocallocalRegIndex(U30)	[7]
+63	129	34128401	66 82 3D	getpropertymultinameIndex(U30)	[7810]
+64	132	34128404	A0	add	
+65	133	34128405	AD	lessthan	
+66	134	34128406	2A	dup	
+67	135	34128407	12 09 00 00	iffalseoffset(S24)	[9]
+68	139	34128411	29	pop	
+69	140	34128412	62 06	getlocallocalRegIndex(U30)	[6]
+70	142	34128414	62 07	getlocallocalRegIndex(U30)	[7]
+71	144	34128416	66 83 3D	getpropertymultinameIndex(U30)	[7811]
+72	147	34128419	B0	greaterequals	
+73	148	34128420	2A	dup	
+74	149	34128421	12 0F 00 00	iffalseoffset(S24)	[15]
+75	153	34128425	29	pop	
+76	154	34128426	62 06	getlocallocalRegIndex(U30)	[6]
+77	156	34128428	62 07	getlocallocalRegIndex(U30)	[7]
+78	158	34128430	66 83 3D	getpropertymultinameIndex(U30)	[7811]
+79	161	34128433	62 07	getlocallocalRegIndex(U30)	[7]
+80	163	34128435	66 84 3D	getpropertymultinameIndex(U30)	[7812]
+81	166	34128438	A0	add	
+82	167	34128439	AD	lessthan	
+83	168	34128440	12 31 00 00	iffalseoffset(S24)	[49]
+84	172	34128444	62 07	getlocallocalRegIndex(U30)	[7]
+85	174	34128446	24 04	pushbyteS8	[4]
+86	176	34128448	61 FF 3C	setpropertymultinameIndex(U30)	[7807]
+87	179	34128451	24 FF	pushbyteS8	[-1]
+88	181	34128453	63 05	setlocallocalRegIndex(U30)	[5]
+89	183	34128455	62 07	getlocallocalRegIndex(U30)	[7]
+90	185	34128457	66 85 3D	getpropertymultinameIndex(U30)	[7813]
+91	188	34128460	20	pushnull	
+92	189	34128461	AB	equals	
+93	190	34128462	96	not	
+94	191	34128463	2A	dup	
+95	192	34128464	12 09 00 00	iffalseoffset(S24)	[9]
+96	196	34128468	29	pop	
+97	197	34128469	62 07	getlocallocalRegIndex(U30)	[7]
+98	199	34128471	66 85 3D	getpropertymultinameIndex(U30)	[7813]
+99	202	34128474	60 05	getlexmultinameIndex(U30)	[5]
+100	204	34128476	B3	istypelate	
+101	205	34128477	12 0C 00 00	iffalseoffset(S24)	[12]
+102	209	34128481	62 07	getlocallocalRegIndex(U30)	[7]
+103	211	34128483	66 85 3D	getpropertymultinameIndex(U30)	[7813]
+104	214	34128486	60 05	getlexmultinameIndex(U30)	[5]
+105	216	34128488	87	astypelate	
+106	217	34128489	64	getglobalscope	
+107	218	34128490	41 00	callargCount(U30)	[0]
+108	220	34128492	29	pop	
+109	221	34128493	32 09 08	hasnext2localRegIndex(U30)localRegIndex(U30)	[9, 8]
+110	224	34128496	11 44 FF FF	iftrueoffset(S24)	[-188]
+111	228	34128500	08 09	killlocalRegIndex(U30)	[9]
+112	230	34128502	08 08	killlocalRegIndex(U30)	[8]
+113	232	34128504	62 05	getlocallocalRegIndex(U30)	[5]
+114	234	34128506	48	returnvalue	

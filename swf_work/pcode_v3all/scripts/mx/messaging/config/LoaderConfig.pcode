@@ -1,0 +1,212 @@
+package mx.messaging.config
+{
+   import flash.display.DisplayObject;
+   import mx.core.mx_internal;
+   import mx.utils.LoaderUtil;
+   
+   use namespace mx_internal;
+   
+   public class LoaderConfig
+   {
+      
+      mx_internal static const VERSION:String = "4.6.0.23201";
+      
+      mx_internal static var _parameters:Object;
+      
+      mx_internal static var _swfVersion:uint;
+      
+      mx_internal static var _url:String = null;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               pushstring "4.6.0.23201"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_url")
+               pushnull
+               setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_url")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function LoaderConfig()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function init(param1:DisplayObject) : void
+      {
+         trait method QName(PackageNamespace(""),"init")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace("flash.display"),"DisplayObject")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 2
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_url")
+                     iftrue ofs0034
+                     findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_url")
+                     getlex QName(PackageNamespace("mx.utils"),"LoaderUtil")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"loaderInfo")
+                     callproperty QName(PackageNamespace(""),"normalizeURL"), 1
+                     setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_url")
+                     findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_parameters")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"loaderInfo")
+                     getproperty QName(PackageNamespace(""),"parameters")
+                     setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_parameters")
+                     findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_swfVersion")
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"loaderInfo")
+                     getproperty QName(PackageNamespace(""),"swfVersion")
+                     setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_swfVersion")
+            ofs0034:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function get parameters() : Object
+         {
+            trait getter QName(PackageNamespace(""),"parameters")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Object")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_parameters")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function get swfVersion() : uint
+            {
+               trait getter QName(PackageNamespace(""),"swfVersion")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"uint")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_swfVersion")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function get url() : String
+               {
+                  trait getter QName(PackageNamespace(""),"url")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"String")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_url")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 3
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("LoaderConfig",[PackageNamespace("mx.messaging.config")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace(""),"Object")
+                     newclass 81
+                     popscope
+                     initproperty QName(PackageNamespace("mx.messaging.config"),"LoaderConfig")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

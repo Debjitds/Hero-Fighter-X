@@ -1,0 +1,2738 @@
+package Game
+{
+   import Data.*;
+   import NetworkData.ManList;
+   import Storys.DramaA;
+   import Storys.StoryObj;
+   import flash.display.BitmapData;
+   import flash.geom.Matrix;
+   import flash.text.*;
+   
+   public class Obj
+   {
+      
+      public static var keypoint:Array;
+      
+      public static var region:Array;
+      
+      public static var team_ai:Array;
+      
+      public static var matrix:Matrix;
+      
+      public static var tf:TextField;
+      
+      public static var tfm:TextFormat;
+      
+      public static var i:int;
+      
+      public static var keyT:KeyTgr;
+      
+      private static var ri:int;
+      
+      private static var re:Bg_region;
+      
+      private static var effStr:Number = 1;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"matrix")
+               findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+               constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+               setproperty QName(PackageNamespace(""),"matrix")
+               findproperty QName(PackageNamespace(""),"tf")
+               findpropstrict QName(PackageNamespace("flash.text"),"TextField")
+               constructprop QName(PackageNamespace("flash.text"),"TextField"), 0
+               setproperty QName(PackageNamespace(""),"tf")
+               findproperty QName(PackageNamespace(""),"tfm")
+               findpropstrict QName(PackageNamespace("flash.text"),"TextFormat")
+               constructprop QName(PackageNamespace("flash.text"),"TextFormat"), 0
+               setproperty QName(PackageNamespace(""),"tfm")
+               findproperty QName(PrivateNamespace(null,"7"),"effStr")
+               pushbyte 1
+               setproperty QName(PrivateNamespace(null,"7"),"effStr")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var ren:Boolean = false;
+      
+      public var stucking:int = 0;
+      
+      public var hasPollHp:Boolean = false;
+      
+      public var wontSkip:Boolean = false;
+      
+      public var inObjZ:Boolean = false;
+      
+      public var inObj:Boolean = false;
+      
+      public var app:String = "0";
+      
+      public var die:Boolean = false;
+      
+      public var dieCounter:int = 0;
+      
+      public var id:String;
+      
+      public var deleted:Boolean = false;
+      
+      public var displayName:String;
+      
+      public var spt:Spt;
+      
+      public var appearance:String;
+      
+      public var mouseOver:Boolean = false;
+      
+      public var world:World = null;
+      
+      public var stunAgi:int;
+      
+      protected var stunAti:int;
+      
+      protected var stunAi:int = -1;
+      
+      public var x:Number = 400;
+      
+      public var y:Number = 0;
+      
+      public var z:Number = 300;
+      
+      public var vx:Number = 0;
+      
+      public var vy:Number = 0;
+      
+      public var vz:Number = 0;
+      
+      public var vo:Number = 0;
+      
+      public var o:int = 0;
+      
+      public var ax:Number = 0;
+      
+      public var az:Number = 0;
+      
+      public var ix:int = 0;
+      
+      public var iy:int = 0;
+      
+      public var iz:int = 0;
+      
+      public var psz:int = 0;
+      
+      public var b:int = 10000;
+      
+      public var bx2:int = 10000;
+      
+      public var by1:int = 10000;
+      
+      public var by2:int = 10000;
+      
+      public var bz1:int = 10000;
+      
+      public var bz2:int = 10000;
+      
+      public var landVx:Number = 0;
+      
+      public var con:int = -1;
+      
+      public var cid:int = -1;
+      
+      public var mid:int = -1;
+      
+      public var ml:ManList = null;
+      
+      public var storyO:StoryObj = null;
+      
+      public var dramaA:DramaA = null;
+      
+      public var outerBound:Boolean = false;
+      
+      public var ag:ActionGroup = null;
+      
+      public var agi:int = -1;
+      
+      public var ati:int = -1;
+      
+      public var ai:int = -1;
+      
+      public var fi:int = -1;
+      
+      public var f:Frame = null;
+      
+      public var a:Action = null;
+      
+      public var dur:int = 0;
+      
+      public var facing:int = 0;
+      
+      public var facing0:int = 0;
+      
+      public var lastGuard:int = 0;
+      
+      public var lastRide:int = 0;
+      
+      public var standable:Boolean = false;
+      
+      public var reboundable:Boolean = false;
+      
+      public var repelable:Boolean = false;
+      
+      public var landBreak:Boolean = true;
+      
+      public var blastBreak:Boolean = true;
+      
+      public var hitable:Boolean = true;
+      
+      public var obstacle:Boolean = false;
+      
+      public var aList:Array;
+      
+      public var iList:Array;
+      
+      public var aedList:Array;
+      
+      public var aedListT:Array;
+      
+      public var aEnd:Boolean = false;
+      
+      public var stun:int = 0;
+      
+      public var selfStun:int = 0;
+      
+      public var effect:int = 0;
+      
+      public var effectC:int = 0;
+      
+      public var fall:int = 0;
+      
+      public var brkin:int = 0;
+      
+      public var brkin0:int = 0;
+      
+      public var brk:int = 0;
+      
+      public var dizzy:int = 0;
+      
+      public var g0:Number = 0;
+      
+      public var g1:Number = 0;
+      
+      public var team:int = -1;
+      
+      public var bt_region:int = 0;
+      
+      public var bt_team:int = -1;
+      
+      public var aTeam:int = -1;
+      
+      public var aOwner:Obj;
+      
+      public var ab:Box;
+      
+      public var useAb:Boolean = false;
+      
+      public var cat:ObjH = null;
+      
+      public var cau:ObjH = null;
+      
+      public var rid:ObjH = null;
+      
+      public var rod:ObjH = null;
+      
+      public var ite_t:ObjI = null;
+      
+      public var ite_td:int = 999;
+      
+      public var ite:ObjI = null;
+      
+      public var hdr:ObjH = null;
+      
+      public var brkOwn:Obj = null;
+      
+      public var type:int;
+      
+      public var weight:Number = 1;
+      
+      public var standOn:Obj = null;
+      
+      public var standOn0:Obj = null;
+      
+      public var standedBy:Array = null;
+      
+      public var ite_type:int;
+      
+      public var ite_dura:Number = 0;
+      
+      public var ite_atk1:int = -1;
+      
+      public var ite_atk2:int = -1;
+      
+      public var ite_gr:Number = 0;
+      
+      public var ite_vo:Number = 0;
+      
+      public var ite_lo:Number = 0;
+      
+      protected var wScale:Number;
+      
+      protected const shadowWidth:int = 62;
+      
+      protected const halfShadowWidth:int = 30;
+      
+      protected const halfShadowHeight:int = 11;
+      
+      protected var shadowR:Number;
+      
+      public var sfxHurt:int = -1;
+      
+      public var sfxBreak:int = -1;
+      
+      public var sfxGuard:int = -1;
+      
+      public var landY:int = 0;
+      
+      public var invC:int = 0;
+      
+      public var invC2:int = 0;
+      
+      public var hp:Number = 0;
+      
+      public var mp:Number = 0;
+      
+      public var st:Number = 0;
+      
+      public var mHp:Number = 0;
+      
+      public var mHpRed:Number = 0;
+      
+      public var mMp:Number = 0;
+      
+      public var mMp2:Number = 99999;
+      
+      public var mSt:int = 0;
+      
+      public var mpu:int = 0;
+      
+      public var mp_add:Number = 0;
+      
+      public var hp_add:int = 0;
+      
+      public var RQ:int = 500;
+      
+      public var HQ:Number = 0.4;
+      
+      public var HGQ:Number = 0.4;
+      
+      public var STQ:Number = 0.5;
+      
+      public var meleeDx:int = 230;
+      
+      public var meleeDz:int = 80;
+      
+      public var brk0:int = 0;
+      
+      public var keyS_r:String = "----------";
+      
+      public var keyS_l:String = "----------";
+      
+      public var keyS_changed:Boolean = false;
+      
+      public var keyP_changed:Boolean = false;
+      
+      public var aiKL:int = 0;
+      
+      public const diaDivCre:Number = 0.85;
+      
+      public const zDiaDivCre:Number = 0.12;
+      
+      public var mapC:int = -1;
+      
+      public var classlevel:int = 0;
+      
+      public var lv:Number = 1;
+      
+      public var lvchk:int = 1;
+      
+      public var str:Number = 1;
+      
+      public var x_str:Number = 1;
+      
+      public var x_def:Number = 1;
+      
+      public var isSoldier:Boolean = false;
+      
+      public var walkGrab:Boolean = false;
+      
+      public var commanderObj:Obj = null;
+      
+      public var cloneParent:Obj = null;
+      
+      public var flagObj:Obj = null;
+      
+      public var bt_troop:Bt_troop = null;
+      
+      public var quiet:Boolean = false;
+      
+      public var disableDust:Boolean = false;
+      
+      public var recy:Boolean = false;
+      
+      public var obsx:Number = 0;
+      
+      public var dramaId:String = null;
+      
+      public var ice:int = 0;
+      
+      public var float:int = 0;
+      
+      public var fire:int = 0;
+      
+      public var thunder:int = 0;
+      
+      public var hsd:int = 0;
+      
+      public var invading:int = -1;
+      
+      public var invadingClock:int = 0;
+      
+      public var uks:Array;
+      
+      public var foot:int;
+      
+      private var tempA:Array;
+      
+      private var lastF:Frame;
+      
+      public function Obj(param1:String, param2:World, param3:Spt, param4:String = "com", param5:int = -1, param6:int = -1, param7:int = -1)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace("Game"),"World")
+            param QName(PackageNamespace("Data"),"Spt")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            optional Utf8("com")
+            optional Integer(-1)
+            optional Integer(-1)
+            optional Integer(-1)
+            returns null
+            
+            body
+               maxstack 4
+               localcount 9
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"aList")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"iList")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"aedList")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"aedListT")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("Data"),"Box")
+                  constructprop QName(PackageNamespace("Data"),"Box"), 0
+                  initproperty QName(PackageNamespace(""),"ab")
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PackageNamespace(""),"uks")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"id")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PackageNamespace(""),"world")
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PackageNamespace(""),"displayName")
+                  getlocal0
+                  getlocal0
+                  getlocal 5
+                  dup
+                  setlocal 8
+                  initproperty QName(PackageNamespace(""),"team")
+                  getlocal 8
+                  kill 8
+                  initproperty QName(PackageNamespace(""),"aTeam")
+                  getlocal0
+                  getlocal 6
+                  initproperty QName(PackageNamespace(""),"con")
+                  getlocal0
+                  pushnull
+                  initproperty QName(PackageNamespace(""),"ml")
+                  getlocal 7
+                  pushbyte -1
+                  ifne ofs007a
+                  getlocal0
+                  getlex QName(PackageNamespace("Data"),"Global")
+                  getproperty QName(PackageNamespace(""),"cid")
+                  initproperty QName(PackageNamespace(""),"cid")
+                  jump ofs0080
+         ofs007a:
+                  getlocal0
+                  getlocal 7
+                  initproperty QName(PackageNamespace(""),"cid")
+         ofs0080:
+                  getlocal0
+                  getlocal3
+                  callpropvoid QName(PackageNamespace(""),"SetSpt"), 1
+                  getlocal0
+                  getlocal0
+                  initproperty QName(PackageNamespace(""),"aOwner")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function SetSpt(param1:Spt) : void
+      {
+         trait method QName(PackageNamespace(""),"SetSpt")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("Data"),"Spt")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 4
+                  localcount 4
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PackageNamespace(""),"spt")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     pushnull
+                     ifeq ofs02c6
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"con")
+                     pushbyte 0
+                     ifnge ofs0027
+                     getlocal0
+                     getlex QName(PackageNamespace("Data"),"Spt")
+                     getproperty QName(PackageNamespace(""),"HUMAN")
+                     initproperty QName(PackageNamespace(""),"type")
+                     jump ofs0032
+            ofs0027:
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"type")
+                     initproperty QName(PackageNamespace(""),"type")
+            ofs0032:
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"weight")
+                     initproperty QName(PackageNamespace(""),"weight")
+                     getlocal0
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"mHp")
+                     dup
+                     setlocal2
+                     initproperty QName(PackageNamespace(""),"mHp")
+                     getlocal2
+                     kill 2
+                     initproperty QName(PackageNamespace(""),"hp")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"mHp")
+                     initproperty QName(PackageNamespace(""),"mHpRed")
+                     getlocal0
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"mMp")
+                     dup
+                     setlocal2
+                     initproperty QName(PackageNamespace(""),"mMp")
+                     getlocal2
+                     kill 2
+                     initproperty QName(PackageNamespace(""),"mp")
+                     getlocal0
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"mSt")
+                     dup
+                     setlocal2
+                     initproperty QName(PackageNamespace(""),"mSt")
+                     getlocal2
+                     kill 2
+                     initproperty QName(PackageNamespace(""),"st")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"RQ")
+                     initproperty QName(PackageNamespace(""),"RQ")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"HQ")
+                     initproperty QName(PackageNamespace(""),"HQ")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"HGQ")
+                     initproperty QName(PackageNamespace(""),"HGQ")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"STQ")
+                     initproperty QName(PackageNamespace(""),"STQ")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"hasPollHp")
+                     initproperty QName(PackageNamespace(""),"hasPollHp")
+                     getlocal0
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"brk0")
+                     dup
+                     setlocal2
+                     initproperty QName(PackageNamespace(""),"brk0")
+                     getlocal2
+                     kill 2
+                     initproperty QName(PackageNamespace(""),"brk")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"meleeDx")
+                     initproperty QName(PackageNamespace(""),"meleeDx")
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"meleeDz")
+                     initproperty QName(PackageNamespace(""),"meleeDz")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"meleeDz")
+                     pushbyte 100
+                     ifnlt ofs00f2
+                     getlocal0
+                     pushbyte 100
+                     initproperty QName(PackageNamespace(""),"meleeDz")
+            ofs00f2:
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"isSoldier")
+                     initproperty QName(PackageNamespace(""),"isSoldier")
+                     getlex QName(PackageNamespace("Data"),"Global")
+                     getproperty QName(PackageNamespace(""),"vsMode")
+                     iffalse ofs0127
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"isSoldier")
+                     iffalse ofs0123
+                     getlocal0
+                     pushtrue
+                     initproperty QName(PackageNamespace(""),"quiet")
+                     getlocal0
+                     pushtrue
+                     initproperty QName(PackageNamespace(""),"disableDust")
+                     getlocal0
+                     pushshort -1000
+                     initproperty QName(PackageNamespace(""),"classlevel")
+            ofs0123:
+                     jump ofs014d
+            ofs0127:
+                     getlex QName(PackageNamespace("Data"),"Global")
+                     getproperty QName(PackageNamespace(""),"battleMode")
+                     iffalse ofs014d
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"isSoldier")
+                     iffalse ofs014d
+                     getlocal0
+                     pushtrue
+                     initproperty QName(PackageNamespace(""),"quiet")
+                     getlocal0
+                     pushtrue
+                     initproperty QName(PackageNamespace(""),"disableDust")
+                     getlocal0
+                     pushshort -1000
+                     initproperty QName(PackageNamespace(""),"classlevel")
+            ofs014d:
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"walkGrab")
+                     initproperty QName(PackageNamespace(""),"walkGrab")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"teamApp")
+                     convert_b
+                     dup
+                     iffalse ofs016e
+                     pop
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"team")
+                     pushbyte -1
+                     equals
+                     not
+            ofs016e:
+                     iffalse ofs0188
+                     getlocal0
+                     getlex QName(PackageNamespace(""),"String")
+                     pushbyte 97
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"team")
+                     add
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"fromCharCode"), 1
+                     callpropvoid QName(PackageNamespace(""),"SetApp"), 1
+                     jump ofs0190
+            ofs0188:
+                     getlocal0
+                     pushstring "0"
+                     callpropvoid QName(PackageNamespace(""),"SetApp"), 1
+            ofs0190:
+                     getlocal0
+                     newarray 0
+                     initproperty QName(PackageNamespace(""),"uks")
+                     findproperty QName(PackageNamespace(""),"i")
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"i")
+                     jump ofs02ae
+            ofs01a2:
+                     label
+                     findproperty QName(PackageNamespace(""),"keyT")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"keyTgr")
+                     getlex QName(PackageNamespace(""),"i")
+                     getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                     getlex QName(PackageNamespace("Data"),"KeyTgr")
+                     astypelate
+                     setproperty QName(PackageNamespace(""),"keyT")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"uks")
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                     pushnull
+                     equals
+                     dup
+                     iffalse ofs0289
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "llA"
+                     equals
+                     dup
+                     iftrue ofs01e9
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "rrA"
+                     equals
+            ofs01e9:
+                     dup
+                     iftrue ofs01f9
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "llJA"
+                     equals
+            ofs01f9:
+                     dup
+                     iftrue ofs0209
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "rrJA"
+                     equals
+            ofs0209:
+                     dup
+                     iftrue ofs0219
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "guA"
+                     equals
+            ofs0219:
+                     dup
+                     iftrue ofs0229
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "gdA"
+                     equals
+            ofs0229:
+                     dup
+                     iftrue ofs0239
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "glA"
+                     equals
+            ofs0239:
+                     dup
+                     iftrue ofs0249
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "grA"
+                     equals
+            ofs0249:
+                     dup
+                     iftrue ofs0259
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "guA"
+                     equals
+            ofs0259:
+                     dup
+                     iftrue ofs0269
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "gdA"
+                     equals
+            ofs0269:
+                     dup
+                     iftrue ofs0279
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "glA"
+                     equals
+            ofs0279:
+                     dup
+                     iftrue ofs0289
+                     pop
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushstring "grA"
+                     equals
+            ofs0289:
+                     iffalse ofs029b
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"uks")
+                     getlex QName(PackageNamespace(""),"keyT")
+                     getproperty QName(PackageNamespace(""),"keys")
+                     pushtrue
+                     setproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+            ofs029b:
+                     findpropstrict QName(PackageNamespace(""),"i")
+                     dup
+                     setlocal2
+                     getproperty QName(PackageNamespace(""),"i")
+                     increment_i
+                     setlocal3
+                     getlocal2
+                     getlocal3
+                     setproperty QName(PackageNamespace(""),"i")
+                     kill 3
+                     kill 2
+            ofs02ae:
+                     getlex QName(PackageNamespace(""),"i")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"keyTgr")
+                     getproperty QName(PackageNamespace(""),"length")
+                     iflt ofs01a2
+                     findproperty QName(PackageNamespace(""),"keyT")
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"keyT")
+            ofs02c6:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     pushnull
+                     equals
+                     not
+                     dup
+                     iffalse ofs02da
+                     pop
+                     getlex QName(PackageNamespace("Data"),"G")
+                     getproperty QName(PackageNamespace(""),"draw_ren")
+                     convert_b
+            ofs02da:
+                     dup
+                     iffalse ofs0300
+                     pop
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"type")
+                     getlex QName(PackageNamespace("Data"),"Spt")
+                     getproperty QName(PackageNamespace(""),"HUMAN")
+                     equals
+                     dup
+                     iftrue ofs0300
+                     pop
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"type")
+                     getlex QName(PackageNamespace("Data"),"Spt")
+                     getproperty QName(PackageNamespace(""),"HORSE")
+                     equals
+            ofs0300:
+                     dup
+                     iffalse ofs0319
+                     pop
+                     getlex QName(PackageNamespace("Data"),"Global")
+                     getproperty QName(PackageNamespace(""),"draw_cache")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"spt")
+                     getproperty QName(PackageNamespace(""),"id")
+                     getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                     pushnull
+                     equals
+                     not
+            ofs0319:
+                     dup
+                     iffalse ofs032d
+                     pop
+                     getlex QName(PackageNamespace("Data"),"Global")
+                     getproperty QName(PackageNamespace(""),"playing_mode")
+                     getlex QName(PackageNamespace("Game"),"C")
+                     getproperty QName(PackageNamespace(""),"mode_duel")
+                     equals
+                     not
+            ofs032d:
+                     iffalse ofs033a
+                     getlocal0
+                     pushtrue
+                     initproperty QName(PackageNamespace(""),"ren")
+                     jump ofs033f
+            ofs033a:
+                     getlocal0
+                     pushfalse
+                     initproperty QName(PackageNamespace(""),"ren")
+            ofs033f:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function SetLevel(param1:Number, param2:int = 100) : void
+         {
+            trait method QName(PackageNamespace(""),"SetLevel")
+               dispid 0
+               method
+                  name null
+                  flag HAS_OPTIONAL
+                  param QName(PackageNamespace(""),"Number")
+                  param QName(PackageNamespace(""),"int")
+                  optional Integer(100)
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 3
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PackageNamespace(""),"lv")
+                        getlocal0
+                        getlocal1
+                        pushshort -314
+                        multiply
+                        initproperty QName(PackageNamespace(""),"lvchk")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function SetApp(param1:String) : void
+            {
+               trait method QName(PackageNamespace(""),"SetApp")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal1
+                           initproperty QName(PackageNamespace(""),"app")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function DrawCombinedOnStage() : void
+               {
+                  trait method QName(PackageNamespace(""),"DrawCombinedOnStage")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function DrawH(param1:BitmapData) : void
+                  {
+                     trait method QName(PackageNamespace(""),"DrawH")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.display"),"BitmapData")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 1
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function Draw(param1:BitmapData) : void
+                     {
+                        trait method QName(PackageNamespace(""),"Draw")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.display"),"BitmapData")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function Delete() : void
+                        {
+                           trait method QName(PackageNamespace(""),"Delete")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       pushtrue
+                                       initproperty QName(PackageNamespace(""),"deleted")
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function ReleaseAll() : void
+                           {
+                              trait method QName(PackageNamespace(""),"ReleaseAll")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 1
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"spt")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"world")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"ml")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"storyO")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"dramaA")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"ag")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"f")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"a")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"aList")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"iList")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"aedList")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"aedListT")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"aOwner")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"ab")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"cat")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"cau")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"rid")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"rod")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"ite_t")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"ite")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"hdr")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"brkOwn")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"standOn")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"standedBy")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"commanderObj")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"cloneParent")
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"flagObj")
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"bt_troop")
+                                          pushnull
+                                          ifeq ofs009a
+                                          getlocal0
+                                          getproperty QName(PackageNamespace(""),"bt_troop")
+                                          callpropvoid QName(PackageNamespace(""),"ReleaseAll"), 0
+                                 ofs009a:
+                                          getlocal0
+                                          pushnull
+                                          initproperty QName(PackageNamespace(""),"bt_troop")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function Run() : void
+                              {
+                                 trait method QName(PackageNamespace(""),"Run")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 3
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlex QName(PackageNamespace(""),"region")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"bt_region")
+                                             getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getproperty Multiname("x",[PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             lessthan
+                                             dup
+                                             iftrue ofs002c
+                                             pop
+                                             getlex QName(PackageNamespace(""),"region")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"bt_region")
+                                             getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getproperty Multiname("x2",[PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             greaterthan
+                                    ofs002c:
+                                             dup
+                                             iftrue ofs0044
+                                             pop
+                                             getlex QName(PackageNamespace(""),"region")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"bt_region")
+                                             getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getproperty Multiname("z",[PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iz")
+                                             lessthan
+                                    ofs0044:
+                                             dup
+                                             iftrue ofs005c
+                                             pop
+                                             getlex QName(PackageNamespace(""),"region")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"bt_region")
+                                             getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getproperty Multiname("z2",[PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iz")
+                                             lessthan
+                                    ofs005c:
+                                             iffalse ofs00ed
+                                             findproperty QName(PrivateNamespace(null,"7"),"ri")
+                                             pushbyte 0
+                                             setproperty QName(PrivateNamespace(null,"7"),"ri")
+                                             jump ofs00e0
+                                    ofs006c:
+                                             label
+                                             findproperty QName(PrivateNamespace(null,"7"),"re")
+                                             getlex QName(PackageNamespace(""),"region")
+                                             getlex QName(PrivateNamespace(null,"7"),"ri")
+                                             getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                             getlex QName(PackageNamespace("Data"),"Bg_region")
+                                             astypelate
+                                             setproperty QName(PrivateNamespace(null,"7"),"re")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             getlex QName(PrivateNamespace(null,"7"),"re")
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             greaterequals
+                                             dup
+                                             iffalse ofs009c
+                                             pop
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             getlex QName(PrivateNamespace(null,"7"),"re")
+                                             getproperty QName(PackageNamespace(""),"x2")
+                                             lessequals
+                                    ofs009c:
+                                             dup
+                                             iffalse ofs00ad
+                                             pop
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iz")
+                                             getlex QName(PrivateNamespace(null,"7"),"re")
+                                             getproperty QName(PackageNamespace(""),"z")
+                                             greaterequals
+                                    ofs00ad:
+                                             dup
+                                             iffalse ofs00be
+                                             pop
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iz")
+                                             getlex QName(PrivateNamespace(null,"7"),"re")
+                                             getproperty QName(PackageNamespace(""),"z2")
+                                             lessequals
+                                    ofs00be:
+                                             iffalse ofs00cd
+                                             getlocal0
+                                             getlex QName(PrivateNamespace(null,"7"),"ri")
+                                             initproperty QName(PackageNamespace(""),"bt_region")
+                                             jump ofs00ed
+                                    ofs00cd:
+                                             findpropstrict QName(PrivateNamespace(null,"7"),"ri")
+                                             dup
+                                             setlocal1
+                                             getproperty QName(PrivateNamespace(null,"7"),"ri")
+                                             increment_i
+                                             setlocal2
+                                             getlocal1
+                                             getlocal2
+                                             setproperty QName(PrivateNamespace(null,"7"),"ri")
+                                             kill 2
+                                             kill 1
+                                    ofs00e0:
+                                             getlex QName(PrivateNamespace(null,"7"),"ri")
+                                             getlex QName(PackageNamespace(""),"region")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             iflt ofs006c
+                                    ofs00ed:
+                                             getlocal0
+                                             pushbyte 0
+                                             initproperty QName(PackageNamespace(""),"foot")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"onGround")
+                                             iftrue ofs0109
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"footY")
+                                             initproperty QName(PackageNamespace(""),"foot")
+                                    ofs0109:
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"facing")
+                                             pushbyte 0
+                                             ifne ofs0137
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"bx1")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"b")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"bx2")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"bx2")
+                                             jump ofs0159
+                                    ofs0137:
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"bx2")
+                                             negate
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"b")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"bx1")
+                                             negate
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ix")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"bx2")
+                                    ofs0159:
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"onGround")
+                                             iffalse ofs0192
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"by1")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"foot")
+                                             subtract
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iy")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"by1")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"by2")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"foot")
+                                             subtract
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iy")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"by2")
+                                             jump ofs01b2
+                                    ofs0192:
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"by1")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iy")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"by1")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"by2")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iy")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"by2")
+                                    ofs01b2:
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"bz1")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iz")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"bz1")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"f")
+                                             getproperty QName(PackageNamespace(""),"bz2")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"iz")
+                                             add
+                                             initproperty QName(PackageNamespace(""),"bz2")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"x")
+                                             initproperty QName(PackageNamespace(""),"ix")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"y")
+                                             initproperty QName(PackageNamespace(""),"iy")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"z")
+                                             initproperty QName(PackageNamespace(""),"iz")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"facing")
+                                             initproperty QName(PackageNamespace(""),"facing0")
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"brkin")
+                                             initproperty QName(PackageNamespace(""),"brkin0")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function SetA(param1:int, param2:int, param3:int) : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"SetA")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"int")
+                                          param QName(PackageNamespace(""),"int")
+                                          param QName(PackageNamespace(""),"int")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 6
+                                             localcount 5
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                initproperty QName(PrivateNamespace(null,"7"),"lastF")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"actionGroup")
+                                                getlocal1
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"ActionGroup")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"ag")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                pushnull
+                                                ifne ofs00d5
+                                                findpropstrict QName(PackageNamespace(""),"trace")
+                                                pushstring "ag ("
+                                                getlocal1
+                                                add
+                                                pushstring ") undefined in spt "
+                                                add
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"name")
+                                                add
+                                                pushstring "."
+                                                add
+                                                callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                getlocal0
+                                                getlocal0
+                                                getlocal0
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ai")
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ati")
+                                                getlocal 4
+                                                kill 4
+                                                initproperty QName(PackageNamespace(""),"agi")
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal3
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal2
+                                                getlocal 4
+                                                kill 4
+                                                convert_i
+                                                setlocal1
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"actionGroup")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"agi")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"ActionGroup")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"ag")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                getproperty QName(PackageNamespace(""),"action")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ati")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace(""),"Array")
+                                                astypelate
+                                                initproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal3
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"Action")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"a")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frame")
+                                                initproperty QName(PackageNamespace(""),"f")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frameIndex")
+                                                initproperty QName(PackageNamespace(""),"fi")
+                                                getlocal0
+                                                pushbyte 0
+                                                initproperty QName(PackageNamespace(""),"dur")
+                                                getlocal0
+                                                pushbyte -1
+                                                initproperty QName(ProtectedNamespace("Game:Obj"),"stunAi")
+                                                jump ofs0649
+                                       ofs00d5:
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                pushnull
+                                                ifeq ofs0649
+                                                getlocal0
+                                                getlocal1
+                                                initproperty QName(PackageNamespace(""),"agi")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                getproperty QName(PackageNamespace(""),"action")
+                                                getlocal2
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace(""),"Array")
+                                                astypelate
+                                                initproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                pushnull
+                                                ifne ofs01b3
+                                                findpropstrict QName(PackageNamespace(""),"trace")
+                                                pushstring "ag["
+                                                getlocal1
+                                                add
+                                                pushstring "]\'s aArray["
+                                                add
+                                                getlocal2
+                                                add
+                                                pushstring "] is null in spt "
+                                                add
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"name")
+                                                add
+                                                pushstring "."
+                                                add
+                                                callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                getlocal0
+                                                getlocal0
+                                                getlocal0
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ai")
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ati")
+                                                getlocal 4
+                                                kill 4
+                                                initproperty QName(PackageNamespace(""),"agi")
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal3
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal2
+                                                getlocal 4
+                                                kill 4
+                                                convert_i
+                                                setlocal1
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"actionGroup")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"agi")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"ActionGroup")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"ag")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                getproperty QName(PackageNamespace(""),"action")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ati")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace(""),"Array")
+                                                astypelate
+                                                initproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal3
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"Action")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"a")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frame")
+                                                initproperty QName(PackageNamespace(""),"f")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frameIndex")
+                                                initproperty QName(PackageNamespace(""),"fi")
+                                                getlocal0
+                                                pushbyte 0
+                                                initproperty QName(PackageNamespace(""),"dur")
+                                                getlocal0
+                                                pushbyte -1
+                                                initproperty QName(ProtectedNamespace("Game:Obj"),"stunAi")
+                                                jump ofs0649
+                                       ofs01b3:
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getlocal0
+                                                equals
+                                                not
+                                                dup
+                                                iffalse ofs01ca
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aTeam")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"team")
+                                                equals
+                                                not
+                                       ofs01ca:
+                                                iffalse ofs039b
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"type")
+                                                getlex QName(PackageNamespace("Data"),"Spt")
+                                                getproperty QName(PackageNamespace(""),"HUMAN")
+                                                ifne ofs039b
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ati")
+                                                getlex QName(PackageNamespace("Game"),"C")
+                                                getproperty QName(PackageNamespace(""),"_hurt")
+                                                equals
+                                                not
+                                                dup
+                                                iftrue ofs0218
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ati")
+                                                getlex QName(PackageNamespace("Game"),"C")
+                                                getproperty QName(PackageNamespace(""),"_hurt")
+                                                equals
+                                                dup
+                                                iffalse ofs0218
+                                                pop
+                                                getlocal2
+                                                getlex QName(PackageNamespace("Game"),"C")
+                                                getproperty QName(PackageNamespace(""),"_hurt")
+                                                equals
+                                                not
+                                                dup
+                                                iftrue ofs0218
+                                                pop
+                                                getlocal3
+                                                getlex QName(PackageNamespace("Game"),"C")
+                                                getproperty QName(PackageNamespace(""),"_lie")
+                                                equals
+                                       ofs0218:
+                                                iffalse ofs039b
+                                                getlocal3
+                                                getlex QName(PackageNamespace("Game"),"C")
+                                                getproperty QName(PackageNamespace(""),"_lie")
+                                                ifne ofs037f
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"hp")
+                                                pushbyte 0
+                                                greaterthan
+                                                dup
+                                                iffalse ofs023b
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ab")
+                                                pushnull
+                                                equals
+                                                not
+                                       ofs023b:
+                                                dup
+                                                iffalse ofs024f
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ab")
+                                                getproperty QName(PackageNamespace(""),"ref")
+                                                getlex QName(PackageNamespace("Data"),"Global")
+                                                getproperty QName(PackageNamespace(""),"atk_catcheeThrown")
+                                                equals
+                                       ofs024f:
+                                                iffalse ofs037f
+                                                findproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                setproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 2
+                                                multiply
+                                                ifngt ofs02b8
+                                                findproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 2
+                                                multiply
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 2
+                                                multiply
+                                                subtract
+                                                pushbyte 8
+                                                divide
+                                                add
+                                                setproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 3
+                                                multiply
+                                                ifngt ofs02b4
+                                                findproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 3
+                                                multiply
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 3
+                                                multiply
+                                                subtract
+                                                pushbyte 100
+                                                divide
+                                                add
+                                                setproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                       ofs02b4:
+                                                jump ofs02e2
+                                       ofs02b8:
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 2
+                                                divide
+                                                ifnlt ofs02e2
+                                                findproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 2
+                                                divide
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"str")
+                                                pushbyte 2
+                                                divide
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                subtract
+                                                pushbyte 10
+                                                divide
+                                                subtract
+                                                setproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                       ofs02e2:
+                                                getlex QName(PackageNamespace("Data"),"Global")
+                                                getproperty QName(PackageNamespace(""),"battleMode")
+                                                convert_b
+                                                dup
+                                                iffalse ofs02f9
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getproperty QName(PackageNamespace(""),"bt_team")
+                                                pushbyte 0
+                                                greaterequals
+                                       ofs02f9:
+                                                dup
+                                                iffalse ofs0306
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"bt_team")
+                                                pushbyte 0
+                                                greaterequals
+                                       ofs0306:
+                                                iffalse ofs0330
+                                                findproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                getlex QName(PackageNamespace("Game"),"World")
+                                                getproperty QName(PackageNamespace(""),"bt_atk_def")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getproperty QName(PackageNamespace(""),"bt_team")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                multiply
+                                                getlex QName(PackageNamespace("Game"),"World")
+                                                getproperty QName(PackageNamespace(""),"bt_atk_def")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"bt_team")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                divide
+                                                setproperty QName(PrivateNamespace(null,"7"),"effStr")
+                                       ofs0330:
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"hp")
+                                                pushbyte 30
+                                                getlex QName(PrivateNamespace(null,"7"),"effStr")
+                                                multiply
+                                                subtract
+                                                initproperty QName(PackageNamespace(""),"hp")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getproperty QName(PackageNamespace(""),"ml")
+                                                pushnull
+                                                ifeq ofs0362
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getproperty QName(PackageNamespace(""),"ml")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getproperty QName(PackageNamespace(""),"ml")
+                                                getproperty QName(PackageNamespace(""),"hpattack")
+                                                pushbyte 30
+                                                add
+                                                setproperty QName(PackageNamespace(""),"hpattack")
+                                       ofs0362:
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"hp")
+                                                pushbyte 0
+                                                ifnle ofs037f
+                                                getlocal0
+                                                pushbyte 0
+                                                initproperty QName(PackageNamespace(""),"hp")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"world")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"aOwner")
+                                                getlocal0
+                                                callpropvoid QName(PackageNamespace(""),"Killed"), 2
+                                       ofs037f:
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"fire")
+                                                pushbyte 0
+                                                ifne ofs039b
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"team")
+                                                initproperty QName(PackageNamespace(""),"aTeam")
+                                                getlocal0
+                                                pushfalse
+                                                initproperty QName(PackageNamespace(""),"useAb")
+                                                getlocal0
+                                                getlocal0
+                                                initproperty QName(PackageNamespace(""),"aOwner")
+                                       ofs039b:
+                                                getlocal0
+                                                getlocal2
+                                                initproperty QName(PackageNamespace(""),"ati")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal3
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"Action")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"a")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                pushnull
+                                                ifne ofs0474
+                                                findpropstrict QName(PackageNamespace(""),"trace")
+                                                pushstring "ag["
+                                                getlocal1
+                                                add
+                                                pushstring "]\'s aArray["
+                                                add
+                                                getlocal2
+                                                add
+                                                pushstring "]\'s a["
+                                                add
+                                                getlocal3
+                                                add
+                                                pushstring "] is null in spt "
+                                                add
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"name")
+                                                add
+                                                pushstring "."
+                                                add
+                                                callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                getlocal0
+                                                getlocal0
+                                                getlocal0
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ai")
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ati")
+                                                getlocal 4
+                                                kill 4
+                                                initproperty QName(PackageNamespace(""),"agi")
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal3
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal2
+                                                getlocal 4
+                                                kill 4
+                                                convert_i
+                                                setlocal1
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"actionGroup")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"agi")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"ActionGroup")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"ag")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                getproperty QName(PackageNamespace(""),"action")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ati")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace(""),"Array")
+                                                astypelate
+                                                initproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal3
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"Action")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"a")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frame")
+                                                initproperty QName(PackageNamespace(""),"f")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frameIndex")
+                                                initproperty QName(PackageNamespace(""),"fi")
+                                                getlocal0
+                                                pushbyte 0
+                                                initproperty QName(PackageNamespace(""),"dur")
+                                                getlocal0
+                                                pushbyte -1
+                                                initproperty QName(ProtectedNamespace("Game:Obj"),"stunAi")
+                                                jump ofs0649
+                                       ofs0474:
+                                                getlocal0
+                                                getlocal3
+                                                initproperty QName(PackageNamespace(""),"ai")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frame")
+                                                initproperty QName(PackageNamespace(""),"f")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frameIndex")
+                                                initproperty QName(PackageNamespace(""),"fi")
+                                                getlocal0
+                                                pushbyte 0
+                                                initproperty QName(PackageNamespace(""),"dur")
+                                                getlocal0
+                                                pushbyte -1
+                                                initproperty QName(ProtectedNamespace("Game:Obj"),"stunAi")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                pushnull
+                                                ifne ofs055b
+                                                findpropstrict QName(PackageNamespace(""),"trace")
+                                                pushstring "ag["
+                                                getlocal1
+                                                add
+                                                pushstring "]\'s aArray["
+                                                add
+                                                getlocal2
+                                                add
+                                                pushstring "]\'s a["
+                                                add
+                                                getlocal3
+                                                add
+                                                pushstring "]\'s f is null in spt "
+                                                add
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"name")
+                                                add
+                                                pushstring "."
+                                                add
+                                                callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                getlocal0
+                                                getlocal0
+                                                getlocal0
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ai")
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ati")
+                                                getlocal 4
+                                                kill 4
+                                                initproperty QName(PackageNamespace(""),"agi")
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal3
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal2
+                                                getlocal 4
+                                                kill 4
+                                                convert_i
+                                                setlocal1
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"actionGroup")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"agi")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"ActionGroup")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"ag")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                getproperty QName(PackageNamespace(""),"action")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ati")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace(""),"Array")
+                                                astypelate
+                                                initproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal3
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"Action")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"a")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frame")
+                                                initproperty QName(PackageNamespace(""),"f")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frameIndex")
+                                                initproperty QName(PackageNamespace(""),"fi")
+                                                getlocal0
+                                                pushbyte 0
+                                                initproperty QName(PackageNamespace(""),"dur")
+                                                getlocal0
+                                                pushbyte -1
+                                                initproperty QName(ProtectedNamespace("Game:Obj"),"stunAi")
+                                       ofs055b:
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"fi")
+                                                pushbyte -1
+                                                ifne ofs061c
+                                                findpropstrict QName(PackageNamespace(""),"trace")
+                                                pushstring "ag["
+                                                getlocal1
+                                                add
+                                                pushstring "]\'s aArray["
+                                                add
+                                                getlocal2
+                                                add
+                                                pushstring "]\'s a["
+                                                add
+                                                getlocal3
+                                                add
+                                                pushstring "]\'s fi is -1 in spt "
+                                                add
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"name")
+                                                add
+                                                pushstring "."
+                                                add
+                                                callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                getlocal0
+                                                getlocal0
+                                                getlocal0
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ai")
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                initproperty QName(PackageNamespace(""),"ati")
+                                                getlocal 4
+                                                kill 4
+                                                initproperty QName(PackageNamespace(""),"agi")
+                                                pushbyte 0
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal3
+                                                getlocal 4
+                                                kill 4
+                                                dup
+                                                setlocal 4
+                                                convert_i
+                                                setlocal2
+                                                getlocal 4
+                                                kill 4
+                                                convert_i
+                                                setlocal1
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"spt")
+                                                getproperty QName(PackageNamespace(""),"actionGroup")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"agi")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"ActionGroup")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"ag")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ag")
+                                                getproperty QName(PackageNamespace(""),"action")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ati")
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace(""),"Array")
+                                                astypelate
+                                                initproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"tempA")
+                                                getlocal3
+                                                getproperty MultinameL([PrivateNamespace(null,"7"),PackageNamespace(""),PackageNamespace("flash.text"),PackageNamespace("Data"),PackageNamespace("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"150"),PackageInternalNs("Game"),ProtectedNamespace("Game:Obj"),StaticProtectedNs("Game:Obj")])
+                                                getlex QName(PackageNamespace("Data"),"Action")
+                                                astypelate
+                                                initproperty QName(PackageNamespace(""),"a")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frame")
+                                                initproperty QName(PackageNamespace(""),"f")
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"a")
+                                                getproperty QName(PackageNamespace(""),"frameIndex")
+                                                initproperty QName(PackageNamespace(""),"fi")
+                                                getlocal0
+                                                pushbyte 0
+                                                initproperty QName(PackageNamespace(""),"dur")
+                                                getlocal0
+                                                pushbyte -1
+                                                initproperty QName(ProtectedNamespace("Game:Obj"),"stunAi")
+                                       ofs061c:
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"sfx")
+                                                pushbyte -1
+                                                ifngt ofs0649
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"world")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"sfx")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"ix")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"iy")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"iz")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"quiet")
+                                                not
+                                                callpropvoid QName(PackageNamespace(""),"PlaySfx"), 5
+                                       ofs0649:
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"lastF")
+                                                pushnull
+                                                ifeq ofs06e2
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"lastF")
+                                                getproperty QName(PackageNamespace(""),"onGround")
+                                                convert_b
+                                                dup
+                                                iffalse ofs0668
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"onGround")
+                                                not
+                                       ofs0668:
+                                                iffalse ofs06a4
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"y")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"footY")
+                                                subtract
+                                                initproperty QName(PackageNamespace(""),"y")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"y")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"landY")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"footY")
+                                                subtract
+                                                ifngt ofs06a0
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"landY")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"footY")
+                                                subtract
+                                                initproperty QName(PackageNamespace(""),"y")
+                                       ofs06a0:
+                                                jump ofs06e2
+                                       ofs06a4:
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"lastF")
+                                                getproperty QName(PackageNamespace(""),"onGround")
+                                                not
+                                                dup
+                                                iffalse ofs06ba
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"onGround")
+                                                convert_b
+                                       ofs06ba:
+                                                iffalse ofs06e2
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"y")
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"7"),"lastF")
+                                                getproperty QName(PackageNamespace(""),"footY")
+                                                add
+                                                initproperty QName(PackageNamespace(""),"y")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"y")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"landY")
+                                                ifngt ofs06e2
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"landY")
+                                                initproperty QName(PackageNamespace(""),"y")
+                                       ofs06e2:
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"onGround")
+                                                not
+                                                dup
+                                                iffalse ofs0701
+                                                pop
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"y")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"footY")
+                                                add
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"landY")
+                                                greaterthan
+                                       ofs0701:
+                                                iffalse ofs0715
+                                                getlocal0
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"landY")
+                                                getlocal0
+                                                getproperty QName(PackageNamespace(""),"f")
+                                                getproperty QName(PackageNamespace(""),"footY")
+                                                subtract
+                                                initproperty QName(PackageNamespace(""),"y")
+                                       ofs0715:
+                                                getlocal0
+                                                callpropvoid QName(PackageNamespace(""),"CheckClearAedList"), 0
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function ToActionHit(param1:int) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"ToActionHit")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"int")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 2
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function ToActionFall(param1:int) : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"ToActionFall")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"int")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 2
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function ToActionGuard(param1:int) : void
+                                          {
+                                             trait method QName(PackageNamespace(""),"ToActionGuard")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"int")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 1
+                                                      localcount 2
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function ToActionIce() : void
+                                             {
+                                                trait method QName(PackageNamespace(""),"ToActionIce")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 1
+                                                         localcount 1
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function ToActionFire(param1:int) : void
+                                                {
+                                                   trait method QName(PackageNamespace(""),"ToActionFire")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace(""),"int")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 1
+                                                            localcount 2
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function ToActionThunder(param1:int) : void
+                                                   {
+                                                      trait method QName(PackageNamespace(""),"ToActionThunder")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            param QName(PackageNamespace(""),"int")
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 1
+                                                               localcount 2
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function CheckClearAedList() : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"CheckClearAedList")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 1
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"f")
+                                                                     getproperty QName(PackageNamespace(""),"newAttack")
+                                                                     convert_b
+                                                                     dup
+                                                                     iftrue ofs0028
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"f")
+                                                                     getproperty QName(PackageNamespace(""),"attack")
+                                                                     getproperty QName(PackageNamespace(""),"length")
+                                                                     pushbyte 0
+                                                                     equals
+                                                                     dup
+                                                                     iffalse ofs0028
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"useAb")
+                                                                     not
+                                                            ofs0028:
+                                                                     iffalse ofs004a
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"aedList")
+                                                                     getproperty QName(PackageNamespace(""),"length")
+                                                                     pushbyte 0
+                                                                     ifngt ofs0045
+                                                                     getlocal0
+                                                                     newarray 0
+                                                                     initproperty QName(PackageNamespace(""),"aedList")
+                                                                     getlocal0
+                                                                     newarray 0
+                                                                     initproperty QName(PackageNamespace(""),"aedListT")
+                                                            ofs0045:
+                                                                     getlocal0
+                                                                     pushfalse
+                                                                     initproperty QName(PackageNamespace(""),"aEnd")
+                                                            ofs004a:
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         public function PosRider() : void
+                                                         {
+                                                            trait method QName(PackageNamespace(""),"PosRider")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 1
+                                                                     localcount 1
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            public function PosCatchee() : void
+                                                            {
+                                                               trait method QName(PackageNamespace(""),"PosCatchee")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 1
+                                                                        localcount 1
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public function PosItem() : void
+                                                               {
+                                                                  trait method QName(PackageNamespace(""),"PosItem")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 1
+                                                                           localcount 1
+                                                                           initscopedepth 4
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                               }
+                                                            }
+                                                            
+                                                            method
+                                                               name null
+                                                               returns null
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 1
+                                                                  initscopedepth 1
+                                                                  maxscopedepth 3
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     findpropstrict Multiname("Obj",[PackageNamespace("Game")])
+                                                                     getlex QName(PackageNamespace(""),"Object")
+                                                                     pushscope
+                                                                     getlex QName(PackageNamespace(""),"Object")
+                                                                     newclass 9
+                                                                     popscope
+                                                                     initproperty QName(PackageNamespace("Game"),"Obj")
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                            

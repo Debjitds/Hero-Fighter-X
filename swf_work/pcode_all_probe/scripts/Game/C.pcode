@@ -1,0 +1,2396 @@
+package Game
+{
+   public class C
+   {
+      
+      public static const card_0:int = 0;
+      
+      public static const card_1:int = 1;
+      
+      public static const card_2:int = 2;
+      
+      public static const card_3:int = 3;
+      
+      public static const card_4:int = 4;
+      
+      public static const card_5:int = 5;
+      
+      public static const card_6:int = 6;
+      
+      public static const card_7:int = 7;
+      
+      public static const card_8:int = 8;
+      
+      public static const card_9:int = 9;
+      
+      public static const card_10:int = 10;
+      
+      public static const card_11:int = 11;
+      
+      public static const card_12:int = 12;
+      
+      public static const card_13:int = 13;
+      
+      public static const card_14:int = 14;
+      
+      public static const card_15:int = 15;
+      
+      public static const card_16:int = 16;
+      
+      public static const card_17:int = 17;
+      
+      public static const card_18:int = 18;
+      
+      public static const card_19:int = 19;
+      
+      public static const mode_tutorial:int = 0;
+      
+      public static const mode_duel:int = 1;
+      
+      public static const mode_mission:int = 2;
+      
+      public static const mode_story:int = 3;
+      
+      public static const mode_battle:int = 4;
+      
+      public static const mode_tournament:int = 5;
+      
+      public static const mode_vs:int = 6;
+      
+      public static const mode_training:int = 7;
+      
+      public static const rfW:int = 1000;
+      
+      public static const rfH:int = 800;
+      
+      public static const rfW_2:int = 500;
+      
+      public static const rfH_2:int = 400;
+      
+      public static const pi_180:Number = 0.017453292519943295;
+      
+      public static const _keyU:int = 0;
+      
+      public static const _keyD:int = 1;
+      
+      public static const _keyL:int = 2;
+      
+      public static const _keyR:int = 3;
+      
+      public static const _keyA:int = 4;
+      
+      public static const _keyJ:int = 5;
+      
+      public static const _keyG:int = 6;
+      
+      public static const _keyC:int = 7;
+      
+      public static const _kU:int = 1;
+      
+      public static const _kD:int = 2;
+      
+      public static const _kL:int = 4;
+      
+      public static const _kR:int = 8;
+      
+      public static const _kA:int = 16;
+      
+      public static const _kJ:int = 32;
+      
+      public static const _kG:int = 64;
+      
+      public static const _kC:int = 128;
+      
+      public static const _nor:int = 0;
+      
+      public static const _gua:int = 1;
+      
+      public static const _cat:int = 2;
+      
+      public static const _hea:int = 3;
+      
+      public static const _rid:int = 4;
+      
+      public static const _rs1:int = 5;
+      
+      public static const _rs2:int = 6;
+      
+      public static const _exA:int = 7;
+      
+      public static const _exB:int = 8;
+      
+      public static const _exC:int = 9;
+      
+      public static const _itemType_heavy:int = 202;
+      
+      public static const _itemType_column:int = 203;
+      
+      public static const _itemType_potion:int = 204;
+      
+      public static const _itemType_weapon:int = 220;
+      
+      public static const _itemType_blast:int = 250;
+      
+      public static const _itemType_effect:int = 299;
+      
+      public static const _itemType_flag:int = 380;
+      
+      public static const _itemType_castle:int = 400;
+      
+      public static const _itemType_mine:int = 401;
+      
+      public static const _itemType_camp:int = 402;
+      
+      public static const _itemType_gate:int = 403;
+      
+      public static const _itemType_fence:int = 404;
+      
+      public static const _troopType_empty:int = -1;
+      
+      public static const _troopType_soldier:int = 0;
+      
+      public static const _troopType_hero:int = 1;
+      
+      public static const _potion_MP:int = 1;
+      
+      public static const _potion_HP:int = 2;
+      
+      public static const _potion_puppet:int = 3;
+      
+      public static const _potion_puppet_hp:int = 4;
+      
+      public static const _basic:int = 0;
+      
+      public static const _hurt:int = 1;
+      
+      public static const _attack:int = 2;
+      
+      public static const _custom:int = 3;
+      
+      public static const _ground:int = 0;
+      
+      public static const _drop:int = 1;
+      
+      public static const _sky:int = 2;
+      
+      public static const _throw:int = 3;
+      
+      public static const _held:int = 4;
+      
+      public static const _45:int = 5;
+      
+      public static const _90:int = 6;
+      
+      public static const _bla_explodeGround:int = 0;
+      
+      public static const _bla_explodeAttack:int = 1;
+      
+      public static const _bla_sky:int = 2;
+      
+      public static const _bla_breakGround:int = 3;
+      
+      public static const _bla_breakAttack:int = 4;
+      
+      public static const _bla_breakHit:int = 5;
+      
+      public static const _stand:int = 0;
+      
+      public static const _walk:int = 1;
+      
+      public static const _run:int = 4;
+      
+      public static const _run_stop:int = 7;
+      
+      public static const _rid_turn:int = 7;
+      
+      public static const _jump_start:int = 8;
+      
+      public static const _jump_forward_start:int = 9;
+      
+      public static const _jump:int = 10;
+      
+      public static const _jump_forward:int = 11;
+      
+      public static const _jump_land:int = 12;
+      
+      public static const _dash_start:int = 13;
+      
+      public static const _dash_back_start:int = 14;
+      
+      public static const _dash:int = 15;
+      
+      public static const _dash_back:int = 16;
+      
+      public static const _dash_air:int = 17;
+      
+      public static const _dash_air_back:int = 18;
+      
+      public static const _dash_land:int = 19;
+      
+      public static const _roll:int = 20;
+      
+      public static const _sky_roll:int = 21;
+      
+      public static const _somersault:int = 22;
+      
+      public static const _somersault2:int = 23;
+      
+      public static const _rotate_end:int = 24;
+      
+      public static const _rid_get_on:int = 24;
+      
+      public static const _final_land:int = 25;
+      
+      public static const _basic_guard:int = 26;
+      
+      public static const _basic_catch:int = 27;
+      
+      public static const _pick_item:int = 28;
+      
+      public static const _picked_item:int = 29;
+      
+      public static const _kneel:int = 30;
+      
+      public static const _hit1:int = 0;
+      
+      public static const _hit2:int = 1;
+      
+      public static const _hit3:int = 2;
+      
+      public static const _hit1_back:int = 3;
+      
+      public static const _hit2_back:int = 4;
+      
+      public static const _hit3_back:int = 5;
+      
+      public static const _fall1:int = 6;
+      
+      public static const _fall2:int = 7;
+      
+      public static const _fall3:int = 8;
+      
+      public static const _fall4:int = 9;
+      
+      public static const _fall5:int = 10;
+      
+      public static const _fall6:int = 11;
+      
+      public static const _fall7:int = 12;
+      
+      public static const _fall8:int = 13;
+      
+      public static const _fall_back1:int = 16;
+      
+      public static const _fall_back2:int = 17;
+      
+      public static const _fall_spin1:int = 26;
+      
+      public static const _fall_spin2:int = 27;
+      
+      public static const _fall_spin3:int = 28;
+      
+      public static const _breakfall:int = 29;
+      
+      public static const _lie:int = 33;
+      
+      public static const _getup:int = 34;
+      
+      public static const _lie_roll_up:int = 37;
+      
+      public static const _lie_roll_down:int = 38;
+      
+      public static const _lie_turn:int = 39;
+      
+      public static const _lie_hit:int = 43;
+      
+      public static const _breakguard:int = 45;
+      
+      public static const _breakguard_sky:int = 46;
+      
+      public static const _stepback:int = 47;
+      
+      public static const _dizzy:int = 49;
+      
+      public static const _caught:int = 50;
+      
+      public static const _caught_struggle:int = 51;
+      
+      public static const _caught_hit:int = 52;
+      
+      public static const _fall_hit_wall:int = 53;
+      
+      public static const _fall_ice:int = 55;
+      
+      public static const _fall_fire:int = 56;
+      
+      public static const _fall_thunder:int = 57;
+      
+      public static const _attack1:int = 0;
+      
+      public static const _attack2:int = 1;
+      
+      public static const _attack3:int = 2;
+      
+      public static const _attack4:int = 3;
+      
+      public static const _up_attack:int = 4;
+      
+      public static const _down_attack:int = 5;
+      
+      public static const _forward_attack:int = 6;
+      
+      public static const _jump_attack:int = 7;
+      
+      public static const _jump_up_attack:int = 8;
+      
+      public static const _jump_down_attack:int = 9;
+      
+      public static const _jump_forward_attack:int = 10;
+      
+      public static const _dash_attack:int = 11;
+      
+      public static const _dash_up_attack:int = 12;
+      
+      public static const _dash_down_attack:int = 13;
+      
+      public static const _dash_forward_attack:int = 14;
+      
+      public static const _dash_back_attack:int = 15;
+      
+      public static const _run_attack:int = 16;
+      
+      public static const _rotate:int = 17;
+      
+      public static const _back_attack:int = 18;
+      
+      public static const _rid_catch_attack:int = 7;
+      
+      public static const _rid_catch_up_attack:int = 8;
+      
+      public static const _rid_catch_down_attack:int = 9;
+      
+      public static const _rid_catch_forward_attack:int = 10;
+      
+      public static const _rid_run_attack:int = 11;
+      
+      public static const _rid_run_up_attack:int = 12;
+      
+      public static const _rid_run_down_attack:int = 13;
+      
+      public static const _rid_run_forward_attack:int = 14;
+      
+      public static const _spec_runVx:int = 10;
+      
+      public static const _spec_jumpDxy:int = 20;
+      
+      public static const _spec_reboundVx:int = 30;
+      
+      public static const _fSpec_selfKill:int = -1;
+      
+      public static const _fSpec_notDz:int = 1;
+      
+      public static const _fSpec_findTg:int = 2;
+      
+      public static const _fSpec_upDownArrows:int = 10;
+      
+      public static const _fSpec_halfBrk:int = 20;
+      
+      public static const _fSpec_halfDx:int = 30;
+      
+      public static const _fSpec_stopVxy:int = 40;
+      
+      public static const _fSpec_noFriction:int = 50;
+      
+      public static const _fSpec_castleZ:int = 60;
+      
+      public static const _fSpec_Zminus80:int = 70;
+      
+      public static const _fSpec_no_aaa_breakhurt:int = 80;
+      
+      public static const _fSpec_boomerang:int = 50;
+      
+      public static const _fSpec_chaseball:int = 60;
+      
+      public static const _fSpec_chaseball2:int = 61;
+      
+      public static const _fSpec_chaseball3:int = 62;
+      
+      public static const _fSpec_chasebat:int = 70;
+      
+      public static const _fSpec_easonball:int = 90;
+      
+      public static const _fSpec_easonball2:int = 91;
+      
+      public static const _fSpec_easonball3:int = 92;
+      
+      public static const _fSpec_easonball4:int = 93;
+      
+      public static var locationHash:Array = null;
+      
+      public static var locationOption:Array;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 255
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"card_0")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"card_0")
+               findproperty QName(PackageNamespace(""),"card_1")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"card_1")
+               findproperty QName(PackageNamespace(""),"card_2")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"card_2")
+               findproperty QName(PackageNamespace(""),"card_3")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"card_3")
+               findproperty QName(PackageNamespace(""),"card_4")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"card_4")
+               findproperty QName(PackageNamespace(""),"card_5")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"card_5")
+               findproperty QName(PackageNamespace(""),"card_6")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"card_6")
+               findproperty QName(PackageNamespace(""),"card_7")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"card_7")
+               findproperty QName(PackageNamespace(""),"card_8")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"card_8")
+               findproperty QName(PackageNamespace(""),"card_9")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"card_9")
+               findproperty QName(PackageNamespace(""),"card_10")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"card_10")
+               findproperty QName(PackageNamespace(""),"card_11")
+               pushbyte 11
+               initproperty QName(PackageNamespace(""),"card_11")
+               findproperty QName(PackageNamespace(""),"card_12")
+               pushbyte 12
+               initproperty QName(PackageNamespace(""),"card_12")
+               findproperty QName(PackageNamespace(""),"card_13")
+               pushbyte 13
+               initproperty QName(PackageNamespace(""),"card_13")
+               findproperty QName(PackageNamespace(""),"card_14")
+               pushbyte 14
+               initproperty QName(PackageNamespace(""),"card_14")
+               findproperty QName(PackageNamespace(""),"card_15")
+               pushbyte 15
+               initproperty QName(PackageNamespace(""),"card_15")
+               findproperty QName(PackageNamespace(""),"card_16")
+               pushbyte 16
+               initproperty QName(PackageNamespace(""),"card_16")
+               findproperty QName(PackageNamespace(""),"card_17")
+               pushbyte 17
+               initproperty QName(PackageNamespace(""),"card_17")
+               findproperty QName(PackageNamespace(""),"card_18")
+               pushbyte 18
+               initproperty QName(PackageNamespace(""),"card_18")
+               findproperty QName(PackageNamespace(""),"card_19")
+               pushbyte 19
+               initproperty QName(PackageNamespace(""),"card_19")
+               findproperty QName(PackageNamespace(""),"mode_tutorial")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"mode_tutorial")
+               findproperty QName(PackageNamespace(""),"mode_duel")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"mode_duel")
+               findproperty QName(PackageNamespace(""),"mode_mission")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"mode_mission")
+               findproperty QName(PackageNamespace(""),"mode_story")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"mode_story")
+               findproperty QName(PackageNamespace(""),"mode_battle")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"mode_battle")
+               findproperty QName(PackageNamespace(""),"mode_tournament")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"mode_tournament")
+               findproperty QName(PackageNamespace(""),"mode_vs")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"mode_vs")
+               findproperty QName(PackageNamespace(""),"mode_training")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"mode_training")
+               findproperty QName(PackageNamespace(""),"rfW")
+               pushshort 1000
+               initproperty QName(PackageNamespace(""),"rfW")
+               findproperty QName(PackageNamespace(""),"rfH")
+               pushshort 800
+               initproperty QName(PackageNamespace(""),"rfH")
+               findproperty QName(PackageNamespace(""),"rfW_2")
+               pushshort 500
+               initproperty QName(PackageNamespace(""),"rfW_2")
+               findproperty QName(PackageNamespace(""),"rfH_2")
+               pushshort 400
+               initproperty QName(PackageNamespace(""),"rfH_2")
+               findproperty QName(PackageNamespace(""),"pi_180")
+               getlex QName(PackageNamespace(""),"Math")
+               getproperty QName(PackageNamespace(""),"PI")
+               pushshort 180
+               divide
+               initproperty QName(PackageNamespace(""),"pi_180")
+               findproperty QName(PackageNamespace(""),"_keyU")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_keyU")
+               findproperty QName(PackageNamespace(""),"_keyD")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_keyD")
+               findproperty QName(PackageNamespace(""),"_keyL")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_keyL")
+               findproperty QName(PackageNamespace(""),"_keyR")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_keyR")
+               findproperty QName(PackageNamespace(""),"_keyA")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_keyA")
+               findproperty QName(PackageNamespace(""),"_keyJ")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"_keyJ")
+               findproperty QName(PackageNamespace(""),"_keyG")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"_keyG")
+               findproperty QName(PackageNamespace(""),"_keyC")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"_keyC")
+               findproperty QName(PackageNamespace(""),"_kU")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_kU")
+               findproperty QName(PackageNamespace(""),"_kD")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_kD")
+               findproperty QName(PackageNamespace(""),"_kL")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_kL")
+               findproperty QName(PackageNamespace(""),"_kR")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"_kR")
+               findproperty QName(PackageNamespace(""),"_kA")
+               pushbyte 16
+               initproperty QName(PackageNamespace(""),"_kA")
+               findproperty QName(PackageNamespace(""),"_kJ")
+               pushbyte 32
+               initproperty QName(PackageNamespace(""),"_kJ")
+               findproperty QName(PackageNamespace(""),"_kG")
+               pushbyte 64
+               initproperty QName(PackageNamespace(""),"_kG")
+               findproperty QName(PackageNamespace(""),"_kC")
+               pushshort 128
+               initproperty QName(PackageNamespace(""),"_kC")
+               findproperty QName(PackageNamespace(""),"_nor")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_nor")
+               findproperty QName(PackageNamespace(""),"_gua")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_gua")
+               findproperty QName(PackageNamespace(""),"_cat")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_cat")
+               findproperty QName(PackageNamespace(""),"_hea")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_hea")
+               findproperty QName(PackageNamespace(""),"_rid")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_rid")
+               findproperty QName(PackageNamespace(""),"_rs1")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"_rs1")
+               findproperty QName(PackageNamespace(""),"_rs2")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"_rs2")
+               findproperty QName(PackageNamespace(""),"_exA")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"_exA")
+               findproperty QName(PackageNamespace(""),"_exB")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"_exB")
+               findproperty QName(PackageNamespace(""),"_exC")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"_exC")
+               findproperty QName(PackageNamespace(""),"_itemType_heavy")
+               pushshort 202
+               initproperty QName(PackageNamespace(""),"_itemType_heavy")
+               findproperty QName(PackageNamespace(""),"_itemType_column")
+               pushshort 203
+               initproperty QName(PackageNamespace(""),"_itemType_column")
+               findproperty QName(PackageNamespace(""),"_itemType_potion")
+               pushshort 204
+               initproperty QName(PackageNamespace(""),"_itemType_potion")
+               findproperty QName(PackageNamespace(""),"_itemType_weapon")
+               pushshort 220
+               initproperty QName(PackageNamespace(""),"_itemType_weapon")
+               findproperty QName(PackageNamespace(""),"_itemType_blast")
+               pushshort 250
+               initproperty QName(PackageNamespace(""),"_itemType_blast")
+               findproperty QName(PackageNamespace(""),"_itemType_effect")
+               pushshort 299
+               initproperty QName(PackageNamespace(""),"_itemType_effect")
+               findproperty QName(PackageNamespace(""),"_itemType_flag")
+               pushshort 380
+               initproperty QName(PackageNamespace(""),"_itemType_flag")
+               findproperty QName(PackageNamespace(""),"_itemType_castle")
+               pushshort 400
+               initproperty QName(PackageNamespace(""),"_itemType_castle")
+               findproperty QName(PackageNamespace(""),"_itemType_mine")
+               pushshort 401
+               initproperty QName(PackageNamespace(""),"_itemType_mine")
+               findproperty QName(PackageNamespace(""),"_itemType_camp")
+               pushshort 402
+               initproperty QName(PackageNamespace(""),"_itemType_camp")
+               findproperty QName(PackageNamespace(""),"_itemType_gate")
+               pushshort 403
+               initproperty QName(PackageNamespace(""),"_itemType_gate")
+               findproperty QName(PackageNamespace(""),"_itemType_fence")
+               pushshort 404
+               initproperty QName(PackageNamespace(""),"_itemType_fence")
+               findproperty QName(PackageNamespace(""),"_troopType_empty")
+               pushbyte -1
+               initproperty QName(PackageNamespace(""),"_troopType_empty")
+               findproperty QName(PackageNamespace(""),"_troopType_soldier")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_troopType_soldier")
+               findproperty QName(PackageNamespace(""),"_troopType_hero")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_troopType_hero")
+               findproperty QName(PackageNamespace(""),"_potion_MP")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_potion_MP")
+               findproperty QName(PackageNamespace(""),"_potion_HP")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_potion_HP")
+               findproperty QName(PackageNamespace(""),"_potion_puppet")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_potion_puppet")
+               findproperty QName(PackageNamespace(""),"_potion_puppet_hp")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_potion_puppet_hp")
+               findproperty QName(PackageNamespace(""),"_basic")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_basic")
+               findproperty QName(PackageNamespace(""),"_hurt")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_hurt")
+               findproperty QName(PackageNamespace(""),"_attack")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_attack")
+               findproperty QName(PackageNamespace(""),"_custom")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_custom")
+               findproperty QName(PackageNamespace(""),"_ground")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_ground")
+               findproperty QName(PackageNamespace(""),"_drop")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_drop")
+               findproperty QName(PackageNamespace(""),"_sky")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_sky")
+               findproperty QName(PackageNamespace(""),"_throw")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_throw")
+               findproperty QName(PackageNamespace(""),"_held")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_held")
+               findproperty QName(PackageNamespace(""),"_45")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"_45")
+               findproperty QName(PackageNamespace(""),"_90")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"_90")
+               findproperty QName(PackageNamespace(""),"_bla_explodeGround")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_bla_explodeGround")
+               findproperty QName(PackageNamespace(""),"_bla_explodeAttack")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_bla_explodeAttack")
+               findproperty QName(PackageNamespace(""),"_bla_sky")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_bla_sky")
+               findproperty QName(PackageNamespace(""),"_bla_breakGround")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_bla_breakGround")
+               findproperty QName(PackageNamespace(""),"_bla_breakAttack")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_bla_breakAttack")
+               findproperty QName(PackageNamespace(""),"_bla_breakHit")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"_bla_breakHit")
+               findproperty QName(PackageNamespace(""),"_stand")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_stand")
+               findproperty QName(PackageNamespace(""),"_walk")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_walk")
+               findproperty QName(PackageNamespace(""),"_run")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_run")
+               findproperty QName(PackageNamespace(""),"_run_stop")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"_run_stop")
+               findproperty QName(PackageNamespace(""),"_rid_turn")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"_rid_turn")
+               findproperty QName(PackageNamespace(""),"_jump_start")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"_jump_start")
+               findproperty QName(PackageNamespace(""),"_jump_forward_start")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"_jump_forward_start")
+               findproperty QName(PackageNamespace(""),"_jump")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"_jump")
+               findproperty QName(PackageNamespace(""),"_jump_forward")
+               pushbyte 11
+               initproperty QName(PackageNamespace(""),"_jump_forward")
+               findproperty QName(PackageNamespace(""),"_jump_land")
+               pushbyte 12
+               initproperty QName(PackageNamespace(""),"_jump_land")
+               findproperty QName(PackageNamespace(""),"_dash_start")
+               pushbyte 13
+               initproperty QName(PackageNamespace(""),"_dash_start")
+               findproperty QName(PackageNamespace(""),"_dash_back_start")
+               pushbyte 14
+               initproperty QName(PackageNamespace(""),"_dash_back_start")
+               findproperty QName(PackageNamespace(""),"_dash")
+               pushbyte 15
+               initproperty QName(PackageNamespace(""),"_dash")
+               findproperty QName(PackageNamespace(""),"_dash_back")
+               pushbyte 16
+               initproperty QName(PackageNamespace(""),"_dash_back")
+               findproperty QName(PackageNamespace(""),"_dash_air")
+               pushbyte 17
+               initproperty QName(PackageNamespace(""),"_dash_air")
+               findproperty QName(PackageNamespace(""),"_dash_air_back")
+               pushbyte 18
+               initproperty QName(PackageNamespace(""),"_dash_air_back")
+               findproperty QName(PackageNamespace(""),"_dash_land")
+               pushbyte 19
+               initproperty QName(PackageNamespace(""),"_dash_land")
+               findproperty QName(PackageNamespace(""),"_roll")
+               pushbyte 20
+               initproperty QName(PackageNamespace(""),"_roll")
+               findproperty QName(PackageNamespace(""),"_sky_roll")
+               pushbyte 21
+               initproperty QName(PackageNamespace(""),"_sky_roll")
+               findproperty QName(PackageNamespace(""),"_somersault")
+               pushbyte 22
+               initproperty QName(PackageNamespace(""),"_somersault")
+               findproperty QName(PackageNamespace(""),"_somersault2")
+               pushbyte 23
+               initproperty QName(PackageNamespace(""),"_somersault2")
+               findproperty QName(PackageNamespace(""),"_rotate_end")
+               pushbyte 24
+               initproperty QName(PackageNamespace(""),"_rotate_end")
+               findproperty QName(PackageNamespace(""),"_rid_get_on")
+               pushbyte 24
+               initproperty QName(PackageNamespace(""),"_rid_get_on")
+               findproperty QName(PackageNamespace(""),"_final_land")
+               pushbyte 25
+               initproperty QName(PackageNamespace(""),"_final_land")
+               findproperty QName(PackageNamespace(""),"_basic_guard")
+               pushbyte 26
+               initproperty QName(PackageNamespace(""),"_basic_guard")
+               findproperty QName(PackageNamespace(""),"_basic_catch")
+               pushbyte 27
+               initproperty QName(PackageNamespace(""),"_basic_catch")
+               findproperty QName(PackageNamespace(""),"_pick_item")
+               pushbyte 28
+               initproperty QName(PackageNamespace(""),"_pick_item")
+               findproperty QName(PackageNamespace(""),"_picked_item")
+               pushbyte 29
+               initproperty QName(PackageNamespace(""),"_picked_item")
+               findproperty QName(PackageNamespace(""),"_kneel")
+               pushbyte 30
+               initproperty QName(PackageNamespace(""),"_kneel")
+               findproperty QName(PackageNamespace(""),"_hit1")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_hit1")
+               findproperty QName(PackageNamespace(""),"_hit2")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_hit2")
+               findproperty QName(PackageNamespace(""),"_hit3")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_hit3")
+               findproperty QName(PackageNamespace(""),"_hit1_back")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_hit1_back")
+               findproperty QName(PackageNamespace(""),"_hit2_back")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_hit2_back")
+               findproperty QName(PackageNamespace(""),"_hit3_back")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"_hit3_back")
+               findproperty QName(PackageNamespace(""),"_fall1")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"_fall1")
+               findproperty QName(PackageNamespace(""),"_fall2")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"_fall2")
+               findproperty QName(PackageNamespace(""),"_fall3")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"_fall3")
+               findproperty QName(PackageNamespace(""),"_fall4")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"_fall4")
+               findproperty QName(PackageNamespace(""),"_fall5")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"_fall5")
+               findproperty QName(PackageNamespace(""),"_fall6")
+               pushbyte 11
+               initproperty QName(PackageNamespace(""),"_fall6")
+               findproperty QName(PackageNamespace(""),"_fall7")
+               pushbyte 12
+               initproperty QName(PackageNamespace(""),"_fall7")
+               findproperty QName(PackageNamespace(""),"_fall8")
+               pushbyte 13
+               initproperty QName(PackageNamespace(""),"_fall8")
+               findproperty QName(PackageNamespace(""),"_fall_back1")
+               pushbyte 16
+               initproperty QName(PackageNamespace(""),"_fall_back1")
+               findproperty QName(PackageNamespace(""),"_fall_back2")
+               pushbyte 17
+               initproperty QName(PackageNamespace(""),"_fall_back2")
+               findproperty QName(PackageNamespace(""),"_fall_spin1")
+               pushbyte 26
+               initproperty QName(PackageNamespace(""),"_fall_spin1")
+               findproperty QName(PackageNamespace(""),"_fall_spin2")
+               pushbyte 27
+               initproperty QName(PackageNamespace(""),"_fall_spin2")
+               findproperty QName(PackageNamespace(""),"_fall_spin3")
+               pushbyte 28
+               initproperty QName(PackageNamespace(""),"_fall_spin3")
+               findproperty QName(PackageNamespace(""),"_breakfall")
+               pushbyte 29
+               initproperty QName(PackageNamespace(""),"_breakfall")
+               findproperty QName(PackageNamespace(""),"_lie")
+               pushbyte 33
+               initproperty QName(PackageNamespace(""),"_lie")
+               findproperty QName(PackageNamespace(""),"_getup")
+               pushbyte 34
+               initproperty QName(PackageNamespace(""),"_getup")
+               findproperty QName(PackageNamespace(""),"_lie_roll_up")
+               pushbyte 37
+               initproperty QName(PackageNamespace(""),"_lie_roll_up")
+               findproperty QName(PackageNamespace(""),"_lie_roll_down")
+               pushbyte 38
+               initproperty QName(PackageNamespace(""),"_lie_roll_down")
+               findproperty QName(PackageNamespace(""),"_lie_turn")
+               pushbyte 39
+               initproperty QName(PackageNamespace(""),"_lie_turn")
+               findproperty QName(PackageNamespace(""),"_lie_hit")
+               pushbyte 43
+               initproperty QName(PackageNamespace(""),"_lie_hit")
+               findproperty QName(PackageNamespace(""),"_breakguard")
+               pushbyte 45
+               initproperty QName(PackageNamespace(""),"_breakguard")
+               findproperty QName(PackageNamespace(""),"_breakguard_sky")
+               pushbyte 46
+               initproperty QName(PackageNamespace(""),"_breakguard_sky")
+               findproperty QName(PackageNamespace(""),"_stepback")
+               pushbyte 47
+               initproperty QName(PackageNamespace(""),"_stepback")
+               findproperty QName(PackageNamespace(""),"_dizzy")
+               pushbyte 49
+               initproperty QName(PackageNamespace(""),"_dizzy")
+               findproperty QName(PackageNamespace(""),"_caught")
+               pushbyte 50
+               initproperty QName(PackageNamespace(""),"_caught")
+               findproperty QName(PackageNamespace(""),"_caught_struggle")
+               pushbyte 51
+               initproperty QName(PackageNamespace(""),"_caught_struggle")
+               findproperty QName(PackageNamespace(""),"_caught_hit")
+               pushbyte 52
+               initproperty QName(PackageNamespace(""),"_caught_hit")
+               findproperty QName(PackageNamespace(""),"_fall_hit_wall")
+               pushbyte 53
+               initproperty QName(PackageNamespace(""),"_fall_hit_wall")
+               findproperty QName(PackageNamespace(""),"_fall_ice")
+               pushbyte 55
+               initproperty QName(PackageNamespace(""),"_fall_ice")
+               findproperty QName(PackageNamespace(""),"_fall_fire")
+               pushbyte 56
+               initproperty QName(PackageNamespace(""),"_fall_fire")
+               findproperty QName(PackageNamespace(""),"_fall_thunder")
+               pushbyte 57
+               initproperty QName(PackageNamespace(""),"_fall_thunder")
+               findproperty QName(PackageNamespace(""),"_attack1")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"_attack1")
+               findproperty QName(PackageNamespace(""),"_attack2")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_attack2")
+               findproperty QName(PackageNamespace(""),"_attack3")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_attack3")
+               findproperty QName(PackageNamespace(""),"_attack4")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"_attack4")
+               findproperty QName(PackageNamespace(""),"_up_attack")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"_up_attack")
+               findproperty QName(PackageNamespace(""),"_down_attack")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"_down_attack")
+               findproperty QName(PackageNamespace(""),"_forward_attack")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"_forward_attack")
+               findproperty QName(PackageNamespace(""),"_jump_attack")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"_jump_attack")
+               findproperty QName(PackageNamespace(""),"_jump_up_attack")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"_jump_up_attack")
+               findproperty QName(PackageNamespace(""),"_jump_down_attack")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"_jump_down_attack")
+               findproperty QName(PackageNamespace(""),"_jump_forward_attack")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"_jump_forward_attack")
+               findproperty QName(PackageNamespace(""),"_dash_attack")
+               pushbyte 11
+               initproperty QName(PackageNamespace(""),"_dash_attack")
+               findproperty QName(PackageNamespace(""),"_dash_up_attack")
+               pushbyte 12
+               initproperty QName(PackageNamespace(""),"_dash_up_attack")
+               findproperty QName(PackageNamespace(""),"_dash_down_attack")
+               pushbyte 13
+               initproperty QName(PackageNamespace(""),"_dash_down_attack")
+               findproperty QName(PackageNamespace(""),"_dash_forward_attack")
+               pushbyte 14
+               initproperty QName(PackageNamespace(""),"_dash_forward_attack")
+               findproperty QName(PackageNamespace(""),"_dash_back_attack")
+               pushbyte 15
+               initproperty QName(PackageNamespace(""),"_dash_back_attack")
+               findproperty QName(PackageNamespace(""),"_run_attack")
+               pushbyte 16
+               initproperty QName(PackageNamespace(""),"_run_attack")
+               findproperty QName(PackageNamespace(""),"_rotate")
+               pushbyte 17
+               initproperty QName(PackageNamespace(""),"_rotate")
+               findproperty QName(PackageNamespace(""),"_back_attack")
+               pushbyte 18
+               initproperty QName(PackageNamespace(""),"_back_attack")
+               findproperty QName(PackageNamespace(""),"_rid_catch_attack")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"_rid_catch_attack")
+               findproperty QName(PackageNamespace(""),"_rid_catch_up_attack")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"_rid_catch_up_attack")
+               findproperty QName(PackageNamespace(""),"_rid_catch_down_attack")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"_rid_catch_down_attack")
+               findproperty QName(PackageNamespace(""),"_rid_catch_forward_attack")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"_rid_catch_forward_attack")
+               findproperty QName(PackageNamespace(""),"_rid_run_attack")
+               pushbyte 11
+               initproperty QName(PackageNamespace(""),"_rid_run_attack")
+               findproperty QName(PackageNamespace(""),"_rid_run_up_attack")
+               pushbyte 12
+               initproperty QName(PackageNamespace(""),"_rid_run_up_attack")
+               findproperty QName(PackageNamespace(""),"_rid_run_down_attack")
+               pushbyte 13
+               initproperty QName(PackageNamespace(""),"_rid_run_down_attack")
+               findproperty QName(PackageNamespace(""),"_rid_run_forward_attack")
+               pushbyte 14
+               initproperty QName(PackageNamespace(""),"_rid_run_forward_attack")
+               findproperty QName(PackageNamespace(""),"_spec_runVx")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"_spec_runVx")
+               findproperty QName(PackageNamespace(""),"_spec_jumpDxy")
+               pushbyte 20
+               initproperty QName(PackageNamespace(""),"_spec_jumpDxy")
+               findproperty QName(PackageNamespace(""),"_spec_reboundVx")
+               pushbyte 30
+               initproperty QName(PackageNamespace(""),"_spec_reboundVx")
+               findproperty QName(PackageNamespace(""),"_fSpec_selfKill")
+               pushbyte -1
+               initproperty QName(PackageNamespace(""),"_fSpec_selfKill")
+               findproperty QName(PackageNamespace(""),"_fSpec_notDz")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"_fSpec_notDz")
+               findproperty QName(PackageNamespace(""),"_fSpec_findTg")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"_fSpec_findTg")
+               findproperty QName(PackageNamespace(""),"_fSpec_upDownArrows")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"_fSpec_upDownArrows")
+               findproperty QName(PackageNamespace(""),"_fSpec_halfBrk")
+               pushbyte 20
+               initproperty QName(PackageNamespace(""),"_fSpec_halfBrk")
+               findproperty QName(PackageNamespace(""),"_fSpec_halfDx")
+               pushbyte 30
+               initproperty QName(PackageNamespace(""),"_fSpec_halfDx")
+               findproperty QName(PackageNamespace(""),"_fSpec_stopVxy")
+               pushbyte 40
+               initproperty QName(PackageNamespace(""),"_fSpec_stopVxy")
+               findproperty QName(PackageNamespace(""),"_fSpec_noFriction")
+               pushbyte 50
+               initproperty QName(PackageNamespace(""),"_fSpec_noFriction")
+               findproperty QName(PackageNamespace(""),"_fSpec_castleZ")
+               pushbyte 60
+               initproperty QName(PackageNamespace(""),"_fSpec_castleZ")
+               findproperty QName(PackageNamespace(""),"_fSpec_Zminus80")
+               pushbyte 70
+               initproperty QName(PackageNamespace(""),"_fSpec_Zminus80")
+               findproperty QName(PackageNamespace(""),"_fSpec_no_aaa_breakhurt")
+               pushbyte 80
+               initproperty QName(PackageNamespace(""),"_fSpec_no_aaa_breakhurt")
+               findproperty QName(PackageNamespace(""),"_fSpec_boomerang")
+               pushbyte 50
+               initproperty QName(PackageNamespace(""),"_fSpec_boomerang")
+               findproperty QName(PackageNamespace(""),"_fSpec_chaseball")
+               pushbyte 60
+               initproperty QName(PackageNamespace(""),"_fSpec_chaseball")
+               findproperty QName(PackageNamespace(""),"_fSpec_chaseball2")
+               pushbyte 61
+               initproperty QName(PackageNamespace(""),"_fSpec_chaseball2")
+               findproperty QName(PackageNamespace(""),"_fSpec_chaseball3")
+               pushbyte 62
+               initproperty QName(PackageNamespace(""),"_fSpec_chaseball3")
+               findproperty QName(PackageNamespace(""),"_fSpec_chasebat")
+               pushbyte 70
+               initproperty QName(PackageNamespace(""),"_fSpec_chasebat")
+               findproperty QName(PackageNamespace(""),"_fSpec_easonball")
+               pushbyte 90
+               initproperty QName(PackageNamespace(""),"_fSpec_easonball")
+               findproperty QName(PackageNamespace(""),"_fSpec_easonball2")
+               pushbyte 91
+               initproperty QName(PackageNamespace(""),"_fSpec_easonball2")
+               findproperty QName(PackageNamespace(""),"_fSpec_easonball3")
+               pushbyte 92
+               initproperty QName(PackageNamespace(""),"_fSpec_easonball3")
+               findproperty QName(PackageNamespace(""),"_fSpec_easonball4")
+               pushbyte 93
+               initproperty QName(PackageNamespace(""),"_fSpec_easonball4")
+               findproperty QName(PackageNamespace(""),"locationHash")
+               pushnull
+               setproperty QName(PackageNamespace(""),"locationHash")
+               findproperty QName(PackageNamespace(""),"locationOption")
+               pushstring "name"
+               pushstring " "
+               pushstring "code"
+               pushstring "00"
+               newobject 2
+               pushstring "name"
+               pushstring "Hong Kong"
+               pushstring "code"
+               pushstring "HK"
+               newobject 2
+               pushstring "name"
+               pushstring "China"
+               pushstring "code"
+               pushstring "CN"
+               newobject 2
+               pushstring "name"
+               pushstring "Taiwan"
+               pushstring "code"
+               pushstring "TW"
+               newobject 2
+               pushstring "name"
+               pushstring "Brazil"
+               pushstring "code"
+               pushstring "BR"
+               newobject 2
+               pushstring "name"
+               pushstring "Poland"
+               pushstring "code"
+               pushstring "PL"
+               newobject 2
+               pushstring "name"
+               pushstring "Germany"
+               pushstring "code"
+               pushstring "DE"
+               newobject 2
+               pushstring "name"
+               pushstring "Thailand"
+               pushstring "code"
+               pushstring "TH"
+               newobject 2
+               pushstring "name"
+               pushstring "United States"
+               pushstring "code"
+               pushstring "US"
+               newobject 2
+               pushstring "name"
+               pushstring "United Kingdom (Britain)"
+               pushstring "code"
+               pushstring "GB"
+               newobject 2
+               pushstring "name"
+               pushstring "Israel"
+               pushstring "code"
+               pushstring "IL"
+               newobject 2
+               pushstring "name"
+               pushstring "Turkey"
+               pushstring "code"
+               pushstring "TR"
+               newobject 2
+               pushstring "name"
+               pushstring "India"
+               pushstring "code"
+               pushstring "IN"
+               newobject 2
+               pushstring "name"
+               pushstring "Vietnam"
+               pushstring "code"
+               pushstring "VN"
+               newobject 2
+               pushstring "name"
+               pushstring "-----"
+               pushstring "code"
+               pushstring "00"
+               newobject 2
+               pushstring "name"
+               pushstring "Afghanistan"
+               pushstring "code"
+               pushstring "AF"
+               newobject 2
+               pushstring "name"
+               pushstring "Albania"
+               pushstring "code"
+               pushstring "AL"
+               newobject 2
+               pushstring "name"
+               pushstring "Algeria"
+               pushstring "code"
+               pushstring "DZ"
+               newobject 2
+               pushstring "name"
+               pushstring "American Samoa"
+               pushstring "code"
+               pushstring "AS"
+               newobject 2
+               pushstring "name"
+               pushstring "Andorra"
+               pushstring "code"
+               pushstring "AD"
+               newobject 2
+               pushstring "name"
+               pushstring "Angola"
+               pushstring "code"
+               pushstring "AO"
+               newobject 2
+               pushstring "name"
+               pushstring "Anguilla"
+               pushstring "code"
+               pushstring "AI"
+               newobject 2
+               pushstring "name"
+               pushstring "Antarctica"
+               pushstring "code"
+               pushstring "AQ"
+               newobject 2
+               pushstring "name"
+               pushstring "Antigua And Barbuda"
+               pushstring "code"
+               pushstring "AG"
+               newobject 2
+               pushstring "name"
+               pushstring "Argentina"
+               pushstring "code"
+               pushstring "AR"
+               newobject 2
+               pushstring "name"
+               pushstring "Armenia"
+               pushstring "code"
+               pushstring "AM"
+               newobject 2
+               pushstring "name"
+               pushstring "Aruba"
+               pushstring "code"
+               pushstring "AW"
+               newobject 2
+               pushstring "name"
+               pushstring "Australia"
+               pushstring "code"
+               pushstring "AU"
+               newobject 2
+               pushstring "name"
+               pushstring "Austria"
+               pushstring "code"
+               pushstring "AT"
+               newobject 2
+               pushstring "name"
+               pushstring "Azerbaijan"
+               pushstring "code"
+               pushstring "AZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Bahamas"
+               pushstring "code"
+               pushstring "BS"
+               newobject 2
+               pushstring "name"
+               pushstring "Bahrain"
+               pushstring "code"
+               pushstring "BH"
+               newobject 2
+               pushstring "name"
+               pushstring "Bangladesh"
+               pushstring "code"
+               pushstring "BD"
+               newobject 2
+               pushstring "name"
+               pushstring "Barbados"
+               pushstring "code"
+               pushstring "BB"
+               newobject 2
+               pushstring "name"
+               pushstring "Belarus"
+               pushstring "code"
+               pushstring "BY"
+               newobject 2
+               pushstring "name"
+               pushstring "Belgium"
+               pushstring "code"
+               pushstring "BE"
+               newobject 2
+               pushstring "name"
+               pushstring "Belize"
+               pushstring "code"
+               pushstring "BZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Benin"
+               pushstring "code"
+               pushstring "BJ"
+               newobject 2
+               pushstring "name"
+               pushstring "Bermuda"
+               pushstring "code"
+               pushstring "BM"
+               newobject 2
+               pushstring "name"
+               pushstring "Bhutan"
+               pushstring "code"
+               pushstring "BT"
+               newobject 2
+               pushstring "name"
+               pushstring "Bolivia"
+               pushstring "code"
+               pushstring "BO"
+               newobject 2
+               pushstring "name"
+               pushstring "Bosnia And Herzegovina"
+               pushstring "code"
+               pushstring "BA"
+               newobject 2
+               pushstring "name"
+               pushstring "Botswana"
+               pushstring "code"
+               pushstring "BW"
+               newobject 2
+               pushstring "name"
+               pushstring "Bouvet Island"
+               pushstring "code"
+               pushstring "BV"
+               newobject 2
+               pushstring "name"
+               pushstring "Brazil"
+               pushstring "code"
+               pushstring "BR"
+               newobject 2
+               pushstring "name"
+               pushstring "British Indian Ocean Territory"
+               pushstring "code"
+               pushstring "IO"
+               newobject 2
+               pushstring "name"
+               pushstring "Brunei Darussalam"
+               pushstring "code"
+               pushstring "BN"
+               newobject 2
+               pushstring "name"
+               pushstring "Bulgaria"
+               pushstring "code"
+               pushstring "BG"
+               newobject 2
+               pushstring "name"
+               pushstring "Burkina Faso"
+               pushstring "code"
+               pushstring "BF"
+               newobject 2
+               pushstring "name"
+               pushstring "Burundi"
+               pushstring "code"
+               pushstring "BI"
+               newobject 2
+               pushstring "name"
+               pushstring "Cambodia"
+               pushstring "code"
+               pushstring "KH"
+               newobject 2
+               pushstring "name"
+               pushstring "Cameroon"
+               pushstring "code"
+               pushstring "CM"
+               newobject 2
+               pushstring "name"
+               pushstring "Canada"
+               pushstring "code"
+               pushstring "CA"
+               newobject 2
+               pushstring "name"
+               pushstring "Cape Verde"
+               pushstring "code"
+               pushstring "CV"
+               newobject 2
+               pushstring "name"
+               pushstring "Cayman Islands"
+               pushstring "code"
+               pushstring "KY"
+               newobject 2
+               pushstring "name"
+               pushstring "Central African Republic"
+               pushstring "code"
+               pushstring "CF"
+               newobject 2
+               pushstring "name"
+               pushstring "Chad"
+               pushstring "code"
+               pushstring "TD"
+               newobject 2
+               pushstring "name"
+               pushstring "Chile"
+               pushstring "code"
+               pushstring "CL"
+               newobject 2
+               pushstring "name"
+               pushstring "China"
+               pushstring "code"
+               pushstring "CN"
+               newobject 2
+               pushstring "name"
+               pushstring "Christmas Island"
+               pushstring "code"
+               pushstring "CX"
+               newobject 2
+               pushstring "name"
+               pushstring "Cocos (Keeling) Islands"
+               pushstring "code"
+               pushstring "CC"
+               newobject 2
+               pushstring "name"
+               pushstring "Colombia"
+               pushstring "code"
+               pushstring "CO"
+               newobject 2
+               pushstring "name"
+               pushstring "Comoros"
+               pushstring "code"
+               pushstring "KM"
+               newobject 2
+               pushstring "name"
+               pushstring "Congo"
+               pushstring "code"
+               pushstring "CG"
+               newobject 2
+               pushstring "name"
+               pushstring "Cook Islands"
+               pushstring "code"
+               pushstring "CK"
+               newobject 2
+               pushstring "name"
+               pushstring "Costa Rica"
+               pushstring "code"
+               pushstring "CR"
+               newobject 2
+               pushstring "name"
+               pushstring "Cote D\'Ivoire"
+               pushstring "code"
+               pushstring "CI"
+               newobject 2
+               pushstring "name"
+               pushstring "Croatia (Local  Hrvatska)"
+               pushstring "code"
+               pushstring "HR"
+               newobject 2
+               pushstring "name"
+               pushstring "Cuba"
+               pushstring "code"
+               pushstring "CU"
+               newobject 2
+               pushstring "name"
+               pushstring "Cyprus"
+               pushstring "code"
+               pushstring "CY"
+               newobject 2
+               pushstring "name"
+               pushstring "Czech Republic"
+               pushstring "code"
+               pushstring "CZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Denmark"
+               pushstring "code"
+               pushstring "DK"
+               newobject 2
+               pushstring "name"
+               pushstring "Djibouti"
+               pushstring "code"
+               pushstring "DJ"
+               newobject 2
+               pushstring "name"
+               pushstring "Dominica"
+               pushstring "code"
+               pushstring "DM"
+               newobject 2
+               pushstring "name"
+               pushstring "Dominican Republic"
+               pushstring "code"
+               pushstring "DO"
+               newobject 2
+               pushstring "name"
+               pushstring "Ecuador"
+               pushstring "code"
+               pushstring "EC"
+               newobject 2
+               pushstring "name"
+               pushstring "Egypt"
+               pushstring "code"
+               pushstring "EG"
+               newobject 2
+               pushstring "name"
+               pushstring "El Salvador"
+               pushstring "code"
+               pushstring "SV"
+               newobject 2
+               pushstring "name"
+               pushstring "Equatorial Guinea"
+               pushstring "code"
+               pushstring "GQ"
+               newobject 2
+               pushstring "name"
+               pushstring "Eritrea"
+               pushstring "code"
+               pushstring "ER"
+               newobject 2
+               pushstring "name"
+               pushstring "Estonia"
+               pushstring "code"
+               pushstring "EE"
+               newobject 2
+               pushstring "name"
+               pushstring "Ethiopia"
+               pushstring "code"
+               pushstring "ET"
+               newobject 2
+               pushstring "name"
+               pushstring "Falkland Islands (Malvinas)"
+               pushstring "code"
+               pushstring "FK"
+               newobject 2
+               pushstring "name"
+               pushstring "Faroe Islands"
+               pushstring "code"
+               pushstring "FO"
+               newobject 2
+               pushstring "name"
+               pushstring "Fiji"
+               pushstring "code"
+               pushstring "FJ"
+               newobject 2
+               pushstring "name"
+               pushstring "Finland"
+               pushstring "code"
+               pushstring "FI"
+               newobject 2
+               pushstring "name"
+               pushstring "France"
+               pushstring "code"
+               pushstring "FR"
+               newobject 2
+               pushstring "name"
+               pushstring "France, Metropolitan"
+               pushstring "code"
+               pushstring "FX"
+               newobject 2
+               pushstring "name"
+               pushstring "French Guiana"
+               pushstring "code"
+               pushstring "GF"
+               newobject 2
+               pushstring "name"
+               pushstring "French Polynesia"
+               pushstring "code"
+               pushstring "PF"
+               newobject 2
+               pushstring "name"
+               pushstring "French Southern Territories"
+               pushstring "code"
+               pushstring "TF"
+               newobject 2
+               pushstring "name"
+               pushstring "Gabon"
+               pushstring "code"
+               pushstring "GA"
+               newobject 2
+               pushstring "name"
+               pushstring "Gambia"
+               pushstring "code"
+               pushstring "GM"
+               newobject 2
+               pushstring "name"
+               pushstring "Georgia"
+               pushstring "code"
+               pushstring "GE"
+               newobject 2
+               pushstring "name"
+               pushstring "Germany"
+               pushstring "code"
+               pushstring "DE"
+               newobject 2
+               pushstring "name"
+               pushstring "Ghana"
+               pushstring "code"
+               pushstring "GH"
+               newobject 2
+               pushstring "name"
+               pushstring "Gibraltar"
+               pushstring "code"
+               pushstring "GI"
+               newobject 2
+               pushstring "name"
+               pushstring "Greece"
+               pushstring "code"
+               pushstring "GR"
+               newobject 2
+               pushstring "name"
+               pushstring "Greenland"
+               pushstring "code"
+               pushstring "GL"
+               newobject 2
+               pushstring "name"
+               pushstring "Grenada"
+               pushstring "code"
+               pushstring "GD"
+               newobject 2
+               pushstring "name"
+               pushstring "Guadeloupe"
+               pushstring "code"
+               pushstring "GP"
+               newobject 2
+               pushstring "name"
+               pushstring "Guam"
+               pushstring "code"
+               pushstring "GU"
+               newobject 2
+               pushstring "name"
+               pushstring "Guatemala"
+               pushstring "code"
+               pushstring "GT"
+               newobject 2
+               pushstring "name"
+               pushstring "Guinea"
+               pushstring "code"
+               pushstring "GN"
+               newobject 2
+               pushstring "name"
+               pushstring "Guinea-Bissau"
+               pushstring "code"
+               pushstring "GW"
+               newobject 2
+               pushstring "name"
+               pushstring "Guyana"
+               pushstring "code"
+               pushstring "GY"
+               newobject 2
+               pushstring "name"
+               pushstring "Haiti"
+               pushstring "code"
+               pushstring "HT"
+               newobject 2
+               pushstring "name"
+               pushstring "Heard Island &amp; Mcdonald Islands"
+               pushstring "code"
+               pushstring "HM"
+               newobject 2
+               pushstring "name"
+               pushstring "Honduras"
+               pushstring "code"
+               pushstring "HN"
+               newobject 2
+               pushstring "name"
+               pushstring "Hong Kong"
+               pushstring "code"
+               pushstring "HK"
+               newobject 2
+               pushstring "name"
+               pushstring "Hungary"
+               pushstring "code"
+               pushstring "HU"
+               newobject 2
+               pushstring "name"
+               pushstring "Iceland"
+               pushstring "code"
+               pushstring "IS"
+               newobject 2
+               pushstring "name"
+               pushstring "Indonesia"
+               pushstring "code"
+               pushstring "ID"
+               newobject 2
+               pushstring "name"
+               pushstring "Iran, Islamic Republic Of"
+               pushstring "code"
+               pushstring "IR"
+               newobject 2
+               pushstring "name"
+               pushstring "Iraq"
+               pushstring "code"
+               pushstring "IQ"
+               newobject 2
+               pushstring "name"
+               pushstring "Ireland"
+               pushstring "code"
+               pushstring "IE"
+               newobject 2
+               pushstring "name"
+               pushstring "Israel"
+               pushstring "code"
+               pushstring "IL"
+               newobject 2
+               pushstring "name"
+               pushstring "Italy"
+               pushstring "code"
+               pushstring "IT"
+               newobject 2
+               pushstring "name"
+               pushstring "Jamaica"
+               pushstring "code"
+               pushstring "JM"
+               newobject 2
+               pushstring "name"
+               pushstring "Japan"
+               pushstring "code"
+               pushstring "JP"
+               newobject 2
+               pushstring "name"
+               pushstring "Jordan"
+               pushstring "code"
+               pushstring "JO"
+               newobject 2
+               pushstring "name"
+               pushstring "Kazakhstan"
+               pushstring "code"
+               pushstring "KZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Kenya"
+               pushstring "code"
+               pushstring "KE"
+               newobject 2
+               pushstring "name"
+               pushstring "Kiribati"
+               pushstring "code"
+               pushstring "KI"
+               newobject 2
+               pushstring "name"
+               pushstring "Korea, Democratic People\'S Republic Of"
+               pushstring "code"
+               pushstring "KP"
+               newobject 2
+               pushstring "name"
+               pushstring "Korea, Republic Of"
+               pushstring "code"
+               pushstring "KR"
+               newobject 2
+               pushstring "name"
+               pushstring "Kuwait"
+               pushstring "code"
+               pushstring "KW"
+               newobject 2
+               pushstring "name"
+               pushstring "Kyrgyzstan"
+               pushstring "code"
+               pushstring "KG"
+               newobject 2
+               pushstring "name"
+               pushstring "Lao People\'S Democratic Republic"
+               pushstring "code"
+               pushstring "LA"
+               newobject 2
+               pushstring "name"
+               pushstring "Latvia"
+               pushstring "code"
+               pushstring "LV"
+               newobject 2
+               pushstring "name"
+               pushstring "Lebanon"
+               pushstring "code"
+               pushstring "LB"
+               newobject 2
+               pushstring "name"
+               pushstring "Lesotho"
+               pushstring "code"
+               pushstring "LS"
+               newobject 2
+               pushstring "name"
+               pushstring "Liberia"
+               pushstring "code"
+               pushstring "LR"
+               newobject 2
+               pushstring "name"
+               pushstring "Libyan Arab Jamahiriya"
+               pushstring "code"
+               pushstring "LY"
+               newobject 2
+               pushstring "name"
+               pushstring "Liechtenstein"
+               pushstring "code"
+               pushstring "LI"
+               newobject 2
+               pushstring "name"
+               pushstring "Lithuania"
+               pushstring "code"
+               pushstring "LT"
+               newobject 2
+               pushstring "name"
+               pushstring "Luxembourg"
+               pushstring "code"
+               pushstring "LU"
+               newobject 2
+               pushstring "name"
+               pushstring "Macau"
+               pushstring "code"
+               pushstring "MO"
+               newobject 2
+               pushstring "name"
+               pushstring "Macedonia, The Former Yugoslav Republic Of"
+               pushstring "code"
+               pushstring "MK"
+               newobject 2
+               pushstring "name"
+               pushstring "Madagascar"
+               pushstring "code"
+               pushstring "MG"
+               newobject 2
+               pushstring "name"
+               pushstring "Malawi"
+               pushstring "code"
+               pushstring "MW"
+               newobject 2
+               pushstring "name"
+               pushstring "Malaysia"
+               pushstring "code"
+               pushstring "MY"
+               newobject 2
+               pushstring "name"
+               pushstring "Maldives"
+               pushstring "code"
+               pushstring "MV"
+               newobject 2
+               pushstring "name"
+               pushstring "Mali"
+               pushstring "code"
+               pushstring "ML"
+               newobject 2
+               pushstring "name"
+               pushstring "Malta"
+               pushstring "code"
+               pushstring "MT"
+               newobject 2
+               pushstring "name"
+               pushstring "Marshall Islands"
+               pushstring "code"
+               pushstring "MH"
+               newobject 2
+               pushstring "name"
+               pushstring "Martinique"
+               pushstring "code"
+               pushstring "MQ"
+               newobject 2
+               pushstring "name"
+               pushstring "Mauritania"
+               pushstring "code"
+               pushstring "MR"
+               newobject 2
+               pushstring "name"
+               pushstring "Mauritius"
+               pushstring "code"
+               pushstring "MU"
+               newobject 2
+               pushstring "name"
+               pushstring "Mayotte"
+               pushstring "code"
+               pushstring "YT"
+               newobject 2
+               pushstring "name"
+               pushstring "Mexico"
+               pushstring "code"
+               pushstring "MX"
+               newobject 2
+               pushstring "name"
+               pushstring "Micronesia, Federated States Of"
+               pushstring "code"
+               pushstring "FM"
+               newobject 2
+               pushstring "name"
+               pushstring "Moldova, Republic Of"
+               pushstring "code"
+               pushstring "MD"
+               newobject 2
+               pushstring "name"
+               pushstring "Monaco"
+               pushstring "code"
+               pushstring "MC"
+               newobject 2
+               pushstring "name"
+               pushstring "Mongolia"
+               pushstring "code"
+               pushstring "MN"
+               newobject 2
+               pushstring "name"
+               pushstring "Montserrat"
+               pushstring "code"
+               pushstring "MS"
+               newobject 2
+               pushstring "name"
+               pushstring "Morocco"
+               pushstring "code"
+               pushstring "MA"
+               newobject 2
+               pushstring "name"
+               pushstring "Mozambique"
+               pushstring "code"
+               pushstring "MZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Myanmar"
+               pushstring "code"
+               pushstring "MM"
+               newobject 2
+               pushstring "name"
+               pushstring "Namibia"
+               pushstring "code"
+               pushstring "NA"
+               newobject 2
+               pushstring "name"
+               pushstring "Nauru"
+               pushstring "code"
+               pushstring "NR"
+               newobject 2
+               pushstring "name"
+               pushstring "Nepal"
+               pushstring "code"
+               pushstring "NP"
+               newobject 2
+               pushstring "name"
+               pushstring "Netherlands"
+               pushstring "code"
+               pushstring "NL"
+               newobject 2
+               pushstring "name"
+               pushstring "Netherlands Antilles"
+               pushstring "code"
+               pushstring "AN"
+               newobject 2
+               pushstring "name"
+               pushstring "New Caledonia"
+               pushstring "code"
+               pushstring "NC"
+               newobject 2
+               pushstring "name"
+               pushstring "New Zealand"
+               pushstring "code"
+               pushstring "NZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Nicaragua"
+               pushstring "code"
+               pushstring "NI"
+               newobject 2
+               pushstring "name"
+               pushstring "Niger"
+               pushstring "code"
+               pushstring "NE"
+               newobject 2
+               pushstring "name"
+               pushstring "Nigeria"
+               pushstring "code"
+               pushstring "NG"
+               newobject 2
+               pushstring "name"
+               pushstring "Niue"
+               pushstring "code"
+               pushstring "NU"
+               newobject 2
+               pushstring "name"
+               pushstring "Norfolk Island"
+               pushstring "code"
+               pushstring "NF"
+               newobject 2
+               pushstring "name"
+               pushstring "Northern Mariana Islands"
+               pushstring "code"
+               pushstring "MP"
+               newobject 2
+               pushstring "name"
+               pushstring "Norway"
+               pushstring "code"
+               pushstring "NO"
+               newobject 2
+               pushstring "name"
+               pushstring "Oman"
+               pushstring "code"
+               pushstring "OM"
+               newobject 2
+               pushstring "name"
+               pushstring "Pakistan"
+               pushstring "code"
+               pushstring "PK"
+               newobject 2
+               pushstring "name"
+               pushstring "Palau"
+               pushstring "code"
+               pushstring "PW"
+               newobject 2
+               pushstring "name"
+               pushstring "Panama"
+               pushstring "code"
+               pushstring "PA"
+               newobject 2
+               pushstring "name"
+               pushstring "Papua New Guinea"
+               pushstring "code"
+               pushstring "PG"
+               newobject 2
+               pushstring "name"
+               pushstring "Paraguay"
+               pushstring "code"
+               pushstring "PY"
+               newobject 2
+               pushstring "name"
+               pushstring "Peru"
+               pushstring "code"
+               pushstring "PE"
+               newobject 2
+               pushstring "name"
+               pushstring "Philippines"
+               pushstring "code"
+               pushstring "PH"
+               newobject 2
+               pushstring "name"
+               pushstring "Pitcairn"
+               pushstring "code"
+               pushstring "PN"
+               newobject 2
+               pushstring "name"
+               pushstring "Poland"
+               pushstring "code"
+               pushstring "PL"
+               newobject 2
+               pushstring "name"
+               pushstring "Portugal"
+               pushstring "code"
+               pushstring "PT"
+               newobject 2
+               pushstring "name"
+               pushstring "Puerto Rico"
+               pushstring "code"
+               pushstring "PR"
+               newobject 2
+               pushstring "name"
+               pushstring "Qatar"
+               pushstring "code"
+               pushstring "QA"
+               newobject 2
+               pushstring "name"
+               pushstring "Reunion"
+               pushstring "code"
+               pushstring "RE"
+               newobject 2
+               pushstring "name"
+               pushstring "Romania"
+               pushstring "code"
+               pushstring "RO"
+               newobject 2
+               pushstring "name"
+               pushstring "Russian Federation"
+               pushstring "code"
+               pushstring "RU"
+               newobject 2
+               pushstring "name"
+               pushstring "Rwanda"
+               pushstring "code"
+               pushstring "RW"
+               newobject 2
+               pushstring "name"
+               pushstring "Saint Helena"
+               pushstring "code"
+               pushstring "SH"
+               newobject 2
+               pushstring "name"
+               pushstring "Saint Kitts And Nevis"
+               pushstring "code"
+               pushstring "KN"
+               newobject 2
+               pushstring "name"
+               pushstring "Saint Lucia"
+               pushstring "code"
+               pushstring "LC"
+               newobject 2
+               pushstring "name"
+               pushstring "Saint Pierre And Miquelon"
+               pushstring "code"
+               pushstring "PM"
+               newobject 2
+               pushstring "name"
+               pushstring "Saint Vincent And The Grenadines"
+               pushstring "code"
+               pushstring "VC"
+               newobject 2
+               pushstring "name"
+               pushstring "Samoa"
+               pushstring "code"
+               pushstring "WS"
+               newobject 2
+               pushstring "name"
+               pushstring "San Marino"
+               pushstring "code"
+               pushstring "SM"
+               newobject 2
+               pushstring "name"
+               pushstring "Sao Tome And Principe"
+               pushstring "code"
+               pushstring "ST"
+               newobject 2
+               pushstring "name"
+               pushstring "Saudi Arabia"
+               pushstring "code"
+               pushstring "SA"
+               newobject 2
+               pushstring "name"
+               pushstring "Senegal"
+               pushstring "code"
+               pushstring "SN"
+               newobject 2
+               pushstring "name"
+               pushstring "Seychelles"
+               pushstring "code"
+               pushstring "SC"
+               newobject 2
+               pushstring "name"
+               pushstring "Sierra Leone"
+               pushstring "code"
+               pushstring "SL"
+               newobject 2
+               pushstring "name"
+               pushstring "Singapore"
+               pushstring "code"
+               pushstring "SG"
+               newobject 2
+               pushstring "name"
+               pushstring "Slovakia (Slovak Republic)"
+               pushstring "code"
+               pushstring "SK"
+               newobject 2
+               pushstring "name"
+               pushstring "Slovenia"
+               pushstring "code"
+               pushstring "SI"
+               newobject 2
+               pushstring "name"
+               pushstring "Solomon Islands"
+               pushstring "code"
+               pushstring "SB"
+               newobject 2
+               pushstring "name"
+               pushstring "Somalia"
+               pushstring "code"
+               pushstring "SO"
+               newobject 2
+               pushstring "name"
+               pushstring "South Africa"
+               pushstring "code"
+               pushstring "ZA"
+               newobject 2
+               pushstring "name"
+               pushstring "Spain"
+               pushstring "code"
+               pushstring "ES"
+               newobject 2
+               pushstring "name"
+               pushstring "Sri Lanka"
+               pushstring "code"
+               pushstring "LK"
+               newobject 2
+               pushstring "name"
+               pushstring "Sudan"
+               pushstring "code"
+               pushstring "SD"
+               newobject 2
+               pushstring "name"
+               pushstring "Suriname"
+               pushstring "code"
+               pushstring "SR"
+               newobject 2
+               pushstring "name"
+               pushstring "Svalbard And Jan Mayen Islands"
+               pushstring "code"
+               pushstring "SJ"
+               newobject 2
+               pushstring "name"
+               pushstring "Swaziland"
+               pushstring "code"
+               pushstring "SZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Sweden"
+               pushstring "code"
+               pushstring "SE"
+               newobject 2
+               pushstring "name"
+               pushstring "Switzerland"
+               pushstring "code"
+               pushstring "CH"
+               newobject 2
+               pushstring "name"
+               pushstring "Syrian Arab Republic"
+               pushstring "code"
+               pushstring "SY"
+               newobject 2
+               pushstring "name"
+               pushstring "Taiwan, Province Of China"
+               pushstring "code"
+               pushstring "TW"
+               newobject 2
+               pushstring "name"
+               pushstring "Tajikistan"
+               pushstring "code"
+               pushstring "TJ"
+               newobject 2
+               pushstring "name"
+               pushstring "Tanzania, United Republic Of"
+               pushstring "code"
+               pushstring "TZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Thailand"
+               pushstring "code"
+               pushstring "TH"
+               newobject 2
+               pushstring "name"
+               pushstring "Togo"
+               pushstring "code"
+               pushstring "TG"
+               newobject 2
+               pushstring "name"
+               pushstring "Tokelau"
+               pushstring "code"
+               pushstring "TK"
+               newobject 2
+               pushstring "name"
+               pushstring "Tonga"
+               pushstring "code"
+               pushstring "TO"
+               newobject 2
+               pushstring "name"
+               pushstring "Trinidad And Tobago"
+               pushstring "code"
+               pushstring "TT"
+               newobject 2
+               pushstring "name"
+               pushstring "Tunisia"
+               pushstring "code"
+               pushstring "TN"
+               newobject 2
+               pushstring "name"
+               pushstring "Turkey"
+               pushstring "code"
+               pushstring "TR"
+               newobject 2
+               pushstring "name"
+               pushstring "Turkmenistan"
+               pushstring "code"
+               pushstring "TM"
+               newobject 2
+               pushstring "name"
+               pushstring "Turks And Caicos Islands"
+               pushstring "code"
+               pushstring "TC"
+               newobject 2
+               pushstring "name"
+               pushstring "Tuvalu"
+               pushstring "code"
+               pushstring "TV"
+               newobject 2
+               pushstring "name"
+               pushstring "Uganda"
+               pushstring "code"
+               pushstring "UG"
+               newobject 2
+               pushstring "name"
+               pushstring "Ukraine"
+               pushstring "code"
+               pushstring "UA"
+               newobject 2
+               pushstring "name"
+               pushstring "United Arab Emirates"
+               pushstring "code"
+               pushstring "AE"
+               newobject 2
+               pushstring "name"
+               pushstring "United Kingdom (Britain)"
+               pushstring "code"
+               pushstring "GB"
+               newobject 2
+               pushstring "name"
+               pushstring "United States"
+               pushstring "code"
+               pushstring "US"
+               newobject 2
+               pushstring "name"
+               pushstring "United States Minor Outlying Islands"
+               pushstring "code"
+               pushstring "UM"
+               newobject 2
+               pushstring "name"
+               pushstring "Uruguay"
+               pushstring "code"
+               pushstring "UY"
+               newobject 2
+               pushstring "name"
+               pushstring "Uzbekistan"
+               pushstring "code"
+               pushstring "UZ"
+               newobject 2
+               pushstring "name"
+               pushstring "Vanuatu"
+               pushstring "code"
+               pushstring "VU"
+               newobject 2
+               pushstring "name"
+               pushstring "Vatican City State (Holy See)"
+               pushstring "code"
+               pushstring "VA"
+               newobject 2
+               pushstring "name"
+               pushstring "Venezuela"
+               pushstring "code"
+               pushstring "VE"
+               newobject 2
+               pushstring "name"
+               pushstring "Vietnam"
+               pushstring "code"
+               pushstring "VN"
+               newobject 2
+               pushstring "name"
+               pushstring "Virgin Islands (British)"
+               pushstring "code"
+               pushstring "VG"
+               newobject 2
+               pushstring "name"
+               pushstring "Virgin Islands (U.S.)"
+               pushstring "code"
+               pushstring "VI"
+               newobject 2
+               pushstring "name"
+               pushstring "Wallis And Futuna Islands"
+               pushstring "code"
+               pushstring "WF"
+               newobject 2
+               pushstring "name"
+               pushstring "Western Sahara"
+               pushstring "code"
+               pushstring "EH"
+               newobject 2
+               pushstring "name"
+               pushstring "Yemen"
+               pushstring "code"
+               pushstring "YE"
+               newobject 2
+               pushstring "name"
+               pushstring "Yugoslavia"
+               pushstring "code"
+               pushstring "YU"
+               newobject 2
+               pushstring "name"
+               pushstring "Zaire"
+               pushstring "code"
+               pushstring "ZR"
+               newobject 2
+               pushstring "name"
+               pushstring "Zambia"
+               pushstring "code"
+               pushstring "ZM"
+               newobject 2
+               pushstring "name"
+               pushstring "Zimbabwe"
+               pushstring "code"
+               pushstring "ZW"
+               newobject 2
+               newarray 251
+               setproperty QName(PackageNamespace(""),"locationOption")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function C()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("C",[PackageNamespace("Game")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 13
+         popscope
+         initproperty QName(PackageNamespace("Game"),"C")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

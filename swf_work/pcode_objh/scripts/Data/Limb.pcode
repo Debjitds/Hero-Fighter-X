@@ -1,0 +1,1297 @@
+package Data
+{
+   public class Limb
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var index:int;
+      
+      public var name:String;
+      
+      public var limbType:int;
+      
+      public var limbPic:Array;
+      
+      public var limbPicIndex:Array;
+      
+      public function Limb()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  pushbyte -1
+                  initproperty QName(PackageNamespace(""),"index")
+                  getlocal0
+                  pushstring "untitled"
+                  initproperty QName(PackageNamespace(""),"name")
+                  getlocal0
+                  pushbyte -1
+                  initproperty QName(PackageNamespace(""),"limbType")
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PackageNamespace(""),"limbPic")
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PackageNamespace(""),"limbPicIndex")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function LimbIsUpperBody(param1:int) : Boolean
+      {
+         trait method QName(PackageNamespace(""),"LimbIsUpperBody")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"int")
+               returns QName(PackageNamespace(""),"Boolean")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     jump ofs0092
+            ofs0006:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0009:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs000c:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs000f:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0012:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0015:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0018:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs001b:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs001e:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0021:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0024:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0027:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs002a:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs002d:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0030:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0033:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0036:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0039:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs003c:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs003f:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0042:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0045:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0048:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs004b:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs004e:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0051:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0054:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0057:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs005a:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs005d:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0060:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0063:
+                     label
+                     pushtrue
+                     returnvalue
+            ofs0066:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs0069:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs006c:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs006f:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs0072:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs0075:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs0078:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs007b:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs007e:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs0081:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs0084:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs0087:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs008a:
+                     label
+                     pushfalse
+                     returnvalue
+            ofs008d:
+                     label
+                     jump ofs037a
+            ofs0092:
+                     getlocal1
+                     setlocal2
+                     pushbyte 0
+                     getlocal2
+                     ifstrictne ofs00a1
+                     pushbyte 0
+                     jump ofs02e9
+            ofs00a1:
+                     pushbyte 1
+                     getlocal2
+                     ifstrictne ofs00ae
+                     pushbyte 1
+                     jump ofs02e9
+            ofs00ae:
+                     pushbyte 2
+                     getlocal2
+                     ifstrictne ofs00bb
+                     pushbyte 2
+                     jump ofs02e9
+            ofs00bb:
+                     pushbyte 4
+                     getlocal2
+                     ifstrictne ofs00c8
+                     pushbyte 3
+                     jump ofs02e9
+            ofs00c8:
+                     pushbyte 5
+                     getlocal2
+                     ifstrictne ofs00d5
+                     pushbyte 4
+                     jump ofs02e9
+            ofs00d5:
+                     pushbyte 6
+                     getlocal2
+                     ifstrictne ofs00e2
+                     pushbyte 5
+                     jump ofs02e9
+            ofs00e2:
+                     pushbyte 7
+                     getlocal2
+                     ifstrictne ofs00ef
+                     pushbyte 6
+                     jump ofs02e9
+            ofs00ef:
+                     pushbyte 8
+                     getlocal2
+                     ifstrictne ofs00fc
+                     pushbyte 7
+                     jump ofs02e9
+            ofs00fc:
+                     pushbyte 9
+                     getlocal2
+                     ifstrictne ofs0109
+                     pushbyte 8
+                     jump ofs02e9
+            ofs0109:
+                     pushbyte 10
+                     getlocal2
+                     ifstrictne ofs0116
+                     pushbyte 9
+                     jump ofs02e9
+            ofs0116:
+                     pushbyte 11
+                     getlocal2
+                     ifstrictne ofs0123
+                     pushbyte 10
+                     jump ofs02e9
+            ofs0123:
+                     pushbyte 12
+                     getlocal2
+                     ifstrictne ofs0130
+                     pushbyte 11
+                     jump ofs02e9
+            ofs0130:
+                     pushbyte 13
+                     getlocal2
+                     ifstrictne ofs013d
+                     pushbyte 12
+                     jump ofs02e9
+            ofs013d:
+                     pushbyte 20
+                     getlocal2
+                     ifstrictne ofs014a
+                     pushbyte 13
+                     jump ofs02e9
+            ofs014a:
+                     pushbyte 21
+                     getlocal2
+                     ifstrictne ofs0157
+                     pushbyte 14
+                     jump ofs02e9
+            ofs0157:
+                     pushbyte 22
+                     getlocal2
+                     ifstrictne ofs0164
+                     pushbyte 15
+                     jump ofs02e9
+            ofs0164:
+                     pushbyte 23
+                     getlocal2
+                     ifstrictne ofs0171
+                     pushbyte 16
+                     jump ofs02e9
+            ofs0171:
+                     pushbyte 24
+                     getlocal2
+                     ifstrictne ofs017e
+                     pushbyte 17
+                     jump ofs02e9
+            ofs017e:
+                     pushbyte 25
+                     getlocal2
+                     ifstrictne ofs018b
+                     pushbyte 18
+                     jump ofs02e9
+            ofs018b:
+                     pushbyte 26
+                     getlocal2
+                     ifstrictne ofs0198
+                     pushbyte 19
+                     jump ofs02e9
+            ofs0198:
+                     pushbyte 27
+                     getlocal2
+                     ifstrictne ofs01a5
+                     pushbyte 20
+                     jump ofs02e9
+            ofs01a5:
+                     pushbyte 28
+                     getlocal2
+                     ifstrictne ofs01b2
+                     pushbyte 21
+                     jump ofs02e9
+            ofs01b2:
+                     pushbyte 30
+                     getlocal2
+                     ifstrictne ofs01bf
+                     pushbyte 22
+                     jump ofs02e9
+            ofs01bf:
+                     pushbyte 31
+                     getlocal2
+                     ifstrictne ofs01cc
+                     pushbyte 23
+                     jump ofs02e9
+            ofs01cc:
+                     pushbyte 32
+                     getlocal2
+                     ifstrictne ofs01d9
+                     pushbyte 24
+                     jump ofs02e9
+            ofs01d9:
+                     pushbyte 33
+                     getlocal2
+                     ifstrictne ofs01e6
+                     pushbyte 25
+                     jump ofs02e9
+            ofs01e6:
+                     pushbyte 35
+                     getlocal2
+                     ifstrictne ofs01f3
+                     pushbyte 26
+                     jump ofs02e9
+            ofs01f3:
+                     pushbyte 36
+                     getlocal2
+                     ifstrictne ofs0200
+                     pushbyte 27
+                     jump ofs02e9
+            ofs0200:
+                     pushbyte 41
+                     getlocal2
+                     ifstrictne ofs020d
+                     pushbyte 28
+                     jump ofs02e9
+            ofs020d:
+                     pushbyte 42
+                     getlocal2
+                     ifstrictne ofs021a
+                     pushbyte 29
+                     jump ofs02e9
+            ofs021a:
+                     pushbyte 43
+                     getlocal2
+                     ifstrictne ofs0227
+                     pushbyte 30
+                     jump ofs02e9
+            ofs0227:
+                     pushbyte 44
+                     getlocal2
+                     ifstrictne ofs0234
+                     pushbyte 31
+                     jump ofs02e9
+            ofs0234:
+                     pushbyte 3
+                     getlocal2
+                     ifstrictne ofs0241
+                     pushbyte 32
+                     jump ofs02e9
+            ofs0241:
+                     pushbyte 14
+                     getlocal2
+                     ifstrictne ofs024e
+                     pushbyte 33
+                     jump ofs02e9
+            ofs024e:
+                     pushbyte 15
+                     getlocal2
+                     ifstrictne ofs025b
+                     pushbyte 34
+                     jump ofs02e9
+            ofs025b:
+                     pushbyte 16
+                     getlocal2
+                     ifstrictne ofs0268
+                     pushbyte 35
+                     jump ofs02e9
+            ofs0268:
+                     pushbyte 17
+                     getlocal2
+                     ifstrictne ofs0275
+                     pushbyte 36
+                     jump ofs02e9
+            ofs0275:
+                     pushbyte 18
+                     getlocal2
+                     ifstrictne ofs0282
+                     pushbyte 37
+                     jump ofs02e9
+            ofs0282:
+                     pushbyte 19
+                     getlocal2
+                     ifstrictne ofs028f
+                     pushbyte 38
+                     jump ofs02e9
+            ofs028f:
+                     pushbyte 29
+                     getlocal2
+                     ifstrictne ofs029c
+                     pushbyte 39
+                     jump ofs02e9
+            ofs029c:
+                     pushbyte 34
+                     getlocal2
+                     ifstrictne ofs02a9
+                     pushbyte 40
+                     jump ofs02e9
+            ofs02a9:
+                     pushbyte 37
+                     getlocal2
+                     ifstrictne ofs02b6
+                     pushbyte 41
+                     jump ofs02e9
+            ofs02b6:
+                     pushbyte 38
+                     getlocal2
+                     ifstrictne ofs02c3
+                     pushbyte 42
+                     jump ofs02e9
+            ofs02c3:
+                     pushbyte 39
+                     getlocal2
+                     ifstrictne ofs02d0
+                     pushbyte 43
+                     jump ofs02e9
+            ofs02d0:
+                     pushbyte 40
+                     getlocal2
+                     ifstrictne ofs02dd
+                     pushbyte 44
+                     jump ofs02e9
+            ofs02dd:
+                     jump ofs02e7
+                     pushbyte 45
+                     jump ofs02e7
+            ofs02e7:
+                     pushbyte 45
+            ofs02e9:
+                     kill 2
+                     lookupswitch ofs008d, [ofs0006, ofs0009, ofs000c, ofs000f, ofs0012, ofs0015, ofs0018, ofs001b, ofs001e, ofs0021, ofs0024, ofs0027, ofs002a, ofs002d, ofs0030, ofs0033, ofs0036, ofs0039, ofs003c, ofs003f, ofs0042, ofs0045, ofs0048, ofs004b, ofs004e, ofs0051, ofs0054, ofs0057, ofs005a, ofs005d, ofs0060, ofs0063, ofs0066, ofs0069, ofs006c, ofs006f, ofs0072, ofs0075, ofs0078, ofs007b, ofs007e, ofs0081, ofs0084, ofs0087, ofs008a, ofs008d]
+            ofs037a:
+                     pushfalse
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function TypeIDToTypeName(param1:int, param2:int = 1) : String
+         {
+            trait method QName(PackageNamespace(""),"TypeIDToTypeName")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  flag HAS_OPTIONAL
+                  param QName(PackageNamespace(""),"int")
+                  param QName(PackageNamespace(""),"int")
+                  optional Integer(1)
+                  returns QName(PackageNamespace(""),"String")
+                  
+                  body
+                     maxstack 2
+                     localcount 5
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"toString"), 0
+                        coerce_s
+                        setlocal3
+                        jump ofs0015
+               ofs000d:
+                        label
+                        pushstring "0"
+                        getlocal3
+                        add
+                        coerce_s
+                        setlocal3
+               ofs0015:
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"length")
+                        pushbyte 2
+                        iflt ofs000d
+                        getlocal2
+                        getlex QName(PackageNamespace("Data"),"Spt")
+                        getproperty QName(PackageNamespace(""),"HUMAN")
+                        ifne ofs0483
+                        jump ofs016d
+               ofs002d:
+                        label
+                        getlocal3
+                        pushstring " head"
+                        add
+                        returnvalue
+               ofs0034:
+                        label
+                        getlocal3
+                        pushstring " chest"
+                        add
+                        returnvalue
+               ofs003b:
+                        label
+                        getlocal3
+                        pushstring " belly(reserved)"
+                        add
+                        returnvalue
+               ofs0042:
+                        label
+                        getlocal3
+                        pushstring " hips"
+                        add
+                        returnvalue
+               ofs0049:
+                        label
+                        getlocal3
+                        pushstring " left shoulder"
+                        add
+                        returnvalue
+               ofs0050:
+                        label
+                        getlocal3
+                        pushstring " left upper arm"
+                        add
+                        returnvalue
+               ofs0057:
+                        label
+                        getlocal3
+                        pushstring " left lower arm"
+                        add
+                        returnvalue
+               ofs005e:
+                        label
+                        getlocal3
+                        pushstring " left fist"
+                        add
+                        returnvalue
+               ofs0065:
+                        label
+                        getlocal3
+                        pushstring " left fist cover"
+                        add
+                        returnvalue
+               ofs006c:
+                        label
+                        getlocal3
+                        pushstring " right shoulder"
+                        add
+                        returnvalue
+               ofs0073:
+                        label
+                        getlocal3
+                        pushstring " right upper arm"
+                        add
+                        returnvalue
+               ofs007a:
+                        label
+                        getlocal3
+                        pushstring " right lower arm"
+                        add
+                        returnvalue
+               ofs0081:
+                        label
+                        getlocal3
+                        pushstring " right fist"
+                        add
+                        returnvalue
+               ofs0088:
+                        label
+                        getlocal3
+                        pushstring " right fist cover"
+                        add
+                        returnvalue
+               ofs008f:
+                        label
+                        getlocal3
+                        pushstring " left upper leg"
+                        add
+                        returnvalue
+               ofs0096:
+                        label
+                        getlocal3
+                        pushstring " left lower leg"
+                        add
+                        returnvalue
+               ofs009d:
+                        label
+                        getlocal3
+                        pushstring " left foot"
+                        add
+                        returnvalue
+               ofs00a4:
+                        label
+                        getlocal3
+                        pushstring " right upper leg"
+                        add
+                        returnvalue
+               ofs00ab:
+                        label
+                        getlocal3
+                        pushstring " right lower leg"
+                        add
+                        returnvalue
+               ofs00b2:
+                        label
+                        getlocal3
+                        pushstring " right foot"
+                        add
+                        returnvalue
+               ofs00b9:
+                        label
+                        getlocal3
+                        pushstring " left weapon1"
+                        add
+                        returnvalue
+               ofs00c0:
+                        label
+                        getlocal3
+                        pushstring " left weapon2"
+                        add
+                        returnvalue
+               ofs00c7:
+                        label
+                        getlocal3
+                        pushstring " icefire1"
+                        add
+                        returnvalue
+               ofs00ce:
+                        label
+                        getlocal3
+                        pushstring " collar"
+                        add
+                        returnvalue
+               ofs00d5:
+                        label
+                        getlocal3
+                        pushstring " right weapon1"
+                        add
+                        returnvalue
+               ofs00dc:
+                        label
+                        getlocal3
+                        pushstring " right weapon2"
+                        add
+                        returnvalue
+               ofs00e3:
+                        label
+                        getlocal3
+                        pushstring " icefire2"
+                        add
+                        returnvalue
+               ofs00ea:
+                        label
+                        getlocal3
+                        pushstring " cape2"
+                        add
+                        returnvalue
+               ofs00f1:
+                        label
+                        getlocal3
+                        pushstring " cape"
+                        add
+                        returnvalue
+               ofs00f8:
+                        label
+                        getlocal3
+                        pushstring " skirt"
+                        add
+                        returnvalue
+               ofs00ff:
+                        label
+                        getlocal3
+                        pushstring " hair braid"
+                        add
+                        returnvalue
+               ofs0106:
+                        label
+                        getlocal3
+                        pushstring " hair front"
+                        add
+                        returnvalue
+               ofs010d:
+                        label
+                        getlocal3
+                        pushstring " helmet"
+                        add
+                        returnvalue
+               ofs0114:
+                        label
+                        getlocal3
+                        pushstring " chest guard"
+                        add
+                        returnvalue
+               ofs011b:
+                        label
+                        getlocal3
+                        pushstring " hip guard"
+                        add
+                        returnvalue
+               ofs0122:
+                        label
+                        getlocal3
+                        pushstring " left wrist guard"
+                        add
+                        returnvalue
+               ofs0129:
+                        label
+                        getlocal3
+                        pushstring " right wrist guard"
+                        add
+                        returnvalue
+               ofs0130:
+                        label
+                        getlocal3
+                        pushstring " left leg guard"
+                        add
+                        returnvalue
+               ofs0137:
+                        label
+                        getlocal3
+                        pushstring " right leg guard"
+                        add
+                        returnvalue
+               ofs013e:
+                        label
+                        getlocal3
+                        pushstring " left shoe"
+                        add
+                        returnvalue
+               ofs0145:
+                        label
+                        getlocal3
+                        pushstring " right shoe"
+                        add
+                        returnvalue
+               ofs014c:
+                        label
+                        getlocal3
+                        pushstring " left weapon1 cover"
+                        add
+                        returnvalue
+               ofs0153:
+                        label
+                        getlocal3
+                        pushstring " right weapon1 cover"
+                        add
+                        returnvalue
+               ofs015a:
+                        label
+                        getlocal3
+                        pushstring " weapon effect1"
+                        add
+                        returnvalue
+               ofs0161:
+                        label
+                        getlocal3
+                        pushstring " weapon effect2"
+                        add
+                        returnvalue
+               ofs0168:
+                        label
+                        jump ofs0483
+               ofs016d:
+                        getlocal1
+                        setlocal 4
+                        pushbyte 0
+                        getlocal 4
+                        ifstrictne ofs017e
+                        pushbyte 0
+                        jump ofs03f2
+               ofs017e:
+                        pushbyte 1
+                        getlocal 4
+                        ifstrictne ofs018c
+                        pushbyte 1
+                        jump ofs03f2
+               ofs018c:
+                        pushbyte 2
+                        getlocal 4
+                        ifstrictne ofs019a
+                        pushbyte 2
+                        jump ofs03f2
+               ofs019a:
+                        pushbyte 3
+                        getlocal 4
+                        ifstrictne ofs01a8
+                        pushbyte 3
+                        jump ofs03f2
+               ofs01a8:
+                        pushbyte 4
+                        getlocal 4
+                        ifstrictne ofs01b6
+                        pushbyte 4
+                        jump ofs03f2
+               ofs01b6:
+                        pushbyte 5
+                        getlocal 4
+                        ifstrictne ofs01c4
+                        pushbyte 5
+                        jump ofs03f2
+               ofs01c4:
+                        pushbyte 6
+                        getlocal 4
+                        ifstrictne ofs01d2
+                        pushbyte 6
+                        jump ofs03f2
+               ofs01d2:
+                        pushbyte 7
+                        getlocal 4
+                        ifstrictne ofs01e0
+                        pushbyte 7
+                        jump ofs03f2
+               ofs01e0:
+                        pushbyte 8
+                        getlocal 4
+                        ifstrictne ofs01ee
+                        pushbyte 8
+                        jump ofs03f2
+               ofs01ee:
+                        pushbyte 9
+                        getlocal 4
+                        ifstrictne ofs01fc
+                        pushbyte 9
+                        jump ofs03f2
+               ofs01fc:
+                        pushbyte 10
+                        getlocal 4
+                        ifstrictne ofs020a
+                        pushbyte 10
+                        jump ofs03f2
+               ofs020a:
+                        pushbyte 11
+                        getlocal 4
+                        ifstrictne ofs0218
+                        pushbyte 11
+                        jump ofs03f2
+               ofs0218:
+                        pushbyte 12
+                        getlocal 4
+                        ifstrictne ofs0226
+                        pushbyte 12
+                        jump ofs03f2
+               ofs0226:
+                        pushbyte 13
+                        getlocal 4
+                        ifstrictne ofs0234
+                        pushbyte 13
+                        jump ofs03f2
+               ofs0234:
+                        pushbyte 14
+                        getlocal 4
+                        ifstrictne ofs0242
+                        pushbyte 14
+                        jump ofs03f2
+               ofs0242:
+                        pushbyte 15
+                        getlocal 4
+                        ifstrictne ofs0250
+                        pushbyte 15
+                        jump ofs03f2
+               ofs0250:
+                        pushbyte 16
+                        getlocal 4
+                        ifstrictne ofs025e
+                        pushbyte 16
+                        jump ofs03f2
+               ofs025e:
+                        pushbyte 17
+                        getlocal 4
+                        ifstrictne ofs026c
+                        pushbyte 17
+                        jump ofs03f2
+               ofs026c:
+                        pushbyte 18
+                        getlocal 4
+                        ifstrictne ofs027a
+                        pushbyte 18
+                        jump ofs03f2
+               ofs027a:
+                        pushbyte 19
+                        getlocal 4
+                        ifstrictne ofs0288
+                        pushbyte 19
+                        jump ofs03f2
+               ofs0288:
+                        pushbyte 20
+                        getlocal 4
+                        ifstrictne ofs0296
+                        pushbyte 20
+                        jump ofs03f2
+               ofs0296:
+                        pushbyte 21
+                        getlocal 4
+                        ifstrictne ofs02a4
+                        pushbyte 21
+                        jump ofs03f2
+               ofs02a4:
+                        pushbyte 22
+                        getlocal 4
+                        ifstrictne ofs02b2
+                        pushbyte 22
+                        jump ofs03f2
+               ofs02b2:
+                        pushbyte 23
+                        getlocal 4
+                        ifstrictne ofs02c0
+                        pushbyte 23
+                        jump ofs03f2
+               ofs02c0:
+                        pushbyte 24
+                        getlocal 4
+                        ifstrictne ofs02ce
+                        pushbyte 24
+                        jump ofs03f2
+               ofs02ce:
+                        pushbyte 25
+                        getlocal 4
+                        ifstrictne ofs02dc
+                        pushbyte 25
+                        jump ofs03f2
+               ofs02dc:
+                        pushbyte 26
+                        getlocal 4
+                        ifstrictne ofs02ea
+                        pushbyte 26
+                        jump ofs03f2
+               ofs02ea:
+                        pushbyte 27
+                        getlocal 4
+                        ifstrictne ofs02f8
+                        pushbyte 27
+                        jump ofs03f2
+               ofs02f8:
+                        pushbyte 28
+                        getlocal 4
+                        ifstrictne ofs0306
+                        pushbyte 28
+                        jump ofs03f2
+               ofs0306:
+                        pushbyte 29
+                        getlocal 4
+                        ifstrictne ofs0314
+                        pushbyte 29
+                        jump ofs03f2
+               ofs0314:
+                        pushbyte 30
+                        getlocal 4
+                        ifstrictne ofs0322
+                        pushbyte 30
+                        jump ofs03f2
+               ofs0322:
+                        pushbyte 31
+                        getlocal 4
+                        ifstrictne ofs0330
+                        pushbyte 31
+                        jump ofs03f2
+               ofs0330:
+                        pushbyte 32
+                        getlocal 4
+                        ifstrictne ofs033e
+                        pushbyte 32
+                        jump ofs03f2
+               ofs033e:
+                        pushbyte 33
+                        getlocal 4
+                        ifstrictne ofs034c
+                        pushbyte 33
+                        jump ofs03f2
+               ofs034c:
+                        pushbyte 34
+                        getlocal 4
+                        ifstrictne ofs035a
+                        pushbyte 34
+                        jump ofs03f2
+               ofs035a:
+                        pushbyte 35
+                        getlocal 4
+                        ifstrictne ofs0368
+                        pushbyte 35
+                        jump ofs03f2
+               ofs0368:
+                        pushbyte 36
+                        getlocal 4
+                        ifstrictne ofs0376
+                        pushbyte 36
+                        jump ofs03f2
+               ofs0376:
+                        pushbyte 37
+                        getlocal 4
+                        ifstrictne ofs0384
+                        pushbyte 37
+                        jump ofs03f2
+               ofs0384:
+                        pushbyte 38
+                        getlocal 4
+                        ifstrictne ofs0392
+                        pushbyte 38
+                        jump ofs03f2
+               ofs0392:
+                        pushbyte 39
+                        getlocal 4
+                        ifstrictne ofs03a0
+                        pushbyte 39
+                        jump ofs03f2
+               ofs03a0:
+                        pushbyte 40
+                        getlocal 4
+                        ifstrictne ofs03ae
+                        pushbyte 40
+                        jump ofs03f2
+               ofs03ae:
+                        pushbyte 41
+                        getlocal 4
+                        ifstrictne ofs03bc
+                        pushbyte 41
+                        jump ofs03f2
+               ofs03bc:
+                        pushbyte 42
+                        getlocal 4
+                        ifstrictne ofs03ca
+                        pushbyte 42
+                        jump ofs03f2
+               ofs03ca:
+                        pushbyte 43
+                        getlocal 4
+                        ifstrictne ofs03d8
+                        pushbyte 43
+                        jump ofs03f2
+               ofs03d8:
+                        pushbyte 44
+                        getlocal 4
+                        ifstrictne ofs03e6
+                        pushbyte 44
+                        jump ofs03f2
+               ofs03e6:
+                        jump ofs03f0
+                        pushbyte 45
+                        jump ofs03f0
+               ofs03f0:
+                        pushbyte 45
+               ofs03f2:
+                        kill 4
+                        lookupswitch ofs0168, [ofs002d, ofs0034, ofs003b, ofs0042, ofs0049, ofs0050, ofs0057, ofs005e, ofs0065, ofs006c, ofs0073, ofs007a, ofs0081, ofs0088, ofs008f, ofs0096, ofs009d, ofs00a4, ofs00ab, ofs00b2, ofs00b9, ofs00c0, ofs00c7, ofs00ce, ofs00d5, ofs00dc, ofs00e3, ofs00ea, ofs00f1, ofs00f8, ofs00ff, ofs0106, ofs010d, ofs0114, ofs011b, ofs0122, ofs0129, ofs0130, ofs0137, ofs013e, ofs0145, ofs014c, ofs0153, ofs015a, ofs0161, ofs0168]
+               ofs0483:
+                        getlocal1
+                        pushstring " unknown"
+                        add
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function NumType(param1:int = 1) : int
+            {
+               trait method QName(PackageNamespace(""),"NumType")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     flag HAS_OPTIONAL
+                     param QName(PackageNamespace(""),"int")
+                     optional Integer(1)
+                     returns QName(PackageNamespace(""),"int")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           getlex QName(PackageNamespace("Data"),"Spt")
+                           getproperty QName(PackageNamespace(""),"HUMAN")
+                           ifne ofs000f
+                           pushbyte 45
+                           returnvalue
+                  ofs000f:
+                           getlocal1
+                           getlex QName(PackageNamespace("Data"),"Spt")
+                           getproperty QName(PackageNamespace(""),"HORSE")
+                           ifne ofs001c
+                           pushbyte 29
+                           returnvalue
+                  ofs001c:
+                           pushbyte 1
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get limbTypeName() : String
+               {
+                  trait getter QName(PackageNamespace(""),"limbTypeName")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"String")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PackageNamespace("Data"),"Global")
+                              getproperty QName(PackageNamespace(""),"nowSaving")
+                              iffalse ofs000e
+                              pushnull
+                              returnvalue
+                     ofs000e:
+                              findpropstrict QName(PackageNamespace(""),"TypeIDToTypeName")
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"limbType")
+                              callproperty QName(PackageNamespace(""),"TypeIDToTypeName"), 1
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function set limbTypeName(param1:String) : void
+                  {
+                     trait setter QName(PackageNamespace(""),"limbTypeName")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"String")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 1
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 3
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("Limb",[PackageNamespace("Data")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace(""),"Object")
+                        newclass 27
+                        popscope
+                        initproperty QName(PackageNamespace("Data"),"Limb")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

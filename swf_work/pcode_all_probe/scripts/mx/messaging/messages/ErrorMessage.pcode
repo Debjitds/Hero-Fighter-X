@@ -1,0 +1,127 @@
+package mx.messaging.messages
+{
+   public class ErrorMessage extends AcknowledgeMessage
+   {
+      
+      public static const MESSAGE_DELIVERY_IN_DOUBT:String = "Client.Error.DeliveryInDoubt";
+      
+      public static const RETRYABLE_HINT_HEADER:String = "DSRetryableErrorHint";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"MESSAGE_DELIVERY_IN_DOUBT")
+               pushstring "Client.Error.DeliveryInDoubt"
+               initproperty QName(PackageNamespace(""),"MESSAGE_DELIVERY_IN_DOUBT")
+               findproperty QName(PackageNamespace(""),"RETRYABLE_HINT_HEADER")
+               pushstring "DSRetryableErrorHint"
+               initproperty QName(PackageNamespace(""),"RETRYABLE_HINT_HEADER")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var faultCode:String;
+      
+      public var faultString:String;
+      
+      public var faultDetail:String;
+      
+      public var rootCause:Object;
+      
+      public var extendedData:Object;
+      
+      public function ErrorMessage()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function getSmallMessage() : IMessage
+      {
+         trait method QName(PackageNamespace(""),"getSmallMessage")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 6
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("ErrorMessage",[PackageNamespace("mx.messaging.messages")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+            pushscope
+            getlex QName(PackageNamespace("mx.messaging.messages"),"AsyncMessage")
+            pushscope
+            getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+            pushscope
+            getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+            newclass 524
+            popscope
+            popscope
+            popscope
+            popscope
+            initproperty QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

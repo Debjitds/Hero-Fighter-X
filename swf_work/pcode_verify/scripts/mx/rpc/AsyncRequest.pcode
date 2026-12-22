@@ -1,0 +1,298 @@
+package mx.rpc
+{
+   import mx.core.mx_internal;
+   import mx.messaging.Producer;
+   import mx.messaging.events.MessageEvent;
+   import mx.messaging.events.MessageFaultEvent;
+   import mx.messaging.messages.AcknowledgeMessage;
+   import mx.messaging.messages.ErrorMessage;
+   import mx.messaging.messages.IMessage;
+   
+   use namespace mx_internal;
+   
+   public class AsyncRequest extends Producer
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 7
+            maxscopedepth 8
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _pendingRequests:Object;
+      
+      public function AsyncRequest()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 8
+               maxscopedepth 9
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  newobject 0
+                  initproperty QName(PrivateNamespace(null,"102"),"_pendingRequests")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override public function acknowledge(param1:AcknowledgeMessage, param2:IMessage) : void
+      {
+         trait method QName(PackageNamespace(""),"acknowledge")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+               param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 4
+                  localcount 6
+                  initscopedepth 8
+                  maxscopedepth 9
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce_s
+                     setlocal 4
+                     pushnull
+                     coerce QName(PackageNamespace("mx.rpc"),"IResponder")
+                     setlocal 5
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"headers")
+                     getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                     getproperty QName(PackageNamespace(""),"ERROR_HINT_HEADER")
+                     getproperty MultinameL([PrivateNamespace(null,"102"),PackageNamespace("mx.rpc"),PackageNamespace(""),PrivateNamespace(null,"256"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                     convert_b
+                     setlocal3
+                     getlocal0
+                     getlocal1
+                     getlocal2
+                     callsupervoid QName(PackageNamespace(""),"acknowledge"), 2
+                     getlocal3
+                     iftrue ofs005f
+                     getlocal1
+                     getproperty QName(PackageNamespace(""),"correlationId")
+                     coerce_s
+                     setlocal 4
+                     findpropstrict QName(PackageNamespace("mx.rpc"),"IResponder")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"102"),"_pendingRequests")
+                     getlocal 4
+                     getproperty MultinameL([PrivateNamespace(null,"102"),PackageNamespace("mx.rpc"),PackageNamespace(""),PrivateNamespace(null,"256"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                     callproperty QName(PackageNamespace("mx.rpc"),"IResponder"), 1
+                     coerce QName(PackageNamespace("mx.rpc"),"IResponder")
+                     dup
+                     setlocal 5
+                     iffalse ofs005f
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"102"),"_pendingRequests")
+                     getlocal 4
+                     deleteproperty MultinameL([PrivateNamespace(null,"102"),PackageNamespace("mx.rpc"),PackageNamespace(""),PrivateNamespace(null,"256"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                     pop
+                     getlocal 5
+                     getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                     getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                     getproperty QName(PackageNamespace(""),"RESULT")
+                     getlocal1
+                     callproperty QName(PackageNamespace(""),"createEvent"), 2
+                     callpropvoid QName(Namespace("mx.rpc:IResponder"),"result"), 1
+            ofs005f:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function fault(param1:ErrorMessage, param2:IMessage) : void
+         {
+            trait method QName(PackageNamespace(""),"fault")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                  param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 5
+                     initscopedepth 8
+                     maxscopedepth 9
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        getlocal2
+                        callsupervoid QName(PackageNamespace(""),"fault"), 2
+                        getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_ignoreFault")
+                        iffalse ofs0011
+                        returnvoid
+               ofs0011:
+                        getlocal2
+                        getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                        coerce_s
+                        setlocal3
+                        findpropstrict QName(PackageNamespace("mx.rpc"),"IResponder")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"102"),"_pendingRequests")
+                        getlocal3
+                        getproperty MultinameL([PrivateNamespace(null,"102"),PackageNamespace("mx.rpc"),PackageNamespace(""),PrivateNamespace(null,"256"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                        callproperty QName(PackageNamespace("mx.rpc"),"IResponder"), 1
+                        coerce QName(PackageNamespace("mx.rpc"),"IResponder")
+                        dup
+                        setlocal 4
+                        iffalse ofs0043
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"102"),"_pendingRequests")
+                        getlocal3
+                        deleteproperty MultinameL([PrivateNamespace(null,"102"),PackageNamespace("mx.rpc"),PackageNamespace(""),PrivateNamespace(null,"256"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                        pop
+                        getlocal 4
+                        getlex QName(PackageNamespace("mx.messaging.events"),"MessageFaultEvent")
+                        getlocal1
+                        callproperty QName(PackageNamespace(""),"createEvent"), 1
+                        callpropvoid QName(Namespace("mx.rpc:IResponder"),"fault"), 1
+               ofs0043:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override public function hasPendingRequestForMessage(param1:IMessage) : Boolean
+            {
+               trait method QName(PackageNamespace(""),"hasPendingRequestForMessage")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 2
+                        localcount 3
+                        initscopedepth 8
+                        maxscopedepth 9
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                           coerce_s
+                           setlocal2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"102"),"_pendingRequests")
+                           getlocal2
+                           getproperty MultinameL([PrivateNamespace(null,"102"),PackageNamespace("mx.rpc"),PackageNamespace(""),PrivateNamespace(null,"256"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function invoke(param1:IMessage, param2:IResponder) : void
+               {
+                  trait method QName(PackageNamespace(""),"invoke")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                        param QName(PackageNamespace("mx.rpc"),"IResponder")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 8
+                           maxscopedepth 9
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"102"),"_pendingRequests")
+                              getlocal1
+                              getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                              getlocal2
+                              setproperty MultinameL([PrivateNamespace(null,"102"),PackageNamespace("mx.rpc"),PackageNamespace(""),PrivateNamespace(null,"256"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.rpc:AsyncRequest"),StaticProtectedNs("mx.messaging:Producer"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                              findpropstrict QName(PackageNamespace(""),"send")
+                              getlocal1
+                              callpropvoid QName(PackageNamespace(""),"send"), 1
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("AsyncRequest",[PackageNamespace("mx.rpc")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging"),"AbstractProducer")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging"),"Producer")
+                     pushscope
+                     getlex QName(PackageNamespace("mx.messaging"),"Producer")
+                     newclass 532
+                     popscope
+                     popscope
+                     popscope
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("mx.rpc"),"AsyncRequest")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

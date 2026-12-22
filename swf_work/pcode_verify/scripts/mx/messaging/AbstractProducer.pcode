@@ -1,0 +1,1342 @@
+package mx.messaging
+{
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   import mx.core.mx_internal;
+   import mx.events.PropertyChangeEvent;
+   import mx.logging.Log;
+   import mx.messaging.events.ChannelEvent;
+   import mx.messaging.events.ChannelFaultEvent;
+   import mx.messaging.messages.AcknowledgeMessage;
+   import mx.messaging.messages.CommandMessage;
+   import mx.messaging.messages.ErrorMessage;
+   import mx.messaging.messages.IMessage;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   
+   use namespace mx_internal;
+   
+   public class AbstractProducer extends MessageAgent
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _connectMsg:CommandMessage;
+      
+      private var _currentAttempt:int;
+      
+      private var _reconnectTimer:Timer;
+      
+      protected var _shouldBeConnected:Boolean;
+      
+      private var resourceManager:IResourceManager;
+      
+      private var _autoConnect:Boolean = true;
+      
+      private var _defaultHeaders:Object;
+      
+      private var _priority:int = -1;
+      
+      private var _reconnectAttempts:int;
+      
+      private var _reconnectInterval:int;
+      
+      public function AbstractProducer()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                  callproperty QName(PackageNamespace(""),"getInstance"), 0
+                  initproperty QName(PrivateNamespace(null,"79"),"resourceManager")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get autoConnect() : Boolean
+      {
+         trait getter QName(PackageNamespace(""),"autoConnect")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"Boolean")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"79"),"_autoConnect")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set autoConnect(param1:Boolean) : void
+         {
+            trait setter QName(PackageNamespace(""),"autoConnect")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Boolean")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 3
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"79"),"_autoConnect")
+                        getlocal1
+                        ifeq ofs002e
+                        getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        getlocal0
+                        pushstring "autoConnect"
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"79"),"_autoConnect")
+                        getlocal1
+                        callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                        coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        setlocal2
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"79"),"_autoConnect")
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        getlocal2
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+               ofs002e:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get defaultHeaders() : Object
+            {
+               trait getter QName(PackageNamespace(""),"defaultHeaders")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Object")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"79"),"_defaultHeaders")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set defaultHeaders(param1:Object) : void
+               {
+                  trait setter QName(PackageNamespace(""),"defaultHeaders")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"Object")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 5
+                           localcount 3
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                              setlocal2
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"79"),"_defaultHeaders")
+                              getlocal1
+                              ifeq ofs002e
+                              getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                              getlocal0
+                              pushstring "defaultHeaders"
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"79"),"_defaultHeaders")
+                              getlocal1
+                              callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                              coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                              setlocal2
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"79"),"_defaultHeaders")
+                              findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                              getlocal2
+                              callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                     ofs002e:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get priority() : int
+                  {
+                     trait getter QName(PackageNamespace(""),"priority")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"int")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"79"),"_priority")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function set priority(param1:int) : void
+                     {
+                        trait setter QName(PackageNamespace(""),"priority")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"int")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 5
+                                 localcount 3
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushnull
+                                    coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                    setlocal2
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"79"),"_priority")
+                                    getlocal1
+                                    ifeq ofs004e
+                                    getlocal1
+                                    pushbyte 0
+                                    lessthan
+                                    iffalse ofs001d
+                                    pushbyte 0
+                                    jump ofs002d
+                           ofs001d:
+                                    getlocal1
+                                    pushbyte 9
+                                    greaterthan
+                                    iffalse ofs002b
+                                    pushbyte 9
+                                    jump ofs002d
+                           ofs002b:
+                                    getlocal1
+                                    convert_i
+                           ofs002d:
+                                    convert_i
+                                    setlocal1
+                                    getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                    getlocal0
+                                    pushstring "priority"
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"79"),"_priority")
+                                    getlocal1
+                                    callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                                    coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                    setlocal2
+                                    getlocal0
+                                    getlocal1
+                                    initproperty QName(PrivateNamespace(null,"79"),"_priority")
+                                    findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                    getlocal2
+                                    callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                           ofs004e:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get reconnectAttempts() : int
+                        {
+                           trait getter QName(PackageNamespace(""),"reconnectAttempts")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"int")
+                                 
+                                 body
+                                    maxstack 1
+                                    localcount 1
+                                    initscopedepth 6
+                                    maxscopedepth 7
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"79"),"_reconnectAttempts")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function set reconnectAttempts(param1:int) : void
+                           {
+                              trait setter QName(PackageNamespace(""),"reconnectAttempts")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"int")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 5
+                                       localcount 3
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushnull
+                                          coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                          setlocal2
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"79"),"_reconnectAttempts")
+                                          getlocal1
+                                          ifeq ofs003a
+                                          getlocal1
+                                          pushbyte 0
+                                          ifne ofs001b
+                                          getlocal0
+                                          callpropvoid QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"stopReconnectTimer"), 0
+                                 ofs001b:
+                                          getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                          getlocal0
+                                          pushstring "reconnectAttempts"
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"79"),"_reconnectAttempts")
+                                          getlocal1
+                                          callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                                          coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                          setlocal2
+                                          getlocal0
+                                          getlocal1
+                                          initproperty QName(PrivateNamespace(null,"79"),"_reconnectAttempts")
+                                          findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                          getlocal2
+                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                 ofs003a:
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get reconnectInterval() : int
+                              {
+                                 trait getter QName(PackageNamespace(""),"reconnectInterval")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"int")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 6
+                                          maxscopedepth 7
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"79"),"_reconnectInterval")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function set reconnectInterval(param1:int) : void
+                                 {
+                                    trait setter QName(PackageNamespace(""),"reconnectInterval")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"int")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 5
+                                             localcount 4
+                                             initscopedepth 6
+                                             maxscopedepth 7
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                pushnull
+                                                coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                                setlocal2
+                                                pushnull
+                                                coerce_s
+                                                setlocal3
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"79"),"_reconnectInterval")
+                                                getlocal1
+                                                ifeq ofs0072
+                                                getlocal1
+                                                pushbyte 0
+                                                ifnlt ofs0032
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"79"),"resourceManager")
+                                                pushstring "messaging"
+                                                pushstring "reconnectIntervalNegative"
+                                                callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                coerce_s
+                                                setlocal3
+                                                findpropstrict QName(PackageNamespace(""),"ArgumentError")
+                                                getlocal3
+                                                constructprop QName(PackageNamespace(""),"ArgumentError"), 1
+                                                throw
+                                       ofs0032:
+                                                getlocal1
+                                                pushbyte 0
+                                                ifne ofs0042
+                                                getlocal0
+                                                callpropvoid QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"stopReconnectTimer"), 0
+                                                jump ofs0053
+                                       ofs0042:
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                pushnull
+                                                ifeq ofs0053
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                getlocal1
+                                                setproperty QName(PackageNamespace(""),"delay")
+                                       ofs0053:
+                                                getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                                getlocal0
+                                                pushstring "reconnectInterval"
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"79"),"_reconnectInterval")
+                                                getlocal1
+                                                callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                                                coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                                setlocal2
+                                                getlocal0
+                                                getlocal1
+                                                initproperty QName(PrivateNamespace(null,"79"),"_reconnectInterval")
+                                                findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                getlocal2
+                                                callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                       ofs0072:
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    override public function acknowledge(param1:AcknowledgeMessage, param2:IMessage) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"acknowledge")
+                                          flag OVERRIDE
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                             param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 3
+                                                initscopedepth 6
+                                                maxscopedepth 7
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_disconnectBarrier")
+                                                   iffalse ofs000a
+                                                   returnvoid
+                                          ofs000a:
+                                                   getlocal0
+                                                   getlocal1
+                                                   getlocal2
+                                                   callsupervoid QName(PackageNamespace(""),"acknowledge"), 2
+                                                   getlocal2
+                                                   getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   istypelate
+                                                   dup
+                                                   iffalse ofs002e
+                                                   pop
+                                                   findpropstrict QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   getlocal2
+                                                   callproperty QName(PackageNamespace("mx.messaging.messages"),"CommandMessage"), 1
+                                                   getproperty QName(PackageNamespace(""),"operation")
+                                                   getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   getproperty QName(PackageNamespace(""),"TRIGGER_CONNECT_OPERATION")
+                                                   equals
+                                          ofs002e:
+                                                   iffalse ofs0037
+                                                   getlocal0
+                                                   callpropvoid QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"stopReconnectTimer"), 0
+                                          ofs0037:
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       override public function fault(param1:ErrorMessage, param2:IMessage) : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"fault")
+                                             flag OVERRIDE
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 3
+                                                   localcount 3
+                                                   initscopedepth 6
+                                                   maxscopedepth 7
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getlocal1
+                                                      getlocal2
+                                                      callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalFault"), 2
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          override public function channelDisconnectHandler(param1:ChannelEvent) : void
+                                          {
+                                             trait method QName(PackageNamespace(""),"channelDisconnectHandler")
+                                                flag OVERRIDE
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace("mx.messaging.events"),"ChannelEvent")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 6
+                                                      maxscopedepth 7
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getlocal1
+                                                         callsupervoid QName(PackageNamespace(""),"channelDisconnectHandler"), 1
+                                                         getlocal0
+                                                         getproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                         convert_b
+                                                         dup
+                                                         iffalse ofs0018
+                                                         pop
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"rejected")
+                                                         not
+                                                ofs0018:
+                                                         iffalse ofs0021
+                                                         getlocal0
+                                                         callpropvoid QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"startReconnectTimer"), 0
+                                                ofs0021:
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             override public function channelFaultHandler(param1:ChannelFaultEvent) : void
+                                             {
+                                                trait method QName(PackageNamespace(""),"channelFaultHandler")
+                                                   flag OVERRIDE
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 2
+                                                         initscopedepth 6
+                                                         maxscopedepth 7
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getlocal1
+                                                            callsupervoid QName(PackageNamespace(""),"channelFaultHandler"), 1
+                                                            getlocal0
+                                                            getproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                            convert_b
+                                                            dup
+                                                            iffalse ofs0018
+                                                            pop
+                                                            getlocal1
+                                                            getproperty QName(PackageNamespace(""),"rejected")
+                                                            not
+                                                   ofs0018:
+                                                            dup
+                                                            iffalse ofs0026
+                                                            pop
+                                                            getlocal1
+                                                            getproperty QName(PackageNamespace(""),"channel")
+                                                            getproperty QName(PackageNamespace(""),"connected")
+                                                            not
+                                                   ofs0026:
+                                                            iffalse ofs002f
+                                                            getlocal0
+                                                            callpropvoid QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"startReconnectTimer"), 0
+                                                   ofs002f:
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                override public function disconnect() : void
+                                                {
+                                                   trait method QName(PackageNamespace(""),"disconnect")
+                                                      flag OVERRIDE
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 1
+                                                            initscopedepth 6
+                                                            maxscopedepth 7
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               pushfalse
+                                                               initproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                               getlocal0
+                                                               callpropvoid QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"stopReconnectTimer"), 0
+                                                               getlocal0
+                                                               callsupervoid QName(PackageNamespace(""),"disconnect"), 0
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function connect() : void
+                                                   {
+                                                      trait method QName(PackageNamespace(""),"connect")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 3
+                                                               localcount 1
+                                                               initscopedepth 6
+                                                               maxscopedepth 7
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace(""),"connected")
+                                                                  iftrue ofs002c
+                                                                  getlocal0
+                                                                  pushtrue
+                                                                  initproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                  pushnull
+                                                                  ifne ofs0020
+                                                                  getlocal0
+                                                                  getlocal0
+                                                                  callproperty QName(PrivateNamespace(null,"79"),"buildConnectMessage"), 0
+                                                                  initproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                         ofs0020:
+                                                                  findpropstrict QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend")
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                  pushfalse
+                                                                  callpropvoid QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend"), 2
+                                                         ofs002c:
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function send(param1:IMessage) : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"send")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 5
+                                                                  localcount 6
+                                                                  initscopedepth 6
+                                                                  maxscopedepth 7
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     pushnull
+                                                                     coerce_s
+                                                                     setlocal2
+                                                                     pushnull
+                                                                     coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                     setlocal3
+                                                                     getlex QName(PackageNamespace(""),"connected")
+                                                                     not
+                                                                     dup
+                                                                     iffalse ofs0018
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"autoConnect")
+                                                                     convert_b
+                                                            ofs0018:
+                                                                     iffalse ofs0021
+                                                                     getlocal0
+                                                                     pushtrue
+                                                                     initproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                            ofs0021:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"defaultHeaders")
+                                                                     pushnull
+                                                                     ifeq ofs0069
+                                                                     pushbyte 0
+                                                                     setlocal 4
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"defaultHeaders")
+                                                                     coerce_a
+                                                                     setlocal 5
+                                                                     jump ofs005e
+                                                            ofs0039:
+                                                                     label
+                                                                     getlocal 5
+                                                                     getlocal 4
+                                                                     nextname
+                                                                     coerce_s
+                                                                     setlocal2
+                                                                     getlocal1
+                                                                     getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                                                                     getlocal2
+                                                                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"hasOwnProperty"), 1
+                                                                     iftrue ofs005e
+                                                                     getlocal1
+                                                                     getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                                                                     getlocal2
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"defaultHeaders")
+                                                                     getlocal2
+                                                                     getproperty MultinameL([PrivateNamespace(null,"79"),PackageNamespace(""),ProtectedNamespace("mx.messaging:AbstractProducer"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"244"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                     setproperty MultinameL([PrivateNamespace(null,"79"),PackageNamespace(""),ProtectedNamespace("mx.messaging:AbstractProducer"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"244"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),StaticProtectedNs("mx.messaging:AbstractProducer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                            ofs005e:
+                                                                     hasnext2 5, 4
+                                                                     iftrue ofs0039
+                                                                     kill 5
+                                                                     kill 4
+                                                            ofs0069:
+                                                                     getlex QName(PackageNamespace(""),"connected")
+                                                                     not
+                                                                     dup
+                                                                     iffalse ofs0078
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"autoConnect")
+                                                                     not
+                                                            ofs0078:
+                                                                     iffalse ofs00c9
+                                                                     getlocal0
+                                                                     pushfalse
+                                                                     initproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                                     findpropstrict QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                     constructprop QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage"), 0
+                                                                     coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                     setlocal3
+                                                                     getlocal3
+                                                                     pushstring "Client.Error.MessageSend"
+                                                                     setproperty QName(PackageNamespace(""),"faultCode")
+                                                                     getlocal3
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"79"),"resourceManager")
+                                                                     pushstring "messaging"
+                                                                     pushstring "producerSendError"
+                                                                     callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                                     setproperty QName(PackageNamespace(""),"faultString")
+                                                                     getlocal3
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"79"),"resourceManager")
+                                                                     pushstring "messaging"
+                                                                     pushstring "producerSendErrorDetails"
+                                                                     callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                                     setproperty QName(PackageNamespace(""),"faultDetail")
+                                                                     getlocal3
+                                                                     getlocal1
+                                                                     getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                                                     setproperty QName(PackageNamespace(""),"correlationId")
+                                                                     getlocal0
+                                                                     getlocal3
+                                                                     getlocal1
+                                                                     pushfalse
+                                                                     pushtrue
+                                                                     callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalFault"), 4
+                                                                     jump ofs00f0
+                                                            ofs00c9:
+                                                                     getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                     callproperty QName(PackageNamespace(""),"isInfo"), 0
+                                                                     iffalse ofs00e8
+                                                                     getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_log")
+                                                                     pushstring "\'{0}\' {1} sending message \'{2}\'"
+                                                                     getlex QName(PackageNamespace(""),"id")
+                                                                     getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_agentType")
+                                                                     getlocal1
+                                                                     getproperty QName(Namespace("mx.messaging.messages:IMessage"),"messageId")
+                                                                     callpropvoid QName(Namespace("mx.logging:ILogger"),"info"), 4
+                                                            ofs00e8:
+                                                                     findpropstrict QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend")
+                                                                     getlocal1
+                                                                     callpropvoid QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend"), 1
+                                                            ofs00f0:
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         mx_internal function internalFault(param1:ErrorMessage, param2:IMessage, param3:Boolean = true, param4:Boolean = false) : void
+                                                         {
+                                                            trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalFault")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  flag HAS_OPTIONAL
+                                                                  param QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                  param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                  param QName(PackageNamespace(""),"Boolean")
+                                                                  param QName(PackageNamespace(""),"Boolean")
+                                                                  optional True()
+                                                                  optional False()
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 3
+                                                                     localcount 6
+                                                                     initscopedepth 6
+                                                                     maxscopedepth 7
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        pushnull
+                                                                        coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                        setlocal 5
+                                                                        getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_disconnectBarrier")
+                                                                        convert_b
+                                                                        dup
+                                                                        iffalse ofs0014
+                                                                        pop
+                                                                        getlocal 4
+                                                                        not
+                                                               ofs0014:
+                                                                        iffalse ofs0019
+                                                                        returnvoid
+                                                               ofs0019:
+                                                                        getlocal2
+                                                                        getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                        istypelate
+                                                                        dup
+                                                                        iffalse ofs0036
+                                                                        pop
+                                                                        findpropstrict QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                        getlocal2
+                                                                        callproperty QName(PackageNamespace("mx.messaging.messages"),"CommandMessage"), 1
+                                                                        getproperty QName(PackageNamespace(""),"operation")
+                                                                        getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                        getproperty QName(PackageNamespace(""),"TRIGGER_CONNECT_OPERATION")
+                                                                        equals
+                                                               ofs0036:
+                                                                        iffalse ofs008d
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                        pushnull
+                                                                        ifne ofs0089
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                        pushnull
+                                                                        equals
+                                                                        not
+                                                                        dup
+                                                                        iffalse ofs005c
+                                                                        pop
+                                                                        getlocal1
+                                                                        getproperty QName(PackageNamespace(""),"correlationId")
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                        getproperty QName(PackageNamespace(""),"messageId")
+                                                                        equals
+                                                               ofs005c:
+                                                                        iffalse ofs0082
+                                                                        getlocal0
+                                                                        pushfalse
+                                                                        initproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                                        getlocal0
+                                                                        callproperty QName(PrivateNamespace(null,"79"),"buildConnectErrorMessage"), 0
+                                                                        coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                        dup
+                                                                        setlocal 5
+                                                                        getlocal1
+                                                                        getproperty QName(PackageNamespace(""),"rootCause")
+                                                                        setproperty QName(PackageNamespace(""),"rootCause")
+                                                                        getlocal0
+                                                                        getlocal 5
+                                                                        getlocal2
+                                                                        callsupervoid QName(PackageNamespace(""),"fault"), 2
+                                                                        jump ofs0089
+                                                               ofs0082:
+                                                                        getlocal0
+                                                                        getlocal1
+                                                                        getlocal2
+                                                                        callsupervoid QName(PackageNamespace(""),"fault"), 2
+                                                               ofs0089:
+                                                                        jump ofs0094
+                                                               ofs008d:
+                                                                        getlocal0
+                                                                        getlocal1
+                                                                        getlocal2
+                                                                        callsupervoid QName(PackageNamespace(""),"fault"), 2
+                                                               ofs0094:
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            protected function reconnect(param1:TimerEvent) : void
+                                                            {
+                                                               trait method QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"reconnect")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 4
+                                                                        localcount 4
+                                                                        initscopedepth 6
+                                                                        maxscopedepth 7
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_reconnectAttempts")
+                                                                           pushbyte -1
+                                                                           equals
+                                                                           not
+                                                                           dup
+                                                                           iffalse ofs0019
+                                                                           pop
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_currentAttempt")
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_reconnectAttempts")
+                                                                           greaterequals
+                                                                  ofs0019:
+                                                                           iffalse ofs0036
+                                                                           getlocal0
+                                                                           callpropvoid QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"stopReconnectTimer"), 0
+                                                                           getlocal0
+                                                                           pushfalse
+                                                                           initproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                                           getlocal0
+                                                                           getlocal0
+                                                                           callproperty QName(PrivateNamespace(null,"79"),"buildConnectErrorMessage"), 0
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                           callpropvoid QName(PackageNamespace(""),"fault"), 2
+                                                                           returnvoid
+                                                                  ofs0036:
+                                                                           getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                           callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                                           iffalse ofs0051
+                                                                           getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_log")
+                                                                           pushstring "\'{0}\' {1} trying to reconnect."
+                                                                           getlex QName(PackageNamespace(""),"id")
+                                                                           getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_agentType")
+                                                                           callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 3
+                                                                  ofs0051:
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_reconnectInterval")
+                                                                           setproperty QName(PackageNamespace(""),"delay")
+                                                                           getlocal0
+                                                                           dup
+                                                                           setlocal2
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_currentAttempt")
+                                                                           increment_i
+                                                                           setlocal3
+                                                                           getlocal2
+                                                                           getlocal3
+                                                                           setproperty QName(PrivateNamespace(null,"79"),"_currentAttempt")
+                                                                           kill 3
+                                                                           kill 2
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                           pushnull
+                                                                           ifne ofs007f
+                                                                           getlocal0
+                                                                           getlocal0
+                                                                           callproperty QName(PrivateNamespace(null,"79"),"buildConnectMessage"), 0
+                                                                           initproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                  ofs007f:
+                                                                           findpropstrict QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend")
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                           pushfalse
+                                                                           callpropvoid QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend"), 2
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               protected function startReconnectTimer() : void
+                                                               {
+                                                                  trait method QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"startReconnectTimer")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 4
+                                                                           localcount 1
+                                                                           initscopedepth 6
+                                                                           maxscopedepth 7
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"_shouldBeConnected")
+                                                                              convert_b
+                                                                              dup
+                                                                              iffalse ofs0013
+                                                                              pop
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                              pushnull
+                                                                              equals
+                                                                     ofs0013:
+                                                                              iffalse ofs0077
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"79"),"_reconnectAttempts")
+                                                                              pushbyte 0
+                                                                              equals
+                                                                              not
+                                                                              dup
+                                                                              iffalse ofs002c
+                                                                              pop
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"79"),"_reconnectInterval")
+                                                                              pushbyte 0
+                                                                              greaterthan
+                                                                     ofs002c:
+                                                                              iffalse ofs0077
+                                                                              getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                              callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                                              iffalse ofs004b
+                                                                              getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_log")
+                                                                              pushstring "\'{0}\' {1} starting reconnect timer."
+                                                                              getlex QName(PackageNamespace(""),"id")
+                                                                              getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_agentType")
+                                                                              callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 3
+                                                                     ofs004b:
+                                                                              getlocal0
+                                                                              findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                                                                              pushbyte 1
+                                                                              constructprop QName(PackageNamespace("flash.utils"),"Timer"), 1
+                                                                              initproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                              getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                                              getproperty QName(PackageNamespace(""),"TIMER")
+                                                                              getlocal0
+                                                                              getproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"reconnect")
+                                                                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                              callpropvoid QName(PackageNamespace(""),"start"), 0
+                                                                              getlocal0
+                                                                              pushbyte 0
+                                                                              initproperty QName(PrivateNamespace(null,"79"),"_currentAttempt")
+                                                                     ofs0077:
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  protected function stopReconnectTimer() : void
+                                                                  {
+                                                                     trait method QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"stopReconnectTimer")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           returns QName(PackageNamespace(""),"void")
+                                                                           
+                                                                           body
+                                                                              maxstack 4
+                                                                              localcount 1
+                                                                              initscopedepth 6
+                                                                              maxscopedepth 7
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                                 pushnull
+                                                                                 ifeq ofs0044
+                                                                                 getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                 callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                                                 iffalse ofs0026
+                                                                                 getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_log")
+                                                                                 pushstring "\'{0}\' {1} stopping reconnect timer."
+                                                                                 getlex QName(PackageNamespace(""),"id")
+                                                                                 getlex QName(ProtectedNamespace("mx.messaging:MessageAgent"),"_agentType")
+                                                                                 callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 3
+                                                                        ofs0026:
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                                 getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                                                                                 getproperty QName(PackageNamespace(""),"TIMER")
+                                                                                 getlocal0
+                                                                                 getproperty QName(ProtectedNamespace("mx.messaging:AbstractProducer"),"reconnect")
+                                                                                 callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                 getlocal0
+                                                                                 getproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                                 callpropvoid QName(PackageNamespace(""),"reset"), 0
+                                                                                 getlocal0
+                                                                                 pushnull
+                                                                                 initproperty QName(PrivateNamespace(null,"79"),"_reconnectTimer")
+                                                                        ofs0044:
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     private function buildConnectErrorMessage() : ErrorMessage
+                                                                     {
+                                                                        trait method QName(PrivateNamespace(null,"79"),"buildConnectErrorMessage")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              returns QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                              
+                                                                              body
+                                                                                 maxstack 4
+                                                                                 localcount 2
+                                                                                 initscopedepth 6
+                                                                                 maxscopedepth 7
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    findpropstrict QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                    constructprop QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage"), 0
+                                                                                    coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                    setlocal1
+                                                                                    getlocal1
+                                                                                    pushstring "Client.Error.Connect"
+                                                                                    setproperty QName(PackageNamespace(""),"faultCode")
+                                                                                    getlocal1
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"79"),"resourceManager")
+                                                                                    pushstring "messaging"
+                                                                                    pushstring "producerConnectError"
+                                                                                    callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                                                    setproperty QName(PackageNamespace(""),"faultString")
+                                                                                    getlocal1
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"79"),"resourceManager")
+                                                                                    pushstring "messaging"
+                                                                                    pushstring "failedToConnect"
+                                                                                    callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                                                    setproperty QName(PackageNamespace(""),"faultDetail")
+                                                                                    getlocal1
+                                                                                    getlocal0
+                                                                                    getproperty QName(PrivateNamespace(null,"79"),"_connectMsg")
+                                                                                    getproperty QName(PackageNamespace(""),"messageId")
+                                                                                    setproperty QName(PackageNamespace(""),"correlationId")
+                                                                                    getlocal1
+                                                                                    returnvalue
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        private function buildConnectMessage() : CommandMessage
+                                                                        {
+                                                                           trait method QName(PrivateNamespace(null,"79"),"buildConnectMessage")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 returns QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 2
+                                                                                    localcount 2
+                                                                                    initscopedepth 6
+                                                                                    maxscopedepth 7
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       findpropstrict QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                       constructprop QName(PackageNamespace("mx.messaging.messages"),"CommandMessage"), 0
+                                                                                       coerce QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                       setlocal1
+                                                                                       getlocal1
+                                                                                       getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                       getproperty QName(PackageNamespace(""),"TRIGGER_CONNECT_OPERATION")
+                                                                                       setproperty QName(PackageNamespace(""),"operation")
+                                                                                       getlocal1
+                                                                                       getlex QName(PackageNamespace(""),"clientId")
+                                                                                       setproperty QName(PackageNamespace(""),"clientId")
+                                                                                       getlocal1
+                                                                                       getlex QName(PackageNamespace(""),"destination")
+                                                                                       setproperty QName(PackageNamespace(""),"destination")
+                                                                                       getlocal1
+                                                                                       returnvalue
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                        }
+                                                                     }
+                                                                     
+                                                                     method
+                                                                        name null
+                                                                        returns null
+                                                                        
+                                                                        body
+                                                                           maxstack 2
+                                                                           localcount 1
+                                                                           initscopedepth 1
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              findpropstrict Multiname("AbstractProducer",[PackageNamespace("mx.messaging")])
+                                                                              getlex QName(PackageNamespace(""),"Object")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                                                              newclass 293
+                                                                              popscope
+                                                                              popscope
+                                                                              popscope
+                                                                              initproperty QName(PackageNamespace("mx.messaging"),"AbstractProducer")
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                     

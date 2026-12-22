@@ -1,0 +1,333 @@
+package mx.rpc
+{
+   import mx.core.mx_internal;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   import mx.rpc.events.AbstractEvent;
+   
+   use namespace mx_internal;
+   
+   public class AbstractOperation extends AbstractInvoker
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var arguments:Object;
+      
+      public var properties:Object;
+      
+      private var resourceManager:IResourceManager;
+      
+      mx_internal var _service:AbstractService;
+      
+      private var _name:String;
+      
+      public function AbstractOperation(param1:AbstractService = null, param2:String = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            flag NEED_ARGUMENTS
+            param QName(PackageNamespace("mx.rpc"),"AbstractService")
+            param QName(PackageNamespace(""),"String")
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 2
+               localcount 4
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                  callproperty QName(PackageNamespace(""),"getInstance"), 0
+                  initproperty QName(PrivateNamespace(null,"75"),"resourceManager")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_service")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"75"),"_name")
+                  getlocal0
+                  newobject 0
+                  initproperty QName(PackageNamespace(""),"arguments")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get name() : String
+      {
+         trait getter QName(PackageNamespace(""),"name")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"75"),"_name")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set name(param1:String) : void
+         {
+            trait setter QName(PackageNamespace(""),"name")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 3
+                     localcount 3
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce_s
+                        setlocal2
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"75"),"_name")
+                        iftrue ofs0016
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"75"),"_name")
+                        jump ofs002f
+               ofs0016:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"75"),"resourceManager")
+                        pushstring "rpc"
+                        pushstring "cannotResetOperationName"
+                        callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                        coerce_s
+                        setlocal2
+                        findpropstrict QName(PackageNamespace(""),"Error")
+                        getlocal2
+                        constructprop QName(PackageNamespace(""),"Error"), 1
+                        throw
+               ofs002f:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get service() : AbstractService
+            {
+               trait getter QName(PackageNamespace(""),"service")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("mx.rpc"),"AbstractService")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_service")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               mx_internal function setService(param1:AbstractService) : void
+               {
+                  trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"setService")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("mx.rpc"),"AbstractService")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushnull
+                              coerce_s
+                              setlocal2
+                              getlocal0
+                              getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_service")
+                              iftrue ofs0016
+                              getlocal0
+                              getlocal1
+                              initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_service")
+                              jump ofs002f
+                     ofs0016:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"75"),"resourceManager")
+                              pushstring "rpc"
+                              pushstring "cannotResetService"
+                              callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                              coerce_s
+                              setlocal2
+                              findpropstrict QName(PackageNamespace(""),"Error")
+                              getlocal2
+                              constructprop QName(PackageNamespace(""),"Error"), 1
+                              throw
+                     ofs002f:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function send(... rest) : AsyncToken
+                  {
+                     trait method QName(PackageNamespace(""),"send")
+                        dispid 0
+                        method
+                           name null
+                           flag NEED_REST
+                           returns QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                           
+                           body
+                              maxstack 1
+                              localcount 2
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushnull
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override mx_internal function dispatchRpcEvent(param1:AbstractEvent) : void
+                     {
+                        trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"dispatchRpcEvent")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("mx.rpc.events"),"AbstractEvent")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal1
+                                    callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"callTokenResponders"), 0
+                                    getlocal1
+                                    callproperty QName(PackageNamespace(""),"isDefaultPrevented"), 0
+                                    iftrue ofs003d
+                                    findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                                    getlocal1
+                                    getproperty QName(PackageNamespace(""),"type")
+                                    callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                                    iffalse ofs002b
+                                    findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                    getlocal1
+                                    callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                    jump ofs003d
+                           ofs002b:
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_service")
+                                    pushnull
+                                    ifeq ofs003d
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_service")
+                                    getlocal1
+                                    callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                           ofs003d:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("AbstractOperation",[PackageNamespace("mx.rpc")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                           pushscope
+                           getlex QName(PackageNamespace("mx.rpc"),"AbstractInvoker")
+                           pushscope
+                           getlex QName(PackageNamespace("mx.rpc"),"AbstractInvoker")
+                           newclass 288
+                           popscope
+                           popscope
+                           popscope
+                           initproperty QName(PackageNamespace("mx.rpc"),"AbstractOperation")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

@@ -1,0 +1,69 @@
+package mx.collections
+{
+   public interface ISortField
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 0
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 3
+            
+            code
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      function get arraySortOnOptions() : int;
+      
+      function get compareFunction() : Function;
+      
+      function set compareFunction(param1:Function) : void;
+      
+      function get descending() : Boolean;
+      
+      function set descending(param1:Boolean) : void;
+      
+      function get name() : String;
+      
+      function set name(param1:String) : void;
+      
+      function get numeric() : Object;
+      
+      function set numeric(param1:Object) : void;
+      
+      function get usingCustomCompareFunction() : Boolean;
+      
+      function initializeDefaultCompareFunction(param1:Object) : void;
+      
+      function reverse() : void;
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 2
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("ISortField",[PackageNamespace("mx.collections")])
+         pushnull
+         newclass 108
+         initproperty QName(PackageNamespace("mx.collections"),"ISortField")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

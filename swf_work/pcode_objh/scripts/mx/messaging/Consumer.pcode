@@ -1,0 +1,316 @@
+package mx.messaging
+{
+   import mx.core.mx_internal;
+   import mx.events.PropertyChangeEvent;
+   import mx.messaging.messages.AsyncMessage;
+   import mx.messaging.messages.CommandMessage;
+   import mx.messaging.messages.IMessage;
+   
+   use namespace mx_internal;
+   
+   public class Consumer extends AbstractConsumer
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _selector:String = "";
+      
+      private var _subtopic:String = "";
+      
+      public function Consumer(param1:String = "flex.messaging.messages.AsyncMessage")
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            optional Utf8("flex.messaging.messages.AsyncMessage")
+            returns null
+            
+            body
+               maxstack 1
+               localcount 2
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get selector() : String
+      {
+         trait getter QName(PackageNamespace(""),"selector")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 7
+                  maxscopedepth 8
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"93"),"_selector")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set selector(param1:String) : void
+         {
+            trait setter QName(PackageNamespace(""),"selector")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 5
+                     localcount 4
+                     initscopedepth 7
+                     maxscopedepth 8
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        setlocal2
+                        pushfalse
+                        setlocal3
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"93"),"_selector")
+                        getlocal1
+                        ifstricteq ofs0051
+                        getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        getlocal0
+                        pushstring "selector"
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"93"),"_selector")
+                        getlocal1
+                        callproperty QName(PackageNamespace(""),"createUpdateEvent"), 4
+                        coerce QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                        setlocal2
+                        pushfalse
+                        setlocal3
+                        getlex QName(PackageNamespace(""),"subscribed")
+                        iffalse ofs0035
+                        findpropstrict QName(PackageNamespace(""),"unsubscribe")
+                        callpropvoid QName(PackageNamespace(""),"unsubscribe"), 0
+                        pushtrue
+                        setlocal3
+               ofs0035:
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"93"),"_selector")
+                        getlocal3
+                        iffalse ofs0049
+                        findpropstrict QName(PackageNamespace(""),"subscribe")
+                        getlex QName(PackageNamespace(""),"clientId")
+                        callpropvoid QName(PackageNamespace(""),"subscribe"), 1
+               ofs0049:
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        getlocal2
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+               ofs0051:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get subtopic() : String
+            {
+               trait getter QName(PackageNamespace(""),"subtopic")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 7
+                        maxscopedepth 8
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"93"),"_subtopic")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set subtopic(param1:String) : void
+               {
+                  trait setter QName(PackageNamespace(""),"subtopic")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 3
+                           initscopedepth 7
+                           maxscopedepth 8
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushfalse
+                              setlocal2
+                              getlocal0
+                              getproperty QName(PackageNamespace(""),"subtopic")
+                              getlocal1
+                              ifeq ofs0030
+                              pushfalse
+                              setlocal2
+                              getlex QName(PackageNamespace(""),"subscribed")
+                              iffalse ofs001f
+                              findpropstrict QName(PackageNamespace(""),"unsubscribe")
+                              callpropvoid QName(PackageNamespace(""),"unsubscribe"), 0
+                              pushtrue
+                              setlocal2
+                     ofs001f:
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"93"),"_subtopic")
+                              getlocal2
+                              iffalse ofs0030
+                              findpropstrict QName(PackageNamespace(""),"subscribe")
+                              callpropvoid QName(PackageNamespace(""),"subscribe"), 0
+                     ofs0030:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override protected function internalSend(param1:IMessage, param2:Boolean = true) : void
+                  {
+                     trait method QName(ProtectedNamespace("mx.messaging:Consumer"),"internalSend")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           flag HAS_OPTIONAL
+                           param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                           param QName(PackageNamespace(""),"Boolean")
+                           optional True()
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 3
+                              initscopedepth 7
+                              maxscopedepth 8
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"subtopic")
+                                 getproperty QName(PackageNamespace(""),"length")
+                                 pushbyte 0
+                                 ifngt ofs0020
+                                 getlocal1
+                                 getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                                 getlex QName(PackageNamespace("mx.messaging.messages"),"AsyncMessage")
+                                 getproperty QName(PackageNamespace(""),"SUBTOPIC_HEADER")
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"subtopic")
+                                 setproperty MultinameL([PrivateNamespace(null,"93"),PackageNamespace(""),PrivateNamespace(null,"254"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Consumer"),StaticProtectedNs("mx.messaging:Consumer"),StaticProtectedNs("mx.messaging:AbstractConsumer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                        ofs0020:
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"93"),"_selector")
+                                 getproperty QName(PackageNamespace(""),"length")
+                                 pushbyte 0
+                                 ifngt ofs003e
+                                 getlocal1
+                                 getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                                 getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                 getproperty QName(PackageNamespace(""),"SELECTOR_HEADER")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"93"),"_selector")
+                                 setproperty MultinameL([PrivateNamespace(null,"93"),PackageNamespace(""),PrivateNamespace(null,"254"),PackageNamespace("mx.messaging"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:Consumer"),StaticProtectedNs("mx.messaging:Consumer"),StaticProtectedNs("mx.messaging:AbstractConsumer"),StaticProtectedNs("mx.messaging:MessageAgent"),StaticProtectedNs("flash.events:EventDispatcher")])
+                        ofs003e:
+                                 getlocal0
+                                 getlocal1
+                                 getlocal2
+                                 callsupervoid QName(ProtectedNamespace("mx.messaging:MessageAgent"),"internalSend"), 2
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("Consumer",[PackageNamespace("mx.messaging")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                        pushscope
+                        getlex QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                        pushscope
+                        getlex QName(PackageNamespace("mx.messaging"),"AbstractConsumer")
+                        pushscope
+                        getlex QName(PackageNamespace("mx.messaging"),"AbstractConsumer")
+                        newclass 523
+                        popscope
+                        popscope
+                        popscope
+                        popscope
+                        initproperty QName(PackageNamespace("mx.messaging"),"Consumer")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

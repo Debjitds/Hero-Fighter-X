@@ -1,0 +1,146 @@
+package mx.rpc
+{
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   
+   public class AsyncDispatcher
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _method:Function;
+      
+      private var _args:Array;
+      
+      private var _timer:Timer;
+      
+      public function AsyncDispatcher(param1:Function, param2:Array, param3:Number)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"Function")
+            param QName(PackageNamespace(""),"Array")
+            param QName(PackageNamespace(""),"Number")
+            returns null
+            
+            body
+               maxstack 3
+               localcount 4
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"16"),"_method")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"16"),"_args")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                  getlocal3
+                  constructprop QName(PackageNamespace("flash.utils"),"Timer"), 1
+                  initproperty QName(PrivateNamespace(null,"16"),"_timer")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"16"),"_timer")
+                  getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                  getproperty QName(PackageNamespace(""),"TIMER")
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"16"),"timerEventHandler")
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"16"),"_timer")
+                  callpropvoid QName(PackageNamespace(""),"start"), 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private function timerEventHandler(param1:TimerEvent) : void
+      {
+         trait method QName(PrivateNamespace(null,"16"),"timerEventHandler")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace("flash.events"),"TimerEvent")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"16"),"_timer")
+                     callpropvoid QName(PackageNamespace(""),"stop"), 0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"16"),"_timer")
+                     getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                     getproperty QName(PackageNamespace(""),"TIMER")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"16"),"timerEventHandler")
+                     callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"16"),"_method")
+                     pushnull
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"16"),"_args")
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"apply"), 2
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("AsyncDispatcher",[PackageNamespace("mx.rpc")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 75
+            popscope
+            initproperty QName(PackageNamespace("mx.rpc"),"AsyncDispatcher")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

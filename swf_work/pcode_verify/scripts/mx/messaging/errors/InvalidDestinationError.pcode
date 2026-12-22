@@ -1,0 +1,84 @@
+package mx.messaging.errors
+{
+   public class InvalidDestinationError extends ChannelError
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 6
+            maxscopedepth 7
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function InvalidDestinationError(param1:String)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 7
+               maxscopedepth 8
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  constructsuper 1
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 6
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("InvalidDestinationError",[PackageNamespace("mx.messaging.errors")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Error")
+         pushscope
+         getlex QName(PackageNamespace("mx.messaging.errors"),"MessagingError")
+         pushscope
+         getlex QName(PackageNamespace("mx.messaging.errors"),"ChannelError")
+         pushscope
+         getlex QName(PackageNamespace("mx.messaging.errors"),"ChannelError")
+         newclass 300
+         popscope
+         popscope
+         popscope
+         popscope
+         initproperty QName(PackageNamespace("mx.messaging.errors"),"InvalidDestinationError")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

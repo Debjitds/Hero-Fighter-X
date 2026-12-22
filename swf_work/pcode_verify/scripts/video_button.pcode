@@ -1,0 +1,86 @@
+package
+{
+   import flash.display.BitmapData;
+   
+   [Embed(source="/_assets/30_video_button.png")]
+   public dynamic class video_button extends BitmapData
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function video_button(param1:int = 146, param2:int = 98)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            optional Integer(146)
+            optional Integer(98)
+            returns null
+            
+            body
+               maxstack 3
+               localcount 3
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  constructsuper 2
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("video_button",[PackageNamespace("")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace("flash.display"),"BitmapData")
+         pushscope
+         getlex QName(PackageNamespace("flash.display"),"BitmapData")
+         newclass 214
+         popscope
+         popscope
+         initproperty QName(PackageNamespace(""),"video_button")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

@@ -1,0 +1,273 @@
+package mx.messaging.events
+{
+   import flash.events.Event;
+   import mx.messaging.Channel;
+   
+   public class ChannelEvent extends Event
+   {
+      
+      public static const CONNECT:String = "channelConnect";
+      
+      public static const DISCONNECT:String = "channelDisconnect";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"CONNECT")
+               pushstring "channelConnect"
+               initproperty QName(PackageNamespace(""),"CONNECT")
+               findproperty QName(PackageNamespace(""),"DISCONNECT")
+               pushstring "channelDisconnect"
+               initproperty QName(PackageNamespace(""),"DISCONNECT")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var channel:Channel;
+      
+      public var connected:Boolean;
+      
+      public var reconnecting:Boolean;
+      
+      public var rejected:Boolean;
+      
+      public function ChannelEvent(param1:String, param2:Boolean = false, param3:Boolean = false, param4:Channel = null, param5:Boolean = false, param6:Boolean = false, param7:Boolean = false)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace("mx.messaging"),"Channel")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            optional False()
+            optional False()
+            optional Null()
+            optional False()
+            optional False()
+            optional False()
+            returns null
+            
+            body
+               maxstack 4
+               localcount 8
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  constructsuper 3
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PackageNamespace(""),"channel")
+                  getlocal0
+                  getlocal 5
+                  initproperty QName(PackageNamespace(""),"reconnecting")
+                  getlocal0
+                  getlocal 6
+                  initproperty QName(PackageNamespace(""),"rejected")
+                  getlocal0
+                  getlocal 7
+                  initproperty QName(PackageNamespace(""),"connected")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function createEvent(param1:String, param2:Channel = null, param3:Boolean = false, param4:Boolean = false, param5:Boolean = false) : ChannelEvent
+      {
+         trait method QName(PackageNamespace(""),"createEvent")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               flag HAS_OPTIONAL
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace("mx.messaging"),"Channel")
+               param QName(PackageNamespace(""),"Boolean")
+               param QName(PackageNamespace(""),"Boolean")
+               param QName(PackageNamespace(""),"Boolean")
+               optional Null()
+               optional False()
+               optional False()
+               optional False()
+               returns QName(PackageNamespace("mx.messaging.events"),"ChannelEvent")
+               
+               body
+                  maxstack 8
+                  localcount 6
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     pushfalse
+                     pushfalse
+                     getlocal2
+                     getlocal3
+                     getlocal 4
+                     getlocal 5
+                     construct 7
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get channelId() : String
+         {
+            trait getter QName(PackageNamespace(""),"channelId")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"String")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"channel")
+                        pushnull
+                        ifeq ofs0013
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"channel")
+                        getproperty QName(PackageNamespace(""),"id")
+                        returnvalue
+               ofs0013:
+                        pushnull
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override public function clone() : Event
+            {
+               trait method QName(PackageNamespace(""),"clone")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("flash.events"),"Event")
+                     
+                     body
+                        maxstack 8
+                        localcount 1
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict QName(PackageNamespace("mx.messaging.events"),"ChannelEvent")
+                           getlex QName(PackageNamespace(""),"type")
+                           getlex QName(PackageNamespace(""),"bubbles")
+                           getlex QName(PackageNamespace(""),"cancelable")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"channel")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"reconnecting")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"rejected")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"connected")
+                           constructprop QName(PackageNamespace("mx.messaging.events"),"ChannelEvent"), 7
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override public function toString() : String
+               {
+                  trait method QName(PackageNamespace(""),"toString")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"String")
+                        
+                        body
+                           maxstack 9
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(PackageNamespace(""),"formatToString")
+                              pushstring "ChannelEvent"
+                              pushstring "channelId"
+                              pushstring "reconnecting"
+                              pushstring "rejected"
+                              pushstring "type"
+                              pushstring "bubbles"
+                              pushstring "cancelable"
+                              pushstring "eventPhase"
+                              callproperty QName(PackageNamespace(""),"formatToString"), 8
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("ChannelEvent",[PackageNamespace("mx.messaging.events")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     pushscope
+                     getlex QName(PackageNamespace("flash.events"),"Event")
+                     newclass 155
+                     popscope
+                     popscope
+                     initproperty QName(PackageNamespace("mx.messaging.events"),"ChannelEvent")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

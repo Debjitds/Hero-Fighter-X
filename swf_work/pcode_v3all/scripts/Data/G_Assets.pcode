@@ -1,0 +1,1353 @@
+package Data
+{
+   public class G_Assets
+   {
+      
+      public static var _bg_battle2:Class;
+      
+      public static var _bg_battle3:Class;
+      
+      public static var _bg_battle4:Class;
+      
+      public static var _bg_story01:Class;
+      
+      public static var _bg_forest_mud:Class;
+      
+      public static var _bg_story02a:Class;
+      
+      public static var _bg_forest_night_ex:Class;
+      
+      public static var _bg_story02b:Class;
+      
+      public static var _bg_story02c:Class;
+      
+      public static var _bg_story03a:Class;
+      
+      public static var _bg_story03a_ex:Class;
+      
+      public static var _bg_story03b2:Class;
+      
+      public static var _bg_story03b:Class;
+      
+      public static var _bg_story03c:Class;
+      
+      public static var _bg_story03d:Class;
+      
+      public static var _bg_story04a:Class;
+      
+      public static var _bg_story04a_ex:Class;
+      
+      public static var _bg_story04b:Class;
+      
+      public static var _bg_story04b_ex:Class;
+      
+      public static var _bg_story04c:Class;
+      
+      public static var _bg_story05a:Class;
+      
+      public static var _bg_story05a_drama:Class;
+      
+      public static var _bg_story05b:Class;
+      
+      public static var _bg_story05b_drama:Class;
+      
+      public static var _bg_story06a:Class;
+      
+      public static var _bg_story06a_ex:Class;
+      
+      public static var _bg_story06b:Class;
+      
+      public static var _bg_story06b2:Class;
+      
+      public static var _bg_story06c:Class;
+      
+      public static var _bg_story06c_ex:Class;
+      
+      public static var _bg_story06d:Class;
+      
+      public static var _bg_story06d_ex:Class;
+      
+      public static var _bg_story06d2:Class;
+      
+      public static var _bg_story06d2_ex:Class;
+      
+      public static var _bg_story07a:Class;
+      
+      public static var _bg_desert:Class;
+      
+      public static var _bg_desert_ex:Class;
+      
+      public static var _bg_story07b:Class;
+      
+      public static var _bg_story07b_ex:Class;
+      
+      public static var _bg_story07b2:Class;
+      
+      public static var _bg_story07c:Class;
+      
+      public static var _bg_desertnight:Class;
+      
+      public static var _bg_desertnight_ex:Class;
+      
+      public static var _bg_story07d:Class;
+      
+      public static var _bg_prison:Class;
+      
+      public static var _bg_prison_ex:Class;
+      
+      public static var _bg_prison_drama:Class;
+      
+      public static var _bg_prison2:Class;
+      
+      public static var _bg_prison2_ex:Class;
+      
+      public static var _bg_room1:Class;
+      
+      public static var _bg_hill_dry:Class;
+      
+      public static var _bg_temple:Class;
+      
+      public static var _bg_rock_dry:Class;
+      
+      public static var _bg_trees_grass:Class;
+      
+      public static var _bg_trees_grass_night_ex:Class;
+      
+      public static var _bg_village:Class;
+      
+      public static var _bg_village2:Class;
+      
+      public static var _bg_story07d_ex:Class;
+      
+      public static var _ava_saws:Class;
+      
+      public static var _ava_saws__3:Class;
+      
+      public static var _ava_z_iceman__0:Class;
+      
+      public static var _ava_z_iceman__1:Class;
+      
+      public static var _ava_lucas:Class;
+      
+      public static var _ava_lucas__3:Class;
+      
+      public static var _ava_z_skull__0:Class;
+      
+      public static var _ava_z_skull__1:Class;
+      
+      public static var _ava_iczzy:Class;
+      
+      public static var _ava_iczzy__3:Class;
+      
+      public static var _ava_heater:Class;
+      
+      public static var _ava_heater__3:Class;
+      
+      public static var _ava_azrael:Class;
+      
+      public static var _ava_azrael__3:Class;
+      
+      public static var _ava_taylor:Class;
+      
+      public static var _ava_taylor__3:Class;
+      
+      public static var _ava_eason0:Class;
+      
+      public static var _ava_eason0__3:Class;
+      
+      public static var _ava_yaga:Class;
+      
+      public static var _ava_yaga__3:Class;
+      
+      public static var _ava_vivian:Class;
+      
+      public static var _ava_vivian__3:Class;
+      
+      public static var _ava_z_sorcerer01__0:Class;
+      
+      public static var _ava_z_sorcerer01__1:Class;
+      
+      public static var _ava_z_swordsman01__0:Class;
+      
+      public static var _ava_z_swordsman01__1:Class;
+      
+      public static var _ava_z_infantry01__0:Class;
+      
+      public static var _ava_z_infantry01__1:Class;
+      
+      public static var _ava_z_sickle01__0:Class;
+      
+      public static var _ava_z_sickle01__1:Class;
+      
+      public static var _ava_legge:Class;
+      
+      public static var _ava_legge__3:Class;
+      
+      public static var _ava_z_axeman__0:Class;
+      
+      public static var _ava_z_axeman__1:Class;
+      
+      public static var _ava_jason:Class;
+      
+      public static var _ava_jason__3:Class;
+      
+      public static var _ava_z_archer01__0:Class;
+      
+      public static var _ava_z_archer01__1:Class;
+      
+      public static var _ava_leo:Class;
+      
+      public static var _ava_leo__3:Class;
+      
+      public static var _ava_giggs:Class;
+      
+      public static var _ava_giggs__3:Class;
+      
+      public static var _ava_sinan:Class;
+      
+      public static var _ava_sinan__3:Class;
+      
+      public static var _ava_gordon:Class;
+      
+      public static var _ava_gordon__3:Class;
+      
+      public static var _ava_eason:Class;
+      
+      public static var _ava_eason__3:Class;
+      
+      public static var _ava_z_villager01__0:Class;
+      
+      public static var _ava_z_villager01__1:Class;
+      
+      public static var _ava_jenny:Class;
+      
+      public static var _ava_jenny__3:Class;
+      
+      public static var _ava_z_bandit01__0:Class;
+      
+      public static var _ava_z_bandit01__1:Class;
+      
+      public static var _ava_shawn:Class;
+      
+      public static var _ava_shawn__3:Class;
+      
+      public static var _ava_z_cavalry01__0:Class;
+      
+      public static var _ava_z_cavalry01__1:Class;
+      
+      public static var _ava_z_dagger01__0:Class;
+      
+      public static var _ava_z_dagger01__1:Class;
+      
+      public static var _ava_drew:Class;
+      
+      public static var _ava_drew__3:Class;
+      
+      public static var _ava_livermore:Class;
+      
+      public static var _ava_livermore__0:Class;
+      
+      public static var _ava_livermore__3:Class;
+      
+      public static var _ava_livermore__4:Class;
+      
+      public static var _ava_z_woman01__0:Class;
+      
+      public static var _ava_z_woman01__1:Class;
+      
+      public static var _ava_titto:Class;
+      
+      public static var _ava_titto__3:Class;
+      
+      public static var _ava_z_wrestler__0:Class;
+      
+      public static var _ava_z_wrestler__1:Class;
+      
+      public static var _ava_raye:Class;
+      
+      public static var _ava_raye__3:Class;
+      
+      public static var _ava_horse_triceratops__1:Class;
+      
+      public static var _ava_horse__1:Class;
+      
+      public static var _ava_horse_monster__1:Class;
+      
+      public static var mp3_000:Class;
+      
+      public static var mp3_001:Class;
+      
+      public static var mp3_002:Class;
+      
+      public static var mp3_003:Class;
+      
+      public static var mp3_004:Class;
+      
+      public static var mp3_005:Class;
+      
+      public static var mp3_006:Class;
+      
+      public static var mp3_007:Class;
+      
+      public static var mp3_008:Class;
+      
+      public static var mp3_009:Class;
+      
+      public static var mp3_010:Class;
+      
+      public static var mp3_011:Class;
+      
+      public static var mp3_012:Class;
+      
+      public static var mp3_013:Class;
+      
+      public static var mp3_014:Class;
+      
+      public static var mp3_015:Class;
+      
+      public static var mp3_016:Class;
+      
+      public static var mp3_017:Class;
+      
+      public static var mp3_018:Class;
+      
+      public static var mp3_019:Class;
+      
+      public static var mp3_020:Class;
+      
+      public static var mp3_021:Class;
+      
+      public static var mp3_022:Class;
+      
+      public static var mp3_023:Class;
+      
+      public static var mp3_024:Class;
+      
+      public static var mp3_025:Class;
+      
+      public static var mp3_026:Class;
+      
+      public static var mp3_027:Class;
+      
+      public static var mp3_028:Class;
+      
+      public static var mp3_029:Class;
+      
+      public static var mp3_030:Class;
+      
+      public static var mp3_031:Class;
+      
+      public static var mp3_032:Class;
+      
+      public static var mp3_033:Class;
+      
+      public static var mp3_034:Class;
+      
+      public static var mp3_035:Class;
+      
+      public static var mp3_036:Class;
+      
+      public static var mp3_037:Class;
+      
+      public static var mp3_038:Class;
+      
+      public static var mp3_039:Class;
+      
+      public static var mp3_040:Class;
+      
+      public static var mp3_041:Class;
+      
+      public static var mp3_042:Class;
+      
+      public static var mp3_043:Class;
+      
+      public static var mp3_044:Class;
+      
+      public static var mp3_045:Class;
+      
+      public static var mp3_046:Class;
+      
+      public static var mp3_047:Class;
+      
+      public static var mp3_048:Class;
+      
+      public static var mp3_049:Class;
+      
+      public static var mp3_050:Class;
+      
+      public static var mp3_051:Class;
+      
+      public static var mp3_052:Class;
+      
+      public static var mp3_053:Class;
+      
+      public static var mp3_054:Class;
+      
+      public static var mp3_055:Class;
+      
+      public static var mp3_056:Class;
+      
+      public static var mp3_057:Class;
+      
+      public static var mp3_058:Class;
+      
+      public static var mp3_059:Class;
+      
+      public static var mp3_060:Class;
+      
+      public static var mp3_061:Class;
+      
+      public static var mp3_062:Class;
+      
+      public static var mp3_063:Class;
+      
+      public static var mp3_064:Class;
+      
+      public static var mp3_065:Class;
+      
+      public static var mp3_066:Class;
+      
+      public static var mp3_067:Class;
+      
+      public static var mp3_068:Class;
+      
+      public static var mp3_069:Class;
+      
+      public static var mp3_070:Class;
+      
+      public static var mp3_071:Class;
+      
+      public static var mp3_072:Class;
+      
+      public static var mp3_073:Class;
+      
+      public static var mp3_074:Class;
+      
+      public static var mp3_075:Class;
+      
+      public static var mp3_076:Class;
+      
+      public static var mp3_077:Class;
+      
+      public static var mp3_078:Class;
+      
+      public static var mp3_079:Class;
+      
+      public static var mp3_080:Class;
+      
+      public static var mp3_081:Class;
+      
+      public static var mp3_082:Class;
+      
+      public static var mp3_083:Class;
+      
+      public static var mp3_084:Class;
+      
+      public static var mp3_085:Class;
+      
+      public static var mp3_086:Class;
+      
+      public static var mp3_087:Class;
+      
+      public static var mp3_088:Class;
+      
+      public static var mp3_089:Class;
+      
+      public static var mp3_090:Class;
+      
+      public static var mp3_091:Class;
+      
+      public static var mp3_092:Class;
+      
+      public static var mp3_093:Class;
+      
+      public static var mp3_094:Class;
+      
+      public static var mp3_095:Class;
+      
+      public static var mp3_096:Class;
+      
+      public static var mp3_097:Class;
+      
+      public static var mp3_098:Class;
+      
+      public static var mp3_099:Class;
+      
+      public static var mp3_100:Class;
+      
+      public static var mp3_101:Class;
+      
+      public static var mp3_102:Class;
+      
+      public static var mp3_103:Class;
+      
+      public static var mp3_104:Class;
+      
+      public static var mp3_105:Class;
+      
+      public static var goGoGo_LeftCls:Class;
+      
+      public static var goGoGo_RightCls:Class;
+      
+      public static var clear1Cls:Class;
+      
+      public static var clear2Cls:Class;
+      
+      public static var clear3Cls:Class;
+      
+      public static var clear4Cls:Class;
+      
+      public static var clear5Cls:Class;
+      
+      public static var _map0:Class;
+      
+      public static var _map1:Class;
+      
+      public static var _map2:Class;
+      
+      public static var _map3:Class;
+      
+      public static var _map4:Class;
+      
+      public static var _map5:Class;
+      
+      public static var _map6:Class;
+      
+      public static var _map7:Class;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"_bg_battle2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_battle2")
+               setproperty QName(PackageNamespace(""),"_bg_battle2")
+               findproperty QName(PackageNamespace(""),"_bg_battle3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_battle3")
+               setproperty QName(PackageNamespace(""),"_bg_battle3")
+               findproperty QName(PackageNamespace(""),"_bg_battle4")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_battle4")
+               setproperty QName(PackageNamespace(""),"_bg_battle4")
+               findproperty QName(PackageNamespace(""),"_bg_story01")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story01")
+               setproperty QName(PackageNamespace(""),"_bg_story01")
+               findproperty QName(PackageNamespace(""),"_bg_forest_mud")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_forest_mud")
+               setproperty QName(PackageNamespace(""),"_bg_forest_mud")
+               findproperty QName(PackageNamespace(""),"_bg_story02a")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story02a")
+               setproperty QName(PackageNamespace(""),"_bg_story02a")
+               findproperty QName(PackageNamespace(""),"_bg_forest_night_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_forest_night_ex")
+               setproperty QName(PackageNamespace(""),"_bg_forest_night_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story02b")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story02b")
+               setproperty QName(PackageNamespace(""),"_bg_story02b")
+               findproperty QName(PackageNamespace(""),"_bg_story02c")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story02c")
+               setproperty QName(PackageNamespace(""),"_bg_story02c")
+               findproperty QName(PackageNamespace(""),"_bg_story03a")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story03a")
+               setproperty QName(PackageNamespace(""),"_bg_story03a")
+               findproperty QName(PackageNamespace(""),"_bg_story03a_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story03a_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story03a_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story03b2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story03b2")
+               setproperty QName(PackageNamespace(""),"_bg_story03b2")
+               findproperty QName(PackageNamespace(""),"_bg_story03b")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story03b")
+               setproperty QName(PackageNamespace(""),"_bg_story03b")
+               findproperty QName(PackageNamespace(""),"_bg_story03c")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story03c")
+               setproperty QName(PackageNamespace(""),"_bg_story03c")
+               findproperty QName(PackageNamespace(""),"_bg_story03d")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story03d")
+               setproperty QName(PackageNamespace(""),"_bg_story03d")
+               findproperty QName(PackageNamespace(""),"_bg_story04a")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story04a")
+               setproperty QName(PackageNamespace(""),"_bg_story04a")
+               findproperty QName(PackageNamespace(""),"_bg_story04a_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story04a_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story04a_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story04b")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story04b")
+               setproperty QName(PackageNamespace(""),"_bg_story04b")
+               findproperty QName(PackageNamespace(""),"_bg_story04b_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story04b_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story04b_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story04c")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story04c")
+               setproperty QName(PackageNamespace(""),"_bg_story04c")
+               findproperty QName(PackageNamespace(""),"_bg_story05a")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story05a")
+               setproperty QName(PackageNamespace(""),"_bg_story05a")
+               findproperty QName(PackageNamespace(""),"_bg_story05a_drama")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story05a_drama")
+               setproperty QName(PackageNamespace(""),"_bg_story05a_drama")
+               findproperty QName(PackageNamespace(""),"_bg_story05b")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story05b")
+               setproperty QName(PackageNamespace(""),"_bg_story05b")
+               findproperty QName(PackageNamespace(""),"_bg_story05b_drama")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story05b_drama")
+               setproperty QName(PackageNamespace(""),"_bg_story05b_drama")
+               findproperty QName(PackageNamespace(""),"_bg_story06a")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06a")
+               setproperty QName(PackageNamespace(""),"_bg_story06a")
+               findproperty QName(PackageNamespace(""),"_bg_story06a_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06a_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story06a_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story06b")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06b")
+               setproperty QName(PackageNamespace(""),"_bg_story06b")
+               findproperty QName(PackageNamespace(""),"_bg_story06b2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06b2")
+               setproperty QName(PackageNamespace(""),"_bg_story06b2")
+               findproperty QName(PackageNamespace(""),"_bg_story06c")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06c")
+               setproperty QName(PackageNamespace(""),"_bg_story06c")
+               findproperty QName(PackageNamespace(""),"_bg_story06c_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06c_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story06c_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story06d")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06d")
+               setproperty QName(PackageNamespace(""),"_bg_story06d")
+               findproperty QName(PackageNamespace(""),"_bg_story06d_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06d_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story06d_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story06d2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06d2")
+               setproperty QName(PackageNamespace(""),"_bg_story06d2")
+               findproperty QName(PackageNamespace(""),"_bg_story06d2_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story06d2_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story06d2_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story07a")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story07a")
+               setproperty QName(PackageNamespace(""),"_bg_story07a")
+               findproperty QName(PackageNamespace(""),"_bg_desert")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_desert")
+               setproperty QName(PackageNamespace(""),"_bg_desert")
+               findproperty QName(PackageNamespace(""),"_bg_desert_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_desert_ex")
+               setproperty QName(PackageNamespace(""),"_bg_desert_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story07b")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story07b")
+               setproperty QName(PackageNamespace(""),"_bg_story07b")
+               findproperty QName(PackageNamespace(""),"_bg_story07b_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story07b_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story07b_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story07b2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story07b2")
+               setproperty QName(PackageNamespace(""),"_bg_story07b2")
+               findproperty QName(PackageNamespace(""),"_bg_story07c")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story07c")
+               setproperty QName(PackageNamespace(""),"_bg_story07c")
+               findproperty QName(PackageNamespace(""),"_bg_desertnight")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_desertnight")
+               setproperty QName(PackageNamespace(""),"_bg_desertnight")
+               findproperty QName(PackageNamespace(""),"_bg_desertnight_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_desertnight_ex")
+               setproperty QName(PackageNamespace(""),"_bg_desertnight_ex")
+               findproperty QName(PackageNamespace(""),"_bg_story07d")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story07d")
+               setproperty QName(PackageNamespace(""),"_bg_story07d")
+               findproperty QName(PackageNamespace(""),"_bg_prison")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_prison")
+               setproperty QName(PackageNamespace(""),"_bg_prison")
+               findproperty QName(PackageNamespace(""),"_bg_prison_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_prison_ex")
+               setproperty QName(PackageNamespace(""),"_bg_prison_ex")
+               findproperty QName(PackageNamespace(""),"_bg_prison_drama")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_prison_drama")
+               setproperty QName(PackageNamespace(""),"_bg_prison_drama")
+               findproperty QName(PackageNamespace(""),"_bg_prison2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_prison2")
+               setproperty QName(PackageNamespace(""),"_bg_prison2")
+               findproperty QName(PackageNamespace(""),"_bg_prison2_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_prison2_ex")
+               setproperty QName(PackageNamespace(""),"_bg_prison2_ex")
+               findproperty QName(PackageNamespace(""),"_bg_room1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_room1")
+               setproperty QName(PackageNamespace(""),"_bg_room1")
+               findproperty QName(PackageNamespace(""),"_bg_hill_dry")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_hill_dry")
+               setproperty QName(PackageNamespace(""),"_bg_hill_dry")
+               findproperty QName(PackageNamespace(""),"_bg_temple")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_temple")
+               setproperty QName(PackageNamespace(""),"_bg_temple")
+               findproperty QName(PackageNamespace(""),"_bg_rock_dry")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_rock_dry")
+               setproperty QName(PackageNamespace(""),"_bg_rock_dry")
+               findproperty QName(PackageNamespace(""),"_bg_trees_grass")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_trees_grass")
+               setproperty QName(PackageNamespace(""),"_bg_trees_grass")
+               findproperty QName(PackageNamespace(""),"_bg_trees_grass_night_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_trees_grass_night_ex")
+               setproperty QName(PackageNamespace(""),"_bg_trees_grass_night_ex")
+               findproperty QName(PackageNamespace(""),"_bg_village")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_village")
+               setproperty QName(PackageNamespace(""),"_bg_village")
+               findproperty QName(PackageNamespace(""),"_bg_village2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_village2")
+               setproperty QName(PackageNamespace(""),"_bg_village2")
+               findproperty QName(PackageNamespace(""),"_bg_story07d_ex")
+               getlex QName(PackageNamespace("Data"),"G_Assets__bg_story07d_ex")
+               setproperty QName(PackageNamespace(""),"_bg_story07d_ex")
+               findproperty QName(PackageNamespace(""),"_ava_saws")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_saws")
+               setproperty QName(PackageNamespace(""),"_ava_saws")
+               findproperty QName(PackageNamespace(""),"_ava_saws__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_saws__3")
+               setproperty QName(PackageNamespace(""),"_ava_saws__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_iceman__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_iceman__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_iceman__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_iceman__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_iceman__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_iceman__1")
+               findproperty QName(PackageNamespace(""),"_ava_lucas")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_lucas")
+               setproperty QName(PackageNamespace(""),"_ava_lucas")
+               findproperty QName(PackageNamespace(""),"_ava_lucas__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_lucas__3")
+               setproperty QName(PackageNamespace(""),"_ava_lucas__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_skull__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_skull__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_skull__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_skull__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_skull__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_skull__1")
+               findproperty QName(PackageNamespace(""),"_ava_iczzy")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_iczzy")
+               setproperty QName(PackageNamespace(""),"_ava_iczzy")
+               findproperty QName(PackageNamespace(""),"_ava_iczzy__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_iczzy__3")
+               setproperty QName(PackageNamespace(""),"_ava_iczzy__3")
+               findproperty QName(PackageNamespace(""),"_ava_heater")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_heater")
+               setproperty QName(PackageNamespace(""),"_ava_heater")
+               findproperty QName(PackageNamespace(""),"_ava_heater__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_heater__3")
+               setproperty QName(PackageNamespace(""),"_ava_heater__3")
+               findproperty QName(PackageNamespace(""),"_ava_azrael")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_azrael")
+               setproperty QName(PackageNamespace(""),"_ava_azrael")
+               findproperty QName(PackageNamespace(""),"_ava_azrael__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_azrael__3")
+               setproperty QName(PackageNamespace(""),"_ava_azrael__3")
+               findproperty QName(PackageNamespace(""),"_ava_taylor")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_taylor")
+               setproperty QName(PackageNamespace(""),"_ava_taylor")
+               findproperty QName(PackageNamespace(""),"_ava_taylor__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_taylor__3")
+               setproperty QName(PackageNamespace(""),"_ava_taylor__3")
+               findproperty QName(PackageNamespace(""),"_ava_eason0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_eason0")
+               setproperty QName(PackageNamespace(""),"_ava_eason0")
+               findproperty QName(PackageNamespace(""),"_ava_eason0__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_eason0__3")
+               setproperty QName(PackageNamespace(""),"_ava_eason0__3")
+               findproperty QName(PackageNamespace(""),"_ava_yaga")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_yaga")
+               setproperty QName(PackageNamespace(""),"_ava_yaga")
+               findproperty QName(PackageNamespace(""),"_ava_yaga__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_yaga__3")
+               setproperty QName(PackageNamespace(""),"_ava_yaga__3")
+               findproperty QName(PackageNamespace(""),"_ava_vivian")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_vivian")
+               setproperty QName(PackageNamespace(""),"_ava_vivian")
+               findproperty QName(PackageNamespace(""),"_ava_vivian__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_vivian__3")
+               setproperty QName(PackageNamespace(""),"_ava_vivian__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_sorcerer01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_sorcerer01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_sorcerer01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_sorcerer01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_sorcerer01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_sorcerer01__1")
+               findproperty QName(PackageNamespace(""),"_ava_z_swordsman01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_swordsman01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_swordsman01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_swordsman01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_swordsman01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_swordsman01__1")
+               findproperty QName(PackageNamespace(""),"_ava_z_infantry01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_infantry01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_infantry01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_infantry01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_infantry01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_infantry01__1")
+               findproperty QName(PackageNamespace(""),"_ava_z_sickle01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_sickle01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_sickle01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_sickle01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_sickle01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_sickle01__1")
+               findproperty QName(PackageNamespace(""),"_ava_legge")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_legge")
+               setproperty QName(PackageNamespace(""),"_ava_legge")
+               findproperty QName(PackageNamespace(""),"_ava_legge__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_legge__3")
+               setproperty QName(PackageNamespace(""),"_ava_legge__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_axeman__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_axeman__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_axeman__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_axeman__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_axeman__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_axeman__1")
+               findproperty QName(PackageNamespace(""),"_ava_jason")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_jason")
+               setproperty QName(PackageNamespace(""),"_ava_jason")
+               findproperty QName(PackageNamespace(""),"_ava_jason__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_jason__3")
+               setproperty QName(PackageNamespace(""),"_ava_jason__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_archer01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_archer01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_archer01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_archer01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_archer01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_archer01__1")
+               findproperty QName(PackageNamespace(""),"_ava_leo")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_leo")
+               setproperty QName(PackageNamespace(""),"_ava_leo")
+               findproperty QName(PackageNamespace(""),"_ava_leo__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_leo__3")
+               setproperty QName(PackageNamespace(""),"_ava_leo__3")
+               findproperty QName(PackageNamespace(""),"_ava_giggs")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_giggs")
+               setproperty QName(PackageNamespace(""),"_ava_giggs")
+               findproperty QName(PackageNamespace(""),"_ava_giggs__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_giggs__3")
+               setproperty QName(PackageNamespace(""),"_ava_giggs__3")
+               findproperty QName(PackageNamespace(""),"_ava_sinan")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_sinan")
+               setproperty QName(PackageNamespace(""),"_ava_sinan")
+               findproperty QName(PackageNamespace(""),"_ava_sinan__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_sinan__3")
+               setproperty QName(PackageNamespace(""),"_ava_sinan__3")
+               findproperty QName(PackageNamespace(""),"_ava_gordon")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_gordon")
+               setproperty QName(PackageNamespace(""),"_ava_gordon")
+               findproperty QName(PackageNamespace(""),"_ava_gordon__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_gordon__3")
+               setproperty QName(PackageNamespace(""),"_ava_gordon__3")
+               findproperty QName(PackageNamespace(""),"_ava_eason")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_eason")
+               setproperty QName(PackageNamespace(""),"_ava_eason")
+               findproperty QName(PackageNamespace(""),"_ava_eason__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_eason__3")
+               setproperty QName(PackageNamespace(""),"_ava_eason__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_villager01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_villager01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_villager01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_villager01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_villager01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_villager01__1")
+               findproperty QName(PackageNamespace(""),"_ava_jenny")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_jenny")
+               setproperty QName(PackageNamespace(""),"_ava_jenny")
+               findproperty QName(PackageNamespace(""),"_ava_jenny__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_jenny__3")
+               setproperty QName(PackageNamespace(""),"_ava_jenny__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_bandit01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_bandit01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_bandit01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_bandit01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_bandit01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_bandit01__1")
+               findproperty QName(PackageNamespace(""),"_ava_shawn")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_shawn")
+               setproperty QName(PackageNamespace(""),"_ava_shawn")
+               findproperty QName(PackageNamespace(""),"_ava_shawn__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_shawn__3")
+               setproperty QName(PackageNamespace(""),"_ava_shawn__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_cavalry01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_cavalry01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_cavalry01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_cavalry01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_cavalry01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_cavalry01__1")
+               findproperty QName(PackageNamespace(""),"_ava_z_dagger01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_dagger01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_dagger01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_dagger01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_dagger01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_dagger01__1")
+               findproperty QName(PackageNamespace(""),"_ava_drew")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_drew")
+               setproperty QName(PackageNamespace(""),"_ava_drew")
+               findproperty QName(PackageNamespace(""),"_ava_drew__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_drew__3")
+               setproperty QName(PackageNamespace(""),"_ava_drew__3")
+               findproperty QName(PackageNamespace(""),"_ava_livermore")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_livermore")
+               setproperty QName(PackageNamespace(""),"_ava_livermore")
+               findproperty QName(PackageNamespace(""),"_ava_livermore__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_livermore__0")
+               setproperty QName(PackageNamespace(""),"_ava_livermore__0")
+               findproperty QName(PackageNamespace(""),"_ava_livermore__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_livermore__3")
+               setproperty QName(PackageNamespace(""),"_ava_livermore__3")
+               findproperty QName(PackageNamespace(""),"_ava_livermore__4")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_livermore__4")
+               setproperty QName(PackageNamespace(""),"_ava_livermore__4")
+               findproperty QName(PackageNamespace(""),"_ava_z_woman01__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_woman01__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_woman01__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_woman01__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_woman01__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_woman01__1")
+               findproperty QName(PackageNamespace(""),"_ava_titto")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_titto")
+               setproperty QName(PackageNamespace(""),"_ava_titto")
+               findproperty QName(PackageNamespace(""),"_ava_titto__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_titto__3")
+               setproperty QName(PackageNamespace(""),"_ava_titto__3")
+               findproperty QName(PackageNamespace(""),"_ava_z_wrestler__0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_wrestler__0")
+               setproperty QName(PackageNamespace(""),"_ava_z_wrestler__0")
+               findproperty QName(PackageNamespace(""),"_ava_z_wrestler__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_z_wrestler__1")
+               setproperty QName(PackageNamespace(""),"_ava_z_wrestler__1")
+               findproperty QName(PackageNamespace(""),"_ava_raye")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_raye")
+               setproperty QName(PackageNamespace(""),"_ava_raye")
+               findproperty QName(PackageNamespace(""),"_ava_raye__3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_raye__3")
+               setproperty QName(PackageNamespace(""),"_ava_raye__3")
+               findproperty QName(PackageNamespace(""),"_ava_horse_triceratops__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_horse_triceratops__1")
+               setproperty QName(PackageNamespace(""),"_ava_horse_triceratops__1")
+               findproperty QName(PackageNamespace(""),"_ava_horse__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_horse__1")
+               setproperty QName(PackageNamespace(""),"_ava_horse__1")
+               findproperty QName(PackageNamespace(""),"_ava_horse_monster__1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__ava_horse_monster__1")
+               setproperty QName(PackageNamespace(""),"_ava_horse_monster__1")
+               findproperty QName(PackageNamespace(""),"mp3_000")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_000")
+               setproperty QName(PackageNamespace(""),"mp3_000")
+               findproperty QName(PackageNamespace(""),"mp3_001")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_001")
+               setproperty QName(PackageNamespace(""),"mp3_001")
+               findproperty QName(PackageNamespace(""),"mp3_002")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_002")
+               setproperty QName(PackageNamespace(""),"mp3_002")
+               findproperty QName(PackageNamespace(""),"mp3_003")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_003")
+               setproperty QName(PackageNamespace(""),"mp3_003")
+               findproperty QName(PackageNamespace(""),"mp3_004")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_004")
+               setproperty QName(PackageNamespace(""),"mp3_004")
+               findproperty QName(PackageNamespace(""),"mp3_005")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_005")
+               setproperty QName(PackageNamespace(""),"mp3_005")
+               findproperty QName(PackageNamespace(""),"mp3_006")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_006")
+               setproperty QName(PackageNamespace(""),"mp3_006")
+               findproperty QName(PackageNamespace(""),"mp3_007")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_007")
+               setproperty QName(PackageNamespace(""),"mp3_007")
+               findproperty QName(PackageNamespace(""),"mp3_008")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_008")
+               setproperty QName(PackageNamespace(""),"mp3_008")
+               findproperty QName(PackageNamespace(""),"mp3_009")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_009")
+               setproperty QName(PackageNamespace(""),"mp3_009")
+               findproperty QName(PackageNamespace(""),"mp3_010")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_010")
+               setproperty QName(PackageNamespace(""),"mp3_010")
+               findproperty QName(PackageNamespace(""),"mp3_011")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_011")
+               setproperty QName(PackageNamespace(""),"mp3_011")
+               findproperty QName(PackageNamespace(""),"mp3_012")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_012")
+               setproperty QName(PackageNamespace(""),"mp3_012")
+               findproperty QName(PackageNamespace(""),"mp3_013")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_013")
+               setproperty QName(PackageNamespace(""),"mp3_013")
+               findproperty QName(PackageNamespace(""),"mp3_014")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_014")
+               setproperty QName(PackageNamespace(""),"mp3_014")
+               findproperty QName(PackageNamespace(""),"mp3_015")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_015")
+               setproperty QName(PackageNamespace(""),"mp3_015")
+               findproperty QName(PackageNamespace(""),"mp3_016")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_016")
+               setproperty QName(PackageNamespace(""),"mp3_016")
+               findproperty QName(PackageNamespace(""),"mp3_017")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_017")
+               setproperty QName(PackageNamespace(""),"mp3_017")
+               findproperty QName(PackageNamespace(""),"mp3_018")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_018")
+               setproperty QName(PackageNamespace(""),"mp3_018")
+               findproperty QName(PackageNamespace(""),"mp3_019")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_019")
+               setproperty QName(PackageNamespace(""),"mp3_019")
+               findproperty QName(PackageNamespace(""),"mp3_020")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_020")
+               setproperty QName(PackageNamespace(""),"mp3_020")
+               findproperty QName(PackageNamespace(""),"mp3_021")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_021")
+               setproperty QName(PackageNamespace(""),"mp3_021")
+               findproperty QName(PackageNamespace(""),"mp3_022")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_022")
+               setproperty QName(PackageNamespace(""),"mp3_022")
+               findproperty QName(PackageNamespace(""),"mp3_023")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_023")
+               setproperty QName(PackageNamespace(""),"mp3_023")
+               findproperty QName(PackageNamespace(""),"mp3_024")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_024")
+               setproperty QName(PackageNamespace(""),"mp3_024")
+               findproperty QName(PackageNamespace(""),"mp3_025")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_025")
+               setproperty QName(PackageNamespace(""),"mp3_025")
+               findproperty QName(PackageNamespace(""),"mp3_026")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_026")
+               setproperty QName(PackageNamespace(""),"mp3_026")
+               findproperty QName(PackageNamespace(""),"mp3_027")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_027")
+               setproperty QName(PackageNamespace(""),"mp3_027")
+               findproperty QName(PackageNamespace(""),"mp3_028")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_028")
+               setproperty QName(PackageNamespace(""),"mp3_028")
+               findproperty QName(PackageNamespace(""),"mp3_029")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_029")
+               setproperty QName(PackageNamespace(""),"mp3_029")
+               findproperty QName(PackageNamespace(""),"mp3_030")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_030")
+               setproperty QName(PackageNamespace(""),"mp3_030")
+               findproperty QName(PackageNamespace(""),"mp3_031")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_031")
+               setproperty QName(PackageNamespace(""),"mp3_031")
+               findproperty QName(PackageNamespace(""),"mp3_032")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_032")
+               setproperty QName(PackageNamespace(""),"mp3_032")
+               findproperty QName(PackageNamespace(""),"mp3_033")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_033")
+               setproperty QName(PackageNamespace(""),"mp3_033")
+               findproperty QName(PackageNamespace(""),"mp3_034")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_034")
+               setproperty QName(PackageNamespace(""),"mp3_034")
+               findproperty QName(PackageNamespace(""),"mp3_035")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_035")
+               setproperty QName(PackageNamespace(""),"mp3_035")
+               findproperty QName(PackageNamespace(""),"mp3_036")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_036")
+               setproperty QName(PackageNamespace(""),"mp3_036")
+               findproperty QName(PackageNamespace(""),"mp3_037")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_037")
+               setproperty QName(PackageNamespace(""),"mp3_037")
+               findproperty QName(PackageNamespace(""),"mp3_038")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_038")
+               setproperty QName(PackageNamespace(""),"mp3_038")
+               findproperty QName(PackageNamespace(""),"mp3_039")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_039")
+               setproperty QName(PackageNamespace(""),"mp3_039")
+               findproperty QName(PackageNamespace(""),"mp3_040")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_040")
+               setproperty QName(PackageNamespace(""),"mp3_040")
+               findproperty QName(PackageNamespace(""),"mp3_041")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_041")
+               setproperty QName(PackageNamespace(""),"mp3_041")
+               findproperty QName(PackageNamespace(""),"mp3_042")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_042")
+               setproperty QName(PackageNamespace(""),"mp3_042")
+               findproperty QName(PackageNamespace(""),"mp3_043")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_043")
+               setproperty QName(PackageNamespace(""),"mp3_043")
+               findproperty QName(PackageNamespace(""),"mp3_044")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_044")
+               setproperty QName(PackageNamespace(""),"mp3_044")
+               findproperty QName(PackageNamespace(""),"mp3_045")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_045")
+               setproperty QName(PackageNamespace(""),"mp3_045")
+               findproperty QName(PackageNamespace(""),"mp3_046")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_046")
+               setproperty QName(PackageNamespace(""),"mp3_046")
+               findproperty QName(PackageNamespace(""),"mp3_047")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_047")
+               setproperty QName(PackageNamespace(""),"mp3_047")
+               findproperty QName(PackageNamespace(""),"mp3_048")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_048")
+               setproperty QName(PackageNamespace(""),"mp3_048")
+               findproperty QName(PackageNamespace(""),"mp3_049")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_049")
+               setproperty QName(PackageNamespace(""),"mp3_049")
+               findproperty QName(PackageNamespace(""),"mp3_050")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_050")
+               setproperty QName(PackageNamespace(""),"mp3_050")
+               findproperty QName(PackageNamespace(""),"mp3_051")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_051")
+               setproperty QName(PackageNamespace(""),"mp3_051")
+               findproperty QName(PackageNamespace(""),"mp3_052")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_052")
+               setproperty QName(PackageNamespace(""),"mp3_052")
+               findproperty QName(PackageNamespace(""),"mp3_053")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_053")
+               setproperty QName(PackageNamespace(""),"mp3_053")
+               findproperty QName(PackageNamespace(""),"mp3_054")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_054")
+               setproperty QName(PackageNamespace(""),"mp3_054")
+               findproperty QName(PackageNamespace(""),"mp3_055")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_055")
+               setproperty QName(PackageNamespace(""),"mp3_055")
+               findproperty QName(PackageNamespace(""),"mp3_056")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_056")
+               setproperty QName(PackageNamespace(""),"mp3_056")
+               findproperty QName(PackageNamespace(""),"mp3_057")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_057")
+               setproperty QName(PackageNamespace(""),"mp3_057")
+               findproperty QName(PackageNamespace(""),"mp3_058")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_058")
+               setproperty QName(PackageNamespace(""),"mp3_058")
+               findproperty QName(PackageNamespace(""),"mp3_059")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_059")
+               setproperty QName(PackageNamespace(""),"mp3_059")
+               findproperty QName(PackageNamespace(""),"mp3_060")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_060")
+               setproperty QName(PackageNamespace(""),"mp3_060")
+               findproperty QName(PackageNamespace(""),"mp3_061")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_061")
+               setproperty QName(PackageNamespace(""),"mp3_061")
+               findproperty QName(PackageNamespace(""),"mp3_062")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_062")
+               setproperty QName(PackageNamespace(""),"mp3_062")
+               findproperty QName(PackageNamespace(""),"mp3_063")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_063")
+               setproperty QName(PackageNamespace(""),"mp3_063")
+               findproperty QName(PackageNamespace(""),"mp3_064")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_064")
+               setproperty QName(PackageNamespace(""),"mp3_064")
+               findproperty QName(PackageNamespace(""),"mp3_065")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_065")
+               setproperty QName(PackageNamespace(""),"mp3_065")
+               findproperty QName(PackageNamespace(""),"mp3_066")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_066")
+               setproperty QName(PackageNamespace(""),"mp3_066")
+               findproperty QName(PackageNamespace(""),"mp3_067")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_067")
+               setproperty QName(PackageNamespace(""),"mp3_067")
+               findproperty QName(PackageNamespace(""),"mp3_068")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_068")
+               setproperty QName(PackageNamespace(""),"mp3_068")
+               findproperty QName(PackageNamespace(""),"mp3_069")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_069")
+               setproperty QName(PackageNamespace(""),"mp3_069")
+               findproperty QName(PackageNamespace(""),"mp3_070")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_070")
+               setproperty QName(PackageNamespace(""),"mp3_070")
+               findproperty QName(PackageNamespace(""),"mp3_071")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_071")
+               setproperty QName(PackageNamespace(""),"mp3_071")
+               findproperty QName(PackageNamespace(""),"mp3_072")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_072")
+               setproperty QName(PackageNamespace(""),"mp3_072")
+               findproperty QName(PackageNamespace(""),"mp3_073")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_073")
+               setproperty QName(PackageNamespace(""),"mp3_073")
+               findproperty QName(PackageNamespace(""),"mp3_074")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_074")
+               setproperty QName(PackageNamespace(""),"mp3_074")
+               findproperty QName(PackageNamespace(""),"mp3_075")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_075")
+               setproperty QName(PackageNamespace(""),"mp3_075")
+               findproperty QName(PackageNamespace(""),"mp3_076")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_076")
+               setproperty QName(PackageNamespace(""),"mp3_076")
+               findproperty QName(PackageNamespace(""),"mp3_077")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_077")
+               setproperty QName(PackageNamespace(""),"mp3_077")
+               findproperty QName(PackageNamespace(""),"mp3_078")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_078")
+               setproperty QName(PackageNamespace(""),"mp3_078")
+               findproperty QName(PackageNamespace(""),"mp3_079")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_079")
+               setproperty QName(PackageNamespace(""),"mp3_079")
+               findproperty QName(PackageNamespace(""),"mp3_080")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_080")
+               setproperty QName(PackageNamespace(""),"mp3_080")
+               findproperty QName(PackageNamespace(""),"mp3_081")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_081")
+               setproperty QName(PackageNamespace(""),"mp3_081")
+               findproperty QName(PackageNamespace(""),"mp3_082")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_082")
+               setproperty QName(PackageNamespace(""),"mp3_082")
+               findproperty QName(PackageNamespace(""),"mp3_083")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_083")
+               setproperty QName(PackageNamespace(""),"mp3_083")
+               findproperty QName(PackageNamespace(""),"mp3_084")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_084")
+               setproperty QName(PackageNamespace(""),"mp3_084")
+               findproperty QName(PackageNamespace(""),"mp3_085")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_085")
+               setproperty QName(PackageNamespace(""),"mp3_085")
+               findproperty QName(PackageNamespace(""),"mp3_086")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_086")
+               setproperty QName(PackageNamespace(""),"mp3_086")
+               findproperty QName(PackageNamespace(""),"mp3_087")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_087")
+               setproperty QName(PackageNamespace(""),"mp3_087")
+               findproperty QName(PackageNamespace(""),"mp3_088")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_088")
+               setproperty QName(PackageNamespace(""),"mp3_088")
+               findproperty QName(PackageNamespace(""),"mp3_089")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_089")
+               setproperty QName(PackageNamespace(""),"mp3_089")
+               findproperty QName(PackageNamespace(""),"mp3_090")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_090")
+               setproperty QName(PackageNamespace(""),"mp3_090")
+               findproperty QName(PackageNamespace(""),"mp3_091")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_091")
+               setproperty QName(PackageNamespace(""),"mp3_091")
+               findproperty QName(PackageNamespace(""),"mp3_092")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_092")
+               setproperty QName(PackageNamespace(""),"mp3_092")
+               findproperty QName(PackageNamespace(""),"mp3_093")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_093")
+               setproperty QName(PackageNamespace(""),"mp3_093")
+               findproperty QName(PackageNamespace(""),"mp3_094")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_094")
+               setproperty QName(PackageNamespace(""),"mp3_094")
+               findproperty QName(PackageNamespace(""),"mp3_095")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_095")
+               setproperty QName(PackageNamespace(""),"mp3_095")
+               findproperty QName(PackageNamespace(""),"mp3_096")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_096")
+               setproperty QName(PackageNamespace(""),"mp3_096")
+               findproperty QName(PackageNamespace(""),"mp3_097")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_097")
+               setproperty QName(PackageNamespace(""),"mp3_097")
+               findproperty QName(PackageNamespace(""),"mp3_098")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_098")
+               setproperty QName(PackageNamespace(""),"mp3_098")
+               findproperty QName(PackageNamespace(""),"mp3_099")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_099")
+               setproperty QName(PackageNamespace(""),"mp3_099")
+               findproperty QName(PackageNamespace(""),"mp3_100")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_100")
+               setproperty QName(PackageNamespace(""),"mp3_100")
+               findproperty QName(PackageNamespace(""),"mp3_101")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_101")
+               setproperty QName(PackageNamespace(""),"mp3_101")
+               findproperty QName(PackageNamespace(""),"mp3_102")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_102")
+               setproperty QName(PackageNamespace(""),"mp3_102")
+               findproperty QName(PackageNamespace(""),"mp3_103")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_103")
+               setproperty QName(PackageNamespace(""),"mp3_103")
+               findproperty QName(PackageNamespace(""),"mp3_104")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_104")
+               setproperty QName(PackageNamespace(""),"mp3_104")
+               findproperty QName(PackageNamespace(""),"mp3_105")
+               getlex QName(PackageNamespace("Data"),"G_Assets_mp3_105")
+               setproperty QName(PackageNamespace(""),"mp3_105")
+               findproperty QName(PackageNamespace(""),"goGoGo_LeftCls")
+               getlex QName(PackageNamespace("Data"),"G_Assets_goGoGo_LeftCls")
+               setproperty QName(PackageNamespace(""),"goGoGo_LeftCls")
+               findproperty QName(PackageNamespace(""),"goGoGo_RightCls")
+               getlex QName(PackageNamespace("Data"),"G_Assets_goGoGo_RightCls")
+               setproperty QName(PackageNamespace(""),"goGoGo_RightCls")
+               findproperty QName(PackageNamespace(""),"clear1Cls")
+               getlex QName(PackageNamespace("Data"),"G_Assets_clear1Cls")
+               setproperty QName(PackageNamespace(""),"clear1Cls")
+               findproperty QName(PackageNamespace(""),"clear2Cls")
+               getlex QName(PackageNamespace("Data"),"G_Assets_clear2Cls")
+               setproperty QName(PackageNamespace(""),"clear2Cls")
+               findproperty QName(PackageNamespace(""),"clear3Cls")
+               getlex QName(PackageNamespace("Data"),"G_Assets_clear3Cls")
+               setproperty QName(PackageNamespace(""),"clear3Cls")
+               findproperty QName(PackageNamespace(""),"clear4Cls")
+               getlex QName(PackageNamespace("Data"),"G_Assets_clear4Cls")
+               setproperty QName(PackageNamespace(""),"clear4Cls")
+               findproperty QName(PackageNamespace(""),"clear5Cls")
+               getlex QName(PackageNamespace("Data"),"G_Assets_clear5Cls")
+               setproperty QName(PackageNamespace(""),"clear5Cls")
+               findproperty QName(PackageNamespace(""),"_map0")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map0")
+               setproperty QName(PackageNamespace(""),"_map0")
+               findproperty QName(PackageNamespace(""),"_map1")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map1")
+               setproperty QName(PackageNamespace(""),"_map1")
+               findproperty QName(PackageNamespace(""),"_map2")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map2")
+               setproperty QName(PackageNamespace(""),"_map2")
+               findproperty QName(PackageNamespace(""),"_map3")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map3")
+               setproperty QName(PackageNamespace(""),"_map3")
+               findproperty QName(PackageNamespace(""),"_map4")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map4")
+               setproperty QName(PackageNamespace(""),"_map4")
+               findproperty QName(PackageNamespace(""),"_map5")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map5")
+               setproperty QName(PackageNamespace(""),"_map5")
+               findproperty QName(PackageNamespace(""),"_map6")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map6")
+               setproperty QName(PackageNamespace(""),"_map6")
+               findproperty QName(PackageNamespace(""),"_map7")
+               getlex QName(PackageNamespace("Data"),"G_Assets__map7")
+               setproperty QName(PackageNamespace(""),"_map7")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function G_Assets()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("G_Assets",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 19
+         popscope
+         initproperty QName(PackageNamespace("Data"),"G_Assets")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

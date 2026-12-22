@@ -1,0 +1,594 @@
+package mx.messaging.messages
+{
+   import flash.utils.IDataInput;
+   import flash.utils.IDataOutput;
+   
+   public class CommandMessage extends AsyncMessage
+   {
+      
+      public static const SUBSCRIBE_OPERATION:uint = 0;
+      
+      public static const UNSUBSCRIBE_OPERATION:uint = 1;
+      
+      public static const POLL_OPERATION:uint = 2;
+      
+      public static const CLIENT_SYNC_OPERATION:uint = 4;
+      
+      public static const CLIENT_PING_OPERATION:uint = 5;
+      
+      public static const CLUSTER_REQUEST_OPERATION:uint = 7;
+      
+      public static const LOGIN_OPERATION:uint = 8;
+      
+      public static const LOGOUT_OPERATION:uint = 9;
+      
+      public static const MESSAGING_VERSION:String = "DSMessagingVersion";
+      
+      public static const SUBSCRIPTION_INVALIDATE_OPERATION:uint = 10;
+      
+      public static const MULTI_SUBSCRIBE_OPERATION:uint = 11;
+      
+      public static const DISCONNECT_OPERATION:uint = 12;
+      
+      public static const TRIGGER_CONNECT_OPERATION:uint = 13;
+      
+      public static const UNKNOWN_OPERATION:uint = 10000;
+      
+      public static const AUTHENTICATION_MESSAGE_REF_TYPE:String = "flex.messaging.messages.AuthenticationMessage";
+      
+      public static const SELECTOR_HEADER:String = "DSSelector";
+      
+      public static const PRESERVE_DURABLE_HEADER:String = "DSPreserveDurable";
+      
+      public static const NEEDS_CONFIG_HEADER:String = "DSNeedsConfig";
+      
+      public static const ADD_SUBSCRIPTIONS:String = "DSAddSub";
+      
+      public static const REMOVE_SUBSCRIPTIONS:String = "DSRemSub";
+      
+      public static const SUBTOPIC_SEPARATOR:String = "_;_";
+      
+      public static const POLL_WAIT_HEADER:String = "DSPollWait";
+      
+      public static const NO_OP_POLL_HEADER:String = "DSNoOpPoll";
+      
+      public static const CREDENTIALS_CHARSET_HEADER:String = "DSCredentialsCharset";
+      
+      public static const MAX_FREQUENCY_HEADER:String = "DSMaxFrequency";
+      
+      public static const HEARTBEAT_HEADER:String = "DS<3";
+      
+      private static const OPERATION_FLAG:uint = 1;
+      
+      private static var operationTexts:Object = null;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"SUBSCRIBE_OPERATION")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"SUBSCRIBE_OPERATION")
+               findproperty QName(PackageNamespace(""),"UNSUBSCRIBE_OPERATION")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"UNSUBSCRIBE_OPERATION")
+               findproperty QName(PackageNamespace(""),"POLL_OPERATION")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"POLL_OPERATION")
+               findproperty QName(PackageNamespace(""),"CLIENT_SYNC_OPERATION")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"CLIENT_SYNC_OPERATION")
+               findproperty QName(PackageNamespace(""),"CLIENT_PING_OPERATION")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"CLIENT_PING_OPERATION")
+               findproperty QName(PackageNamespace(""),"CLUSTER_REQUEST_OPERATION")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"CLUSTER_REQUEST_OPERATION")
+               findproperty QName(PackageNamespace(""),"LOGIN_OPERATION")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"LOGIN_OPERATION")
+               findproperty QName(PackageNamespace(""),"LOGOUT_OPERATION")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"LOGOUT_OPERATION")
+               findproperty QName(PackageNamespace(""),"MESSAGING_VERSION")
+               pushstring "DSMessagingVersion"
+               initproperty QName(PackageNamespace(""),"MESSAGING_VERSION")
+               findproperty QName(PackageNamespace(""),"SUBSCRIPTION_INVALIDATE_OPERATION")
+               pushbyte 10
+               initproperty QName(PackageNamespace(""),"SUBSCRIPTION_INVALIDATE_OPERATION")
+               findproperty QName(PackageNamespace(""),"MULTI_SUBSCRIBE_OPERATION")
+               pushbyte 11
+               initproperty QName(PackageNamespace(""),"MULTI_SUBSCRIBE_OPERATION")
+               findproperty QName(PackageNamespace(""),"DISCONNECT_OPERATION")
+               pushbyte 12
+               initproperty QName(PackageNamespace(""),"DISCONNECT_OPERATION")
+               findproperty QName(PackageNamespace(""),"TRIGGER_CONNECT_OPERATION")
+               pushbyte 13
+               initproperty QName(PackageNamespace(""),"TRIGGER_CONNECT_OPERATION")
+               findproperty QName(PackageNamespace(""),"UNKNOWN_OPERATION")
+               pushshort 10000
+               initproperty QName(PackageNamespace(""),"UNKNOWN_OPERATION")
+               findproperty QName(PackageNamespace(""),"AUTHENTICATION_MESSAGE_REF_TYPE")
+               pushstring "flex.messaging.messages.AuthenticationMessage"
+               initproperty QName(PackageNamespace(""),"AUTHENTICATION_MESSAGE_REF_TYPE")
+               findproperty QName(PackageNamespace(""),"SELECTOR_HEADER")
+               pushstring "DSSelector"
+               initproperty QName(PackageNamespace(""),"SELECTOR_HEADER")
+               findproperty QName(PackageNamespace(""),"PRESERVE_DURABLE_HEADER")
+               pushstring "DSPreserveDurable"
+               initproperty QName(PackageNamespace(""),"PRESERVE_DURABLE_HEADER")
+               findproperty QName(PackageNamespace(""),"NEEDS_CONFIG_HEADER")
+               pushstring "DSNeedsConfig"
+               initproperty QName(PackageNamespace(""),"NEEDS_CONFIG_HEADER")
+               findproperty QName(PackageNamespace(""),"ADD_SUBSCRIPTIONS")
+               pushstring "DSAddSub"
+               initproperty QName(PackageNamespace(""),"ADD_SUBSCRIPTIONS")
+               findproperty QName(PackageNamespace(""),"REMOVE_SUBSCRIPTIONS")
+               pushstring "DSRemSub"
+               initproperty QName(PackageNamespace(""),"REMOVE_SUBSCRIPTIONS")
+               findproperty QName(PackageNamespace(""),"SUBTOPIC_SEPARATOR")
+               pushstring "_;_"
+               initproperty QName(PackageNamespace(""),"SUBTOPIC_SEPARATOR")
+               findproperty QName(PackageNamespace(""),"POLL_WAIT_HEADER")
+               pushstring "DSPollWait"
+               initproperty QName(PackageNamespace(""),"POLL_WAIT_HEADER")
+               findproperty QName(PackageNamespace(""),"NO_OP_POLL_HEADER")
+               pushstring "DSNoOpPoll"
+               initproperty QName(PackageNamespace(""),"NO_OP_POLL_HEADER")
+               findproperty QName(PackageNamespace(""),"CREDENTIALS_CHARSET_HEADER")
+               pushstring "DSCredentialsCharset"
+               initproperty QName(PackageNamespace(""),"CREDENTIALS_CHARSET_HEADER")
+               findproperty QName(PackageNamespace(""),"MAX_FREQUENCY_HEADER")
+               pushstring "DSMaxFrequency"
+               initproperty QName(PackageNamespace(""),"MAX_FREQUENCY_HEADER")
+               findproperty QName(PackageNamespace(""),"HEARTBEAT_HEADER")
+               pushstring "DS<3"
+               initproperty QName(PackageNamespace(""),"HEARTBEAT_HEADER")
+               findproperty QName(PrivateNamespace(null,"136"),"OPERATION_FLAG")
+               pushbyte 1
+               initproperty QName(PrivateNamespace(null,"136"),"OPERATION_FLAG")
+               findproperty QName(PrivateNamespace(null,"136"),"operationTexts")
+               pushnull
+               setproperty QName(PrivateNamespace(null,"136"),"operationTexts")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var operation:uint;
+      
+      public function CommandMessage()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlex QName(PackageNamespace(""),"UNKNOWN_OPERATION")
+                  initproperty QName(PackageNamespace(""),"operation")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function getOperationAsString(param1:uint) : String
+      {
+         trait method QName(PackageNamespace(""),"getOperationAsString")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"uint")
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 3
+                  localcount 3
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     pushnull
+                     ifne ofs00ae
+                     findproperty QName(PrivateNamespace(null,"136"),"operationTexts")
+                     newobject 0
+                     setproperty QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"SUBSCRIBE_OPERATION")
+                     pushstring "subscribe"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"UNSUBSCRIBE_OPERATION")
+                     pushstring "unsubscribe"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"POLL_OPERATION")
+                     pushstring "poll"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"CLIENT_SYNC_OPERATION")
+                     pushstring "client sync"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"CLIENT_PING_OPERATION")
+                     pushstring "client ping"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"CLUSTER_REQUEST_OPERATION")
+                     pushstring "cluster request"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"LOGIN_OPERATION")
+                     pushstring "login"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"LOGOUT_OPERATION")
+                     pushstring "logout"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"SUBSCRIPTION_INVALIDATE_OPERATION")
+                     pushstring "subscription invalidate"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"MULTI_SUBSCRIBE_OPERATION")
+                     pushstring "multi-subscribe"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"DISCONNECT_OPERATION")
+                     pushstring "disconnect"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"TRIGGER_CONNECT_OPERATION")
+                     pushstring "trigger connect"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlex QName(PackageNamespace(""),"UNKNOWN_OPERATION")
+                     pushstring "unknown"
+                     setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+            ofs00ae:
+                     getlex QName(PrivateNamespace(null,"136"),"operationTexts")
+                     getlocal1
+                     getproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                     coerce_a
+                     setlocal2
+                     getlocal2
+                     getlex QName(PackageNamespace(""),"undefined")
+                     equals
+                     iffalse ofs00ca
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"toString"), 0
+                     coerce_s
+                     jump ofs00d1
+            ofs00ca:
+                     findpropstrict QName(PackageNamespace(""),"String")
+                     getlocal2
+                     callproperty QName(PackageNamespace(""),"String"), 1
+                     coerce_s
+            ofs00d1:
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function getSmallMessage() : IMessage
+         {
+            trait method QName(PackageNamespace(""),"getSmallMessage")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"operation")
+                        getlex QName(PackageNamespace(""),"POLL_OPERATION")
+                        ifne ofs0016
+                        findpropstrict QName(PackageNamespace("mx.messaging.messages"),"CommandMessageExt")
+                        getlocal0
+                        constructprop QName(PackageNamespace("mx.messaging.messages"),"CommandMessageExt"), 1
+                        returnvalue
+               ofs0016:
+                        pushnull
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override protected function addDebugAttributes(param1:Object) : void
+            {
+               trait method QName(ProtectedNamespace("mx.messaging.messages:CommandMessage"),"addDebugAttributes")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"Object")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 2
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getlocal1
+                           callsupervoid QName(ProtectedNamespace("mx.messaging.messages:AsyncMessage"),"addDebugAttributes"), 1
+                           getlocal1
+                           pushstring "operation"
+                           findpropstrict QName(PackageNamespace(""),"getOperationAsString")
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"operation")
+                           callproperty QName(PackageNamespace(""),"getOperationAsString"), 1
+                           setproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override public function toString() : String
+               {
+                  trait method QName(PackageNamespace(""),"toString")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"String")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"getDebugString")
+                              callproperty QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"getDebugString"), 0
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  override public function readExternal(param1:IDataInput) : void
+                  {
+                     trait method QName(PackageNamespace(""),"readExternal")
+                        flag OVERRIDE
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("flash.utils"),"IDataInput")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 7
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushbyte 0
+                                 convert_u
+                                 setlocal 4
+                                 pushbyte 0
+                                 convert_u
+                                 setlocal 5
+                                 pushbyte 0
+                                 convert_u
+                                 setlocal 6
+                                 getlocal0
+                                 getlocal1
+                                 callsupervoid QName(PackageNamespace(""),"readExternal"), 1
+                                 findpropstrict QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"readFlags")
+                                 getlocal1
+                                 callproperty QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"readFlags"), 1
+                                 coerce QName(PackageNamespace(""),"Array")
+                                 setlocal2
+                                 pushbyte 0
+                                 convert_u
+                                 setlocal3
+                                 jump ofs0099
+                        ofs002a:
+                                 label
+                                 getlocal2
+                                 getlocal3
+                                 getproperty MultinameL([PrivateNamespace(null,"136"),PackageNamespace(""),PrivateNamespace(null,"251"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:CommandMessage"),StaticProtectedNs("mx.messaging.messages:AsyncMessage"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                 getlex QName(PackageNamespace(""),"uint")
+                                 astypelate
+                                 convert_u
+                                 setlocal 4
+                                 pushbyte 0
+                                 convert_u
+                                 setlocal 5
+                                 getlocal3
+                                 pushbyte 0
+                                 ifne ofs005f
+                                 getlocal 4
+                                 getlex QName(PrivateNamespace(null,"136"),"OPERATION_FLAG")
+                                 bitand
+                                 pushbyte 0
+                                 ifeq ofs005a
+                                 getlocal0
+                                 getlocal1
+                                 callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                 getlex QName(PackageNamespace(""),"uint")
+                                 astypelate
+                                 initproperty QName(PackageNamespace(""),"operation")
+                        ofs005a:
+                                 pushbyte 1
+                                 convert_u
+                                 setlocal 5
+                        ofs005f:
+                                 getlocal 4
+                                 getlocal 5
+                                 rshift
+                                 pushbyte 0
+                                 ifeq ofs0095
+                                 getlocal 5
+                                 convert_u
+                                 setlocal 6
+                                 jump ofs008d
+                        ofs0073:
+                                 label
+                                 getlocal 4
+                                 getlocal 6
+                                 rshift
+                                 pushbyte 1
+                                 bitand
+                                 pushbyte 0
+                                 ifeq ofs0087
+                                 getlocal1
+                                 callpropvoid QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                        ofs0087:
+                                 getlocal 6
+                                 increment
+                                 convert_u
+                                 setlocal 6
+                        ofs008d:
+                                 getlocal 6
+                                 pushbyte 6
+                                 iflt ofs0073
+                        ofs0095:
+                                 getlocal3
+                                 increment
+                                 convert_u
+                                 setlocal3
+                        ofs0099:
+                                 getlocal3
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"length")
+                                 iflt ofs002a
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override public function writeExternal(param1:IDataOutput) : void
+                     {
+                        trait method QName(PackageNamespace(""),"writeExternal")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace("flash.utils"),"IDataOutput")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 3
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getlocal1
+                                    callsupervoid QName(PackageNamespace(""),"writeExternal"), 1
+                                    pushbyte 0
+                                    convert_u
+                                    setlocal2
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"operation")
+                                    pushbyte 0
+                                    ifeq ofs001d
+                                    getlocal2
+                                    getlex QName(PrivateNamespace(null,"136"),"OPERATION_FLAG")
+                                    bitor
+                                    convert_u
+                                    setlocal2
+                           ofs001d:
+                                    getlocal1
+                                    getlocal2
+                                    callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeByte"), 1
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"operation")
+                                    pushbyte 0
+                                    ifeq ofs0036
+                                    getlocal1
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"operation")
+                                    callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                           ofs0036:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("CommandMessage",[PackageNamespace("mx.messaging.messages")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                           pushscope
+                           getlex QName(PackageNamespace("mx.messaging.messages"),"AsyncMessage")
+                           pushscope
+                           getlex QName(PackageNamespace("mx.messaging.messages"),"AsyncMessage")
+                           newclass 391
+                           popscope
+                           popscope
+                           popscope
+                           initproperty QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

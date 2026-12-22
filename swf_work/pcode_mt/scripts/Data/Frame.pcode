@@ -1,0 +1,2003 @@
+package Data
+{
+   import Game.*;
+   import flash.geom.Matrix;
+   import flash.geom.Point;
+   
+   public class Frame
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var index:int = -1;
+      
+      public var name:String = "";
+      
+      public var faceFlip:Boolean = false;
+      
+      public var vx:Number = 0;
+      
+      public var vy:Number = 0;
+      
+      public var dx:Number = 0;
+      
+      public var newAttack:Boolean = false;
+      
+      public var attackMany:int = 5;
+      
+      public var atkXMirror:Boolean = false;
+      
+      public var attack:Array;
+      
+      public var body:Array;
+      
+      public var editAttack:Array;
+      
+      public var editBody:Array;
+      
+      public var editAttackB:Array;
+      
+      public var attackB:Array;
+      
+      public var bx1:int;
+      
+      public var bx2:int;
+      
+      public var by1:int;
+      
+      public var by2:int;
+      
+      public var bz1:int;
+      
+      public var bz2:int;
+      
+      public var uz:Array = null;
+      
+      public var lz:Array = null;
+      
+      public var lp1:LP;
+      
+      public var lp3:LP;
+      
+      public var lmat:Array = null;
+      
+      public var limbPose:Array;
+      
+      public var upLimbs:Array;
+      
+      public var lowLimbs:Array;
+      
+      public var lowAtBottom:Boolean = false;
+      
+      public var ULseparate:Boolean = false;
+      
+      public var upPicIndex:int = -1;
+      
+      public var lowPicIndex:int = -1;
+      
+      public var topPicIndex:int = -1;
+      
+      public var botPicIndex:int = -1;
+      
+      public var upPicReuse:int = -1;
+      
+      public var lowPicReuse:int = -1;
+      
+      public var topPicReuse:int = -1;
+      
+      public var botPicReuse:int = -1;
+      
+      public var upPicReuseRotate:int = 0;
+      
+      public var footY:int = 0;
+      
+      public var footA:Boolean = false;
+      
+      public var footDy:int = 0;
+      
+      public var rootDx:int = 0;
+      
+      public var duration:int;
+      
+      public var allowKeyTrigger:Boolean = false;
+      
+      public var rsi:int = -1;
+      
+      public var rsn:String = "";
+      
+      public var refIndex:int = 0;
+      
+      public var ref:Frame = null;
+      
+      public var refIndex_2:int = 0;
+      
+      public var ref_2:Frame = null;
+      
+      public var last:Boolean = false;
+      
+      public var onGround:Boolean = true;
+      
+      public var rendered:Array;
+      
+      public var cx1:int = -1;
+      
+      public var cy1:int = -1;
+      
+      public var cx2:int = -1;
+      
+      public var cy2:int = -1;
+      
+      public var cx1_2:int = -1;
+      
+      public var cy1_2:int = -1;
+      
+      public var cx2_2:int = -1;
+      
+      public var cy2_2:int = -1;
+      
+      public var dbx1:int = 0;
+      
+      public var dby1:int = 0;
+      
+      public var dbx2:int = 0;
+      
+      public var dby2:int = 0;
+      
+      public var r:Number = 0.5;
+      
+      public var r1:Number = 2;
+      
+      public var UseDefBody:Boolean = true;
+      
+      public var sfx:int = -1;
+      
+      public var fSpec:int = 0;
+      
+      public var effect:int = 0;
+      
+      public var cat:Pt = null;
+      
+      public var rid:Pt = null;
+      
+      public var ite:Pt = null;
+      
+      public var cre:Array = null;
+      
+      public function Frame(param1:int = 0)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"int")
+            optional Integer(0)
+            returns null
+            
+            body
+               maxstack 2
+               localcount 3
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  pushbyte 0
+                  setlocal2
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"attack")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"body")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"editAttack")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"editBody")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"editAttackB")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"attackB")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"limbPose")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"upLimbs")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace(""),"Array")
+                  constructprop QName(PackageNamespace(""),"Array"), 0
+                  initproperty QName(PackageNamespace(""),"lowLimbs")
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PackageNamespace(""),"rendered")
+                  getlocal0
+                  constructsuper 0
+                  pushbyte 0
+                  setlocal2
+                  jump ofs0076
+         ofs0066:
+                  label
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"limbPose")
+                  findpropstrict QName(PackageNamespace("Data"),"LimbPose")
+                  constructprop QName(PackageNamespace("Data"),"LimbPose"), 0
+                  callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                  inclocal_i 2
+         ofs0076:
+                  getlocal2
+                  getlocal1
+                  iflt ofs0066
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get at() : String
+      {
+         trait getter QName(PackageNamespace(""),"at")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("Data"),"Global")
+                     getproperty QName(PackageNamespace(""),"nowSaving")
+                     iffalse ofs000e
+                     pushnull
+                     returnvalue
+            ofs000e:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"attack")
+                     pushnull
+                     equals
+                     dup
+                     iftrue ofs0024
+                     pop
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"attack")
+                     getproperty QName(PackageNamespace(""),"length")
+                     pushbyte 0
+                     equals
+            ofs0024:
+                     iffalse ofs002b
+                     pushstring ""
+                     returnvalue
+            ofs002b:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"attack")
+                     pushbyte 0
+                     getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                     getlex QName(PackageNamespace("Data"),"Box")
+                     astypelate
+                     getproperty QName(PackageNamespace(""),"refName")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set at(param1:String) : void
+         {
+            trait setter QName(PackageNamespace(""),"at")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 1
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get sf() : String
+            {
+               trait getter QName(PackageNamespace(""),"sf")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace("Data"),"Global")
+                           getproperty QName(PackageNamespace(""),"nowSaving")
+                           iffalse ofs000e
+                           pushnull
+                           returnvalue
+                  ofs000e:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"sfx")
+                           pushbyte -1
+                           ifne ofs001b
+                           pushstring ""
+                           returnvalue
+                  ofs001b:
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"sfx")
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"toString"), 0
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set sf(param1:String) : void
+               {
+                  trait setter QName(PackageNamespace(""),"sf")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 1
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get pt() : String
+                  {
+                     trait getter QName(PackageNamespace(""),"pt")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"String")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(PackageNamespace("Data"),"Global")
+                                 getproperty QName(PackageNamespace(""),"nowSaving")
+                                 iffalse ofs000e
+                                 pushnull
+                                 returnvalue
+                        ofs000e:
+                                 pushstring ""
+                                 setlocal1
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"rsi")
+                                 pushbyte -1
+                                 ifngt ofs0025
+                                 getlocal1
+                                 pushstring "M"
+                                 add
+                                 setlocal1
+                                 jump ofs002b
+                        ofs0025:
+                                 getlocal1
+                                 pushstring "-"
+                                 add
+                                 setlocal1
+                        ofs002b:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"cat")
+                                 pushnull
+                                 equals
+                                 not
+                                 dup
+                                 iffalse ofs0052
+                                 pop
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"cat")
+                                 getproperty QName(PackageNamespace(""),"vx")
+                                 pushbyte 0
+                                 equals
+                                 dup
+                                 iffalse ofs0052
+                                 pop
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"cat")
+                                 getproperty QName(PackageNamespace(""),"int1")
+                                 pushbyte 0
+                                 equals
+                        ofs0052:
+                                 iffalse ofs005c
+                                 getlocal1
+                                 pushstring "c"
+                                 add
+                                 setlocal1
+                        ofs005c:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"ite")
+                                 pushnull
+                                 equals
+                                 not
+                                 dup
+                                 iffalse ofs0083
+                                 pop
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"ite")
+                                 getproperty QName(PackageNamespace(""),"vx")
+                                 pushbyte 0
+                                 equals
+                                 dup
+                                 iffalse ofs0083
+                                 pop
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"ite")
+                                 getproperty QName(PackageNamespace(""),"int1")
+                                 pushbyte 0
+                                 equals
+                        ofs0083:
+                                 iffalse ofs008d
+                                 getlocal1
+                                 pushstring "i"
+                                 add
+                                 setlocal1
+                        ofs008d:
+                                 getlocal0
+                                 getproperty QName(PackageNamespace(""),"rid")
+                                 pushnull
+                                 ifeq ofs009c
+                                 getlocal1
+                                 pushstring "r"
+                                 add
+                                 setlocal1
+                        ofs009c:
+                                 getlocal1
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function set pt(param1:String) : void
+                     {
+                        trait setter QName(PackageNamespace(""),"pt")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get PT() : String
+                        {
+                           trait getter QName(PackageNamespace(""),"PT")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"String")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 2
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlex QName(PackageNamespace("Data"),"Global")
+                                       getproperty QName(PackageNamespace(""),"nowSaving")
+                                       iffalse ofs000e
+                                       pushnull
+                                       returnvalue
+                              ofs000e:
+                                       pushstring ""
+                                       setlocal1
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"cat")
+                                       pushnull
+                                       equals
+                                       not
+                                       dup
+                                       iffalse ofs003a
+                                       pop
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"cat")
+                                       getproperty QName(PackageNamespace(""),"vx")
+                                       pushbyte 0
+                                       equals
+                                       not
+                                       dup
+                                       iftrue ofs003a
+                                       pop
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"cat")
+                                       getproperty QName(PackageNamespace(""),"int1")
+                                       pushbyte 0
+                                       equals
+                                       not
+                              ofs003a:
+                                       iffalse ofs0044
+                                       getlocal1
+                                       pushstring "C"
+                                       add
+                                       setlocal1
+                              ofs0044:
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"ite")
+                                       pushnull
+                                       equals
+                                       not
+                                       dup
+                                       iffalse ofs006d
+                                       pop
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"ite")
+                                       getproperty QName(PackageNamespace(""),"vx")
+                                       pushbyte 0
+                                       equals
+                                       not
+                                       dup
+                                       iftrue ofs006d
+                                       pop
+                                       getlocal0
+                                       getproperty QName(PackageNamespace(""),"ite")
+                                       getproperty QName(PackageNamespace(""),"int1")
+                                       pushbyte 0
+                                       equals
+                                       not
+                              ofs006d:
+                                       iffalse ofs0077
+                                       getlocal1
+                                       pushstring "I"
+                                       add
+                                       setlocal1
+                              ofs0077:
+                                       getlocal1
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function set PT(param1:String) : void
+                           {
+                              trait setter QName(PackageNamespace(""),"PT")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"String")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 2
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function ResetPoints(param1:Spt = null) : void
+                              {
+                                 trait method QName(PackageNamespace(""),"ResetPoints")
+                                    dispid 0
+                                    method
+                                       name null
+                                       flag HAS_OPTIONAL
+                                       param QName(PackageNamespace("Data"),"Spt")
+                                       optional Null()
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 3
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushbyte 0
+                                             setlocal2
+                                             getlocal1
+                                             pushnull
+                                             ifeq ofs0049
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"type")
+                                             getlex QName(PackageNamespace("Data"),"Spt")
+                                             getproperty QName(PackageNamespace(""),"HORSE")
+                                             equals
+                                             dup
+                                             iffalse ofs0021
+                                             pop
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"rid")
+                                             pushnull
+                                             equals
+                                    ofs0021:
+                                             iffalse ofs0049
+                                             getlocal0
+                                             findpropstrict QName(PackageNamespace("Data"),"Pt")
+                                             constructprop QName(PackageNamespace("Data"),"Pt"), 0
+                                             initproperty QName(PackageNamespace(""),"rid")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"rid")
+                                             pushbyte 1
+                                             setproperty QName(PackageNamespace(""),"l")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"rid")
+                                             pushbyte 0
+                                             setproperty QName(PackageNamespace(""),"j")
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"rid")
+                                             pushbyte 0
+                                             setproperty QName(PackageNamespace(""),"facing")
+                                    ofs0049:
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"cat")
+                                             pushnull
+                                             ifeq ofs005b
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"cat")
+                                             callpropvoid QName(PrivateNamespace(null,"11"),"ResetPoint"), 1
+                                    ofs005b:
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ite")
+                                             pushnull
+                                             ifeq ofs006d
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"ite")
+                                             callpropvoid QName(PrivateNamespace(null,"11"),"ResetPoint"), 1
+                                    ofs006d:
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"rid")
+                                             pushnull
+                                             ifeq ofs007f
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"rid")
+                                             callpropvoid QName(PrivateNamespace(null,"11"),"ResetPoint"), 1
+                                    ofs007f:
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"cre")
+                                             pushnull
+                                             ifeq ofs00ae
+                                             pushbyte 0
+                                             setlocal2
+                                             jump ofs00a2
+                                    ofs008f:
+                                             label
+                                             getlocal0
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"cre")
+                                             getlocal2
+                                             getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                             getlex QName(PackageNamespace("Data"),"Pt")
+                                             astypelate
+                                             callpropvoid QName(PrivateNamespace(null,"11"),"ResetPoint"), 1
+                                             inclocal_i 2
+                                    ofs00a2:
+                                             getlocal2
+                                             getlocal0
+                                             getproperty QName(PackageNamespace(""),"cre")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             iflt ofs008f
+                                    ofs00ae:
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private function ResetPoint(param1:Pt) : void
+                                 {
+                                    trait method QName(PrivateNamespace(null,"11"),"ResetPoint")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace("Data"),"Pt")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 2
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"l")
+                                                pushbyte -1
+                                                ifne ofs0018
+                                                getlocal1
+                                                pushbyte 8
+                                                setproperty QName(PackageNamespace(""),"l")
+                                                getlocal1
+                                                pushbyte 1
+                                                setproperty QName(PackageNamespace(""),"j")
+                                       ofs0018:
+                                                getlocal0
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"l")
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"j")
+                                                callpropvoid QName(PrivateNamespace(null,"11"),"GetLimbJointCoordinates"), 2
+                                                getlocal1
+                                                getlex QName(PackageNamespace("Data"),"Global")
+                                                getproperty QName(PackageInternalNs("Data"),"gL")
+                                                setproperty QName(PackageNamespace(""),"l")
+                                                getlocal1
+                                                getlex QName(PackageNamespace("Data"),"Global")
+                                                getproperty QName(PackageInternalNs("Data"),"gJ")
+                                                setproperty QName(PackageNamespace(""),"j")
+                                                getlocal1
+                                                getlex QName(PackageNamespace("Data"),"Global")
+                                                getproperty QName(PackageInternalNs("Data"),"gX")
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"sx")
+                                                add
+                                                setproperty QName(PackageNamespace(""),"x")
+                                                getlocal1
+                                                getlex QName(PackageNamespace("Data"),"Global")
+                                                getproperty QName(PackageInternalNs("Data"),"gY")
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"sy")
+                                                add
+                                                setproperty QName(PackageNamespace(""),"y")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    private function GetLimbJointCoordinates(param1:int, param2:int) : void
+                                    {
+                                       trait method QName(PrivateNamespace(null,"11"),"GetLimbJointCoordinates")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"int")
+                                             param QName(PackageNamespace(""),"int")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 4
+                                                localcount 10
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("Data"),"LimbPose")
+                                                   setlocal3
+                                                   pushbyte 0
+                                                   setlocal 4
+                                                   pushbyte 0
+                                                   setlocal 5
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("flash.geom"),"Matrix")
+                                                   setlocal 8
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("flash.geom"),"Point")
+                                                   setlocal 9
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getlocal1
+                                                   setproperty QName(PackageInternalNs("Data"),"gL")
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getlocal2
+                                                   setproperty QName(PackageInternalNs("Data"),"gJ")
+                                                   getlocal0
+                                                   coerce QName(PackageNamespace("Data"),"Frame")
+                                                   setlocal 6
+                                                   getlex QName(PackageNamespace("Data"),"LimbPose")
+                                                   getlocal1
+                                                   callproperty QName(PackageNamespace(""),"IsLowerBody"), 1
+                                                   iftrue ofs004b
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"ref")
+                                                   pushnull
+                                                   ifeq ofs0047
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"ref")
+                                                   coerce QName(PackageNamespace("Data"),"Frame")
+                                                   setlocal 6
+                                          ofs0047:
+                                                   jump ofs005c
+                                          ofs004b:
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"ref_2")
+                                                   pushnull
+                                                   ifeq ofs005c
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"ref_2")
+                                                   coerce QName(PackageNamespace("Data"),"Frame")
+                                                   setlocal 6
+                                          ofs005c:
+                                                   getlocal1
+                                                   pushbyte 0
+                                                   greaterequals
+                                                   dup
+                                                   iffalse ofs0070
+                                                   pop
+                                                   getlocal1
+                                                   getlocal 6
+                                                   getproperty QName(PackageNamespace(""),"limbPose")
+                                                   getproperty QName(PackageNamespace(""),"length")
+                                                   lessthan
+                                          ofs0070:
+                                                   dup
+                                                   iffalse ofs007a
+                                                   pop
+                                                   getlocal2
+                                                   pushbyte 0
+                                                   greaterequals
+                                          ofs007a:
+                                                   dup
+                                                   iffalse ofs0094
+                                                   pop
+                                                   getlocal2
+                                                   getlocal 6
+                                                   getproperty QName(PackageNamespace(""),"limbPose")
+                                                   getlocal1
+                                                   getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   getlex QName(PackageNamespace("Data"),"LimbPose")
+                                                   astypelate
+                                                   getproperty QName(PackageNamespace(""),"j")
+                                                   getproperty QName(PackageNamespace(""),"length")
+                                                   lessthan
+                                          ofs0094:
+                                                   iffalse ofs00c7
+                                                   getlocal 6
+                                                   getproperty QName(PackageNamespace(""),"limbPose")
+                                                   getlocal1
+                                                   getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   getlex QName(PackageNamespace("Data"),"LimbPose")
+                                                   astypelate
+                                                   coerce QName(PackageNamespace("Data"),"LimbPose")
+                                                   setlocal3
+                                                   getlocal3
+                                                   getproperty QName(PackageNamespace(""),"j")
+                                                   getlocal2
+                                                   getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   getproperty Multiname("x",[PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   convert_i
+                                                   setlocal 4
+                                                   getlocal3
+                                                   getproperty QName(PackageNamespace(""),"j")
+                                                   getlocal2
+                                                   getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   getproperty Multiname("y",[PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   convert_i
+                                                   setlocal 5
+                                                   jump ofs00e9
+                                          ofs00c7:
+                                                   getlex QName(PackageNamespace("Game"),"C")
+                                                   getproperty QName(PackageNamespace(""),"rfW_2")
+                                                   convert_i
+                                                   setlocal 4
+                                                   getlex QName(PackageNamespace("Game"),"C")
+                                                   getproperty QName(PackageNamespace(""),"rfH_2")
+                                                   convert_i
+                                                   setlocal 5
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   pushbyte -1
+                                                   setproperty QName(PackageInternalNs("Data"),"gL")
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   pushbyte -1
+                                                   setproperty QName(PackageInternalNs("Data"),"gJ")
+                                          ofs00e9:
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getlocal 4
+                                                   getlex QName(PackageNamespace("Game"),"C")
+                                                   getproperty QName(PackageNamespace(""),"rfW_2")
+                                                   subtract
+                                                   setproperty QName(PackageInternalNs("Data"),"gX")
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getlocal 5
+                                                   getlex QName(PackageNamespace("Game"),"C")
+                                                   getproperty QName(PackageNamespace(""),"rfH_2")
+                                                   subtract
+                                                   setproperty QName(PackageInternalNs("Data"),"gY")
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("Data"),"LimbPose")
+                                                   setlocal 7
+                                                   getlex QName(PackageNamespace("Data"),"LimbPose")
+                                                   getlocal1
+                                                   callproperty QName(PackageNamespace(""),"IsLowerBody"), 1
+                                                   iftrue ofs0141
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"ref")
+                                                   pushnull
+                                                   ifeq ofs013d
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"limbPose")
+                                                   getproperty QName(PackageNamespace(""),"length")
+                                                   pushbyte 1
+                                                   ifngt ofs013d
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"limbPose")
+                                                   pushbyte 1
+                                                   getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   getlex QName(PackageNamespace("Data"),"LimbPose")
+                                                   astypelate
+                                                   coerce QName(PackageNamespace("Data"),"LimbPose")
+                                                   setlocal 7
+                                          ofs013d:
+                                                   jump ofs0167
+                                          ofs0141:
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"ref_2")
+                                                   pushnull
+                                                   ifeq ofs0167
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"limbPose")
+                                                   getproperty QName(PackageNamespace(""),"length")
+                                                   pushbyte 3
+                                                   ifngt ofs0167
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"limbPose")
+                                                   pushbyte 3
+                                                   getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                   getlex QName(PackageNamespace("Data"),"LimbPose")
+                                                   astypelate
+                                                   coerce QName(PackageNamespace("Data"),"LimbPose")
+                                                   setlocal 7
+                                          ofs0167:
+                                                   getlocal 7
+                                                   pushnull
+                                                   ifeq ofs01d9
+                                                   findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                                                   constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                                                   coerce QName(PackageNamespace("flash.geom"),"Matrix")
+                                                   dup
+                                                   setlocal 8
+                                                   getlocal 7
+                                                   getproperty QName(PackageNamespace(""),"xScale")
+                                                   getlocal 7
+                                                   getproperty QName(PackageNamespace(""),"yScale")
+                                                   callpropvoid QName(PackageNamespace(""),"scale"), 2
+                                                   getlocal 8
+                                                   getlocal 7
+                                                   getproperty QName(PackageNamespace(""),"rotation")
+                                                   getlex QName(PackageNamespace("Game"),"C")
+                                                   getproperty QName(PackageNamespace(""),"pi_180")
+                                                   multiply
+                                                   callpropvoid QName(PackageNamespace(""),"rotate"), 1
+                                                   getlocal 8
+                                                   getlocal 7
+                                                   getproperty QName(PackageNamespace(""),"dpx")
+                                                   getlocal 7
+                                                   getproperty QName(PackageNamespace(""),"dpy")
+                                                   callpropvoid QName(PackageNamespace(""),"translate"), 2
+                                                   getlocal 8
+                                                   findpropstrict QName(PackageNamespace("flash.geom"),"Point")
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getproperty QName(PackageInternalNs("Data"),"gX")
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getproperty QName(PackageInternalNs("Data"),"gY")
+                                                   constructprop QName(PackageNamespace("flash.geom"),"Point"), 2
+                                                   callproperty QName(PackageNamespace(""),"transformPoint"), 1
+                                                   coerce QName(PackageNamespace("flash.geom"),"Point")
+                                                   setlocal 9
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getlocal 9
+                                                   getproperty QName(PackageNamespace(""),"x")
+                                                   setproperty QName(PackageInternalNs("Data"),"gX")
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getlocal 9
+                                                   getproperty QName(PackageNamespace(""),"y")
+                                                   setproperty QName(PackageInternalNs("Data"),"gY")
+                                          ofs01d9:
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"onGround")
+                                                   iffalse ofs01f2
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getproperty QName(PackageInternalNs("Data"),"gY")
+                                                   getlocal0
+                                                   getproperty QName(PackageNamespace(""),"footY")
+                                                   subtract
+                                                   setproperty QName(PackageInternalNs("Data"),"gY")
+                                          ofs01f2:
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function ResetBoxes(param1:Spt) : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"ResetBoxes")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("Data"),"Spt")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 4
+                                                   localcount 13
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal3
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal 4
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal 5
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Box")
+                                                      setlocal 6
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Box")
+                                                      setlocal 7
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"Box")
+                                                      setlocal 8
+                                                      pushnull
+                                                      coerce QName(PackageNamespace("Data"),"LimbPose")
+                                                      setlocal 9
+                                                      pushbyte 0
+                                                      setlocal 10
+                                                      pushbyte 0
+                                                      setlocal 11
+                                                      getlocal0
+                                                      findpropstrict QName(PackageNamespace(""),"Array")
+                                                      constructprop QName(PackageNamespace(""),"Array"), 0
+                                                      setproperty QName(PackageNamespace(""),"body")
+                                                      getlocal0
+                                                      findpropstrict QName(PackageNamespace(""),"Array")
+                                                      constructprop QName(PackageNamespace(""),"Array"), 0
+                                                      setproperty QName(PackageNamespace(""),"attack")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editBody")
+                                                      pushnull
+                                                      ifeq ofs02bb
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"fSpec")
+                                                      getlex QName(PackageNamespace("Game"),"C")
+                                                      getproperty QName(PackageNamespace(""),"_fSpec_castleZ")
+                                                      ifeq ofs018a
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs017a
+                                             ofs0062:
+                                                      label
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editBody")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      pushnull
+                                                      ifeq ofs0178
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editBody")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      getlex QName(PackageNamespace("Data"),"Body")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"AMF_util")
+                                                      getlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"Body")
+                                                      callproperty QName(PackageNamespace(""),"Clone"), 2
+                                                      getlex QName(PackageNamespace("Data"),"Body")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal 5
+                                                      getlocal0
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"l")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"j")
+                                                      callpropvoid QName(PrivateNamespace(null,"11"),"GetLimbJointCoordinates"), 2
+                                                      getlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gL")
+                                                      setproperty QName(PackageNamespace(""),"l")
+                                                      getlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gJ")
+                                                      setproperty QName(PackageNamespace(""),"j")
+                                                      getlocal 5
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gX")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 5
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gY")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"x2")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y2")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"z1")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"z2")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      add
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"cx")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      add
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"cy")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      setproperty QName(PackageNamespace(""),"w")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      setproperty QName(PackageNamespace(""),"h")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      setproperty QName(PackageNamespace(""),"t")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"body")
+                                                      getlocal 5
+                                                      callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                             ofs0178:
+                                                      inclocal_i 2
+                                             ofs017a:
+                                                      getlocal2
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editBody")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs0062
+                                                      jump ofs02bb
+                                             ofs018a:
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs02af
+                                             ofs0191:
+                                                      label
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editBody")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      pushnull
+                                                      ifeq ofs02ad
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editBody")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      getlex QName(PackageNamespace("Data"),"Body")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"AMF_util")
+                                                      getlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"Body")
+                                                      callproperty QName(PackageNamespace(""),"Clone"), 2
+                                                      getlex QName(PackageNamespace("Data"),"Body")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal 5
+                                                      getlocal0
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"l")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"j")
+                                                      callpropvoid QName(PrivateNamespace(null,"11"),"GetLimbJointCoordinates"), 2
+                                                      getlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gL")
+                                                      setproperty QName(PackageNamespace(""),"l")
+                                                      getlocal 4
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gJ")
+                                                      setproperty QName(PackageNamespace(""),"j")
+                                                      getlocal 5
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gX")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 5
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gY")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      setproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"x2")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y2")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"z1")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      pushbyte 2
+                                                      divide
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"z2")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      add
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"cx")
+                                                      getlocal 5
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 5
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      add
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"cy")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      setproperty QName(PackageNamespace(""),"w")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      setproperty QName(PackageNamespace(""),"h")
+                                                      getlocal 5
+                                                      getlocal 4
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      setproperty QName(PackageNamespace(""),"t")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"body")
+                                                      getlocal 5
+                                                      callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                             ofs02ad:
+                                                      inclocal_i 2
+                                             ofs02af:
+                                                      getlocal2
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editBody")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs0191
+                                             ofs02bb:
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editAttack")
+                                                      pushnull
+                                                      ifeq ofs03e7
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs03db
+                                             ofs02cb:
+                                                      label
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editAttack")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      getlex QName(PackageNamespace("Data"),"Box")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Box")
+                                                      setlocal 7
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageNamespace(""),"attackHash")
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"refName")
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      pushnull
+                                                      ifne ofs0316
+                                                      findpropstrict QName(PackageNamespace(""),"trace")
+                                                      pushstring "Warning! attackHash of "
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"refName")
+                                                      add
+                                                      pushstring " not found! (frame index = "
+                                                      add
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"index")
+                                                      add
+                                                      pushstring ")"
+                                                      add
+                                                      callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                      getlocal 7
+                                                      pushbyte -1
+                                                      setproperty QName(PackageNamespace(""),"ref")
+                                                      jump ofs0329
+                                             ofs0316:
+                                                      getlocal 7
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageNamespace(""),"attackHash")
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"refName")
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      setproperty QName(PackageNamespace(""),"ref")
+                                             ofs0329:
+                                                      getlex QName(PackageNamespace("Data"),"AMF_util")
+                                                      getlocal 7
+                                                      getlex QName(PackageNamespace("Data"),"Box")
+                                                      callproperty QName(PackageNamespace(""),"Clone"), 2
+                                                      getlex QName(PackageNamespace("Data"),"Box")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Box")
+                                                      setlocal 8
+                                                      getlocal0
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"l")
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"j")
+                                                      callpropvoid QName(PrivateNamespace(null,"11"),"GetLimbJointCoordinates"), 2
+                                                      getlocal 7
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gL")
+                                                      setproperty QName(PackageNamespace(""),"l")
+                                                      getlocal 7
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gJ")
+                                                      setproperty QName(PackageNamespace(""),"j")
+                                                      getlocal 8
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gX")
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 8
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageInternalNs("Data"),"gY")
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 8
+                                                      getlocal 8
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"x2")
+                                                      getlocal 8
+                                                      getlocal 8
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y2")
+                                                      getlocal 8
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"z1")
+                                                      getlocal 8
+                                                      getlocal 7
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"z2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"attack")
+                                                      getlocal 8
+                                                      callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                      inclocal_i 2
+                                             ofs03db:
+                                                      getlocal2
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"editAttack")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs02cb
+                                             ofs03e7:
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"UseDefBody")
+                                                      iffalse ofs04ed
+                                                      findpropstrict QName(PackageNamespace("Data"),"Body")
+                                                      constructprop QName(PackageNamespace("Data"),"Body"), 0
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"type")
+                                                      getlex QName(PackageNamespace("Data"),"Spt")
+                                                      getproperty QName(PackageNamespace(""),"HORSE")
+                                                      ifne ofs0443
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"onGround")
+                                                      iffalse ofs0428
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      negate
+                                                      pushbyte 10
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal3
+                                                      pushbyte 0
+                                                      pushbyte 10
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y2")
+                                                      jump ofs043f
+                                             ofs0428:
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"y2")
+                                             ofs043f:
+                                                      jump ofs0488
+                                             ofs0443:
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"onGround")
+                                                      iffalse ofs0471
+                                                      getlocal3
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"footY")
+                                                      negate
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      setproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal3
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"footY")
+                                                      negate
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"y2")
+                                                      jump ofs0488
+                                             ofs0471:
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"y2")
+                                             ofs0488:
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyW")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyW")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"x2")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyT")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"z1")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyT")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"z2")
+                                                      getlocal3
+                                                      pushbyte 0
+                                                      setproperty QName(PackageNamespace(""),"cx")
+                                                      getlocal3
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      add
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"cy")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyW")
+                                                      setproperty QName(PackageNamespace(""),"w")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      setproperty QName(PackageNamespace(""),"h")
+                                                      getlocal3
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyT")
+                                                      setproperty QName(PackageNamespace(""),"t")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"body")
+                                                      getlocal3
+                                                      callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                             ofs04ed:
+                                                      pushfalse
+                                                      setlocal 12
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"type")
+                                                      getlex QName(PackageNamespace("Data"),"Spt")
+                                                      getproperty QName(PackageNamespace(""),"HORSE")
+                                                      ifne ofs0533
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"onGround")
+                                                      iffalse ofs0518
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      negate
+                                                      setproperty QName(PackageNamespace(""),"by1")
+                                                      getlocal0
+                                                      pushbyte 0
+                                                      setproperty QName(PackageNamespace(""),"by2")
+                                                      jump ofs052f
+                                             ofs0518:
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"by1")
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"by2")
+                                             ofs052f:
+                                                      jump ofs0578
+                                             ofs0533:
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"onGround")
+                                                      iffalse ofs0561
+                                                      getlocal0
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"footY")
+                                                      negate
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      subtract
+                                                      setproperty QName(PackageNamespace(""),"by1")
+                                                      getlocal0
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"footY")
+                                                      negate
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      add
+                                                      setproperty QName(PackageNamespace(""),"by2")
+                                                      jump ofs0578
+                                             ofs0561:
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"by1")
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyH")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"by2")
+                                             ofs0578:
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyW")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"bx1")
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyW")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"bx2")
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyT")
+                                                      negate
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"bz1")
+                                                      getlocal0
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"defBodyT")
+                                                      pushbyte 2
+                                                      divide
+                                                      setproperty QName(PackageNamespace(""),"bz2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"body")
+                                                      pushnull
+                                                      ifeq ofs064d
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs0641
+                                             ofs05b6:
+                                                      label
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"body")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      getlex QName(PackageNamespace("Data"),"Body")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Body")
+                                                      setlocal3
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bx1")
+                                                      ifnlt ofs05db
+                                                      getlocal0
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      initproperty QName(PackageNamespace(""),"bx1")
+                                             ofs05db:
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"by1")
+                                                      ifnlt ofs05ef
+                                                      getlocal0
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      initproperty QName(PackageNamespace(""),"by1")
+                                             ofs05ef:
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bz1")
+                                                      ifnlt ofs0603
+                                                      getlocal0
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      initproperty QName(PackageNamespace(""),"bz1")
+                                             ofs0603:
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bx2")
+                                                      ifngt ofs0617
+                                                      getlocal0
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      initproperty QName(PackageNamespace(""),"bx2")
+                                             ofs0617:
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"by2")
+                                                      ifngt ofs062b
+                                                      getlocal0
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      initproperty QName(PackageNamespace(""),"by2")
+                                             ofs062b:
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"z2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bz2")
+                                                      ifngt ofs063f
+                                                      getlocal0
+                                                      getlocal3
+                                                      getproperty QName(PackageNamespace(""),"z2")
+                                                      initproperty QName(PackageNamespace(""),"bz2")
+                                             ofs063f:
+                                                      inclocal_i 2
+                                             ofs0641:
+                                                      getlocal2
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"body")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs05b6
+                                             ofs064d:
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"attack")
+                                                      pushnull
+                                                      ifeq ofs06fe
+                                                      pushbyte 0
+                                                      setlocal2
+                                                      jump ofs06f2
+                                             ofs065d:
+                                                      label
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"attack")
+                                                      getlocal2
+                                                      getproperty MultinameL([PrivateNamespace(null,"11"),PackageNamespace(""),PackageNamespace("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"165"),PackageInternalNs("Data"),PackageNamespace("Game"),ProtectedNamespace("Data:Frame"),StaticProtectedNs("Data:Frame")])
+                                                      getlex QName(PackageNamespace("Data"),"Box")
+                                                      astypelate
+                                                      coerce QName(PackageNamespace("Data"),"Box")
+                                                      dup
+                                                      setlocal 6
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bx1")
+                                                      ifnlt ofs0682
+                                                      getlocal0
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"x1")
+                                                      initproperty QName(PackageNamespace(""),"bx1")
+                                             ofs0682:
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"by1")
+                                                      ifnlt ofs0698
+                                                      getlocal0
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"y1")
+                                                      initproperty QName(PackageNamespace(""),"by1")
+                                             ofs0698:
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bz1")
+                                                      ifnlt ofs06ae
+                                                      getlocal0
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"z1")
+                                                      initproperty QName(PackageNamespace(""),"bz1")
+                                             ofs06ae:
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bx2")
+                                                      ifngt ofs06c4
+                                                      getlocal0
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"x2")
+                                                      initproperty QName(PackageNamespace(""),"bx2")
+                                             ofs06c4:
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"by2")
+                                                      ifngt ofs06da
+                                                      getlocal0
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"y2")
+                                                      initproperty QName(PackageNamespace(""),"by2")
+                                             ofs06da:
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"z2")
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"bz2")
+                                                      ifngt ofs06f0
+                                                      getlocal0
+                                                      getlocal 6
+                                                      getproperty QName(PackageNamespace(""),"z2")
+                                                      initproperty QName(PackageNamespace(""),"bz2")
+                                             ofs06f0:
+                                                      inclocal_i 2
+                                             ofs06f2:
+                                                      getlocal2
+                                                      getlocal0
+                                                      getproperty QName(PackageNamespace(""),"attack")
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs065d
+                                             ofs06fe:
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                       }
+                                    }
+                                    
+                                    method
+                                       name null
+                                       returns null
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 1
+                                          initscopedepth 1
+                                          maxscopedepth 3
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             findpropstrict Multiname("Frame",[PackageNamespace("Data")])
+                                             getlex QName(PackageNamespace(""),"Object")
+                                             pushscope
+                                             getlex QName(PackageNamespace(""),"Object")
+                                             newclass 25
+                                             popscope
+                                             initproperty QName(PackageNamespace("Data"),"Frame")
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                    

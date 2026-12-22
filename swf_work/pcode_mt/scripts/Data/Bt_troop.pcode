@@ -1,0 +1,180 @@
+package Data
+{
+   public class Bt_troop
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var id:int = -1;
+      
+      public var spt_id:String = null;
+      
+      public var spt:Spt = null;
+      
+      public var num:int = 0;
+      
+      public var reserved:int = 0;
+      
+      public var obj_list:Array = null;
+      
+      public var selected:Boolean = false;
+      
+      public var refill:Boolean = false;
+      
+      public var born_time:int = 0;
+      
+      public var reborn_period:int = 0;
+      
+      public var con:int = -1;
+      
+      public var cid:int = -1;
+      
+      public var merge_count:int = 1;
+      
+      public var refill_price:int = 0;
+      
+      public var troop_type:int;
+      
+      public var displayName:String;
+      
+      public var draw_in_red:Boolean = false;
+      
+      public var h:String = null;
+      
+      public function Bt_troop(param1:String)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            returns null
+            
+            body
+               maxstack 3
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"spt_id")
+                  getlocal0
+                  getlex QName(PackageNamespace("Data"),"Global")
+                  getproperty QName(PackageNamespace(""),"sptHash")
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"spt_id")
+                  getproperty MultinameL([PrivateNamespace(null,"142"),PackageNamespace(""),PackageNamespace("Data"),PrivateNamespace(null,"143"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Data:Bt_troop"),StaticProtectedNs("Data:Bt_troop")])
+                  initproperty QName(PackageNamespace(""),"spt")
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"spt")
+                  pushnull
+                  ifne ofs0037
+                  findpropstrict QName(PackageNamespace(""),"trace")
+                  pushstring "Error! Spt:\'"
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"spt_id")
+                  add
+                  pushstring "\' not found."
+                  add
+                  callpropvoid QName(PackageNamespace(""),"trace"), 1
+         ofs0037:
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PackageNamespace(""),"num")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PackageNamespace(""),"reserved")
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PackageNamespace(""),"obj_list")
+                  getlocal0
+                  pushtrue
+                  initproperty QName(PackageNamespace(""),"selected")
+                  getlocal0
+                  pushtrue
+                  initproperty QName(PackageNamespace(""),"refill")
+                  getlocal0
+                  pushbyte 0
+                  initproperty QName(PackageNamespace(""),"born_time")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function ReleaseAll() : *
+      {
+         trait method QName(PackageNamespace(""),"ReleaseAll")
+            dispid 0
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     pushnull
+                     initproperty QName(PackageNamespace(""),"spt")
+                     getlocal0
+                     pushnull
+                     initproperty QName(PackageNamespace(""),"obj_list")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("Bt_troop",[PackageNamespace("Data")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 3
+            popscope
+            initproperty QName(PackageNamespace("Data"),"Bt_troop")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

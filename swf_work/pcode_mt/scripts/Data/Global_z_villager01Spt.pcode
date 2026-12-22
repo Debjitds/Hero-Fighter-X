@@ -1,0 +1,82 @@
+package Data
+{
+   import mx.core.ByteArrayAsset;
+   
+   [Embed(source="/_assets/871_Data.Global_z_villager01Spt.bin", mimeType="application/octet-stream")]
+   public class Global_z_villager01Spt extends ByteArrayAsset
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function Global_z_villager01Spt()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 5
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("Global_z_villager01Spt",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace("flash.utils"),"ByteArray")
+         pushscope
+         getlex QName(PackageNamespace("mx.core"),"ByteArrayAsset")
+         pushscope
+         getlex QName(PackageNamespace("mx.core"),"ByteArrayAsset")
+         newclass 370
+         popscope
+         popscope
+         popscope
+         initproperty QName(PackageNamespace("Data"),"Global_z_villager01Spt")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

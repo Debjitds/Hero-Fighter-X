@@ -1,0 +1,86 @@
+package
+{
+   import flash.display.BitmapData;
+   
+   [Embed(source="/_assets/40_energy_0.png")]
+   public dynamic class energy_0 extends BitmapData
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function energy_0(param1:int = 310, param2:int = 100)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"int")
+            optional Integer(310)
+            optional Integer(100)
+            returns null
+            
+            body
+               maxstack 3
+               localcount 3
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  constructsuper 2
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 4
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("energy_0",[PackageNamespace("")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace("flash.display"),"BitmapData")
+         pushscope
+         getlex QName(PackageNamespace("flash.display"),"BitmapData")
+         newclass 203
+         popscope
+         popscope
+         initproperty QName(PackageNamespace(""),"energy_0")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

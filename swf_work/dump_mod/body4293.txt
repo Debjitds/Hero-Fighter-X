@@ -1,0 +1,87 @@
+# BODY=4293 class=QName(PackageNamespace("HeroFighterX_fla"),"MainTimeline") method=QName(PackageNamespace(""),"ReferralAdRun") codeLen=176 codeStart=34868630
+0	0	34868630	D0	getlocal0	
+1	1	34868631	30	pushscope	
+2	2	34868632	D0	getlocal0	
+3	3	34868633	66 D1 23	getpropertymultinameIndex(U30)	[4561]
+4	6	34868636	12 01 00 00	iffalseoffset(S24)	[1]
+5	10	34868640	47	returnvoid	
+6	11	34868641	D0	getlocal0	
+7	12	34868642	66 9A 23	getpropertymultinameIndex(U30)	[4506]
+8	15	34868645	76	convert_b	
+9	16	34868646	2A	dup	
+10	17	34868647	12 0B 00 00	iffalseoffset(S24)	[11]
+11	21	34868651	29	pop	
+12	22	34868652	60 A2 04	getlexmultinameIndex(U30)	[546]
+13	25	34868655	66 9C 2A	getpropertymultinameIndex(U30)	[5404]
+14	28	34868658	2C 01	pushstringstringIndex(U30)	[1]
+15	30	34868660	AB	equals	
+16	31	34868661	96	not	
+17	32	34868662	2A	dup	
+18	33	34868663	12 0B 00 00	iffalseoffset(S24)	[11]
+19	37	34868667	29	pop	
+20	38	34868668	60 A2 04	getlexmultinameIndex(U30)	[546]
+21	41	34868671	66 98 2A	getpropertymultinameIndex(U30)	[5400]
+22	44	34868674	2C 01	pushstringstringIndex(U30)	[1]
+23	46	34868676	AB	equals	
+24	47	34868677	96	not	
+25	48	34868678	12 0A 00 00	iffalseoffset(S24)	[10]
+26	52	34868682	D0	getlocal0	
+27	53	34868683	27	pushfalse	
+28	54	34868684	68 9A 23	initpropertymultinameIndex(U30)	[4506]
+29	57	34868687	D0	getlocal0	
+30	58	34868688	4F 9D 23 00	callpropvoidmultinameIndex(U30)argCount(U30)	[4509, 0]
+31	62	34868692	D0	getlocal0	
+32	63	34868693	66 93 1E	getpropertymultinameIndex(U30)	[3859]
+33	66	34868696	20	pushnull	
+34	67	34868697	14 05 00 00	ifneoffset(S24)	[5]
+35	71	34868701	D0	getlocal0	
+36	72	34868702	4F 99 23 00	callpropvoidmultinameIndex(U30)argCount(U30)	[4505, 0]
+37	76	34868706	D0	getlocal0	
+38	77	34868707	D0	getlocal0	
+39	78	34868708	66 92 1E	getpropertymultinameIndex(U30)	[3858]
+40	81	34868711	25 BA 9D 01	pushshortS16	[20154]
+41	85	34868715	4F A8 22 02	callpropvoidmultinameIndex(U30)argCount(U30)	[4392, 2]
+42	89	34868719	D0	getlocal0	
+43	90	34868720	66 8E 23	getpropertymultinameIndex(U30)	[4494]
+44	93	34868723	66 92 16	getpropertymultinameIndex(U30)	[2834]
+45	96	34868726	24 00	pushbyteS8	[0]
+46	98	34868728	AB	equals	
+47	99	34868729	2A	dup	
+48	100	34868730	12 07 00 00	iffalseoffset(S24)	[7]
+49	104	34868734	29	pop	
+50	105	34868735	D0	getlocal0	
+51	106	34868736	66 90 23	getpropertymultinameIndex(U30)	[4496]
+52	109	34868739	20	pushnull	
+53	110	34868740	AB	equals	
+54	111	34868741	2A	dup	
+55	112	34868742	12 0B 00 00	iffalseoffset(S24)	[11]
+56	116	34868746	29	pop	
+57	117	34868747	D0	getlocal0	
+58	118	34868748	66 80 23	getpropertymultinameIndex(U30)	[4480]
+59	121	34868751	66 92 16	getpropertymultinameIndex(U30)	[2834]
+60	124	34868754	24 00	pushbyteS8	[0]
+61	126	34868756	AB	equals	
+62	127	34868757	2A	dup	
+63	128	34868758	12 08 00 00	iffalseoffset(S24)	[8]
+64	132	34868762	29	pop	
+65	133	34868763	D0	getlocal0	
+66	134	34868764	66 CF 21	getpropertymultinameIndex(U30)	[4303]
+67	137	34868767	24 00	pushbyteS8	[0]
+68	139	34868769	AE	lessequals	
+69	140	34868770	2A	dup	
+70	141	34868771	12 06 00 00	iffalseoffset(S24)	[6]
+71	145	34868775	29	pop	
+72	146	34868776	D0	getlocal0	
+73	147	34868777	66 FA 22	getpropertymultinameIndex(U30)	[4474]
+74	150	34868780	96	not	
+75	151	34868781	12 0C 00 00	iffalseoffset(S24)	[12]
+76	155	34868785	D0	getlocal0	
+77	156	34868786	66 92 1E	getpropertymultinameIndex(U30)	[3858]
+78	159	34868789	26	pushtrue	
+79	160	34868790	61 95 3C	setpropertymultinameIndex(U30)	[7701]
+80	163	34868793	10 08 00 00	jumpoffset(S24)	[8]
+81	167	34868797	D0	getlocal0	
+82	168	34868798	66 92 1E	getpropertymultinameIndex(U30)	[3858]
+83	171	34868801	27	pushfalse	
+84	172	34868802	61 95 3C	setpropertymultinameIndex(U30)	[7701]
+85	175	34868805	47	returnvoid	

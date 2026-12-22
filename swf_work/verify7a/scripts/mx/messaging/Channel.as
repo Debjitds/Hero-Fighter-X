@@ -1,0 +1,1039 @@
+package mx.messaging
+{
+   import flash.errors.IllegalOperationError;
+   import flash.events.EventDispatcher;
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   import flash.utils.getDefinitionByName;
+   import mx.collections.ArrayCollection;
+   import mx.core.IMXMLObject;
+   import mx.core.mx_internal;
+   import mx.events.PropertyChangeEvent;
+   import mx.logging.ILogger;
+   import mx.logging.Log;
+   import mx.messaging.config.LoaderConfig;
+   import mx.messaging.config.ServerConfig;
+   import mx.messaging.errors.InvalidChannelError;
+   import mx.messaging.errors.InvalidDestinationError;
+   import mx.messaging.events.ChannelEvent;
+   import mx.messaging.events.ChannelFaultEvent;
+   import mx.messaging.messages.AbstractMessage;
+   import mx.messaging.messages.CommandMessage;
+   import mx.messaging.messages.IMessage;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   import mx.rpc.AsyncDispatcher;
+   import mx.utils.URLUtil;
+   
+   use namespace mx_internal;
+   
+   public class Channel extends EventDispatcher implements IMXMLObject
+   {
+      
+      // method body index: 2398 method index: 2861
+      protected static const CLIENT_LOAD_BALANCING:String = // method body index: 2398 method index: 2861
+      "client-load-balancing";
+      
+      protected static const CONNECT_TIMEOUT_SECONDS:String = // method body index: 2398 method index: 2861
+      "connect-timeout-seconds";
+      
+      protected static const ENABLE_SMALL_MESSAGES:String = // method body index: 2398 method index: 2861
+      "enable-small-messages";
+      
+      protected static const FALSE:String = // method body index: 2398 method index: 2861
+      "false";
+      
+      protected static const RECORD_MESSAGE_TIMES:String = // method body index: 2398 method index: 2861
+      "record-message-times";
+      
+      protected static const RECORD_MESSAGE_SIZES:String = // method body index: 2398 method index: 2861
+      "record-message-sizes";
+      
+      protected static const REQUEST_TIMEOUT_SECONDS:String = // method body index: 2398 method index: 2861
+      "request-timeout-seconds";
+      
+      protected static const SERIALIZATION:String = // method body index: 2398 method index: 2861
+      "serialization";
+      
+      protected static const TRUE:String = // method body index: 2398 method index: 2861
+      "true";
+      
+      public static const SMALL_MESSAGES_FEATURE:String = // method body index: 2398 method index: 2861
+      "small_messages";
+      
+      private static const dep:ArrayCollection = // method body index: 2398 method index: 2861
+      null;
+      
+      mx_internal var authenticating:Boolean;
+      
+      protected var credentials:String;
+      
+      public var enableSmallMessages:Boolean = true;
+      
+      protected var _log:ILogger;
+      
+      protected var _connecting:Boolean;
+      
+      private var _connectTimer:Timer;
+      
+      private var _failoverIndex:int;
+      
+      private var _isEndpointCalculated:Boolean;
+      
+      protected var messagingVersion:Number = 1;
+      
+      private var _ownsWaitGuard:Boolean;
+      
+      private var _previouslyConnected:Boolean;
+      
+      private var _primaryURI:String;
+      
+      mx_internal var reliableReconnectDuration:int = -1;
+      
+      private var _reliableReconnectBeginTimestamp:Number;
+      
+      private var _reliableReconnectLastTimestamp:Number;
+      
+      private var _reliableReconnectAttempts:int;
+      
+      private var resourceManager:IResourceManager = // method body index: 2399 method index: 2862
+      ResourceManager.getInstance();
+      
+      private var _channelSets:Array = // method body index: 2399 method index: 2862
+      [];
+      
+      private var _connected:Boolean = false;
+      
+      private var _connectTimeout:int = -1;
+      
+      private var _endpoint:String;
+      
+      protected var _recordMessageTimes:Boolean = false;
+      
+      protected var _recordMessageSizes:Boolean = false;
+      
+      private var _reconnecting:Boolean = false;
+      
+      private var _failoverURIs:Array;
+      
+      private var _id:String;
+      
+      private var _authenticated:Boolean = false;
+      
+      private var _requestTimeout:int = -1;
+      
+      private var _shouldBeConnected:Boolean;
+      
+      private var _uri:String;
+      
+      private var _smallMessagesSupported:Boolean;
+      
+      public function Channel(param1:String = null, param2:String = null)
+      {
+         // method body index: 2399 method index: 2862
+         super();
+         this._log = Log.getLogger("mx.messaging.Channel");
+         this._failoverIndex = -1;
+         this.id = param1;
+         this._primaryURI = param2;
+         this.uri = param2;
+      }
+      
+      public function initialized(param1:Object, param2:String) : void
+      {
+         // method body index: 2400 method index: 2863
+         this.id = param2;
+      }
+      
+      public function get channelSets() : Array
+      {
+         // method body index: 2401 method index: 2864
+         return this._channelSets;
+      }
+      
+      public function get connected() : Boolean
+      {
+         // method body index: 2402 method index: 2865
+         return this._connected;
+      }
+      
+      protected function setConnected(param1:Boolean) : void
+      {
+         // method body index: 2403 method index: 2866
+         var _loc2_:PropertyChangeEvent = null;
+         if(this._connected != param1)
+         {
+            if(this._connected)
+            {
+               this._previouslyConnected = true;
+            }
+            _loc2_ = PropertyChangeEvent.createUpdateEvent(this,"connected",this._connected,param1);
+            this._connected = param1;
+            dispatchEvent(_loc2_);
+            if(!param1)
+            {
+               this.setAuthenticated(false);
+            }
+         }
+      }
+      
+      public function get connectTimeout() : int
+      {
+         // method body index: 2404 method index: 2867
+         return this._connectTimeout;
+      }
+      
+      public function set connectTimeout(param1:int) : void
+      {
+         // method body index: 2405 method index: 2868
+         this._connectTimeout = param1;
+      }
+      
+      public function get endpoint() : String
+      {
+         // method body index: 2406 method index: 2869
+         if(!this._isEndpointCalculated)
+         {
+            this.calculateEndpoint();
+         }
+         return this._endpoint;
+      }
+      
+      public function get recordMessageTimes() : Boolean
+      {
+         // method body index: 2407 method index: 2870
+         return this._recordMessageTimes;
+      }
+      
+      public function get recordMessageSizes() : Boolean
+      {
+         // method body index: 2408 method index: 2871
+         return this._recordMessageSizes;
+      }
+      
+      public function get reconnecting() : Boolean
+      {
+         // method body index: 2409 method index: 2872
+         return this._reconnecting;
+      }
+      
+      private function setReconnecting(param1:Boolean) : void
+      {
+         // method body index: 2410 method index: 2873
+         var _loc2_:PropertyChangeEvent = null;
+         if(this._reconnecting != param1)
+         {
+            _loc2_ = PropertyChangeEvent.createUpdateEvent(this,"reconnecting",this._reconnecting,param1);
+            this._reconnecting = param1;
+            dispatchEvent(_loc2_);
+         }
+      }
+      
+      public function get failoverURIs() : Array
+      {
+         // method body index: 2411 method index: 2874
+         return this._failoverURIs != null ? this._failoverURIs : [];
+      }
+      
+      public function set failoverURIs(param1:Array) : void
+      {
+         // method body index: 2412 method index: 2875
+         if(param1 != null)
+         {
+            this._failoverURIs = param1;
+            this._failoverIndex = -1;
+         }
+      }
+      
+      public function get id() : String
+      {
+         // method body index: 2413 method index: 2876
+         return this._id;
+      }
+      
+      public function set id(param1:String) : void
+      {
+         // method body index: 2414 method index: 2877
+         if(this._id != param1)
+         {
+            this._id = param1;
+         }
+      }
+      
+      public function get authenticated() : Boolean
+      {
+         // method body index: 2415 method index: 2878
+         return this._authenticated;
+      }
+      
+      mx_internal function setAuthenticated(param1:Boolean) : void
+      {
+         // method body index: 2416 method index: 2879
+         var _loc2_:PropertyChangeEvent = null;
+         var _loc3_:ChannelSet = null;
+         var _loc4_:int = 0;
+         if(param1 != this._authenticated)
+         {
+            _loc2_ = PropertyChangeEvent.createUpdateEvent(this,"authenticated",this._authenticated,param1);
+            this._authenticated = param1;
+            _loc4_ = 0;
+            while(_loc4_ < this._channelSets.length)
+            {
+               _loc3_ = ChannelSet(this._channelSets[_loc4_]);
+               _loc3_.setAuthenticated(this.authenticated,this.credentials);
+               _loc4_++;
+            }
+            dispatchEvent(_loc2_);
+         }
+      }
+      
+      public function get protocol() : String
+      {
+         // method body index: 2417 method index: 2880
+         throw new IllegalOperationError("Channel subclasses must override " + "the get function for \'protocol\' to return the proper protocol " + "string.");
+      }
+      
+      mx_internal function get realtime() : Boolean
+      {
+         // method body index: 2418 method index: 2881
+         return false;
+      }
+      
+      public function get requestTimeout() : int
+      {
+         // method body index: 2419 method index: 2882
+         return this._requestTimeout;
+      }
+      
+      public function set requestTimeout(param1:int) : void
+      {
+         // method body index: 2420 method index: 2883
+         this._requestTimeout = param1;
+      }
+      
+      protected function get shouldBeConnected() : Boolean
+      {
+         // method body index: 2421 method index: 2884
+         return this._shouldBeConnected;
+      }
+      
+      public function get uri() : String
+      {
+         // method body index: 2422 method index: 2885
+         return this._uri;
+      }
+      
+      public function set uri(param1:String) : void
+      {
+         // method body index: 2423 method index: 2886
+         if(param1 != null)
+         {
+            this._uri = param1;
+            this.calculateEndpoint();
+         }
+      }
+      
+      public function get url() : String
+      {
+         // method body index: 2424 method index: 2887
+         return this.uri;
+      }
+      
+      public function set url(param1:String) : void
+      {
+         // method body index: 2425 method index: 2888
+         this.uri = param1;
+      }
+      
+      public function get useSmallMessages() : Boolean
+      {
+         // method body index: 2426 method index: 2889
+         return this._smallMessagesSupported && this.enableSmallMessages;
+      }
+      
+      public function set useSmallMessages(param1:Boolean) : void
+      {
+         // method body index: 2427 method index: 2890
+         this._smallMessagesSupported = param1;
+      }
+      
+      public function applySettings(param1:XML) : void
+      {
+         // method body index: 2428 method index: 2891
+         if(Log.isInfo())
+         {
+            this._log.info("\'{0}\' channel settings are:\n{1}",this.id,param1);
+         }
+         if(param1.properties.length() == 0)
+         {
+            return;
+         }
+         var _loc2_:XML = param1.properties[0];
+         this.applyClientLoadBalancingSettings(_loc2_);
+         if(_loc2_[CONNECT_TIMEOUT_SECONDS].length() != 0)
+         {
+            this.connectTimeout = _loc2_[CONNECT_TIMEOUT_SECONDS].toString();
+         }
+         if(_loc2_[RECORD_MESSAGE_TIMES].length() != 0)
+         {
+            this._recordMessageTimes = _loc2_[RECORD_MESSAGE_TIMES].toString() == TRUE;
+         }
+         if(_loc2_[RECORD_MESSAGE_SIZES].length() != 0)
+         {
+            this._recordMessageSizes = _loc2_[RECORD_MESSAGE_SIZES].toString() == TRUE;
+         }
+         if(_loc2_[REQUEST_TIMEOUT_SECONDS].length() != 0)
+         {
+            this.requestTimeout = _loc2_[REQUEST_TIMEOUT_SECONDS].toString();
+         }
+         var _loc3_:XMLList = _loc2_[SERIALIZATION];
+         if(_loc3_.length() != 0 && _loc3_[ENABLE_SMALL_MESSAGES].toString() == FALSE)
+         {
+            this.enableSmallMessages = false;
+         }
+      }
+      
+      protected function applyClientLoadBalancingSettings(param1:XML) : void
+      {
+         // method body index: 2429 method index: 2892
+         var _loc5_:XML = null;
+         var _loc2_:XMLList = param1[CLIENT_LOAD_BALANCING];
+         if(_loc2_.length() == 0)
+         {
+            return;
+         }
+         var _loc3_:int = int(_loc2_.url.length());
+         if(_loc3_ == 0)
+         {
+            return;
+         }
+         var _loc4_:Array = new Array();
+         for each(_loc5_ in _loc2_.url)
+         {
+            _loc4_.push(_loc5_.toString());
+         }
+         this.shuffle(_loc4_);
+         if(Log.isInfo())
+         {
+            this._log.info("\'{0}\' channel picked {1} as its main url.",this.id,_loc4_[0]);
+         }
+         this.url = _loc4_[0];
+         var _loc6_:Array = _loc4_.slice(1);
+         if(_loc6_.length > 0)
+         {
+            this.failoverURIs = _loc6_;
+         }
+      }
+      
+      final public function connect(param1:ChannelSet) : void
+      {
+         // method body index: 2430 method index: 2893
+         var _loc5_:FlexClient = null;
+         var _loc2_:Boolean = false;
+         var _loc3_:int = int(this._channelSets.length);
+         var _loc4_:int = 0;
+         while(_loc4_ < this._channelSets.length)
+         {
+            if(this._channelSets[_loc4_] == param1)
+            {
+               _loc2_ = true;
+               break;
+            }
+            _loc4_++;
+         }
+         this._shouldBeConnected = true;
+         if(!_loc2_)
+         {
+            this._channelSets.push(param1);
+            addEventListener(ChannelEvent.CONNECT,param1.channelConnectHandler);
+            addEventListener(ChannelEvent.DISCONNECT,param1.channelDisconnectHandler);
+            addEventListener(ChannelFaultEvent.FAULT,param1.channelFaultHandler);
+         }
+         if(this.connected)
+         {
+            param1.channelConnectHandler(ChannelEvent.createEvent(ChannelEvent.CONNECT,this,false,false,this.connected));
+         }
+         else if(!this._connecting)
+         {
+            this._connecting = true;
+            if(this.connectTimeout > 0)
+            {
+               this._connectTimer = new Timer(this.connectTimeout * 1000,1);
+               this._connectTimer.addEventListener(TimerEvent.TIMER,this.connectTimeoutHandler);
+               this._connectTimer.start();
+            }
+            if(FlexClient.getInstance().id == null)
+            {
+               _loc5_ = FlexClient.getInstance();
+               if(!_loc5_.waitForFlexClientId)
+               {
+                  _loc5_.waitForFlexClientId = true;
+                  this._ownsWaitGuard = true;
+                  this.internalConnect();
+               }
+               else
+               {
+                  _loc5_.addEventListener(PropertyChangeEvent.PROPERTY_CHANGE,this.flexClientWaitHandler);
+               }
+            }
+            else
+            {
+               this.internalConnect();
+            }
+         }
+      }
+      
+      final public function disconnect(param1:ChannelSet) : void
+      {
+         // method body index: 2431 method index: 2894
+         if(this._ownsWaitGuard)
+         {
+            this._ownsWaitGuard = false;
+            FlexClient.getInstance().waitForFlexClientId = false;
+         }
+         var _loc2_:int = param1 != null ? this._channelSets.indexOf(param1) : -1;
+         if(_loc2_ != -1)
+         {
+            this._channelSets.splice(_loc2_,1);
+            removeEventListener(ChannelEvent.CONNECT,param1.channelConnectHandler,false);
+            removeEventListener(ChannelEvent.DISCONNECT,param1.channelDisconnectHandler,false);
+            removeEventListener(ChannelFaultEvent.FAULT,param1.channelFaultHandler,false);
+            if(this.connected)
+            {
+               param1.channelDisconnectHandler(ChannelEvent.createEvent(ChannelEvent.DISCONNECT,this,false));
+            }
+            if(this._channelSets.length == 0)
+            {
+               this._shouldBeConnected = false;
+               if(this.connected)
+               {
+                  this.internalDisconnect();
+               }
+            }
+         }
+      }
+      
+      public function logout(param1:MessageAgent) : void
+      {
+         // method body index: 2432 method index: 2895
+         var _loc2_:CommandMessage = null;
+         if(Boolean(this.connected && this.authenticated) && Boolean(this.credentials) || Boolean(this.authenticating) && Boolean(this.credentials))
+         {
+            _loc2_ = new CommandMessage();
+            _loc2_.operation = CommandMessage.LOGOUT_OPERATION;
+            this.internalSend(new AuthenticationMessageResponder(param1,_loc2_,this,this._log));
+            this.authenticating = true;
+         }
+         this.credentials = null;
+      }
+      
+      public function send(param1:MessageAgent, param2:IMessage) : void
+      {
+         // method body index: 2433 method index: 2896
+         var _loc4_:String = null;
+         if(param2.destination.length == 0)
+         {
+            if(param1.destination.length == 0)
+            {
+               _loc4_ = this.resourceManager.getString("messaging","noDestinationSpecified");
+               throw new InvalidDestinationError(_loc4_);
+            }
+            param2.destination = param1.destination;
+         }
+         if(Log.isDebug())
+         {
+            this._log.debug("\'{0}\' channel sending message:\n{1}",this.id,param2.toString());
+         }
+         param2.headers[AbstractMessage.ENDPOINT_HEADER] = this.id;
+         var _loc3_:MessageResponder = this.getMessageResponder(param1,param2);
+         this.initializeRequestTimeout(_loc3_);
+         this.internalSend(_loc3_);
+      }
+      
+      public function setCredentials(param1:String, param2:MessageAgent = null, param3:String = null) : void
+      {
+         // method body index: 2434 method index: 2897
+         var _loc5_:CommandMessage = null;
+         var _loc4_:Boolean = this.credentials !== param1;
+         if(this.authenticating && _loc4_)
+         {
+            throw new IllegalOperationError("Credentials cannot be set while authenticating or logging out.");
+         }
+         if(this.authenticated && _loc4_)
+         {
+            throw new IllegalOperationError("Credentials cannot be set when already authenticated. Logout must be performed before changing credentials.");
+         }
+         this.credentials = param1;
+         if(this.connected && _loc4_ && param1 != null)
+         {
+            this.authenticating = true;
+            _loc5_ = new CommandMessage();
+            _loc5_.operation = CommandMessage.LOGIN_OPERATION;
+            _loc5_.body = param1;
+            if(param3 != null)
+            {
+               _loc5_.headers[CommandMessage.CREDENTIALS_CHARSET_HEADER] = param3;
+            }
+            this.internalSend(new AuthenticationMessageResponder(param2,_loc5_,this,this._log));
+         }
+      }
+      
+      public function get mpiEnabled() : Boolean
+      {
+         // method body index: 2435 method index: 2898
+         return this._recordMessageSizes || this._recordMessageTimes;
+      }
+      
+      mx_internal function internalSetCredentials(param1:String) : void
+      {
+         // method body index: 2436 method index: 2899
+         this.credentials = param1;
+      }
+      
+      mx_internal function sendInternalMessage(param1:MessageResponder) : void
+      {
+         // method body index: 2437 method index: 2900
+         this.internalSend(param1);
+      }
+      
+      protected function connectFailed(param1:ChannelFaultEvent) : void
+      {
+         // method body index: 2438 method index: 2901
+         this.shutdownConnectTimer();
+         this.setConnected(false);
+         if(Log.isError())
+         {
+            this._log.error("\'{0}\' channel connect failed.",this.id);
+         }
+         if(!param1.rejected && this.shouldAttemptFailover())
+         {
+            this._connecting = true;
+            this.failover();
+         }
+         else
+         {
+            this.connectCleanup();
+         }
+         if(this.reconnecting)
+         {
+            param1.reconnecting = true;
+         }
+         dispatchEvent(param1);
+      }
+      
+      protected function connectSuccess() : void
+      {
+         // method body index: 2439 method index: 2902
+         var _loc1_:int = 0;
+         var _loc2_:Array = null;
+         var _loc3_:int = 0;
+         this.shutdownConnectTimer();
+         if(ServerConfig.fetchedConfig(this.endpoint))
+         {
+            _loc1_ = 0;
+            while(_loc1_ < this.channelSets.length)
+            {
+               _loc2_ = ChannelSet(this.channelSets[_loc1_]).messageAgents;
+               _loc3_ = 0;
+               while(_loc3_ < _loc2_.length)
+               {
+                  _loc2_[_loc3_].needsConfig = false;
+                  _loc3_++;
+               }
+               _loc1_++;
+            }
+         }
+         this.setConnected(true);
+         this._failoverIndex = -1;
+         if(Log.isInfo())
+         {
+            this._log.info("\'{0}\' channel is connected.",this.id);
+         }
+         dispatchEvent(ChannelEvent.createEvent(ChannelEvent.CONNECT,this,this.reconnecting));
+         this.connectCleanup();
+      }
+      
+      protected function connectTimeoutHandler(param1:TimerEvent) : void
+      {
+         // method body index: 2440 method index: 2903
+         var _loc2_:String = null;
+         var _loc3_:ChannelFaultEvent = null;
+         this.shutdownConnectTimer();
+         if(!this.connected)
+         {
+            this._shouldBeConnected = false;
+            _loc2_ = this.resourceManager.getString("messaging","connectTimedOut");
+            _loc3_ = ChannelFaultEvent.createEvent(this,false,"Channel.Connect.Failed","error",_loc2_);
+            this.connectFailed(_loc3_);
+         }
+      }
+      
+      protected function disconnectSuccess(param1:Boolean = false) : void
+      {
+         // method body index: 2441 method index: 2904
+         this.setConnected(false);
+         if(Log.isInfo())
+         {
+            this._log.info("\'{0}\' channel disconnected.",this.id);
+         }
+         if(!param1 && this.shouldAttemptFailover())
+         {
+            this._connecting = true;
+            this.failover();
+         }
+         else
+         {
+            this.connectCleanup();
+         }
+         dispatchEvent(ChannelEvent.createEvent(ChannelEvent.DISCONNECT,this,this.reconnecting,param1));
+      }
+      
+      protected function disconnectFailed(param1:ChannelFaultEvent) : void
+      {
+         // method body index: 2442 method index: 2905
+         this._connecting = false;
+         this.setConnected(false);
+         if(Log.isError())
+         {
+            this._log.error("\'{0}\' channel disconnect failed.",this.id);
+         }
+         if(this.reconnecting)
+         {
+            this.resetToPrimaryURI();
+            param1.reconnecting = false;
+         }
+         dispatchEvent(param1);
+      }
+      
+      protected function flexClientWaitHandler(param1:PropertyChangeEvent) : void
+      {
+         // method body index: 2443 method index: 2906
+         var _loc2_:FlexClient = null;
+         if(param1.property == "waitForFlexClientId")
+         {
+            _loc2_ = param1.source as FlexClient;
+            if(_loc2_.waitForFlexClientId == false)
+            {
+               _loc2_.removeEventListener(PropertyChangeEvent.PROPERTY_CHANGE,this.flexClientWaitHandler);
+               _loc2_.waitForFlexClientId = true;
+               this._ownsWaitGuard = true;
+               this.internalConnect();
+            }
+         }
+      }
+      
+      protected function getMessageResponder(param1:MessageAgent, param2:IMessage) : MessageResponder
+      {
+         // method body index: 2444 method index: 2907
+         throw new IllegalOperationError("Channel subclasses must override " + " getMessageResponder().");
+      }
+      
+      protected function internalConnect() : void
+      {
+         // method body index: 2445 method index: 2908
+      }
+      
+      protected function internalDisconnect(param1:Boolean = false) : void
+      {
+         // method body index: 2446 method index: 2909
+      }
+      
+      protected function internalSend(param1:MessageResponder) : void
+      {
+         // method body index: 2447 method index: 2910
+      }
+      
+      protected function handleServerMessagingVersion(param1:Number) : void
+      {
+         // method body index: 2448 method index: 2911
+         this.useSmallMessages = param1 >= this.messagingVersion;
+      }
+      
+      protected function setFlexClientIdOnMessage(param1:IMessage) : void
+      {
+         // method body index: 2449 method index: 2912
+         var _loc2_:String = FlexClient.getInstance().id;
+         param1.headers[AbstractMessage.FLEX_CLIENT_ID_HEADER] = _loc2_ != null ? _loc2_ : FlexClient.NULL_FLEXCLIENT_ID;
+      }
+      
+      private function calculateEndpoint() : void
+      {
+         // method body index: 2450 method index: 2913
+         var _loc3_:String = null;
+         if(this.uri == null)
+         {
+            _loc3_ = this.resourceManager.getString("messaging","noURLSpecified");
+            throw new InvalidChannelError(_loc3_);
+         }
+         var _loc1_:String = this.uri;
+         var _loc2_:String = URLUtil.getProtocol(_loc1_);
+         if(_loc2_.length == 0)
+         {
+            _loc1_ = URLUtil.getFullURL(LoaderConfig.url,_loc1_);
+         }
+         if(URLUtil.hasTokens(_loc1_) && !URLUtil.hasUnresolvableTokens())
+         {
+            this._isEndpointCalculated = false;
+            return;
+         }
+         _loc1_ = URLUtil.replaceTokens(_loc1_);
+         _loc2_ = URLUtil.getProtocol(_loc1_);
+         if(_loc2_.length > 0)
+         {
+            this._endpoint = URLUtil.replaceProtocol(_loc1_,this.protocol);
+         }
+         else
+         {
+            this._endpoint = this.protocol + ":" + _loc1_;
+         }
+         this._isEndpointCalculated = true;
+         if(Log.isInfo())
+         {
+            this._log.info("\'{0}\' channel endpoint set to {1}",this.id,this._endpoint);
+         }
+      }
+      
+      private function initializeRequestTimeout(param1:MessageResponder) : void
+      {
+         // method body index: 2451 method index: 2914
+         var _loc2_:IMessage = param1.message;
+         if(_loc2_.headers[AbstractMessage.REQUEST_TIMEOUT_HEADER] != null)
+         {
+            param1.startRequestTimeout(_loc2_.headers[AbstractMessage.REQUEST_TIMEOUT_HEADER]);
+         }
+         else if(this.requestTimeout > 0)
+         {
+            param1.startRequestTimeout(this.requestTimeout);
+         }
+      }
+      
+      private function shouldAttemptFailover() : Boolean
+      {
+         // method body index: 2452 method index: 2915
+         return this._shouldBeConnected && (this._previouslyConnected || this.reliableReconnectDuration != -1 || this._failoverURIs != null && this._failoverURIs.length > 0);
+      }
+      
+      private function failover() : void
+      {
+         // method body index: 2453 method index: 2916
+         var _loc1_:Class = null;
+         var _loc2_:int = 0;
+         var _loc3_:ChannelSet = null;
+         var _loc4_:int = 0;
+         var _loc5_:Number = NaN;
+         var _loc6_:int = 0;
+         if(this._previouslyConnected)
+         {
+            this._previouslyConnected = false;
+            _loc1_ = null;
+            try
+            {
+               _loc1_ = getDefinitionByName("mx.messaging.AdvancedChannelSet") as Class;
+            }
+            catch(ignore:Error)
+            {
+            }
+            _loc2_ = -1;
+            if(_loc1_ != null)
+            {
+               for each(_loc3_ in this.channelSets)
+               {
+                  if(_loc3_ is _loc1_)
+                  {
+                     _loc4_ = int((_loc3_ as _loc1_)["reliableReconnectDuration"]);
+                     if(_loc4_ > _loc2_)
+                     {
+                        _loc2_ = _loc4_;
+                     }
+                  }
+               }
+            }
+            if(_loc2_ != -1)
+            {
+               this.setReconnecting(true);
+               this.reliableReconnectDuration = _loc2_;
+               this._reliableReconnectBeginTimestamp = new Date().valueOf();
+               new AsyncDispatcher(this.reconnect,null,1);
+               return;
+            }
+         }
+         if(this.reliableReconnectDuration != -1)
+         {
+            this._reliableReconnectLastTimestamp = new Date().valueOf();
+            _loc5_ = this.reliableReconnectDuration - (this._reliableReconnectLastTimestamp - this._reliableReconnectBeginTimestamp);
+            if(_loc5_ > 0)
+            {
+               _loc6_ = 1000;
+               _loc6_ << ++this._reliableReconnectAttempts;
+               if(_loc6_ < _loc5_)
+               {
+                  new AsyncDispatcher(this.reconnect,null,_loc6_);
+                  return;
+               }
+            }
+            this.reliableReconnectCleanup();
+         }
+         ++this._failoverIndex;
+         if(this._failoverIndex + 1 <= this.failoverURIs.length)
+         {
+            this.setReconnecting(true);
+            this.uri = this.failoverURIs[this._failoverIndex];
+            if(Log.isInfo())
+            {
+               this._log.info("\'{0}\' channel attempting to connect to {1}.",this.id,this.endpoint);
+            }
+            new AsyncDispatcher(this.reconnect,null,1);
+         }
+         else
+         {
+            if(Log.isInfo())
+            {
+               this._log.info("\'{0}\' channel has exhausted failover options and has reset to its primary endpoint.",this.id);
+            }
+            this.resetToPrimaryURI();
+         }
+      }
+      
+      private function connectCleanup() : void
+      {
+         // method body index: 2454 method index: 2917
+         if(this._ownsWaitGuard)
+         {
+            this._ownsWaitGuard = false;
+            FlexClient.getInstance().waitForFlexClientId = false;
+         }
+         this._connecting = false;
+         this.setReconnecting(false);
+         this.reliableReconnectCleanup();
+      }
+      
+      private function reconnect(param1:TimerEvent = null) : void
+      {
+         // method body index: 2455 method index: 2918
+         this.internalConnect();
+      }
+      
+      private function reliableReconnectCleanup() : void
+      {
+         // method body index: 2456 method index: 2919
+         this.reliableReconnectDuration = -1;
+         this._reliableReconnectBeginTimestamp = 0;
+         this._reliableReconnectLastTimestamp = 0;
+         this._reliableReconnectAttempts = 0;
+      }
+      
+      private function resetToPrimaryURI() : void
+      {
+         // method body index: 2457 method index: 2920
+         this._connecting = false;
+         this.setReconnecting(false);
+         this.uri = this._primaryURI;
+         this._failoverIndex = -1;
+      }
+      
+      private function shuffle(param1:Array) : void
+      {
+         // method body index: 2458 method index: 2921
+         var _loc4_:int = 0;
+         var _loc5_:Object = null;
+         var _loc2_:int = int(param1.length);
+         var _loc3_:int = 0;
+         while(_loc3_ < _loc2_)
+         {
+            _loc4_ = Math.floor(Math.random() * _loc2_);
+            if(_loc4_ != _loc3_)
+            {
+               _loc5_ = param1[_loc3_];
+               param1[_loc3_] = param1[_loc4_];
+               param1[_loc4_] = _loc5_;
+            }
+            _loc3_++;
+         }
+      }
+      
+      private function shutdownConnectTimer() : void
+      {
+         // method body index: 2459 method index: 2922
+         if(this._connectTimer != null)
+         {
+            this._connectTimer.stop();
+            this._connectTimer.removeEventListener(TimerEvent.TIMER,this.connectTimeoutHandler);
+            this._connectTimer = null;
+         }
+      }
+   }
+}
+
+import mx.core.mx_internal;
+import mx.logging.ILogger;
+import mx.logging.Log;
+import mx.messaging.Channel;
+import mx.messaging.MessageAgent;
+import mx.messaging.MessageResponder;
+import mx.messaging.events.ChannelFaultEvent;
+import mx.messaging.messages.CommandMessage;
+import mx.messaging.messages.ErrorMessage;
+import mx.messaging.messages.IMessage;
+
+use namespace mx_internal;
+
+class AuthenticationMessageResponder extends MessageResponder
+{
+   
+   private var _log:ILogger;
+   
+   public function AuthenticationMessageResponder(param1:MessageAgent, param2:IMessage, param3:Channel, param4:ILogger)
+   {
+      // method body index: 2395 method index: 2858
+      super(param1,param2,param3);
+      this._log = param4;
+   }
+   
+   override protected function resultHandler(param1:IMessage) : void
+   {
+      // method body index: 2396 method index: 2859
+      var _loc2_:CommandMessage = message as CommandMessage;
+      channel.mx_internal::authenticating = false;
+      if(_loc2_.operation == CommandMessage.LOGIN_OPERATION)
+      {
+         if(Log.isDebug())
+         {
+            this._log.debug("Login successful");
+         }
+         channel.mx_internal::setAuthenticated(true);
+      }
+      else
+      {
+         if(Log.isDebug())
+         {
+            this._log.debug("Logout successful");
+         }
+         channel.mx_internal::setAuthenticated(false);
+      }
+   }
+   
+   override protected function statusHandler(param1:IMessage) : void
+   {
+      // method body index: 2397 method index: 2860
+      var _loc3_:ErrorMessage = null;
+      var _loc4_:ChannelFaultEvent = null;
+      var _loc2_:CommandMessage = CommandMessage(message);
+      if(Log.isDebug())
+      {
+         this._log.debug("{1} failure: {0}",param1.toString(),_loc2_.operation == CommandMessage.LOGIN_OPERATION ? "Login" : "Logout");
+      }
+      channel.mx_internal::authenticating = false;
+      channel.mx_internal::setAuthenticated(false);
+      if(agent != null && Boolean(agent.hasPendingRequestForMessage(message)))
+      {
+         agent.fault(ErrorMessage(param1),message);
+      }
+      else
+      {
+         _loc3_ = ErrorMessage(param1);
+         _loc4_ = ChannelFaultEvent.createEvent(channel,false,"Channel.Authentication.Error","warn",_loc3_.faultString);
+         _loc4_.rootCause = _loc3_;
+         channel.dispatchEvent(_loc4_);
+      }
+   }
+}

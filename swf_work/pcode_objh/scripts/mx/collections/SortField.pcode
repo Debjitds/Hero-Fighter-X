@@ -1,0 +1,1557 @@
+package mx.collections
+{
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   import mx.collections.errors.SortError;
+   import mx.core.mx_internal;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   import mx.utils.ObjectUtil;
+   
+   use namespace mx_internal;
+   
+   public class SortField extends EventDispatcher implements ISortField
+   {
+      
+      mx_internal static const VERSION:String = "4.6.0.23201";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               pushstring "4.6.0.23201"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var resourceManager:IResourceManager;
+      
+      private var _caseInsensitive:Boolean;
+      
+      private var _compareFunction:Function;
+      
+      private var _descending:Boolean;
+      
+      private var _name:String;
+      
+      private var _numeric:Object;
+      
+      private var _usingCustomCompareFunction:Boolean;
+      
+      public function SortField(param1:String = null, param2:Boolean = false, param3:Boolean = false, param4:Object = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Object")
+            optional Null()
+            optional False()
+            optional False()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 2
+               localcount 5
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                  callproperty QName(PackageNamespace(""),"getInstance"), 0
+                  initproperty QName(PrivateNamespace(null,"53"),"resourceManager")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"53"),"_name")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PrivateNamespace(null,"53"),"_caseInsensitive")
+                  getlocal0
+                  getlocal3
+                  initproperty QName(PrivateNamespace(null,"53"),"_descending")
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PrivateNamespace(null,"53"),"_numeric")
+                  getlocal0
+                  getlocal0
+                  getproperty QName(PrivateNamespace(null,"53"),"stringCompare")
+                  initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get arraySortOnOptions() : int
+      {
+         trait getter QName(PackageNamespace(""),"arraySortOnOptions")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"int")
+               
+               body
+                  maxstack 2
+                  localcount 2
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"usingCustomCompareFunction")
+                     convert_b
+                     dup
+                     iftrue ofs0013
+                     pop
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"name")
+                     pushnull
+                     equals
+            ofs0013:
+                     dup
+                     iftrue ofs0022
+                     pop
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"53"),"xmlCompare")
+                     equals
+            ofs0022:
+                     dup
+                     iftrue ofs0031
+                     pop
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"53"),"dateCompare")
+                     equals
+            ofs0031:
+                     iffalse ofs0038
+                     pushbyte -1
+                     returnvalue
+            ofs0038:
+                     pushbyte 0
+                     setlocal1
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"caseInsensitive")
+                     iffalse ofs004b
+                     getlocal1
+                     getlex QName(PackageNamespace(""),"Array")
+                     getproperty QName(PackageNamespace(""),"CASEINSENSITIVE")
+                     bitor
+                     setlocal1
+            ofs004b:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"descending")
+                     iffalse ofs005b
+                     getlocal1
+                     getlex QName(PackageNamespace(""),"Array")
+                     getproperty QName(PackageNamespace(""),"DESCENDING")
+                     bitor
+                     setlocal1
+            ofs005b:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"numeric")
+                     pushtrue
+                     equals
+                     dup
+                     iftrue ofs0070
+                     pop
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"53"),"numericCompare")
+                     equals
+            ofs0070:
+                     iffalse ofs007c
+                     getlocal1
+                     getlex QName(PackageNamespace(""),"Array")
+                     getproperty QName(PackageNamespace(""),"NUMERIC")
+                     bitor
+                     setlocal1
+            ofs007c:
+                     getlocal1
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get caseInsensitive() : Boolean
+         {
+            trait getter QName(PackageNamespace(""),"caseInsensitive")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Boolean")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"53"),"_caseInsensitive")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function set caseInsensitive(param1:Boolean) : void
+            {
+               trait setter QName(PackageNamespace(""),"caseInsensitive")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"Boolean")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 3
+                        localcount 2
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"53"),"_caseInsensitive")
+                           ifeq ofs001f
+                           getlocal0
+                           getlocal1
+                           initproperty QName(PrivateNamespace(null,"53"),"_caseInsensitive")
+                           findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                           findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                           pushstring "caseInsensitiveChanged"
+                           constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                           callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                  ofs001f:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get compareFunction() : Function
+               {
+                  trait getter QName(PackageNamespace(""),"compareFunction")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Function")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function set compareFunction(param1:Function) : void
+                  {
+                     trait setter QName(PackageNamespace(""),"compareFunction")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"Function")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 3
+                              localcount 2
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getlocal1
+                                 initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                 getlocal0
+                                 getlocal1
+                                 pushnull
+                                 equals
+                                 not
+                                 initproperty QName(PrivateNamespace(null,"53"),"_usingCustomCompareFunction")
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function get descending() : Boolean
+                     {
+                        trait getter QName(PackageNamespace(""),"descending")
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"Boolean")
+                              
+                              body
+                                 maxstack 1
+                                 localcount 1
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"53"),"_descending")
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function set descending(param1:Boolean) : void
+                        {
+                           trait setter QName(PackageNamespace(""),"descending")
+                              dispid 0
+                              method
+                                 name null
+                                 param QName(PackageNamespace(""),"Boolean")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 3
+                                    localcount 2
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"53"),"_descending")
+                                       getlocal1
+                                       ifeq ofs001f
+                                       getlocal0
+                                       getlocal1
+                                       initproperty QName(PrivateNamespace(null,"53"),"_descending")
+                                       findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                       findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                                       pushstring "descendingChanged"
+                                       constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                                       callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                              ofs001f:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function get name() : String
+                           {
+                              trait getter QName(PackageNamespace(""),"name")
+                                 dispid 0
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"String")
+                                    
+                                    body
+                                       maxstack 1
+                                       localcount 1
+                                       initscopedepth 5
+                                       maxscopedepth 6
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                          returnvalue
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function set name(param1:String) : void
+                              {
+                                 trait setter QName(PackageNamespace(""),"name")
+                                    dispid 0
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"String")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 2
+                                          initscopedepth 5
+                                          maxscopedepth 6
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getlocal1
+                                             initproperty QName(PrivateNamespace(null,"53"),"_name")
+                                             findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                             findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                                             pushstring "nameChanged"
+                                             constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                                             callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function get numeric() : Object
+                                 {
+                                    trait getter QName(PackageNamespace(""),"numeric")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Object")
+                                          
+                                          body
+                                             maxstack 1
+                                             localcount 1
+                                             initscopedepth 5
+                                             maxscopedepth 6
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(PrivateNamespace(null,"53"),"_numeric")
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function set numeric(param1:Object) : void
+                                    {
+                                       trait setter QName(PackageNamespace(""),"numeric")
+                                          dispid 0
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"Object")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 2
+                                                initscopedepth 5
+                                                maxscopedepth 6
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"53"),"_numeric")
+                                                   getlocal1
+                                                   ifeq ofs001f
+                                                   getlocal0
+                                                   getlocal1
+                                                   initproperty QName(PrivateNamespace(null,"53"),"_numeric")
+                                                   findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                                   findpropstrict QName(PackageNamespace("flash.events"),"Event")
+                                                   pushstring "numericChanged"
+                                                   constructprop QName(PackageNamespace("flash.events"),"Event"), 1
+                                                   callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                          ofs001f:
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function get usingCustomCompareFunction() : Boolean
+                                       {
+                                          trait getter QName(PackageNamespace(""),"usingCustomCompareFunction")
+                                             dispid 0
+                                             method
+                                                name null
+                                                returns QName(PackageNamespace(""),"Boolean")
+                                                
+                                                body
+                                                   maxstack 1
+                                                   localcount 1
+                                                   initscopedepth 5
+                                                   maxscopedepth 6
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getproperty QName(PrivateNamespace(null,"53"),"_usingCustomCompareFunction")
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          override public function toString() : String
+                                          {
+                                             trait method QName(PackageNamespace(""),"toString")
+                                                flag OVERRIDE
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"String")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 1
+                                                      initscopedepth 5
+                                                      maxscopedepth 6
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlex QName(PackageNamespace("mx.utils"),"ObjectUtil")
+                                                         getlocal0
+                                                         callproperty QName(PackageNamespace(""),"toString"), 1
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function initializeDefaultCompareFunction(param1:Object) : void
+                                             {
+                                                trait method QName(PackageNamespace(""),"initializeDefaultCompareFunction")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace(""),"Object")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 3
+                                                         localcount 6
+                                                         initscopedepth 5
+                                                         maxscopedepth 8
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            pushnull
+                                                            coerce QName(PackageNamespace(""),"Object")
+                                                            setlocal2
+                                                            pushnull
+                                                            coerce_s
+                                                            setlocal3
+                                                            pushnull
+                                                            coerce_s
+                                                            setlocal 4
+                                                            getlocal0
+                                                            getproperty QName(PackageNamespace(""),"usingCustomCompareFunction")
+                                                            iftrue ofs0178
+                                                            getlocal0
+                                                            getproperty QName(PackageNamespace(""),"numeric")
+                                                            pushtrue
+                                                            ifne ofs002a
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"numericCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                            jump ofs0178
+                                                   ofs002a:
+                                                            getlocal0
+                                                            getproperty QName(PackageNamespace(""),"caseInsensitive")
+                                                            convert_b
+                                                            dup
+                                                            iftrue ofs003b
+                                                            pop
+                                                            getlocal0
+                                                            getproperty QName(PackageNamespace(""),"numeric")
+                                                            pushfalse
+                                                            equals
+                                                   ofs003b:
+                                                            iffalse ofs004b
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"stringCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                            jump ofs0178
+                                                   ofs004b:
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                            iffalse ofs0071
+                                                   ofs0053:
+                                                            getlocal1
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                            getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                            coerce QName(PackageNamespace(""),"Object")
+                                                            setlocal2
+                                                   ofs005e:
+                                                            jump ofs0071
+                                                   ofs0062:
+                                                            getlocal0
+                                                            pushscope
+                                                            newcatch 0
+                                                            dup
+                                                            setlocal 5
+                                                            dup
+                                                            pushscope
+                                                            swap
+                                                            setslot 1
+                                                            popscope
+                                                            kill 5
+                                                   ofs0071:
+                                                            getlocal2
+                                                            pushnull
+                                                            ifne ofs007b
+                                                            getlocal1
+                                                            coerce QName(PackageNamespace(""),"Object")
+                                                            setlocal2
+                                                   ofs007b:
+                                                            getlocal2
+                                                            typeof
+                                                            setlocal3
+                                                            jump ofs0105
+                                                   ofs0082:
+                                                            label
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"stringCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                            jump ofs0178
+                                                   ofs008f:
+                                                            label
+                                                            getlocal2
+                                                            getlex QName(PackageNamespace(""),"Date")
+                                                            istypelate
+                                                            iffalse ofs00a4
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"dateCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                            jump ofs00e2
+                                                   ofs00a4:
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"stringCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                   ofs00ac:
+                                                            getlocal2
+                                                            callproperty Multiname("toString",[PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                            coerce_s
+                                                            setlocal 4
+                                                   ofs00b4:
+                                                            jump ofs00c7
+                                                   ofs00b8:
+                                                            getlocal0
+                                                            pushscope
+                                                            newcatch 1
+                                                            dup
+                                                            setlocal 5
+                                                            dup
+                                                            pushscope
+                                                            swap
+                                                            setslot 1
+                                                            popscope
+                                                            kill 5
+                                                   ofs00c7:
+                                                            getlocal 4
+                                                            not
+                                                            dup
+                                                            iftrue ofs00d6
+                                                            pop
+                                                            getlocal 4
+                                                            pushstring "[object Object]"
+                                                            equals
+                                                   ofs00d6:
+                                                            iffalse ofs00e2
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"nullCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                   ofs00e2:
+                                                            jump ofs0178
+                                                   ofs00e6:
+                                                            label
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"xmlCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                            jump ofs0178
+                                                   ofs00f3:
+                                                            label
+                                                            getlocal0
+                                                            getlocal0
+                                                            getproperty QName(PrivateNamespace(null,"53"),"numericCompare")
+                                                            initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                            jump ofs0178
+                                                   ofs0100:
+                                                            label
+                                                            jump ofs0178
+                                                   ofs0105:
+                                                            getlocal3
+                                                            setlocal 5
+                                                            pushstring "string"
+                                                            getlocal 5
+                                                            ifstrictne ofs0117
+                                                            pushbyte 0
+                                                            jump ofs015f
+                                                   ofs0117:
+                                                            pushstring "object"
+                                                            getlocal 5
+                                                            ifstrictne ofs0126
+                                                            pushbyte 1
+                                                            jump ofs015f
+                                                   ofs0126:
+                                                            pushstring "xml"
+                                                            getlocal 5
+                                                            ifstrictne ofs0135
+                                                            pushbyte 2
+                                                            jump ofs015f
+                                                   ofs0135:
+                                                            pushstring "boolean"
+                                                            getlocal 5
+                                                            ifstrictne ofs0144
+                                                            pushbyte 3
+                                                            jump ofs015f
+                                                   ofs0144:
+                                                            pushstring "number"
+                                                            getlocal 5
+                                                            ifstrictne ofs0153
+                                                            pushbyte 4
+                                                            jump ofs015f
+                                                   ofs0153:
+                                                            jump ofs015d
+                                                            pushbyte 5
+                                                            jump ofs015d
+                                                   ofs015d:
+                                                            pushbyte 5
+                                                   ofs015f:
+                                                            kill 5
+                                                            lookupswitch ofs0100, [ofs0082, ofs008f, ofs00e6, ofs00f3, ofs00f3, ofs0100]
+                                                   ofs0178:
+                                                            returnvoid
+                                                         end ; code
+                                                         try from ofs0053 to ofs005e target ofs0062 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                         try from ofs00ac to ofs00b4 target ofs00b8 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error2") end
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function reverse() : void
+                                                {
+                                                   trait method QName(PackageNamespace(""),"reverse")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 1
+                                                            initscopedepth 5
+                                                            maxscopedepth 6
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               getlocal0
+                                                               getproperty QName(PackageNamespace(""),"descending")
+                                                               not
+                                                               initproperty QName(PackageNamespace(""),"descending")
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   private function nullCompare(param1:Object, param2:Object) : int
+                                                   {
+                                                      trait method QName(PrivateNamespace(null,"53"),"nullCompare")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            param QName(PackageNamespace(""),"Object")
+                                                            param QName(PackageNamespace(""),"Object")
+                                                            returns QName(PackageNamespace(""),"int")
+                                                            
+                                                            body
+                                                               maxstack 4
+                                                               localcount 11
+                                                               initscopedepth 5
+                                                               maxscopedepth 9
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  pushnull
+                                                                  coerce QName(PackageNamespace(""),"Object")
+                                                                  setlocal3
+                                                                  pushnull
+                                                                  coerce QName(PackageNamespace(""),"Object")
+                                                                  setlocal 4
+                                                                  pushnull
+                                                                  coerce QName(PackageNamespace(""),"Object")
+                                                                  setlocal 5
+                                                                  pushnull
+                                                                  coerce_s
+                                                                  setlocal 9
+                                                                  pushfalse
+                                                                  setlocal 6
+                                                                  getlocal1
+                                                                  pushnull
+                                                                  equals
+                                                                  dup
+                                                                  iffalse ofs0023
+                                                                  pop
+                                                                  getlocal2
+                                                                  pushnull
+                                                                  equals
+                                                         ofs0023:
+                                                                  iffalse ofs002a
+                                                                  pushbyte 0
+                                                                  returnvalue
+                                                         ofs002a:
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                  iffalse ofs0070
+                                                         ofs0032:
+                                                                  getlocal1
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                  getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                  coerce QName(PackageNamespace(""),"Object")
+                                                                  setlocal 4
+                                                         ofs003e:
+                                                                  jump ofs0051
+                                                         ofs0042:
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  newcatch 0
+                                                                  dup
+                                                                  setlocal 10
+                                                                  dup
+                                                                  pushscope
+                                                                  swap
+                                                                  setslot 1
+                                                                  popscope
+                                                                  kill 10
+                                                         ofs0051:
+                                                                  getlocal2
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                  getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                  coerce QName(PackageNamespace(""),"Object")
+                                                                  setlocal 5
+                                                         ofs005d:
+                                                                  jump ofs0070
+                                                         ofs0061:
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  newcatch 1
+                                                                  dup
+                                                                  setlocal 10
+                                                                  dup
+                                                                  pushscope
+                                                                  swap
+                                                                  setslot 1
+                                                                  popscope
+                                                                  kill 10
+                                                         ofs0070:
+                                                                  getlocal 4
+                                                                  pushnull
+                                                                  equals
+                                                                  dup
+                                                                  iffalse ofs007e
+                                                                  pop
+                                                                  getlocal 5
+                                                                  pushnull
+                                                                  equals
+                                                         ofs007e:
+                                                                  iffalse ofs0085
+                                                                  pushbyte 0
+                                                                  returnvalue
+                                                         ofs0085:
+                                                                  getlocal 4
+                                                                  pushnull
+                                                                  equals
+                                                                  dup
+                                                                  iffalse ofs0094
+                                                                  pop
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                  not
+                                                         ofs0094:
+                                                                  iffalse ofs009d
+                                                                  getlocal1
+                                                                  coerce QName(PackageNamespace(""),"Object")
+                                                                  setlocal 4
+                                                         ofs009d:
+                                                                  getlocal 5
+                                                                  pushnull
+                                                                  equals
+                                                                  dup
+                                                                  iffalse ofs00ac
+                                                                  pop
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                  not
+                                                         ofs00ac:
+                                                                  iffalse ofs00b5
+                                                                  getlocal2
+                                                                  coerce QName(PackageNamespace(""),"Object")
+                                                                  setlocal 5
+                                                         ofs00b5:
+                                                                  getlocal 4
+                                                                  typeof
+                                                                  setlocal 7
+                                                                  getlocal 5
+                                                                  typeof
+                                                                  setlocal 8
+                                                                  getlocal 7
+                                                                  pushstring "string"
+                                                                  equals
+                                                                  dup
+                                                                  iftrue ofs00d1
+                                                                  pop
+                                                                  getlocal 8
+                                                                  pushstring "string"
+                                                                  equals
+                                                         ofs00d1:
+                                                                  iffalse ofs00e4
+                                                                  pushtrue
+                                                                  setlocal 6
+                                                                  getlocal0
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"stringCompare")
+                                                                  initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                                  jump ofs017b
+                                                         ofs00e4:
+                                                                  getlocal 7
+                                                                  pushstring "object"
+                                                                  equals
+                                                                  dup
+                                                                  iftrue ofs00f6
+                                                                  pop
+                                                                  getlocal 8
+                                                                  pushstring "object"
+                                                                  equals
+                                                         ofs00f6:
+                                                                  iffalse ofs011d
+                                                                  getlocal 4
+                                                                  getlex QName(PackageNamespace(""),"Date")
+                                                                  istypelate
+                                                                  dup
+                                                                  iftrue ofs010a
+                                                                  pop
+                                                                  getlocal 5
+                                                                  getlex QName(PackageNamespace(""),"Date")
+                                                                  istypelate
+                                                         ofs010a:
+                                                                  iffalse ofs0119
+                                                                  pushtrue
+                                                                  setlocal 6
+                                                                  getlocal0
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"dateCompare")
+                                                                  initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                         ofs0119:
+                                                                  jump ofs017b
+                                                         ofs011d:
+                                                                  getlocal 7
+                                                                  pushstring "xml"
+                                                                  equals
+                                                                  dup
+                                                                  iftrue ofs012f
+                                                                  pop
+                                                                  getlocal 8
+                                                                  pushstring "xml"
+                                                                  equals
+                                                         ofs012f:
+                                                                  iffalse ofs0142
+                                                                  pushtrue
+                                                                  setlocal 6
+                                                                  getlocal0
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"xmlCompare")
+                                                                  initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                                  jump ofs017b
+                                                         ofs0142:
+                                                                  getlocal 7
+                                                                  pushstring "number"
+                                                                  equals
+                                                                  dup
+                                                                  iftrue ofs0154
+                                                                  pop
+                                                                  getlocal 8
+                                                                  pushstring "number"
+                                                                  equals
+                                                         ofs0154:
+                                                                  dup
+                                                                  iftrue ofs0160
+                                                                  pop
+                                                                  getlocal 7
+                                                                  pushstring "boolean"
+                                                                  equals
+                                                         ofs0160:
+                                                                  dup
+                                                                  iftrue ofs016c
+                                                                  pop
+                                                                  getlocal 8
+                                                                  pushstring "boolean"
+                                                                  equals
+                                                         ofs016c:
+                                                                  iffalse ofs017b
+                                                                  pushtrue
+                                                                  setlocal 6
+                                                                  getlocal0
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"numericCompare")
+                                                                  initproperty QName(PrivateNamespace(null,"53"),"_compareFunction")
+                                                         ofs017b:
+                                                                  getlocal 6
+                                                                  iffalse ofs018b
+                                                                  getlocal0
+                                                                  getlocal 4
+                                                                  getlocal 5
+                                                                  callproperty QName(PrivateNamespace(null,"53"),"_compareFunction"), 2
+                                                                  returnvalue
+                                                         ofs018b:
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"53"),"resourceManager")
+                                                                  pushstring "collections"
+                                                                  pushstring "noComparatorSortField"
+                                                                  getlocal0
+                                                                  getproperty QName(PackageNamespace(""),"name")
+                                                                  newarray 1
+                                                                  callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 3
+                                                                  coerce_s
+                                                                  setlocal 9
+                                                                  findpropstrict QName(PackageNamespace("mx.collections.errors"),"SortError")
+                                                                  getlocal 9
+                                                                  constructprop QName(PackageNamespace("mx.collections.errors"),"SortError"), 1
+                                                                  throw
+                                                               end ; code
+                                                               try from ofs0032 to ofs003e target ofs0042 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                               try from ofs0051 to ofs005d target ofs0061 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      private function numericCompare(param1:Object, param2:Object) : int
+                                                      {
+                                                         trait method QName(PrivateNamespace(null,"53"),"numericCompare")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace(""),"Object")
+                                                               param QName(PackageNamespace(""),"Object")
+                                                               returns QName(PackageNamespace(""),"int")
+                                                               
+                                                               body
+                                                                  maxstack 3
+                                                                  localcount 6
+                                                                  initscopedepth 5
+                                                                  maxscopedepth 9
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     pushnan
+                                                                     setlocal3
+                                                                     pushnan
+                                                                     setlocal 4
+                                                            ofs0007:
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                     pushnull
+                                                                     equals
+                                                                     iffalse ofs001c
+                                                                     findpropstrict QName(PackageNamespace(""),"Number")
+                                                                     getlocal1
+                                                                     callproperty QName(PackageNamespace(""),"Number"), 1
+                                                                     convert_d
+                                                                     jump ofs002a
+                                                            ofs001c:
+                                                                     findpropstrict QName(PackageNamespace(""),"Number")
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                     getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                     callproperty QName(PackageNamespace(""),"Number"), 1
+                                                                     convert_d
+                                                            ofs002a:
+                                                                     convert_d
+                                                                     setlocal3
+                                                            ofs002c:
+                                                                     jump ofs003f
+                                                            ofs0030:
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     newcatch 0
+                                                                     dup
+                                                                     setlocal 5
+                                                                     dup
+                                                                     pushscope
+                                                                     swap
+                                                                     setslot 1
+                                                                     popscope
+                                                                     kill 5
+                                                            ofs003f:
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                     pushnull
+                                                                     equals
+                                                                     iffalse ofs0054
+                                                                     findpropstrict QName(PackageNamespace(""),"Number")
+                                                                     getlocal2
+                                                                     callproperty QName(PackageNamespace(""),"Number"), 1
+                                                                     convert_d
+                                                                     jump ofs0062
+                                                            ofs0054:
+                                                                     findpropstrict QName(PackageNamespace(""),"Number")
+                                                                     getlocal2
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                     getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                     callproperty QName(PackageNamespace(""),"Number"), 1
+                                                                     convert_d
+                                                            ofs0062:
+                                                                     convert_d
+                                                                     setlocal 4
+                                                            ofs0065:
+                                                                     jump ofs0078
+                                                            ofs0069:
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     newcatch 1
+                                                                     dup
+                                                                     setlocal 5
+                                                                     dup
+                                                                     pushscope
+                                                                     swap
+                                                                     setslot 1
+                                                                     popscope
+                                                                     kill 5
+                                                            ofs0078:
+                                                                     getlex QName(PackageNamespace("mx.utils"),"ObjectUtil")
+                                                                     getlocal3
+                                                                     getlocal 4
+                                                                     callproperty QName(PackageNamespace(""),"numericCompare"), 2
+                                                                     returnvalue
+                                                                  end ; code
+                                                                  try from ofs0007 to ofs002c target ofs0030 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                                  try from ofs003f to ofs0065 target ofs0069 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         private function dateCompare(param1:Object, param2:Object) : int
+                                                         {
+                                                            trait method QName(PrivateNamespace(null,"53"),"dateCompare")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  param QName(PackageNamespace(""),"Object")
+                                                                  param QName(PackageNamespace(""),"Object")
+                                                                  returns QName(PackageNamespace(""),"int")
+                                                                  
+                                                                  body
+                                                                     maxstack 3
+                                                                     localcount 6
+                                                                     initscopedepth 5
+                                                                     maxscopedepth 9
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        pushnull
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                                        setlocal3
+                                                                        pushnull
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                                        setlocal 4
+                                                               ofs000b:
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                        pushnull
+                                                                        equals
+                                                                        iffalse ofs001f
+                                                                        getlocal1
+                                                                        getlex QName(PackageNamespace(""),"Date")
+                                                                        astypelate
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                                        jump ofs002c
+                                                               ofs001f:
+                                                                        getlocal1
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                        getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                        getlex QName(PackageNamespace(""),"Date")
+                                                                        astypelate
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                               ofs002c:
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                                        setlocal3
+                                                               ofs002f:
+                                                                        jump ofs0042
+                                                               ofs0033:
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        newcatch 0
+                                                                        dup
+                                                                        setlocal 5
+                                                                        dup
+                                                                        pushscope
+                                                                        swap
+                                                                        setslot 1
+                                                                        popscope
+                                                                        kill 5
+                                                               ofs0042:
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                        pushnull
+                                                                        equals
+                                                                        iffalse ofs0056
+                                                                        getlocal2
+                                                                        getlex QName(PackageNamespace(""),"Date")
+                                                                        astypelate
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                                        jump ofs0063
+                                                               ofs0056:
+                                                                        getlocal2
+                                                                        getlocal0
+                                                                        getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                        getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                        getlex QName(PackageNamespace(""),"Date")
+                                                                        astypelate
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                               ofs0063:
+                                                                        coerce QName(PackageNamespace(""),"Date")
+                                                                        setlocal 4
+                                                               ofs0067:
+                                                                        jump ofs007a
+                                                               ofs006b:
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        newcatch 1
+                                                                        dup
+                                                                        setlocal 5
+                                                                        dup
+                                                                        pushscope
+                                                                        swap
+                                                                        setslot 1
+                                                                        popscope
+                                                                        kill 5
+                                                               ofs007a:
+                                                                        getlex QName(PackageNamespace("mx.utils"),"ObjectUtil")
+                                                                        getlocal3
+                                                                        getlocal 4
+                                                                        callproperty QName(PackageNamespace(""),"dateCompare"), 2
+                                                                        returnvalue
+                                                                     end ; code
+                                                                     try from ofs000b to ofs002f target ofs0033 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                                     try from ofs0042 to ofs0067 target ofs006b type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            private function stringCompare(param1:Object, param2:Object) : int
+                                                            {
+                                                               trait method QName(PrivateNamespace(null,"53"),"stringCompare")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace(""),"Object")
+                                                                     param QName(PackageNamespace(""),"Object")
+                                                                     returns QName(PackageNamespace(""),"int")
+                                                                     
+                                                                     body
+                                                                        maxstack 4
+                                                                        localcount 6
+                                                                        initscopedepth 5
+                                                                        maxscopedepth 9
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           pushnull
+                                                                           coerce_s
+                                                                           setlocal3
+                                                                           pushnull
+                                                                           coerce_s
+                                                                           setlocal 4
+                                                                  ofs0009:
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                           pushnull
+                                                                           equals
+                                                                           iffalse ofs001e
+                                                                           findpropstrict QName(PackageNamespace(""),"String")
+                                                                           getlocal1
+                                                                           callproperty QName(PackageNamespace(""),"String"), 1
+                                                                           coerce_s
+                                                                           jump ofs002c
+                                                                  ofs001e:
+                                                                           findpropstrict QName(PackageNamespace(""),"String")
+                                                                           getlocal1
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                           getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                           callproperty QName(PackageNamespace(""),"String"), 1
+                                                                           coerce_s
+                                                                  ofs002c:
+                                                                           coerce_s
+                                                                           setlocal3
+                                                                  ofs002e:
+                                                                           jump ofs0041
+                                                                  ofs0032:
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           newcatch 0
+                                                                           dup
+                                                                           setlocal 5
+                                                                           dup
+                                                                           pushscope
+                                                                           swap
+                                                                           setslot 1
+                                                                           popscope
+                                                                           kill 5
+                                                                  ofs0041:
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                           pushnull
+                                                                           equals
+                                                                           iffalse ofs0056
+                                                                           findpropstrict QName(PackageNamespace(""),"String")
+                                                                           getlocal2
+                                                                           callproperty QName(PackageNamespace(""),"String"), 1
+                                                                           coerce_s
+                                                                           jump ofs0064
+                                                                  ofs0056:
+                                                                           findpropstrict QName(PackageNamespace(""),"String")
+                                                                           getlocal2
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                           getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                           callproperty QName(PackageNamespace(""),"String"), 1
+                                                                           coerce_s
+                                                                  ofs0064:
+                                                                           coerce_s
+                                                                           setlocal 4
+                                                                  ofs0067:
+                                                                           jump ofs007a
+                                                                  ofs006b:
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           newcatch 1
+                                                                           dup
+                                                                           setlocal 5
+                                                                           dup
+                                                                           pushscope
+                                                                           swap
+                                                                           setslot 1
+                                                                           popscope
+                                                                           kill 5
+                                                                  ofs007a:
+                                                                           getlex QName(PackageNamespace("mx.utils"),"ObjectUtil")
+                                                                           getlocal3
+                                                                           getlocal 4
+                                                                           getlocal0
+                                                                           getproperty QName(PrivateNamespace(null,"53"),"_caseInsensitive")
+                                                                           callproperty QName(PackageNamespace(""),"stringCompare"), 3
+                                                                           returnvalue
+                                                                        end ; code
+                                                                        try from ofs0009 to ofs002e target ofs0032 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                                        try from ofs0041 to ofs0067 target ofs006b type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               private function xmlCompare(param1:Object, param2:Object) : int
+                                                               {
+                                                                  trait method QName(PrivateNamespace(null,"53"),"xmlCompare")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace(""),"Object")
+                                                                        param QName(PackageNamespace(""),"Object")
+                                                                        returns QName(PackageNamespace(""),"int")
+                                                                        
+                                                                        body
+                                                                           maxstack 4
+                                                                           localcount 6
+                                                                           initscopedepth 5
+                                                                           maxscopedepth 9
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              pushnull
+                                                                              coerce_s
+                                                                              setlocal3
+                                                                              pushnull
+                                                                              coerce_s
+                                                                              setlocal 4
+                                                                     ofs0009:
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                              pushnull
+                                                                              equals
+                                                                              iffalse ofs001d
+                                                                              getlocal1
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              coerce_s
+                                                                              jump ofs002a
+                                                                     ofs001d:
+                                                                              getlocal1
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              coerce_s
+                                                                     ofs002a:
+                                                                              coerce_s
+                                                                              setlocal3
+                                                                     ofs002c:
+                                                                              jump ofs003f
+                                                                     ofs0030:
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              newcatch 0
+                                                                              dup
+                                                                              setlocal 5
+                                                                              dup
+                                                                              pushscope
+                                                                              swap
+                                                                              setslot 1
+                                                                              popscope
+                                                                              kill 5
+                                                                     ofs003f:
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                              pushnull
+                                                                              equals
+                                                                              iffalse ofs0053
+                                                                              getlocal2
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              coerce_s
+                                                                              jump ofs0060
+                                                                     ofs0053:
+                                                                              getlocal2
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"53"),"_name")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"53"),PackageNamespace(""),PrivateNamespace(null,"239"),PackageNamespace("mx.collections"),PackageInternalNs("mx.collections"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.collections:SortField"),StaticProtectedNs("mx.collections:SortField"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              coerce_s
+                                                                     ofs0060:
+                                                                              coerce_s
+                                                                              setlocal 4
+                                                                     ofs0063:
+                                                                              jump ofs0076
+                                                                     ofs0067:
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              newcatch 1
+                                                                              dup
+                                                                              setlocal 5
+                                                                              dup
+                                                                              pushscope
+                                                                              swap
+                                                                              setslot 1
+                                                                              popscope
+                                                                              kill 5
+                                                                     ofs0076:
+                                                                              getlocal0
+                                                                              getproperty QName(PackageNamespace(""),"numeric")
+                                                                              pushtrue
+                                                                              ifne ofs0098
+                                                                              getlex QName(PackageNamespace("mx.utils"),"ObjectUtil")
+                                                                              findpropstrict QName(PackageNamespace(""),"parseFloat")
+                                                                              getlocal3
+                                                                              callproperty QName(PackageNamespace(""),"parseFloat"), 1
+                                                                              findpropstrict QName(PackageNamespace(""),"parseFloat")
+                                                                              getlocal 4
+                                                                              callproperty QName(PackageNamespace(""),"parseFloat"), 1
+                                                                              callproperty QName(PackageNamespace(""),"numericCompare"), 2
+                                                                              returnvalue
+                                                                     ofs0098:
+                                                                              getlex QName(PackageNamespace("mx.utils"),"ObjectUtil")
+                                                                              getlocal3
+                                                                              getlocal 4
+                                                                              getlocal0
+                                                                              getproperty QName(PrivateNamespace(null,"53"),"_caseInsensitive")
+                                                                              callproperty QName(PackageNamespace(""),"stringCompare"), 3
+                                                                              returnvalue
+                                                                           end ; code
+                                                                           try from ofs0009 to ofs002c target ofs0030 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                                           try from ofs003f to ofs0063 target ofs0067 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"error") end
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                               }
+                                                            }
+                                                            
+                                                            method
+                                                               name null
+                                                               returns null
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 1
+                                                                  initscopedepth 1
+                                                                  maxscopedepth 4
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     findpropstrict Multiname("SortField",[PackageNamespace("mx.collections")])
+                                                                     getlex QName(PackageNamespace(""),"Object")
+                                                                     pushscope
+                                                                     getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                     pushscope
+                                                                     getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                     newclass 243
+                                                                     popscope
+                                                                     popscope
+                                                                     initproperty QName(PackageNamespace("mx.collections"),"SortField")
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                            

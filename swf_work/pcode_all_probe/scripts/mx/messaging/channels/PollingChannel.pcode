@@ -1,0 +1,2056 @@
+package mx.messaging.channels
+{
+   import flash.events.Event;
+   import flash.events.TimerEvent;
+   import flash.utils.Timer;
+   import mx.core.mx_internal;
+   import mx.logging.Log;
+   import mx.messaging.Channel;
+   import mx.messaging.ChannelSet;
+   import mx.messaging.Consumer;
+   import mx.messaging.ConsumerMessageDispatcher;
+   import mx.messaging.MessageAgent;
+   import mx.messaging.MessageResponder;
+   import mx.messaging.events.ChannelFaultEvent;
+   import mx.messaging.messages.CommandMessage;
+   import mx.messaging.messages.IMessage;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   
+   use namespace mx_internal;
+   
+   public class PollingChannel extends Channel
+   {
+      
+      protected static const POLLING_ENABLED:String = "polling-enabled";
+      
+      protected static const POLLING_INTERVAL_MILLIS:String = "polling-interval-millis";
+      
+      protected static const POLLING_INTERVAL_LEGACY:String = "polling-interval-seconds";
+      
+      protected static const PIGGYBACKING_ENABLED:String = "piggybacking-enabled";
+      
+      protected static const LOGIN_AFTER_DISCONNECT:String = "login-after-disconnect";
+      
+      private static const DEFAULT_POLLING_INTERVAL:int = 3000;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 5
+            maxscopedepth 6
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_ENABLED")
+               pushstring "polling-enabled"
+               initproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_ENABLED")
+               findproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_MILLIS")
+               pushstring "polling-interval-millis"
+               initproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_MILLIS")
+               findproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_LEGACY")
+               pushstring "polling-interval-seconds"
+               initproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_LEGACY")
+               findproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"PIGGYBACKING_ENABLED")
+               pushstring "piggybacking-enabled"
+               initproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"PIGGYBACKING_ENABLED")
+               findproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"LOGIN_AFTER_DISCONNECT")
+               pushstring "login-after-disconnect"
+               initproperty QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"LOGIN_AFTER_DISCONNECT")
+               findproperty QName(PrivateNamespace(null,"88"),"DEFAULT_POLLING_INTERVAL")
+               pushshort 3000
+               initproperty QName(PrivateNamespace(null,"88"),"DEFAULT_POLLING_INTERVAL")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      mx_internal var _pollingInterval:int;
+      
+      mx_internal var _shouldPoll:Boolean;
+      
+      private var _pollingRef:int = -1;
+      
+      mx_internal var pollOutstanding:Boolean;
+      
+      mx_internal var _timer:Timer;
+      
+      private var resourceManager:IResourceManager;
+      
+      protected var _loginAfterDisconnect:Boolean;
+      
+      private var _piggybackingEnabled:Boolean;
+      
+      private var _pollingEnabled:Boolean;
+      
+      public function PollingChannel(param1:String = null, param2:String = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            optional Null()
+            optional Null()
+            returns null
+            
+            body
+               maxstack 4
+               localcount 3
+               initscopedepth 6
+               maxscopedepth 7
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                  callproperty QName(PackageNamespace(""),"getInstance"), 0
+                  initproperty QName(PrivateNamespace(null,"88"),"resourceManager")
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  constructsuper 2
+                  getlocal0
+                  pushtrue
+                  initproperty QName(PrivateNamespace(null,"88"),"_pollingEnabled")
+                  getlocal0
+                  pushfalse
+                  initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                  getlocal0
+                  callproperty QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"timerRequired"), 0
+                  iffalse ofs004e
+                  getlocal0
+                  getlex QName(PrivateNamespace(null,"88"),"DEFAULT_POLLING_INTERVAL")
+                  initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_pollingInterval")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Timer")
+                  getlocal0
+                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_pollingInterval")
+                  pushbyte 1
+                  constructprop QName(PackageNamespace("flash.utils"),"Timer"), 2
+                  initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                  getlocal0
+                  getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                  getlex QName(PackageNamespace("flash.events"),"TimerEvent")
+                  getproperty QName(PackageNamespace(""),"TIMER")
+                  getlocal0
+                  getproperty QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPoll")
+                  callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+         ofs004e:
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      override protected function setConnected(param1:Boolean) : void
+      {
+         trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"setConnected")
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"Boolean")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 8
+                  initscopedepth 6
+                  maxscopedepth 7
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                     setlocal2
+                     pushnull
+                     coerce QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                     setlocal3
+                     getlex QName(PackageNamespace(""),"connected")
+                     getlocal1
+                     ifeq ofs007f
+                     getlocal1
+                     iffalse ofs0079
+                     pushbyte 0
+                     setlocal 4
+                     getlex QName(PackageNamespace(""),"channelSets")
+                     coerce_a
+                     setlocal 5
+                     jump ofs006e
+            ofs0025:
+                     label
+                     getlocal 5
+                     getlocal 4
+                     nextvalue
+                     coerce QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                     setlocal2
+                     pushbyte 0
+                     setlocal 6
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"messageAgents")
+                     coerce_a
+                     setlocal 7
+                     jump ofs0063
+            ofs003d:
+                     label
+                     getlocal 7
+                     getlocal 6
+                     nextvalue
+                     coerce QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                     setlocal3
+                     getlocal3
+                     getlex QName(PackageNamespace("mx.messaging"),"Consumer")
+                     istypelate
+                     dup
+                     iffalse ofs005a
+                     pop
+                     getlocal3
+                     getlex QName(PackageNamespace("mx.messaging"),"Consumer")
+                     astypelate
+                     getproperty QName(PackageNamespace(""),"subscribed")
+                     convert_b
+            ofs005a:
+                     iffalse ofs0063
+                     getlocal0
+                     callpropvoid QName(PackageNamespace(""),"enablePolling"), 0
+            ofs0063:
+                     hasnext2 7, 6
+                     iftrue ofs003d
+                     kill 7
+                     kill 6
+            ofs006e:
+                     hasnext2 5, 4
+                     iftrue ofs0025
+                     kill 5
+                     kill 4
+            ofs0079:
+                     getlocal0
+                     getlocal1
+                     callsupervoid QName(ProtectedNamespace("mx.messaging:Channel"),"setConnected"), 1
+            ofs007f:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         mx_internal function get loginAfterDisconnect() : Boolean
+         {
+            trait getter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"loginAfterDisconnect")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Boolean")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 6
+                     maxscopedepth 7
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"_loginAfterDisconnect")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            protected function get internalPiggybackingEnabled() : Boolean
+            {
+               trait getter QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPiggybackingEnabled")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 6
+                        maxscopedepth 7
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"88"),"_piggybackingEnabled")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               protected function set internalPiggybackingEnabled(param1:Boolean) : void
+               {
+                  trait setter QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPiggybackingEnabled")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"Boolean")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 6
+                           maxscopedepth 7
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"88"),"_piggybackingEnabled")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  protected function get internalPollingEnabled() : Boolean
+                  {
+                     trait getter QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPollingEnabled")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Boolean")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 6
+                              maxscopedepth 7
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"88"),"_pollingEnabled")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     protected function set internalPollingEnabled(param1:Boolean) : void
+                     {
+                        trait setter QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPollingEnabled")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"Boolean")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 6
+                                 maxscopedepth 7
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getlocal1
+                                    initproperty QName(PrivateNamespace(null,"88"),"_pollingEnabled")
+                                    getlocal1
+                                    not
+                                    dup
+                                    iffalse ofs002c
+                                    pop
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"timerRunning")
+                                    convert_b
+                                    dup
+                                    iftrue ofs002c
+                                    pop
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"timerRunning")
+                                    not
+                                    dup
+                                    iffalse ofs002c
+                                    pop
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_pollingInterval")
+                                    pushbyte 0
+                                    equals
+                           ofs002c:
+                                    iffalse ofs0039
+                                    getlocal0
+                                    callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling"), 0
+                                    jump ofs005a
+                           ofs0039:
+                                    getlocal1
+                                    convert_b
+                                    dup
+                                    iffalse ofs0046
+                                    pop
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                                    convert_b
+                           ofs0046:
+                                    dup
+                                    iffalse ofs0051
+                                    pop
+                                    getlocal0
+                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"timerRunning")
+                                    not
+                           ofs0051:
+                                    iffalse ofs005a
+                                    getlocal0
+                                    callpropvoid QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"startPolling"), 0
+                           ofs005a:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        mx_internal function get internalPollingInterval() : Number
+                        {
+                           trait getter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalPollingInterval")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"Number")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 6
+                                    maxscopedepth 7
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                       pushnull
+                                       ifne ofs0012
+                                       pushbyte 0
+                                       convert_d
+                                       jump ofs0017
+                              ofs0012:
+                                       getlocal0
+                                       getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_pollingInterval")
+                                       convert_d
+                              ofs0017:
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           mx_internal function set internalPollingInterval(param1:Number) : void
+                           {
+                              trait setter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalPollingInterval")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"Number")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 4
+                                       initscopedepth 6
+                                       maxscopedepth 7
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushnull
+                                          coerce_s
+                                          setlocal2
+                                          getlocal1
+                                          pushbyte 0
+                                          ifne ofs0033
+                                          getlocal0
+                                          getlocal1
+                                          initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_pollingInterval")
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                          pushnull
+                                          ifeq ofs0022
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                          callpropvoid QName(PackageNamespace(""),"stop"), 0
+                                 ofs0022:
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                                          iffalse ofs002f
+                                          getlocal0
+                                          callpropvoid QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"startPolling"), 0
+                                 ofs002f:
+                                          jump ofs008a
+                                 ofs0033:
+                                          getlocal1
+                                          pushbyte 0
+                                          ifngt ofs0071
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                          pushnull
+                                          ifeq ofs006d
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                          getlocal0
+                                          getlocal1
+                                          dup
+                                          setlocal3
+                                          initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_pollingInterval")
+                                          getlocal3
+                                          kill 3
+                                          setproperty QName(PackageNamespace(""),"delay")
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"timerRunning")
+                                          not
+                                          dup
+                                          iffalse ofs0064
+                                          pop
+                                          getlocal0
+                                          getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                                          convert_b
+                                 ofs0064:
+                                          iffalse ofs006d
+                                          getlocal0
+                                          callpropvoid QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"startPolling"), 0
+                                 ofs006d:
+                                          jump ofs008a
+                                 ofs0071:
+                                          getlocal0
+                                          getproperty QName(PrivateNamespace(null,"88"),"resourceManager")
+                                          pushstring "messaging"
+                                          pushstring "pollingIntervalNonPositive"
+                                          callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                          coerce_s
+                                          setlocal2
+                                          findpropstrict QName(PackageNamespace(""),"ArgumentError")
+                                          getlocal2
+                                          constructprop QName(PackageNamespace(""),"ArgumentError"), 1
+                                          throw
+                                 ofs008a:
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              override mx_internal function get realtime() : Boolean
+                              {
+                                 trait getter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"realtime")
+                                    flag OVERRIDE
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"Boolean")
+                                       
+                                       body
+                                          maxstack 1
+                                          localcount 1
+                                          initscopedepth 6
+                                          maxscopedepth 7
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"88"),"_pollingEnabled")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 mx_internal function get timerRunning() : Boolean
+                                 {
+                                    trait getter QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"timerRunning")
+                                       dispid 0
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"Boolean")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 1
+                                             initscopedepth 6
+                                             maxscopedepth 7
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                pushnull
+                                                equals
+                                                not
+                                                dup
+                                                iffalse ofs0017
+                                                pop
+                                                getlocal0
+                                                getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                getproperty QName(PackageNamespace(""),"running")
+                                                convert_b
+                                       ofs0017:
+                                                returnvalue
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    override public function send(param1:MessageAgent, param2:IMessage) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"send")
+                                          flag OVERRIDE
+                                          dispid 0
+                                          method
+                                             name null
+                                             flag NEED_ACTIVATION
+                                             param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                             param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 6
+                                                localcount 5
+                                                initscopedepth 7
+                                                maxscopedepth 12
+                                                trait slot QName(PackageInternalNs("mx.messaging.channels"),"agent")
+                                                   slotid 1
+                                                   type QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                                end ; trait
+                                                trait slot QName(PackageInternalNs("mx.messaging.channels"),"message")
+                                                   slotid 2
+                                                   type QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                end ; trait
+                                                trait slot QName(PackageInternalNs("mx.messaging.channels"),"piggyback")
+                                                   slotid 3
+                                                   type QName(PackageNamespace(""),"Boolean")
+                                                end ; trait
+                                                trait slot QName(PackageInternalNs("mx.messaging.channels"),"consumerDispatcher")
+                                                   slotid 4
+                                                   type QName(PackageNamespace("mx.messaging"),"ConsumerMessageDispatcher")
+                                                end ; trait
+                                                trait slot QName(PackageInternalNs("mx.messaging.channels"),"msg")
+                                                   slotid 5
+                                                   type QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                end ; trait
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   newactivation
+                                                   dup
+                                                   setlocal3
+                                                   pushscope
+                                                   getscopeobject 1
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("mx.messaging"),"ConsumerMessageDispatcher")
+                                                   setslot 4
+                                                   getscopeobject 1
+                                                   pushnull
+                                                   coerce QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   setslot 5
+                                                   getscopeobject 1
+                                                   getlocal1
+                                                   setslot 1
+                                                   getscopeobject 1
+                                                   getlocal2
+                                                   setslot 2
+                                                   getscopeobject 1
+                                                   pushfalse
+                                                   setslot 3
+                                                   getlocal0
+                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollOutstanding")
+                                                   not
+                                                   dup
+                                                   iffalse ofs0034
+                                                   pop
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"88"),"_piggybackingEnabled")
+                                                   convert_b
+                                          ofs0034:
+                                                   dup
+                                                   iffalse ofs0043
+                                                   pop
+                                                   getscopeobject 1
+                                                   getslot 2
+                                                   getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   istypelate
+                                                   not
+                                          ofs0043:
+                                                   iffalse ofs0076
+                                                   getlocal0
+                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                                                   iffalse ofs0058
+                                                   getscopeobject 1
+                                                   pushtrue
+                                                   setslot 3
+                                                   jump ofs0076
+                                          ofs0058:
+                                                   getscopeobject 1
+                                                   getlex QName(PackageNamespace("mx.messaging"),"ConsumerMessageDispatcher")
+                                                   callproperty QName(PackageNamespace(""),"getInstance"), 0
+                                                   coerce QName(PackageNamespace("mx.messaging"),"ConsumerMessageDispatcher")
+                                                   setslot 4
+                                                   getscopeobject 1
+                                                   getslot 4
+                                                   getlocal0
+                                                   callproperty QName(PackageNamespace(""),"isChannelUsedForSubscriptions"), 1
+                                                   iffalse ofs0076
+                                                   getscopeobject 1
+                                                   pushtrue
+                                                   setslot 3
+                                          ofs0076:
+                                                   getscopeobject 1
+                                                   getslot 3
+                                                   iffalse ofs0083
+                                                   getlocal0
+                                                   callpropvoid QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPoll"), 0
+                                          ofs0083:
+                                                   getlocal0
+                                                   getscopeobject 1
+                                                   getslot 1
+                                                   getscopeobject 1
+                                                   getslot 2
+                                                   callsupervoid QName(PackageNamespace(""),"send"), 2
+                                                   getscopeobject 1
+                                                   getslot 3
+                                                   iffalse ofs010b
+                                                   getscopeobject 1
+                                                   findpropstrict QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   constructprop QName(PackageNamespace("mx.messaging.messages"),"CommandMessage"), 0
+                                                   coerce QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   setslot 5
+                                                   getscopeobject 1
+                                                   getslot 5
+                                                   getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                   getproperty QName(PackageNamespace(""),"POLL_OPERATION")
+                                                   setproperty QName(PackageNamespace(""),"operation")
+                                                   getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                   callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                   iffalse ofs00d3
+                                                   getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                   pushstring "\'{0}\' channel sending poll message\n{1}\n"
+                                                   getlex QName(PackageNamespace(""),"id")
+                                                   getscopeobject 1
+                                                   getslot 5
+                                                   callproperty QName(PackageNamespace(""),"toString"), 0
+                                                   callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 3
+                                          ofs00d3:
+                                                   findpropstrict QName(ProtectedNamespace("mx.messaging:Channel"),"internalSend")
+                                                   findpropstrict QName(PrivateNamespace(null,"89"),"PollCommandMessageResponder")
+                                                   pushnull
+                                                   getscopeobject 1
+                                                   getslot 5
+                                                   getlocal0
+                                                   getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                   constructprop QName(PrivateNamespace(null,"89"),"PollCommandMessageResponder"), 4
+                                                   callpropvoid QName(ProtectedNamespace("mx.messaging:Channel"),"internalSend"), 1
+                                          ofs00ea:
+                                                   jump ofs010b
+                                          ofs00ee:
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal3
+                                                   pushscope
+                                                   newcatch 0
+                                                   dup
+                                                   setlocal 4
+                                                   dup
+                                                   pushscope
+                                                   swap
+                                                   setslot 1
+                                                   findpropstrict QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling")
+                                                   callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling"), 0
+                                                   getscopeobject 2
+                                                   getslot 1
+                                                   throw
+                                                   popscope
+                                                   kill 4
+                                          ofs010b:
+                                                   returnvoid
+                                                end ; code
+                                                try from ofs00d3 to ofs00ea target ofs00ee type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       override protected function connectFailed(param1:ChannelFaultEvent) : void
+                                       {
+                                          trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"connectFailed")
+                                             flag OVERRIDE
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 6
+                                                   maxscopedepth 7
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling"), 0
+                                                      getlocal0
+                                                      getlocal1
+                                                      callsupervoid QName(ProtectedNamespace("mx.messaging:Channel"),"connectFailed"), 1
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          final override protected function getMessageResponder(param1:MessageAgent, param2:IMessage) : MessageResponder
+                                          {
+                                             trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"getMessageResponder")
+                                                flag FINAL
+                                                flag OVERRIDE
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                                   param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                   returns QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                                   
+                                                   body
+                                                      maxstack 5
+                                                      localcount 3
+                                                      initscopedepth 6
+                                                      maxscopedepth 7
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal2
+                                                         getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                         istypelate
+                                                         dup
+                                                         iffalse ofs001c
+                                                         pop
+                                                         getlocal2
+                                                         getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                         astypelate
+                                                         getproperty QName(PackageNamespace(""),"operation")
+                                                         getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                         getproperty QName(PackageNamespace(""),"POLL_OPERATION")
+                                                         equals
+                                                ofs001c:
+                                                         iffalse ofs002e
+                                                         findpropstrict QName(PrivateNamespace(null,"89"),"PollCommandMessageResponder")
+                                                         getlocal1
+                                                         getlocal2
+                                                         getlocal0
+                                                         getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                         constructprop QName(PrivateNamespace(null,"89"),"PollCommandMessageResponder"), 4
+                                                         returnvalue
+                                                ofs002e:
+                                                         getlocal0
+                                                         getlocal1
+                                                         getlocal2
+                                                         callproperty QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"getDefaultMessageResponder"), 2
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             override protected function internalDisconnect(param1:Boolean = false) : void
+                                             {
+                                                trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalDisconnect")
+                                                   flag OVERRIDE
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      flag HAS_OPTIONAL
+                                                      param QName(PackageNamespace(""),"Boolean")
+                                                      optional False()
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 2
+                                                         initscopedepth 6
+                                                         maxscopedepth 7
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling"), 0
+                                                            getlocal0
+                                                            getlocal1
+                                                            callsupervoid QName(ProtectedNamespace("mx.messaging:Channel"),"internalDisconnect"), 1
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function enablePolling() : void
+                                                {
+                                                   trait method QName(PackageNamespace(""),"enablePolling")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 3
+                                                            initscopedepth 6
+                                                            maxscopedepth 7
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               getlocal0
+                                                               dup
+                                                               setlocal1
+                                                               getproperty QName(PrivateNamespace(null,"88"),"_pollingRef")
+                                                               increment_i
+                                                               setlocal2
+                                                               getlocal1
+                                                               getlocal2
+                                                               setproperty QName(PrivateNamespace(null,"88"),"_pollingRef")
+                                                               kill 2
+                                                               kill 1
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"88"),"_pollingRef")
+                                                               pushbyte 0
+                                                               ifne ofs0022
+                                                               getlocal0
+                                                               callpropvoid QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"startPolling"), 0
+                                                      ofs0022:
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function disablePolling() : void
+                                                   {
+                                                      trait method QName(PackageNamespace(""),"disablePolling")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 2
+                                                               localcount 3
+                                                               initscopedepth 6
+                                                               maxscopedepth 7
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlocal0
+                                                                  dup
+                                                                  setlocal1
+                                                                  getproperty QName(PrivateNamespace(null,"88"),"_pollingRef")
+                                                                  decrement_i
+                                                                  setlocal2
+                                                                  getlocal1
+                                                                  getlocal2
+                                                                  setproperty QName(PrivateNamespace(null,"88"),"_pollingRef")
+                                                                  kill 2
+                                                                  kill 1
+                                                                  getlocal0
+                                                                  getproperty QName(PrivateNamespace(null,"88"),"_pollingRef")
+                                                                  pushbyte 0
+                                                                  ifnlt ofs0022
+                                                                  getlocal0
+                                                                  callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling"), 0
+                                                         ofs0022:
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function poll() : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"poll")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 1
+                                                                  localcount 1
+                                                                  initscopedepth 6
+                                                                  maxscopedepth 7
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     getlocal0
+                                                                     callpropvoid QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPoll"), 0
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         mx_internal function pollFailed(param1:Boolean = false) : void
+                                                         {
+                                                            trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollFailed")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  flag HAS_OPTIONAL
+                                                                  param QName(PackageNamespace(""),"Boolean")
+                                                                  optional False()
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 2
+                                                                     localcount 2
+                                                                     initscopedepth 6
+                                                                     maxscopedepth 7
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal0
+                                                                        getlocal1
+                                                                        callpropvoid QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalDisconnect"), 1
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            mx_internal function stopPolling() : void
+                                                            {
+                                                               trait method QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling")
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 3
+                                                                        localcount 1
+                                                                        initscopedepth 6
+                                                                        maxscopedepth 7
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                           callproperty QName(PackageNamespace(""),"isInfo"), 0
+                                                                           iffalse ofs001a
+                                                                           getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                                           pushstring "\'{0}\' channel polling stopped."
+                                                                           getlex QName(PackageNamespace(""),"id")
+                                                                           callpropvoid QName(Namespace("mx.logging:ILogger"),"info"), 2
+                                                                  ofs001a:
+                                                                           getlocal0
+                                                                           getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                                           pushnull
+                                                                           ifeq ofs002b
+                                                                           getlocal0
+                                                                           getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                                           callpropvoid QName(PackageNamespace(""),"stop"), 0
+                                                                  ofs002b:
+                                                                           getlocal0
+                                                                           pushbyte -1
+                                                                           initproperty QName(PrivateNamespace(null,"88"),"_pollingRef")
+                                                                           getlocal0
+                                                                           pushfalse
+                                                                           initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                                                                           getlocal0
+                                                                           pushfalse
+                                                                           initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollOutstanding")
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               protected function applyPollingSettings(param1:XML) : void
+                                                               {
+                                                                  trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"applyPollingSettings")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace(""),"XML")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 4
+                                                                           localcount 3
+                                                                           initscopedepth 6
+                                                                           maxscopedepth 7
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal1
+                                                                              getproperty Multiname("properties",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("length",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              pushbyte 0
+                                                                              ifne ofs0011
+                                                                              returnvoid
+                                                                     ofs0011:
+                                                                              getlocal1
+                                                                              getproperty Multiname("properties",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              pushbyte 0
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              coerce QName(PackageNamespace(""),"XML")
+                                                                              setlocal2
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_ENABLED")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("length",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              pushbyte 0
+                                                                              ifeq ofs0041
+                                                                              getlocal0
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_ENABLED")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              getlex QName(StaticProtectedNs("mx.messaging:Channel"),"TRUE")
+                                                                              equals
+                                                                              initproperty QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPollingEnabled")
+                                                                     ofs0041:
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_MILLIS")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("length",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              pushbyte 0
+                                                                              ifeq ofs006c
+                                                                              getlocal0
+                                                                              findpropstrict QName(PackageNamespace(""),"parseInt")
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_MILLIS")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              callproperty QName(PackageNamespace(""),"parseInt"), 1
+                                                                              initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalPollingInterval")
+                                                                              jump ofs0097
+                                                                     ofs006c:
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_LEGACY")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("length",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              pushbyte 0
+                                                                              ifeq ofs0097
+                                                                              getlocal0
+                                                                              findpropstrict QName(PackageNamespace(""),"parseInt")
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"POLLING_INTERVAL_LEGACY")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              callproperty QName(PackageNamespace(""),"parseInt"), 1
+                                                                              pushshort 1000
+                                                                              multiply
+                                                                              initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalPollingInterval")
+                                                                     ofs0097:
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"PIGGYBACKING_ENABLED")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("length",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              pushbyte 0
+                                                                              ifeq ofs00bb
+                                                                              getlocal0
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"PIGGYBACKING_ENABLED")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              getlex QName(StaticProtectedNs("mx.messaging:Channel"),"TRUE")
+                                                                              equals
+                                                                              initproperty QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPiggybackingEnabled")
+                                                                     ofs00bb:
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"LOGIN_AFTER_DISCONNECT")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("length",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              pushbyte 0
+                                                                              ifeq ofs00df
+                                                                              getlocal0
+                                                                              getlocal2
+                                                                              getlex QName(StaticProtectedNs("mx.messaging.channels:PollingChannel"),"LOGIN_AFTER_DISCONNECT")
+                                                                              getproperty MultinameL([PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                                                              callproperty Multiname("toString",[PrivateNamespace(null,"88"),StaticProtectedNs("mx.messaging.channels:PollingChannel"),PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging.channels:PollingChannel"),PrivateNamespace(null,"89"),PackageInternalNs("mx.messaging.channels"),PackageNamespace("mx.messaging.channels"),Namespace("http://adobe.com/AS3/2006/builtin"),StaticProtectedNs("mx.messaging:Channel"),StaticProtectedNs("flash.events:EventDispatcher")]), 0
+                                                                              getlex QName(StaticProtectedNs("mx.messaging:Channel"),"TRUE")
+                                                                              equals
+                                                                              initproperty QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"_loginAfterDisconnect")
+                                                                     ofs00df:
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  protected function getDefaultMessageResponder(param1:MessageAgent, param2:IMessage) : MessageResponder
+                                                                  {
+                                                                     trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"getDefaultMessageResponder")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                                                           param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                           returns QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                                                           
+                                                                           body
+                                                                              maxstack 3
+                                                                              localcount 3
+                                                                              initscopedepth 6
+                                                                              maxscopedepth 7
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 getlocal0
+                                                                                 getlocal1
+                                                                                 getlocal2
+                                                                                 callsuper QName(ProtectedNamespace("mx.messaging:Channel"),"getMessageResponder"), 2
+                                                                                 returnvalue
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     protected function internalPoll(param1:Event = null) : void
+                                                                     {
+                                                                        trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"internalPoll")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              flag HAS_OPTIONAL
+                                                                              flag NEED_ACTIVATION
+                                                                              param QName(PackageNamespace("flash.events"),"Event")
+                                                                              optional Null()
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 6
+                                                                                 localcount 4
+                                                                                 initscopedepth 7
+                                                                                 maxscopedepth 12
+                                                                                 trait slot QName(PackageInternalNs("mx.messaging.channels"),"event")
+                                                                                    slotid 1
+                                                                                    type QName(PackageNamespace("flash.events"),"Event")
+                                                                                    value Null()
+                                                                                 end ; trait
+                                                                                 trait slot QName(PackageInternalNs("mx.messaging.channels"),"poll")
+                                                                                    slotid 2
+                                                                                    type QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                 end ; trait
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    newactivation
+                                                                                    dup
+                                                                                    setlocal2
+                                                                                    pushscope
+                                                                                    getscopeobject 1
+                                                                                    pushnull
+                                                                                    coerce QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                    setslot 2
+                                                                                    getscopeobject 1
+                                                                                    getlocal1
+                                                                                    setslot 1
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollOutstanding")
+                                                                                    iftrue ofs00be
+                                                                                    getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                    callproperty QName(PackageNamespace(""),"isInfo"), 0
+                                                                                    iffalse ofs0033
+                                                                                    getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                                                    pushstring "\'{0}\' channel requesting queued messages."
+                                                                                    getlex QName(PackageNamespace(""),"id")
+                                                                                    callpropvoid QName(Namespace("mx.logging:ILogger"),"info"), 2
+                                                                           ofs0033:
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"timerRunning")
+                                                                                    iffalse ofs0043
+                                                                                    getlocal0
+                                                                                    getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                                                    callpropvoid QName(PackageNamespace(""),"stop"), 0
+                                                                           ofs0043:
+                                                                                    getscopeobject 1
+                                                                                    findpropstrict QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                    constructprop QName(PackageNamespace("mx.messaging.messages"),"CommandMessage"), 0
+                                                                                    coerce QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                    setslot 2
+                                                                                    getscopeobject 1
+                                                                                    getslot 2
+                                                                                    getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                    getproperty QName(PackageNamespace(""),"POLL_OPERATION")
+                                                                                    setproperty QName(PackageNamespace(""),"operation")
+                                                                                    getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                    callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                                                    iffalse ofs007e
+                                                                                    getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                                                    pushstring "\'{0}\' channel sending poll message\n{1}\n"
+                                                                                    getlex QName(PackageNamespace(""),"id")
+                                                                                    getscopeobject 1
+                                                                                    getslot 2
+                                                                                    callproperty QName(PackageNamespace(""),"toString"), 0
+                                                                                    callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 3
+                                                                           ofs007e:
+                                                                                    findpropstrict QName(ProtectedNamespace("mx.messaging:Channel"),"internalSend")
+                                                                                    findpropstrict QName(PrivateNamespace(null,"89"),"PollCommandMessageResponder")
+                                                                                    pushnull
+                                                                                    getscopeobject 1
+                                                                                    getslot 2
+                                                                                    getlocal0
+                                                                                    getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                                                    constructprop QName(PrivateNamespace(null,"89"),"PollCommandMessageResponder"), 4
+                                                                                    callpropvoid QName(ProtectedNamespace("mx.messaging:Channel"),"internalSend"), 1
+                                                                                    getlocal0
+                                                                                    pushtrue
+                                                                                    initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollOutstanding")
+                                                                           ofs009a:
+                                                                                    jump ofs00ba
+                                                                           ofs009e:
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal2
+                                                                                    pushscope
+                                                                                    newcatch 0
+                                                                                    dup
+                                                                                    setlocal3
+                                                                                    dup
+                                                                                    pushscope
+                                                                                    swap
+                                                                                    setslot 1
+                                                                                    findpropstrict QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling")
+                                                                                    callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling"), 0
+                                                                                    getscopeobject 2
+                                                                                    getslot 1
+                                                                                    throw
+                                                                                    popscope
+                                                                                    kill 3
+                                                                           ofs00ba:
+                                                                                    jump ofs00d6
+                                                                           ofs00be:
+                                                                                    getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                    callproperty QName(PackageNamespace(""),"isInfo"), 0
+                                                                                    iffalse ofs00d6
+                                                                                    getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                                                    pushstring "\'{0}\' channel waiting for poll response."
+                                                                                    getlex QName(PackageNamespace(""),"id")
+                                                                                    callpropvoid QName(Namespace("mx.logging:ILogger"),"info"), 2
+                                                                           ofs00d6:
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                                 try from ofs007e to ofs009a target ofs009e type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        protected function startPolling() : void
+                                                                        {
+                                                                           trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"startPolling")
+                                                                              dispid 0
+                                                                              method
+                                                                                 name null
+                                                                                 returns QName(PackageNamespace(""),"void")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 3
+                                                                                    localcount 1
+                                                                                    initscopedepth 6
+                                                                                    maxscopedepth 7
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlocal0
+                                                                                       getproperty QName(PrivateNamespace(null,"88"),"_pollingEnabled")
+                                                                                       iffalse ofs002c
+                                                                                       getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                       callproperty QName(PackageNamespace(""),"isInfo"), 0
+                                                                                       iffalse ofs0022
+                                                                                       getlex QName(ProtectedNamespace("mx.messaging:Channel"),"_log")
+                                                                                       pushstring "\'{0}\' channel polling started."
+                                                                                       getlex QName(PackageNamespace(""),"id")
+                                                                                       callpropvoid QName(Namespace("mx.logging:ILogger"),"info"), 2
+                                                                              ofs0022:
+                                                                                       getlocal0
+                                                                                       pushtrue
+                                                                                       initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                                                                                       getlocal0
+                                                                                       callpropvoid QName(PackageNamespace(""),"poll"), 0
+                                                                              ofs002c:
+                                                                                       returnvoid
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           protected function timerRequired() : Boolean
+                                                                           {
+                                                                              trait method QName(ProtectedNamespace("mx.messaging.channels:PollingChannel"),"timerRequired")
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    returns QName(PackageNamespace(""),"Boolean")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 1
+                                                                                       localcount 1
+                                                                                       initscopedepth 6
+                                                                                       maxscopedepth 7
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          pushtrue
+                                                                                          returnvalue
+                                                                                       end ; code
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                           }
+                                                                        }
+                                                                        
+                                                                        import mx.core.mx_internal;
+                                                                        import mx.events.PropertyChangeEvent;
+                                                                        import mx.logging.ILogger;
+                                                                        import mx.logging.Log;
+                                                                        import mx.messaging.MessageAgent;
+                                                                        import mx.messaging.MessageResponder;
+                                                                        import mx.messaging.channels.PollingChannel;
+                                                                        import mx.messaging.events.ChannelFaultEvent;
+                                                                        import mx.messaging.events.MessageEvent;
+                                                                        import mx.messaging.messages.AcknowledgeMessage;
+                                                                        import mx.messaging.messages.CommandMessage;
+                                                                        import mx.messaging.messages.ErrorMessage;
+                                                                        import mx.messaging.messages.IMessage;
+                                                                        import mx.messaging.messages.MessagePerformanceUtils;
+                                                                        import mx.resources.IResourceManager;
+                                                                        import mx.resources.ResourceManager;
+                                                                        
+                                                                        use namespace mx_internal;
+                                                                        
+                                                                        class PollCommandMessageResponder extends MessageResponder
+                                                                        {
+                                                                           
+                                                                           method
+                                                                              name null
+                                                                              returns null
+                                                                              
+                                                                              body
+                                                                                 maxstack 1
+                                                                                 localcount 1
+                                                                                 initscopedepth 5
+                                                                                 maxscopedepth 6
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                           
+                                                                           private var _log:ILogger;
+                                                                           
+                                                                           private var resourceManager:IResourceManager;
+                                                                           
+                                                                           private var suppressHandlers:Boolean;
+                                                                           
+                                                                           public function PollCommandMessageResponder(param1:MessageAgent, param2:IMessage, param3:PollingChannel, param4:ILogger)
+                                                                           {
+                                                                              method
+                                                                                 name null
+                                                                                 param QName(PackageNamespace("mx.messaging"),"MessageAgent")
+                                                                                 param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                                 param QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                 param QName(PackageNamespace("mx.logging"),"ILogger")
+                                                                                 returns null
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 4
+                                                                                    localcount 5
+                                                                                    initscopedepth 6
+                                                                                    maxscopedepth 7
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       getlocal0
+                                                                                       getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                                                                                       callproperty QName(PackageNamespace(""),"getInstance"), 0
+                                                                                       initproperty QName(PrivateNamespace(null,"90"),"resourceManager")
+                                                                                       getlocal0
+                                                                                       getlocal1
+                                                                                       getlocal2
+                                                                                       getlocal3
+                                                                                       constructsuper 3
+                                                                                       getlocal0
+                                                                                       getlocal 4
+                                                                                       initproperty QName(PrivateNamespace(null,"90"),"_log")
+                                                                                       getlocal3
+                                                                                       getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                                                                       getproperty QName(PackageNamespace(""),"PROPERTY_CHANGE")
+                                                                                       getlocal0
+                                                                                       getproperty QName(PrivateNamespace(null,"90"),"channelPropertyChangeHandler")
+                                                                                       callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                                                                                       returnvoid
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                           
+                                                                           override protected function resultHandler(param1:IMessage) : void
+                                                                           {
+                                                                              trait method QName(ProtectedNamespace("PollingChannel.as$153:PollCommandMessageResponder"),"resultHandler")
+                                                                                 flag OVERRIDE
+                                                                                 dispid 0
+                                                                                 method
+                                                                                    name null
+                                                                                    flag NEED_ACTIVATION
+                                                                                    param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                                    returns QName(PackageNamespace(""),"void")
+                                                                                    
+                                                                                    body
+                                                                                       maxstack 4
+                                                                                       localcount 6
+                                                                                       initscopedepth 7
+                                                                                       maxscopedepth 12
+                                                                                       trait slot QName(PrivateNamespace(null,"89"),"msg")
+                                                                                          slotid 1
+                                                                                          type QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                                       end ; trait
+                                                                                       trait slot QName(PrivateNamespace(null,"89"),"pollingChannel")
+                                                                                          slotid 2
+                                                                                          type QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                       end ; trait
+                                                                                       trait slot QName(PrivateNamespace(null,"89"),"messageList")
+                                                                                          slotid 3
+                                                                                          type QName(PackageNamespace(""),"Array")
+                                                                                       end ; trait
+                                                                                       trait slot QName(PrivateNamespace(null,"89"),"message")
+                                                                                          slotid 4
+                                                                                          type QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                                       end ; trait
+                                                                                       trait slot QName(PrivateNamespace(null,"89"),"mpiutil")
+                                                                                          slotid 5
+                                                                                          type QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceUtils")
+                                                                                       end ; trait
+                                                                                       trait slot QName(PrivateNamespace(null,"89"),"errMsg")
+                                                                                          slotid 6
+                                                                                          type QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                       end ; trait
+                                                                                       
+                                                                                       code
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          newactivation
+                                                                                          dup
+                                                                                          setlocal2
+                                                                                          pushscope
+                                                                                          getscopeobject 1
+                                                                                          pushnull
+                                                                                          coerce QName(PackageNamespace(""),"Array")
+                                                                                          setslot 3
+                                                                                          getscopeobject 1
+                                                                                          pushnull
+                                                                                          coerce QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                                          setslot 4
+                                                                                          getscopeobject 1
+                                                                                          pushnull
+                                                                                          coerce QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceUtils")
+                                                                                          setslot 5
+                                                                                          getscopeobject 1
+                                                                                          pushnull
+                                                                                          coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                          setslot 6
+                                                                                          getscopeobject 1
+                                                                                          getlocal1
+                                                                                          setslot 1
+                                                                                          getscopeobject 1
+                                                                                          getlex QName(PackageNamespace(""),"channel")
+                                                                                          getlex QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                          astypelate
+                                                                                          coerce QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                          setslot 2
+                                                                                          getlex QName(PackageNamespace(""),"channel")
+                                                                                          getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                                                                          getproperty QName(PackageNamespace(""),"PROPERTY_CHANGE")
+                                                                                          getlocal0
+                                                                                          getproperty QName(PrivateNamespace(null,"90"),"channelPropertyChangeHandler")
+                                                                                          callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                          getlocal0
+                                                                                          getproperty QName(PrivateNamespace(null,"90"),"suppressHandlers")
+                                                                                          iffalse ofs0070
+                                                                                          getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                          callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                                                          iffalse ofs006a
+                                                                                          getlocal0
+                                                                                          getproperty QName(PrivateNamespace(null,"90"),"_log")
+                                                                                          pushstring "\'{0}\' channel ignoring response for poll request preceeding most recent disconnect.\n"
+                                                                                          getlex QName(PackageNamespace(""),"channel")
+                                                                                          getproperty QName(PackageNamespace(""),"id")
+                                                                                          callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 2
+                                                                                 ofs006a:
+                                                                                          getlocal0
+                                                                                          callpropvoid QName(PrivateNamespace(null,"90"),"doPoll"), 0
+                                                                                          returnvoid
+                                                                                 ofs0070:
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                          istypelate
+                                                                                          iffalse ofs016c
+                                                                                          getscopeobject 1
+                                                                                          getslot 2
+                                                                                          pushfalse
+                                                                                          setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollOutstanding")
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                                                                                          getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                          getproperty QName(PackageNamespace(""),"NO_OP_POLL_HEADER")
+                                                                                          getproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"89"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"90"),ProtectedNamespace("PollingChannel.as$153:PollCommandMessageResponder"),StaticProtectedNs("PollingChannel.as$153:PollCommandMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                                                                          pushtrue
+                                                                                          ifne ofs009a
+                                                                                          returnvoid
+                                                                                 ofs009a:
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          getproperty QName(Namespace("mx.messaging.messages:IMessage"),"body")
+                                                                                          pushnull
+                                                                                          ifeq ofs0168
+                                                                                          getscopeobject 1
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          getproperty QName(Namespace("mx.messaging.messages:IMessage"),"body")
+                                                                                          getlex QName(PackageNamespace(""),"Array")
+                                                                                          astypelate
+                                                                                          coerce QName(PackageNamespace(""),"Array")
+                                                                                          setslot 3
+                                                                                          pushbyte 0
+                                                                                          setlocal3
+                                                                                          getscopeobject 1
+                                                                                          getslot 3
+                                                                                          coerce_a
+                                                                                          setlocal 4
+                                                                                          jump ofs015d
+                                                                                 ofs00c4:
+                                                                                          label
+                                                                                          getscopeobject 1
+                                                                                          getlocal 4
+                                                                                          getlocal3
+                                                                                          nextvalue
+                                                                                          coerce QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                                          setslot 4
+                                                                                          getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                          callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                                                          iffalse ofs0147
+                                                                                          getlocal0
+                                                                                          getproperty QName(PrivateNamespace(null,"90"),"_log")
+                                                                                          pushstring "\'{0}\' channel got message\n{1}\n"
+                                                                                          getlex QName(PackageNamespace(""),"channel")
+                                                                                          getproperty QName(PackageNamespace(""),"id")
+                                                                                          getscopeobject 1
+                                                                                          getslot 4
+                                                                                          callproperty QName(Namespace("mx.messaging.messages:IMessage"),"toString"), 0
+                                                                                          callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 3
+                                                                                          getlex QName(PackageNamespace(""),"channel")
+                                                                                          getproperty QName(PackageNamespace(""),"mpiEnabled")
+                                                                                          iffalse ofs0147
+                                                                                 ofs00fd:
+                                                                                          getscopeobject 1
+                                                                                          findpropstrict QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceUtils")
+                                                                                          getscopeobject 1
+                                                                                          getslot 4
+                                                                                          constructprop QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceUtils"), 1
+                                                                                          coerce QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceUtils")
+                                                                                          setslot 5
+                                                                                          getlocal0
+                                                                                          getproperty QName(PrivateNamespace(null,"90"),"_log")
+                                                                                          getscopeobject 1
+                                                                                          getslot 5
+                                                                                          callproperty QName(PackageNamespace(""),"prettyPrint"), 0
+                                                                                          callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 1
+                                                                                 ofs011f:
+                                                                                          jump ofs0147
+                                                                                 ofs0123:
+                                                                                          getlocal0
+                                                                                          pushscope
+                                                                                          getlocal2
+                                                                                          pushscope
+                                                                                          newcatch 0
+                                                                                          dup
+                                                                                          setlocal 5
+                                                                                          dup
+                                                                                          pushscope
+                                                                                          swap
+                                                                                          setslot 1
+                                                                                          getlex QName(PrivateNamespace(null,"90"),"_log")
+                                                                                          pushstring "Could not get message performance information for: "
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          callproperty QName(Namespace("mx.messaging.messages:IMessage"),"toString"), 0
+                                                                                          add
+                                                                                          callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 1
+                                                                                          popscope
+                                                                                          kill 5
+                                                                                 ofs0147:
+                                                                                          getlex QName(PackageNamespace(""),"channel")
+                                                                                          getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                                                                                          getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                                                                                          getproperty QName(PackageNamespace(""),"MESSAGE")
+                                                                                          getscopeobject 1
+                                                                                          getslot 4
+                                                                                          callproperty QName(PackageNamespace(""),"createEvent"), 2
+                                                                                          callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                 ofs015d:
+                                                                                          hasnext2 4, 3
+                                                                                          iftrue ofs00c4
+                                                                                          kill 4
+                                                                                          kill 3
+                                                                                 ofs0168:
+                                                                                          jump ofs01af
+                                                                                 ofs016c:
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          getlex QName(PackageNamespace("mx.messaging.messages"),"AcknowledgeMessage")
+                                                                                          istypelate
+                                                                                          iffalse ofs0183
+                                                                                          getscopeobject 1
+                                                                                          getslot 2
+                                                                                          pushfalse
+                                                                                          setproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollOutstanding")
+                                                                                          jump ofs01af
+                                                                                 ofs0183:
+                                                                                          getscopeobject 1
+                                                                                          findpropstrict QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                          constructprop QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage"), 0
+                                                                                          coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                          setslot 6
+                                                                                          getscopeobject 1
+                                                                                          getslot 6
+                                                                                          getlocal0
+                                                                                          getproperty QName(PrivateNamespace(null,"90"),"resourceManager")
+                                                                                          pushstring "messaging"
+                                                                                          pushstring "receivedNull"
+                                                                                          callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                                                          setproperty QName(PackageNamespace(""),"faultDetail")
+                                                                                          findpropstrict QName(PackageNamespace(""),"status")
+                                                                                          getscopeobject 1
+                                                                                          getslot 6
+                                                                                          callpropvoid QName(PackageNamespace(""),"status"), 1
+                                                                                          returnvoid
+                                                                                 ofs01af:
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                                                                                          getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                          getproperty QName(PackageNamespace(""),"POLL_WAIT_HEADER")
+                                                                                          getproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"89"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"90"),ProtectedNamespace("PollingChannel.as$153:PollCommandMessageResponder"),StaticProtectedNs("PollingChannel.as$153:PollCommandMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                                                                          pushnull
+                                                                                          ifeq ofs01dd
+                                                                                          getlocal0
+                                                                                          getscopeobject 1
+                                                                                          getslot 1
+                                                                                          getproperty QName(Namespace("mx.messaging.messages:IMessage"),"headers")
+                                                                                          getlex QName(PackageNamespace("mx.messaging.messages"),"CommandMessage")
+                                                                                          getproperty QName(PackageNamespace(""),"POLL_WAIT_HEADER")
+                                                                                          getproperty MultinameL([PackageNamespace(""),Namespace("http://www.adobe.com/2006/flex/mx/internal"),PrivateNamespace(null,"89"),Namespace("http://adobe.com/AS3/2006/builtin"),PrivateNamespace(null,"90"),ProtectedNamespace("PollingChannel.as$153:PollCommandMessageResponder"),StaticProtectedNs("PollingChannel.as$153:PollCommandMessageResponder"),StaticProtectedNs("mx.messaging:MessageResponder"),StaticProtectedNs("flash.net:Responder")])
+                                                                                          callpropvoid QName(PrivateNamespace(null,"90"),"doPoll"), 1
+                                                                                          jump ofs01e2
+                                                                                 ofs01dd:
+                                                                                          getlocal0
+                                                                                          callpropvoid QName(PrivateNamespace(null,"90"),"doPoll"), 0
+                                                                                 ofs01e2:
+                                                                                          returnvoid
+                                                                                       end ; code
+                                                                                       try from ofs00fd to ofs011f target ofs0123 type QName(PackageNamespace(""),"Error") name QName(PackageNamespace(""),"e") end
+                                                                                    end ; body
+                                                                                 end ; method
+                                                                              }
+                                                                              
+                                                                              override protected function statusHandler(param1:IMessage) : void
+                                                                              {
+                                                                                 trait method QName(ProtectedNamespace("PollingChannel.as$153:PollCommandMessageResponder"),"statusHandler")
+                                                                                    flag OVERRIDE
+                                                                                    dispid 0
+                                                                                    method
+                                                                                       name null
+                                                                                       param QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+                                                                                       returns QName(PackageNamespace(""),"void")
+                                                                                       
+                                                                                       body
+                                                                                          maxstack 6
+                                                                                          localcount 6
+                                                                                          initscopedepth 6
+                                                                                          maxscopedepth 7
+                                                                                          
+                                                                                          code
+                                                                                             getlocal0
+                                                                                             pushscope
+                                                                                             getlex QName(PackageNamespace(""),"channel")
+                                                                                             getlex QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                                                                             getproperty QName(PackageNamespace(""),"PROPERTY_CHANGE")
+                                                                                             getlocal0
+                                                                                             getproperty QName(PrivateNamespace(null,"90"),"channelPropertyChangeHandler")
+                                                                                             callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                                                                                             getlocal0
+                                                                                             getproperty QName(PrivateNamespace(null,"90"),"suppressHandlers")
+                                                                                             iffalse ofs0037
+                                                                                             getlex QName(PackageNamespace("mx.logging"),"Log")
+                                                                                             callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                                                                             iffalse ofs0036
+                                                                                             getlocal0
+                                                                                             getproperty QName(PrivateNamespace(null,"90"),"_log")
+                                                                                             pushstring "\'{0}\' channel ignoring response for poll request preceeding most recent disconnect.\n"
+                                                                                             getlex QName(PackageNamespace(""),"channel")
+                                                                                             getproperty QName(PackageNamespace(""),"id")
+                                                                                             callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 2
+                                                                                    ofs0036:
+                                                                                             returnvoid
+                                                                                    ofs0037:
+                                                                                             findpropstrict QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                             getlex QName(PackageNamespace(""),"channel")
+                                                                                             callproperty QName(PackageNamespace("mx.messaging.channels"),"PollingChannel"), 1
+                                                                                             coerce QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                             setlocal2
+                                                                                             getlocal2
+                                                                                             callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"stopPolling"), 0
+                                                                                             getlocal1
+                                                                                             getlex QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                             astypelate
+                                                                                             coerce QName(PackageNamespace("mx.messaging.messages"),"ErrorMessage")
+                                                                                             setlocal3
+                                                                                             getlocal3
+                                                                                             pushnull
+                                                                                             ifeq ofs0060
+                                                                                             getlocal3
+                                                                                             getproperty QName(PackageNamespace(""),"faultDetail")
+                                                                                             coerce_s
+                                                                                             jump ofs0062
+                                                                                    ofs0060:
+                                                                                             pushstring ""
+                                                                                    ofs0062:
+                                                                                             coerce_s
+                                                                                             setlocal 4
+                                                                                             getlex QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                                                                                             getlocal2
+                                                                                             pushfalse
+                                                                                             pushstring "Channel.Polling.Error"
+                                                                                             pushstring "error"
+                                                                                             getlocal 4
+                                                                                             callproperty QName(PackageNamespace(""),"createEvent"), 5
+                                                                                             coerce QName(PackageNamespace("mx.messaging.events"),"ChannelFaultEvent")
+                                                                                             dup
+                                                                                             setlocal 5
+                                                                                             getlocal1
+                                                                                             setproperty QName(PackageNamespace(""),"rootCause")
+                                                                                             getlocal2
+                                                                                             getlocal 5
+                                                                                             callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                                                                                             getlocal3
+                                                                                             pushnull
+                                                                                             equals
+                                                                                             not
+                                                                                             dup
+                                                                                             iffalse ofs0097
+                                                                                             pop
+                                                                                             getlocal3
+                                                                                             getproperty QName(PackageNamespace(""),"faultCode")
+                                                                                             pushstring "Server.PollNotSupported"
+                                                                                             equals
+                                                                                    ofs0097:
+                                                                                             iffalse ofs00a5
+                                                                                             getlocal2
+                                                                                             pushtrue
+                                                                                             callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollFailed"), 1
+                                                                                             jump ofs00ab
+                                                                                    ofs00a5:
+                                                                                             getlocal2
+                                                                                             pushfalse
+                                                                                             callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"pollFailed"), 1
+                                                                                    ofs00ab:
+                                                                                             returnvoid
+                                                                                          end ; code
+                                                                                       end ; body
+                                                                                    end ; method
+                                                                                 }
+                                                                                 
+                                                                                 private function channelPropertyChangeHandler(param1:PropertyChangeEvent) : void
+                                                                                 {
+                                                                                    trait method QName(PrivateNamespace(null,"90"),"channelPropertyChangeHandler")
+                                                                                       dispid 0
+                                                                                       method
+                                                                                          name null
+                                                                                          param QName(PackageNamespace("mx.events"),"PropertyChangeEvent")
+                                                                                          returns QName(PackageNamespace(""),"void")
+                                                                                          
+                                                                                          body
+                                                                                             maxstack 2
+                                                                                             localcount 2
+                                                                                             initscopedepth 6
+                                                                                             maxscopedepth 7
+                                                                                             
+                                                                                             code
+                                                                                                getlocal0
+                                                                                                pushscope
+                                                                                                getlocal1
+                                                                                                getproperty QName(PackageNamespace(""),"property")
+                                                                                                pushstring "connected"
+                                                                                                equals
+                                                                                                dup
+                                                                                                iffalse ofs0015
+                                                                                                pop
+                                                                                                getlocal1
+                                                                                                getproperty QName(PackageNamespace(""),"newValue")
+                                                                                                not
+                                                                                       ofs0015:
+                                                                                                iffalse ofs001e
+                                                                                                getlocal0
+                                                                                                pushtrue
+                                                                                                initproperty QName(PrivateNamespace(null,"90"),"suppressHandlers")
+                                                                                       ofs001e:
+                                                                                                returnvoid
+                                                                                             end ; code
+                                                                                          end ; body
+                                                                                       end ; method
+                                                                                    }
+                                                                                    
+                                                                                    private function doPoll(param1:int = 0) : void
+                                                                                    {
+                                                                                       trait method QName(PrivateNamespace(null,"90"),"doPoll")
+                                                                                          dispid 0
+                                                                                          method
+                                                                                             name null
+                                                                                             flag HAS_OPTIONAL
+                                                                                             param QName(PackageNamespace(""),"int")
+                                                                                             optional Integer(0)
+                                                                                             returns QName(PackageNamespace(""),"void")
+                                                                                             
+                                                                                             body
+                                                                                                maxstack 2
+                                                                                                localcount 3
+                                                                                                initscopedepth 6
+                                                                                                maxscopedepth 7
+                                                                                                
+                                                                                                code
+                                                                                                   getlocal0
+                                                                                                   pushscope
+                                                                                                   findpropstrict QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                                   getlex QName(PackageNamespace(""),"channel")
+                                                                                                   callproperty QName(PackageNamespace("mx.messaging.channels"),"PollingChannel"), 1
+                                                                                                   coerce QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                                   setlocal2
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(PackageNamespace(""),"connected")
+                                                                                                   convert_b
+                                                                                                   dup
+                                                                                                   iffalse ofs0020
+                                                                                                   pop
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_shouldPoll")
+                                                                                                   convert_b
+                                                                                          ofs0020:
+                                                                                                   iffalse ofs006d
+                                                                                                   getlocal1
+                                                                                                   pushbyte 0
+                                                                                                   ifne ofs005d
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"internalPollingInterval")
+                                                                                                   pushbyte 0
+                                                                                                   ifne ofs003e
+                                                                                                   getlocal2
+                                                                                                   callpropvoid QName(PackageNamespace(""),"poll"), 0
+                                                                                                   jump ofs0059
+                                                                                          ofs003e:
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"timerRunning")
+                                                                                                   iftrue ofs0059
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_pollingInterval")
+                                                                                                   setproperty QName(PackageNamespace(""),"delay")
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                                                                   callpropvoid QName(PackageNamespace(""),"start"), 0
+                                                                                          ofs0059:
+                                                                                                   jump ofs006d
+                                                                                          ofs005d:
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                                                                   getlocal1
+                                                                                                   setproperty QName(PackageNamespace(""),"delay")
+                                                                                                   getlocal2
+                                                                                                   getproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"_timer")
+                                                                                                   callpropvoid QName(PackageNamespace(""),"start"), 0
+                                                                                          ofs006d:
+                                                                                                   returnvoid
+                                                                                                end ; code
+                                                                                             end ; body
+                                                                                          end ; method
+                                                                                       }
+                                                                                    }
+                                                                                    
+                                                                                    method
+                                                                                       name null
+                                                                                       returns null
+                                                                                       
+                                                                                       body
+                                                                                          maxstack 2
+                                                                                          localcount 1
+                                                                                          initscopedepth 1
+                                                                                          maxscopedepth 5
+                                                                                          
+                                                                                          code
+                                                                                             getlocal0
+                                                                                             pushscope
+                                                                                             findpropstrict Multiname("PollingChannel",[PackageNamespace("mx.messaging.channels")])
+                                                                                             getlex QName(PackageNamespace(""),"Object")
+                                                                                             pushscope
+                                                                                             getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                                                                                             pushscope
+                                                                                             getlex QName(PackageNamespace("mx.messaging"),"Channel")
+                                                                                             pushscope
+                                                                                             getlex QName(PackageNamespace("mx.messaging"),"Channel")
+                                                                                             newclass 395
+                                                                                             popscope
+                                                                                             popscope
+                                                                                             popscope
+                                                                                             initproperty QName(PackageNamespace("mx.messaging.channels"),"PollingChannel")
+                                                                                             findpropstrict Multiname("PollCommandMessageResponder",[PrivateNamespace(null,"89")])
+                                                                                             getlex QName(PackageNamespace(""),"Object")
+                                                                                             pushscope
+                                                                                             getlex QName(PackageNamespace("flash.net"),"Responder")
+                                                                                             pushscope
+                                                                                             getlex QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                                                                             pushscope
+                                                                                             getlex QName(PackageNamespace("mx.messaging"),"MessageResponder")
+                                                                                             newclass 396
+                                                                                             popscope
+                                                                                             popscope
+                                                                                             popscope
+                                                                                             initproperty QName(PrivateNamespace(null,"89"),"PollCommandMessageResponder")
+                                                                                             returnvoid
+                                                                                          end ; code
+                                                                                       end ; body
+                                                                                    end ; method
+                                                                                    

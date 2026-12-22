@@ -1,0 +1,234 @@
+package mx.messaging.messages
+{
+   public class MessagePerformanceInfo
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var messageSize:int;
+      
+      public var sendTime:Number = 0;
+      
+      private var _receiveTime:Number;
+      
+      public var overheadTime:Number;
+      
+      private var _infoType:String;
+      
+      public var pushedFlag:Boolean;
+      
+      public var serverPrePushTime:Number;
+      
+      public var serverPreAdapterTime:Number;
+      
+      public var serverPostAdapterTime:Number;
+      
+      public var serverPreAdapterExternalTime:Number;
+      
+      public var serverPostAdapterExternalTime:Number;
+      
+      public var recordMessageTimes:Boolean;
+      
+      public var recordMessageSizes:Boolean;
+      
+      public function MessagePerformanceInfo()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function set infoType(param1:String) : void
+      {
+         trait setter QName(PackageNamespace(""),"infoType")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"String")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnull
+                     coerce QName(PackageNamespace(""),"Date")
+                     setlocal2
+                     getlocal0
+                     getlocal1
+                     initproperty QName(PrivateNamespace(null,"20"),"_infoType")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"20"),"_infoType")
+                     pushstring "OUT"
+                     ifne ofs0027
+                     findpropstrict QName(PackageNamespace(""),"Date")
+                     constructprop QName(PackageNamespace(""),"Date"), 0
+                     coerce QName(PackageNamespace(""),"Date")
+                     setlocal2
+                     getlocal0
+                     getlocal2
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getTime"), 0
+                     setproperty QName(PrivateNamespace(null,"20"),"_receiveTime")
+            ofs0027:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function get infoType() : String
+         {
+            trait getter QName(PackageNamespace(""),"infoType")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"String")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"20"),"_infoType")
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function set receiveTime(param1:Number) : void
+            {
+               trait setter QName(PackageNamespace(""),"receiveTime")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"Number")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"20"),"_infoType")
+                           pushnull
+                           equals
+                           dup
+                           iftrue ofs0017
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"20"),"_infoType")
+                           pushstring "OUT"
+                           equals
+                           not
+                  ofs0017:
+                           iffalse ofs0020
+                           getlocal0
+                           getlocal1
+                           setproperty QName(PrivateNamespace(null,"20"),"_receiveTime")
+                  ofs0020:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function get receiveTime() : Number
+               {
+                  trait getter QName(PackageNamespace(""),"receiveTime")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Number")
+                        
+                        body
+                           maxstack 1
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"20"),"_receiveTime")
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+               }
+            }
+            
+            method
+               name null
+               returns null
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 1
+                  maxscopedepth 3
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     findpropstrict Multiname("MessagePerformanceInfo",[PackageNamespace("mx.messaging.messages")])
+                     getlex QName(PackageNamespace(""),"Object")
+                     pushscope
+                     getlex QName(PackageNamespace(""),"Object")
+                     newclass 105
+                     popscope
+                     initproperty QName(PackageNamespace("mx.messaging.messages"),"MessagePerformanceInfo")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+            

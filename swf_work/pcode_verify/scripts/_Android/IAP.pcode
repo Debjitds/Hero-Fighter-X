@@ -1,0 +1,1406 @@
+package _Android
+{
+   import Data.*;
+   import _common.*;
+   import com.milkmangames.nativeextensions.android.*;
+   import com.milkmangames.nativeextensions.android.events.*;
+   import flash.events.Event;
+   import flash.utils.getTimer;
+   
+   public class IAP
+   {
+      
+      public static const C_to:String = ">";
+      
+      public static const C_to_zero:String = "!!!";
+      
+      public static const C_drop:String = "!!!";
+      
+      public static const C_stop:String = "!";
+      
+      public static const C_ally:String = "@";
+      
+      public static const C_AD:String = "x";
+      
+      public static const C_mult:String = "x";
+      
+      public static const C_rise:String = "+";
+      
+      public static const rate_link:String = "market://details?id=air.com.martialstudio.herofighterx1";
+      
+      public static var android_version:Boolean = true;
+      
+      private static const PUBLIC_KEY:String = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxq9Sq2OemjopI3KY+4K1825gwC9w1UUtnJ4GCtlcWMQBlS5alaZO4BdwpQqzql3agUDmP8SxTzVFYui/jtbn5/QuvIdQqkN3Xn+6T4yb9xQXAU0sC7HaAzUb/QnwG6k8Q5pOyuDPVT+AUjvjLGIJCDHUgFDml13uOAv+Z581ALu9waTCUb21Ng/xv2YtCa/TxtANSOi+ZFjBM3HYfT/0F1L6J0UZoWnLkQuELwl7AJyNiCq5z21zNKt9C9mjL46iz0kaschm88Nt6R4kbIFgOncLIvoNly5N2f4B3KkhMrd1REbBrBTiyKQ8801+0M9kTSB5ETGBwf8mUe2odKauWQIDAQAB";
+      
+      public static var newPurchasedItems:Array;
+      
+      public static var newPurchasedTransactionID:Array;
+      
+      public static var newPurchasedOriginalTransactionID:Array;
+      
+      public static var price_tag:Array;
+      
+      public static const full_version_upgrade:String = "full_version_upgrade";
+      
+      public static const gem_100:String = "100_gems";
+      
+      public static const gem_450:String = "450_gems";
+      
+      public static const gem_1000:String = "1000_gems";
+      
+      public static const gem_2000:String = "2000_gems";
+      
+      public static var productIdList:Vector.<String>;
+      
+      public static var storeLoaded:Boolean = false;
+      
+      public static var storeListenersAdded:Boolean = false;
+      
+      public static var storeConnecting:Boolean = false;
+      
+      public static var storeLastTrialTime:uint;
+      
+      public static var storeLastTrialNum:int = 0;
+      
+      public static var storePurchasing:String = null;
+      
+      public static var storePurchasingError:Boolean = false;
+      
+      public static var restoringPurchase:Boolean = false;
+      
+      public static var restorePurchaseError:Boolean = false;
+      
+      public static var restorePurchaseDone:Boolean = false;
+      
+      public static var showerror:Boolean = false;
+      
+      public static var errorMessage:String = null;
+      
+      public static var Already_full_version:Boolean = false;
+      
+      public static var fake:Boolean = false;
+      
+      public static var ServiceUnsupported:Boolean = false;
+      
+      public static var ServiceReady:Boolean = false;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 3
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"C_to")
+               pushstring ">"
+               initproperty QName(PackageNamespace(""),"C_to")
+               findproperty QName(PackageNamespace(""),"C_to_zero")
+               pushstring "!!!"
+               initproperty QName(PackageNamespace(""),"C_to_zero")
+               findproperty QName(PackageNamespace(""),"C_drop")
+               pushstring "!!!"
+               initproperty QName(PackageNamespace(""),"C_drop")
+               findproperty QName(PackageNamespace(""),"C_stop")
+               pushstring "!"
+               initproperty QName(PackageNamespace(""),"C_stop")
+               findproperty QName(PackageNamespace(""),"C_ally")
+               pushstring "@"
+               initproperty QName(PackageNamespace(""),"C_ally")
+               findproperty QName(PackageNamespace(""),"C_AD")
+               pushstring "x"
+               initproperty QName(PackageNamespace(""),"C_AD")
+               findproperty QName(PackageNamespace(""),"C_mult")
+               pushstring "x"
+               initproperty QName(PackageNamespace(""),"C_mult")
+               findproperty QName(PackageNamespace(""),"C_rise")
+               pushstring "+"
+               initproperty QName(PackageNamespace(""),"C_rise")
+               findproperty QName(PackageNamespace(""),"rate_link")
+               pushstring "market://details?id=air.com.martialstudio.herofighterx1"
+               initproperty QName(PackageNamespace(""),"rate_link")
+               findproperty QName(PackageNamespace(""),"android_version")
+               pushtrue
+               setproperty QName(PackageNamespace(""),"android_version")
+               findproperty QName(PrivateNamespace(null,"108"),"PUBLIC_KEY")
+               pushstring "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxq9Sq2OemjopI3KY+4K1825gwC9w1UUtnJ4GCtlcWMQBlS5alaZO4BdwpQqzql3agUDmP8SxTzVFYui/jtbn5/QuvIdQqkN3Xn+6T4yb9xQXAU0sC7HaAzUb/QnwG6k8Q5pOyuDPVT+AUjvjLGIJCDHUgFDml13uOAv+Z581ALu9waTCUb21Ng/xv2YtCa/TxtANSOi+ZFjBM3HYfT/0F1L6J0UZoWnLkQuELwl7AJyNiCq5z21zNKt9C9mjL46iz0kaschm88Nt6R4kbIFgOncLIvoNly5N2f4B3KkhMrd1REbBrBTiyKQ8801+0M9kTSB5ETGBwf8mUe2odKauWQIDAQAB"
+               initproperty QName(PrivateNamespace(null,"108"),"PUBLIC_KEY")
+               findproperty QName(PackageNamespace(""),"newPurchasedItems")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"newPurchasedItems")
+               findproperty QName(PackageNamespace(""),"newPurchasedTransactionID")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"newPurchasedTransactionID")
+               findproperty QName(PackageNamespace(""),"newPurchasedOriginalTransactionID")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"newPurchasedOriginalTransactionID")
+               findproperty QName(PackageNamespace(""),"price_tag")
+               newarray 0
+               setproperty QName(PackageNamespace(""),"price_tag")
+               findproperty QName(PackageNamespace(""),"full_version_upgrade")
+               pushstring "full_version_upgrade"
+               initproperty QName(PackageNamespace(""),"full_version_upgrade")
+               findproperty QName(PackageNamespace(""),"gem_100")
+               pushstring "100_gems"
+               initproperty QName(PackageNamespace(""),"gem_100")
+               findproperty QName(PackageNamespace(""),"gem_450")
+               pushstring "450_gems"
+               initproperty QName(PackageNamespace(""),"gem_450")
+               findproperty QName(PackageNamespace(""),"gem_1000")
+               pushstring "1000_gems"
+               initproperty QName(PackageNamespace(""),"gem_1000")
+               findproperty QName(PackageNamespace(""),"gem_2000")
+               pushstring "2000_gems"
+               initproperty QName(PackageNamespace(""),"gem_2000")
+               findproperty QName(PackageNamespace(""),"productIdList")
+               getlex Multiname("Vector",[PrivateNamespace(null,"108"),PackageNamespace(""),PrivateNamespace(null,"156"),PackageNamespace("_Android"),PackageInternalNs("_Android"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("com.milkmangames.nativeextensions.android"),PackageNamespace("com.milkmangames.nativeextensions.android.events"),PackageNamespace("_common"),PackageNamespace("Data"),ProtectedNamespace("_Android:IAP"),StaticProtectedNs("_Android:IAP"),PackageNamespace("__AS3__.vec")])
+               getlex QName(PackageNamespace(""),"String")
+               applytype 1
+               construct 0
+               setproperty QName(PackageNamespace(""),"productIdList")
+               findproperty QName(PackageNamespace(""),"storeLoaded")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"storeLoaded")
+               findproperty QName(PackageNamespace(""),"storeListenersAdded")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"storeListenersAdded")
+               findproperty QName(PackageNamespace(""),"storeConnecting")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"storeConnecting")
+               findproperty QName(PackageNamespace(""),"storeLastTrialNum")
+               pushbyte 0
+               setproperty QName(PackageNamespace(""),"storeLastTrialNum")
+               findproperty QName(PackageNamespace(""),"storePurchasing")
+               pushnull
+               setproperty QName(PackageNamespace(""),"storePurchasing")
+               findproperty QName(PackageNamespace(""),"storePurchasingError")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"storePurchasingError")
+               findproperty QName(PackageNamespace(""),"restoringPurchase")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"restoringPurchase")
+               findproperty QName(PackageNamespace(""),"restorePurchaseError")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"restorePurchaseError")
+               findproperty QName(PackageNamespace(""),"restorePurchaseDone")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"restorePurchaseDone")
+               findproperty QName(PackageNamespace(""),"showerror")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"showerror")
+               findproperty QName(PackageNamespace(""),"errorMessage")
+               pushnull
+               setproperty QName(PackageNamespace(""),"errorMessage")
+               findproperty QName(PackageNamespace(""),"Already_full_version")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"Already_full_version")
+               findproperty QName(PackageNamespace(""),"fake")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"fake")
+               findproperty QName(PackageNamespace(""),"ServiceUnsupported")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"ServiceUnsupported")
+               findproperty QName(PackageNamespace(""),"ServiceReady")
+               pushfalse
+               setproperty QName(PackageNamespace(""),"ServiceReady")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function IAP()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function InitStore() : void
+      {
+         trait method QName(PackageNamespace(""),"InitStore")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace(""),"productIdList")
+                     getlex QName(PackageNamespace(""),"full_version_upgrade")
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlex QName(PackageNamespace(""),"productIdList")
+                     getlex QName(PackageNamespace(""),"gem_100")
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlex QName(PackageNamespace(""),"productIdList")
+                     getlex QName(PackageNamespace(""),"gem_450")
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlex QName(PackageNamespace(""),"productIdList")
+                     getlex QName(PackageNamespace(""),"gem_1000")
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlex QName(PackageNamespace(""),"productIdList")
+                     getlex QName(PackageNamespace(""),"gem_2000")
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                     callproperty QName(PackageNamespace(""),"isSupported"), 0
+                     iftrue ofs004a
+                     findpropstrict QName(PackageNamespace(""),"trace")
+                     pushstring "Android Billing iOS purchases is not supported on this platform."
+                     callpropvoid QName(PackageNamespace(""),"trace"), 1
+                     returnvoid
+            ofs004a:
+                     findpropstrict QName(PackageNamespace(""),"trace")
+                     pushstring "initializing StoreKit.."
+                     callpropvoid QName(PackageNamespace(""),"trace"), 1
+                     getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                     callpropvoid QName(PackageNamespace(""),"create"), 0
+                     findpropstrict QName(PackageNamespace(""),"trace")
+                     pushstring "StoreKit Initialized."
+                     callpropvoid QName(PackageNamespace(""),"trace"), 1
+                     findpropstrict QName(PackageNamespace(""),"AddStoreListeners")
+                     callpropvoid QName(PackageNamespace(""),"AddStoreListeners"), 0
+                     findpropstrict QName(PackageNamespace(""),"LoadStoreItems")
+                     callpropvoid QName(PackageNamespace(""),"LoadStoreItems"), 0
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function StoreIsSupported() : Boolean
+         {
+            trait method QName(PackageNamespace(""),"StoreIsSupported")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Boolean")
+                  
+                  body
+                     maxstack 1
+                     localcount 1
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                        callproperty QName(PackageNamespace(""),"isSupported"), 0
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function StoreIsAvailable() : Boolean
+            {
+               trait method QName(PackageNamespace(""),"StoreIsAvailable")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                           callproperty QName(PackageNamespace(""),"isSupported"), 0
+                           convert_b
+                           dup
+                           iffalse ofs0014
+                           pop
+                           getlex QName(PackageNamespace(""),"ServiceUnsupported")
+                           not
+                  ofs0014:
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function AddStoreListeners() : void
+               {
+                  trait method QName(PackageNamespace(""),"AddStoreListeners")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 1
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                              getproperty QName(PackageNamespace(""),"SERVICE_READY")
+                              getlex QName(PrivateNamespace(null,"108"),"onServiceReady")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                              getproperty QName(PackageNamespace(""),"SERVICE_NOT_SUPPORTED")
+                              getlex QName(PrivateNamespace(null,"108"),"onServiceUnsupported")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                              getproperty QName(PackageNamespace(""),"PURCHASE_SUCCEEDED")
+                              getlex QName(PackageNamespace(""),"onPurchaseSuccess")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                              getproperty QName(PackageNamespace(""),"PURCHASE_FAILED")
+                              getlex QName(PackageNamespace(""),"onPurchaseFailed")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                              getproperty QName(PackageNamespace(""),"INVENTORY_LOADED")
+                              getlex QName(PrivateNamespace(null,"108"),"onInventoryLoaded")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                              getproperty QName(PackageNamespace(""),"LOAD_INVENTORY_FAILED")
+                              getlex QName(PrivateNamespace(null,"108"),"onInventoryFailed")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                              getproperty QName(PackageNamespace(""),"CONSUME_SUCCEEDED")
+                              getlex QName(PrivateNamespace(null,"108"),"onConsumed")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                              getproperty QName(PackageNamespace(""),"CONSUME_FAILED")
+                              getlex QName(PrivateNamespace(null,"108"),"onConsumeFailed")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                              getproperty QName(PackageNamespace(""),"ITEM_DETAILS_LOADED")
+                              getlex QName(PrivateNamespace(null,"108"),"onItemDetails")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                              getproperty QName(PackageNamespace(""),"androidIAB")
+                              getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                              getproperty QName(PackageNamespace(""),"ITEM_DETAILS_FAILED")
+                              getlex QName(PrivateNamespace(null,"108"),"onDetailsFailed")
+                              callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                              findproperty QName(PackageNamespace(""),"storeListenersAdded")
+                              pushtrue
+                              setproperty QName(PackageNamespace(""),"storeListenersAdded")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private static function onServiceUnsupported(param1:AndroidBillingEvent) : void
+                  {
+                     trait method QName(PrivateNamespace(null,"108"),"onServiceUnsupported")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 2
+                              localcount 2
+                              initscopedepth 3
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findproperty QName(PackageNamespace(""),"ServiceUnsupported")
+                                 pushfalse
+                                 setproperty QName(PackageNamespace(""),"ServiceUnsupported")
+                                 findpropstrict QName(PackageNamespace(""),"trace")
+                                 pushstring "billing service not supported."
+                                 callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     private static function onServiceReady(param1:AndroidBillingEvent) : void
+                     {
+                        trait method QName(PrivateNamespace(null,"108"),"onServiceReady")
+                           flag FINAL
+                           dispid 8
+                           method
+                              name null
+                              param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 3
+                                 maxscopedepth 4
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    findproperty QName(PackageNamespace(""),"ServiceReady")
+                                    pushtrue
+                                    setproperty QName(PackageNamespace(""),"ServiceReady")
+                                    findpropstrict QName(PackageNamespace(""),"loadItemDetails")
+                                    callpropvoid QName(PackageNamespace(""),"loadItemDetails"), 0
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public static function LoadStoreItems() : void
+                        {
+                           trait method QName(PackageNamespace(""),"LoadStoreItems")
+                              flag FINAL
+                              dispid 9
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 3
+                                    initscopedepth 3
+                                    maxscopedepth 4
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       findpropstrict QName(PackageNamespace(""),"storeLastTrialNum")
+                                       dup
+                                       setlocal1
+                                       getproperty QName(PackageNamespace(""),"storeLastTrialNum")
+                                       increment_i
+                                       setlocal2
+                                       getlocal1
+                                       getlocal2
+                                       setproperty QName(PackageNamespace(""),"storeLastTrialNum")
+                                       kill 2
+                                       kill 1
+                                       findproperty QName(PackageNamespace(""),"storeLastTrialTime")
+                                       findpropstrict QName(PackageNamespace("flash.utils"),"getTimer")
+                                       callproperty QName(PackageNamespace("flash.utils"),"getTimer"), 0
+                                       setproperty QName(PackageNamespace(""),"storeLastTrialTime")
+                                       findproperty QName(PackageNamespace(""),"storeConnecting")
+                                       pushtrue
+                                       setproperty QName(PackageNamespace(""),"storeConnecting")
+                                       findpropstrict QName(PackageNamespace(""),"trace")
+                                       pushstring "connecting store..."
+                                       callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                       getlex QName(PackageNamespace(""),"ServiceReady")
+                                       iftrue ofs004b
+                                       getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                       getproperty QName(PackageNamespace(""),"androidIAB")
+                                       getlex QName(PrivateNamespace(null,"108"),"PUBLIC_KEY")
+                                       callpropvoid QName(PackageNamespace(""),"startBillingService"), 1
+                                       jump ofs0052
+                              ofs004b:
+                                       findpropstrict QName(PackageNamespace(""),"loadItemDetails")
+                                       callpropvoid QName(PackageNamespace(""),"loadItemDetails"), 0
+                              ofs0052:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public static function loadItemDetails() : void
+                           {
+                              trait method QName(PackageNamespace(""),"loadItemDetails")
+                                 flag FINAL
+                                 dispid 10
+                                 method
+                                    name null
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 1
+                                       initscopedepth 3
+                                       maxscopedepth 4
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          findpropstrict QName(PackageNamespace(""),"trace")
+                                          pushstring "Loading item details for "
+                                          getlex QName(PackageNamespace(""),"productIdList")
+                                          pushstring ","
+                                          callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                          add
+                                          callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                          getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                          getproperty QName(PackageNamespace(""),"androidIAB")
+                                          getlex QName(PackageNamespace(""),"productIdList")
+                                          callpropvoid QName(PackageNamespace(""),"loadItemDetails"), 1
+                                          findpropstrict QName(PackageNamespace(""),"trace")
+                                          pushstring "Waiting for item details..."
+                                          callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              private static function onItemDetails(param1:AndroidBillingEvent) : void
+                              {
+                                 trait method QName(PrivateNamespace(null,"108"),"onItemDetails")
+                                    flag FINAL
+                                    dispid 11
+                                    method
+                                       name null
+                                       param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                                       returns QName(PackageNamespace(""),"void")
+                                       
+                                       body
+                                          maxstack 4
+                                          localcount 5
+                                          initscopedepth 3
+                                          maxscopedepth 4
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushnull
+                                             coerce QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidItemDetails")
+                                             setlocal2
+                                             findproperty QName(PackageNamespace(""),"storeConnecting")
+                                             pushfalse
+                                             setproperty QName(PackageNamespace(""),"storeConnecting")
+                                             findpropstrict QName(PackageNamespace(""),"trace")
+                                             pushstring "products loaded."
+                                             callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                             findpropstrict QName(PackageNamespace(""),"trace")
+                                             pushstring "details: ["
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"itemDetails")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             add
+                                             pushstring "]="
+                                             add
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"itemDetails")
+                                             pushstring ","
+                                             callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"join"), 1
+                                             add
+                                             callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                             pushbyte 0
+                                             setlocal3
+                                             getlocal1
+                                             getproperty QName(PackageNamespace(""),"itemDetails")
+                                             coerce_a
+                                             setlocal 4
+                                             jump ofs0100
+                                    ofs0048:
+                                             label
+                                             getlocal 4
+                                             getlocal3
+                                             nextvalue
+                                             coerce QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidItemDetails")
+                                             setlocal2
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"itemId")
+                                             getlex QName(PackageNamespace(""),"full_version_upgrade")
+                                             ifne ofs0068
+                                             getlex QName(PackageNamespace(""),"price_tag")
+                                             pushbyte 0
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"price")
+                                             setproperty MultinameL([PrivateNamespace(null,"108"),PackageNamespace(""),PrivateNamespace(null,"156"),PackageNamespace("_Android"),PackageInternalNs("_Android"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("com.milkmangames.nativeextensions.android"),PackageNamespace("com.milkmangames.nativeextensions.android.events"),PackageNamespace("_common"),PackageNamespace("Data"),ProtectedNamespace("_Android:IAP"),StaticProtectedNs("_Android:IAP")])
+                                    ofs0068:
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"itemId")
+                                             getlex QName(PackageNamespace(""),"gem_100")
+                                             ifne ofs007f
+                                             getlex QName(PackageNamespace(""),"price_tag")
+                                             pushbyte 1
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"price")
+                                             setproperty MultinameL([PrivateNamespace(null,"108"),PackageNamespace(""),PrivateNamespace(null,"156"),PackageNamespace("_Android"),PackageInternalNs("_Android"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("com.milkmangames.nativeextensions.android"),PackageNamespace("com.milkmangames.nativeextensions.android.events"),PackageNamespace("_common"),PackageNamespace("Data"),ProtectedNamespace("_Android:IAP"),StaticProtectedNs("_Android:IAP")])
+                                    ofs007f:
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"itemId")
+                                             getlex QName(PackageNamespace(""),"gem_450")
+                                             ifne ofs0096
+                                             getlex QName(PackageNamespace(""),"price_tag")
+                                             pushbyte 2
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"price")
+                                             setproperty MultinameL([PrivateNamespace(null,"108"),PackageNamespace(""),PrivateNamespace(null,"156"),PackageNamespace("_Android"),PackageInternalNs("_Android"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("com.milkmangames.nativeextensions.android"),PackageNamespace("com.milkmangames.nativeextensions.android.events"),PackageNamespace("_common"),PackageNamespace("Data"),ProtectedNamespace("_Android:IAP"),StaticProtectedNs("_Android:IAP")])
+                                    ofs0096:
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"itemId")
+                                             getlex QName(PackageNamespace(""),"gem_1000")
+                                             ifne ofs00ad
+                                             getlex QName(PackageNamespace(""),"price_tag")
+                                             pushbyte 3
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"price")
+                                             setproperty MultinameL([PrivateNamespace(null,"108"),PackageNamespace(""),PrivateNamespace(null,"156"),PackageNamespace("_Android"),PackageInternalNs("_Android"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("com.milkmangames.nativeextensions.android"),PackageNamespace("com.milkmangames.nativeextensions.android.events"),PackageNamespace("_common"),PackageNamespace("Data"),ProtectedNamespace("_Android:IAP"),StaticProtectedNs("_Android:IAP")])
+                                    ofs00ad:
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"itemId")
+                                             getlex QName(PackageNamespace(""),"gem_2000")
+                                             ifne ofs00c4
+                                             getlex QName(PackageNamespace(""),"price_tag")
+                                             pushbyte 4
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"price")
+                                             setproperty MultinameL([PrivateNamespace(null,"108"),PackageNamespace(""),PrivateNamespace(null,"156"),PackageNamespace("_Android"),PackageInternalNs("_Android"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("com.milkmangames.nativeextensions.android"),PackageNamespace("com.milkmangames.nativeextensions.android.events"),PackageNamespace("_common"),PackageNamespace("Data"),ProtectedNamespace("_Android:IAP"),StaticProtectedNs("_Android:IAP")])
+                                    ofs00c4:
+                                             findpropstrict QName(PackageNamespace(""),"trace")
+                                             pushstring "item id:"
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"itemId")
+                                             add
+                                             callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                             findpropstrict QName(PackageNamespace(""),"trace")
+                                             pushstring "title:"
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"title")
+                                             add
+                                             callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                             findpropstrict QName(PackageNamespace(""),"trace")
+                                             pushstring "description:"
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"description")
+                                             add
+                                             callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                             findpropstrict QName(PackageNamespace(""),"trace")
+                                             pushstring "price:"
+                                             getlocal2
+                                             getproperty QName(PackageNamespace(""),"price")
+                                             add
+                                             callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                    ofs0100:
+                                             hasnext2 4, 3
+                                             iftrue ofs0048
+                                             kill 4
+                                             kill 3
+                                             getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                             getproperty QName(PackageNamespace(""),"androidIAB")
+                                             callpropvoid QName(PackageNamespace(""),"loadPlayerInventory"), 0
+                                             returnvoid
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 private static function onDetailsFailed(param1:AndroidBillingErrorEvent) : void
+                                 {
+                                    trait method QName(PrivateNamespace(null,"108"),"onDetailsFailed")
+                                       flag FINAL
+                                       dispid 12
+                                       method
+                                          name null
+                                          param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 3
+                                             localcount 2
+                                             initscopedepth 3
+                                             maxscopedepth 4
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findproperty QName(PackageNamespace(""),"storeConnecting")
+                                                pushfalse
+                                                setproperty QName(PackageNamespace(""),"storeConnecting")
+                                                findpropstrict QName(PackageNamespace(""),"trace")
+                                                pushstring "Error loading details: "
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"errorID")
+                                                add
+                                                pushstring "/"
+                                                add
+                                                getlocal1
+                                                getproperty QName(PackageNamespace(""),"text")
+                                                add
+                                                callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public static function onPurchaseSuccess(param1:AndroidBillingEvent) : void
+                                    {
+                                       trait method QName(PackageNamespace(""),"onPurchaseSuccess")
+                                          flag FINAL
+                                          dispid 13
+                                          method
+                                             name null
+                                             param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                                             returns QName(PackageNamespace(""),"void")
+                                             
+                                             body
+                                                maxstack 4
+                                                localcount 2
+                                                initscopedepth 3
+                                                maxscopedepth 4
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict QName(PackageNamespace(""),"trace")
+                                                   pushstring "Successful purchase of \'"
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"itemId")
+                                                   add
+                                                   pushstring "\'="
+                                                   add
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"purchases")
+                                                   pushbyte 0
+                                                   getproperty MultinameL([PrivateNamespace(null,"108"),PackageNamespace(""),PrivateNamespace(null,"156"),PackageNamespace("_Android"),PackageInternalNs("_Android"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("com.milkmangames.nativeextensions.android"),PackageNamespace("com.milkmangames.nativeextensions.android.events"),PackageNamespace("_common"),PackageNamespace("Data"),ProtectedNamespace("_Android:IAP"),StaticProtectedNs("_Android:IAP")])
+                                                   add
+                                                   callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                   getlex QName(PackageNamespace(""),"newPurchasedItems")
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"itemId")
+                                                   callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                   getlex QName(PackageNamespace(""),"newPurchasedTransactionID")
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"purchaseToken")
+                                                   callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                   getlex QName(PackageNamespace(""),"newPurchasedOriginalTransactionID")
+                                                   pushstring ""
+                                                   callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"itemId")
+                                                   getlex QName(PackageNamespace(""),"full_version_upgrade")
+                                                   equals
+                                                   not
+                                                   dup
+                                                   iftrue ofs0054
+                                                   pop
+                                                   getlex QName(PackageNamespace("Data"),"Global")
+                                                   getproperty QName(PackageNamespace(""),"isAdmin")
+                                                   convert_b
+                                          ofs0054:
+                                                   iffalse ofs0066
+                                                   getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                                   getproperty QName(PackageNamespace(""),"androidIAB")
+                                                   getlocal1
+                                                   getproperty QName(PackageNamespace(""),"itemId")
+                                                   callpropvoid QName(PackageNamespace(""),"consumeItem"), 1
+                                          ofs0066:
+                                                   findproperty QName(PackageNamespace(""),"storePurchasing")
+                                                   pushnull
+                                                   setproperty QName(PackageNamespace(""),"storePurchasing")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public static function onPurchaseFailed(param1:AndroidBillingErrorEvent) : void
+                                       {
+                                          trait method QName(PackageNamespace(""),"onPurchaseFailed")
+                                             flag FINAL
+                                             dispid 14
+                                             method
+                                                name null
+                                                param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 3
+                                                   localcount 2
+                                                   initscopedepth 3
+                                                   maxscopedepth 4
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"errorID")
+                                                      getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorID")
+                                                      getproperty QName(PackageNamespace(""),"ITEM_ALREADY_OWNED")
+                                                      ifne ofs0057
+                                                      getlex QName(PackageNamespace(""),"newPurchasedItems")
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"itemId")
+                                                      callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                      getlex QName(PackageNamespace(""),"newPurchasedTransactionID")
+                                                      pushstring "dummy"
+                                                      callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                      getlex QName(PackageNamespace(""),"newPurchasedOriginalTransactionID")
+                                                      pushstring "dummy"
+                                                      callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"itemId")
+                                                      getlex QName(PackageNamespace(""),"full_version_upgrade")
+                                                      equals
+                                                      not
+                                                      dup
+                                                      iftrue ofs0045
+                                                      pop
+                                                      getlex QName(PackageNamespace("Data"),"Global")
+                                                      getproperty QName(PackageNamespace(""),"isAdmin")
+                                                      convert_b
+                                             ofs0045:
+                                                      iffalse ofs0057
+                                                      getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                                      getproperty QName(PackageNamespace(""),"androidIAB")
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"itemId")
+                                                      callpropvoid QName(PackageNamespace(""),"consumeItem"), 1
+                                             ofs0057:
+                                                      findpropstrict QName(PackageNamespace(""),"trace")
+                                                      pushstring "Failure purchasing \'"
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"itemId")
+                                                      add
+                                                      pushstring "\', reason:"
+                                                      add
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"text")
+                                                      add
+                                                      callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                      findproperty QName(PackageNamespace(""),"storePurchasing")
+                                                      pushnull
+                                                      setproperty QName(PackageNamespace(""),"storePurchasing")
+                                                      getlocal1
+                                                      pushnull
+                                                      ifeq ofs008b
+                                                      findpropstrict QName(PackageNamespace(""),"trace")
+                                                      pushstring "FAILED purchase="
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"itemId")
+                                                      add
+                                                      callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                             ofs008b:
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public static function onPurchaseUserCancelled(param1:AndroidBillingErrorEvent) : void
+                                          {
+                                             trait method QName(PackageNamespace(""),"onPurchaseUserCancelled")
+                                                flag FINAL
+                                                dispid 15
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 2
+                                                      localcount 2
+                                                      initscopedepth 3
+                                                      maxscopedepth 4
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         findproperty QName(PackageNamespace(""),"storePurchasing")
+                                                         pushnull
+                                                         setproperty QName(PackageNamespace(""),"storePurchasing")
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public static function PurchaseItem(param1:String, param2:int) : void
+                                             {
+                                                trait method QName(PackageNamespace(""),"PurchaseItem")
+                                                   flag FINAL
+                                                   dispid 16
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace(""),"String")
+                                                      param QName(PackageNamespace(""),"int")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 3
+                                                         localcount 3
+                                                         initscopedepth 3
+                                                         maxscopedepth 4
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            findpropstrict QName(PackageNamespace(""),"trace")
+                                                            pushstring "now purchase "
+                                                            getlocal1
+                                                            add
+                                                            callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                            findpropstrict QName(PackageNamespace(""),"StoreIsSupported")
+                                                            callproperty QName(PackageNamespace(""),"StoreIsSupported"), 0
+                                                            iftrue ofs0038
+                                                            findproperty QName(PackageNamespace(""),"storePurchasing")
+                                                            pushnull
+                                                            setproperty QName(PackageNamespace(""),"storePurchasing")
+                                                            findproperty QName(PackageNamespace(""),"storePurchasingError")
+                                                            pushtrue
+                                                            setproperty QName(PackageNamespace(""),"storePurchasingError")
+                                                            findproperty QName(PackageNamespace(""),"showerror")
+                                                            pushtrue
+                                                            setproperty QName(PackageNamespace(""),"showerror")
+                                                            findproperty QName(PackageNamespace(""),"errorMessage")
+                                                            pushstring "purchasenotsupport"
+                                                            setproperty QName(PackageNamespace(""),"errorMessage")
+                                                            returnvoid
+                                                   ofs0038:
+                                                            findpropstrict QName(PackageNamespace(""),"StoreIsAvailable")
+                                                            callproperty QName(PackageNamespace(""),"StoreIsAvailable"), 0
+                                                            iftrue ofs0062
+                                                            findproperty QName(PackageNamespace(""),"storePurchasing")
+                                                            pushnull
+                                                            setproperty QName(PackageNamespace(""),"storePurchasing")
+                                                            findproperty QName(PackageNamespace(""),"storePurchasingError")
+                                                            pushtrue
+                                                            setproperty QName(PackageNamespace(""),"storePurchasingError")
+                                                            findproperty QName(PackageNamespace(""),"showerror")
+                                                            pushtrue
+                                                            setproperty QName(PackageNamespace(""),"showerror")
+                                                            findproperty QName(PackageNamespace(""),"errorMessage")
+                                                            pushstring "purchasenotavail"
+                                                            setproperty QName(PackageNamespace(""),"errorMessage")
+                                                            returnvoid
+                                                   ofs0062:
+                                                            getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                                            getproperty QName(PackageNamespace(""),"androidIAB")
+                                                            getlocal1
+                                                            callpropvoid QName(PackageNamespace(""),"purchaseItem"), 1
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                private static function onInventoryLoaded(param1:AndroidBillingEvent) : void
+                                                {
+                                                   trait method QName(PrivateNamespace(null,"108"),"onInventoryLoaded")
+                                                      flag FINAL
+                                                      dispid 17
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 2
+                                                            localcount 5
+                                                            initscopedepth 3
+                                                            maxscopedepth 4
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               pushnull
+                                                               coerce QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidPurchase")
+                                                               setlocal2
+                                                               findpropstrict QName(PackageNamespace(""),"trace")
+                                                               pushstring "Inventory updated."
+                                                               callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                               pushbyte 0
+                                                               setlocal3
+                                                               getlocal1
+                                                               getproperty QName(PackageNamespace(""),"purchases")
+                                                               coerce_a
+                                                               setlocal 4
+                                                               jump ofs00a5
+                                                      ofs001f:
+                                                               label
+                                                               getlocal 4
+                                                               getlocal3
+                                                               nextvalue
+                                                               coerce QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidPurchase")
+                                                               setlocal2
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"itemId")
+                                                               getlex QName(PackageNamespace(""),"full_version_upgrade")
+                                                               ifne ofs0078
+                                                               findpropstrict QName(PackageNamespace(""),"trace")
+                                                               pushstring "already full version "
+                                                               callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                               getlex QName(PackageNamespace(""),"newPurchasedItems")
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"itemId")
+                                                               callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                               getlex QName(PackageNamespace(""),"newPurchasedTransactionID")
+                                                               pushstring "dummy"
+                                                               callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                               getlex QName(PackageNamespace(""),"newPurchasedOriginalTransactionID")
+                                                               pushstring "dummy"
+                                                               callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                               getlex QName(PackageNamespace("Data"),"Global")
+                                                               getproperty QName(PackageNamespace(""),"isAdmin")
+                                                               iffalse ofs0074
+                                                               getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                                               getproperty QName(PackageNamespace(""),"androidIAB")
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"itemId")
+                                                               callpropvoid QName(PackageNamespace(""),"consumeItem"), 1
+                                                      ofs0074:
+                                                               jump ofs00a5
+                                                      ofs0078:
+                                                               getlex QName(PackageNamespace(""),"newPurchasedItems")
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"itemId")
+                                                               callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                               getlex QName(PackageNamespace(""),"newPurchasedTransactionID")
+                                                               pushstring "dummy"
+                                                               callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                               getlex QName(PackageNamespace(""),"newPurchasedOriginalTransactionID")
+                                                               pushstring "dummy"
+                                                               callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                               getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                                               getproperty QName(PackageNamespace(""),"androidIAB")
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"itemId")
+                                                               callpropvoid QName(PackageNamespace(""),"consumeItem"), 1
+                                                      ofs00a5:
+                                                               hasnext2 4, 3
+                                                               iftrue ofs001f
+                                                               kill 4
+                                                               kill 3
+                                                               findproperty QName(PackageNamespace(""),"storeLoaded")
+                                                               pushtrue
+                                                               setproperty QName(PackageNamespace(""),"storeLoaded")
+                                                               getlex QName(PackageNamespace(""),"restoringPurchase")
+                                                               iffalse ofs00cc
+                                                               findproperty QName(PackageNamespace(""),"restoringPurchase")
+                                                               pushfalse
+                                                               setproperty QName(PackageNamespace(""),"restoringPurchase")
+                                                               findproperty QName(PackageNamespace(""),"restorePurchaseDone")
+                                                               pushtrue
+                                                               setproperty QName(PackageNamespace(""),"restorePurchaseDone")
+                                                      ofs00cc:
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   private static function onInventoryFailed(param1:AndroidBillingErrorEvent) : void
+                                                   {
+                                                      trait method QName(PrivateNamespace(null,"108"),"onInventoryFailed")
+                                                         flag FINAL
+                                                         dispid 18
+                                                         method
+                                                            name null
+                                                            param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                                                            returns QName(PackageNamespace(""),"void")
+                                                            
+                                                            body
+                                                               maxstack 3
+                                                               localcount 2
+                                                               initscopedepth 3
+                                                               maxscopedepth 4
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  findproperty QName(PackageNamespace(""),"restoringPurchase")
+                                                                  pushfalse
+                                                                  setproperty QName(PackageNamespace(""),"restoringPurchase")
+                                                                  findpropstrict QName(PackageNamespace(""),"trace")
+                                                                  pushstring "Failed loading inventory: "
+                                                                  getlocal1
+                                                                  getproperty QName(PackageNamespace(""),"errorID")
+                                                                  add
+                                                                  pushstring "/"
+                                                                  add
+                                                                  getlocal1
+                                                                  getproperty QName(PackageNamespace(""),"text")
+                                                                  add
+                                                                  callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                                  returnvoid
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public static function RestoreTransactions() : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"RestoreTransactions")
+                                                            flag FINAL
+                                                            dispid 19
+                                                            method
+                                                               name null
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 2
+                                                                  localcount 1
+                                                                  initscopedepth 3
+                                                                  maxscopedepth 4
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     findproperty QName(PackageNamespace(""),"restoringPurchase")
+                                                                     pushtrue
+                                                                     setproperty QName(PackageNamespace(""),"restoringPurchase")
+                                                                     findproperty QName(PackageNamespace(""),"restorePurchaseError")
+                                                                     pushfalse
+                                                                     setproperty QName(PackageNamespace(""),"restorePurchaseError")
+                                                                     findpropstrict QName(PackageNamespace(""),"trace")
+                                                                     pushstring "requesting transaction restore..."
+                                                                     callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                                     getlex QName(PackageNamespace("com.milkmangames.nativeextensions.android"),"AndroidIAB")
+                                                                     getproperty QName(PackageNamespace(""),"androidIAB")
+                                                                     callpropvoid QName(PackageNamespace(""),"loadPlayerInventory"), 0
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         private static function onConsumed(param1:AndroidBillingEvent) : void
+                                                         {
+                                                            trait method QName(PrivateNamespace(null,"108"),"onConsumed")
+                                                               flag FINAL
+                                                               dispid 20
+                                                               method
+                                                                  name null
+                                                                  param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingEvent")
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 3
+                                                                     localcount 2
+                                                                     initscopedepth 3
+                                                                     maxscopedepth 4
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        findpropstrict QName(PackageNamespace(""),"trace")
+                                                                        pushstring "Did consume item:"
+                                                                        getlocal1
+                                                                        getproperty QName(PackageNamespace(""),"itemId")
+                                                                        add
+                                                                        callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            private static function onConsumeFailed(param1:AndroidBillingErrorEvent) : void
+                                                            {
+                                                               trait method QName(PrivateNamespace(null,"108"),"onConsumeFailed")
+                                                                  flag FINAL
+                                                                  dispid 21
+                                                                  method
+                                                                     name null
+                                                                     param QName(PackageNamespace("com.milkmangames.nativeextensions.android.events"),"AndroidBillingErrorEvent")
+                                                                     returns QName(PackageNamespace(""),"void")
+                                                                     
+                                                                     body
+                                                                        maxstack 3
+                                                                        localcount 2
+                                                                        initscopedepth 3
+                                                                        maxscopedepth 4
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           findpropstrict QName(PackageNamespace(""),"trace")
+                                                                           pushstring "Consume spell failed:"
+                                                                           getlocal1
+                                                                           getproperty QName(PackageNamespace(""),"errorID")
+                                                                           add
+                                                                           pushstring "/"
+                                                                           add
+                                                                           getlocal1
+                                                                           getproperty QName(PackageNamespace(""),"text")
+                                                                           add
+                                                                           callpropvoid QName(PackageNamespace(""),"trace"), 1
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               public static function onProductDetailsFailed(param1:Event) : void
+                                                               {
+                                                                  trait method QName(PackageNamespace(""),"onProductDetailsFailed")
+                                                                     flag FINAL
+                                                                     dispid 22
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace("flash.events"),"Event")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 1
+                                                                           localcount 2
+                                                                           initscopedepth 3
+                                                                           maxscopedepth 4
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  public static function onProductsLoaded(param1:Event) : void
+                                                                  {
+                                                                     trait method QName(PackageNamespace(""),"onProductsLoaded")
+                                                                        flag FINAL
+                                                                        dispid 23
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace("flash.events"),"Event")
+                                                                           returns QName(PackageNamespace(""),"void")
+                                                                           
+                                                                           body
+                                                                              maxstack 1
+                                                                              localcount 2
+                                                                              initscopedepth 3
+                                                                              maxscopedepth 4
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 returnvoid
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     public static function onTransactionsRestored(param1:Event) : void
+                                                                     {
+                                                                        trait method QName(PackageNamespace(""),"onTransactionsRestored")
+                                                                           flag FINAL
+                                                                           dispid 24
+                                                                           method
+                                                                              name null
+                                                                              param QName(PackageNamespace("flash.events"),"Event")
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 1
+                                                                                 localcount 2
+                                                                                 initscopedepth 3
+                                                                                 maxscopedepth 4
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                        
+                                                                        public static function onTransactionRestoreFailed(param1:Event) : void
+                                                                        {
+                                                                           trait method QName(PackageNamespace(""),"onTransactionRestoreFailed")
+                                                                              flag FINAL
+                                                                              dispid 25
+                                                                              method
+                                                                                 name null
+                                                                                 param QName(PackageNamespace("flash.events"),"Event")
+                                                                                 returns QName(PackageNamespace(""),"void")
+                                                                                 
+                                                                                 body
+                                                                                    maxstack 1
+                                                                                    localcount 2
+                                                                                    initscopedepth 3
+                                                                                    maxscopedepth 4
+                                                                                    
+                                                                                    code
+                                                                                       getlocal0
+                                                                                       pushscope
+                                                                                       returnvoid
+                                                                                    end ; code
+                                                                                 end ; body
+                                                                              end ; method
+                                                                           }
+                                                                        }
+                                                                     }
+                                                                     
+                                                                     method
+                                                                        name null
+                                                                        returns null
+                                                                        
+                                                                        body
+                                                                           maxstack 2
+                                                                           localcount 1
+                                                                           initscopedepth 1
+                                                                           maxscopedepth 3
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              findpropstrict Multiname("IAP",[PackageNamespace("_Android")])
+                                                                              getlex QName(PackageNamespace(""),"Object")
+                                                                              pushscope
+                                                                              getlex QName(PackageNamespace(""),"Object")
+                                                                              newclass 14
+                                                                              popscope
+                                                                              initproperty QName(PackageNamespace("_Android"),"IAP")
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                     

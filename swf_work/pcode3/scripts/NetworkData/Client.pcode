@@ -1,0 +1,203 @@
+package NetworkData
+{
+   public class Client
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var name:String = "";
+      
+      public var p:Array;
+      
+      public var online:Boolean = false;
+      
+      public var hasplayer:Boolean = false;
+      
+      public var pausegame:Boolean = false;
+      
+      public var page:String = "";
+      
+      public var leave_f:int = 0;
+      
+      public var latency:int = 0;
+      
+      public var cc:String = "";
+      
+      public function Client(param1:String, param2:Boolean, param3:String, param4:String, param5:String, param6:Boolean, param7:Boolean, param8:String, param9:int, param10:String, param11:int)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"Boolean")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"int")
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"int")
+            returns null
+            
+            body
+               maxstack 4
+               localcount 12
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  pushstring ""
+                  pushstring ""
+                  pushstring ""
+                  newarray 3
+                  initproperty QName(PackageNamespace(""),"p")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"name")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PackageNamespace(""),"online")
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"p")
+                  pushbyte 0
+                  getlocal3
+                  setproperty MultinameL([PrivateNamespace(null,"183"),PackageNamespace(""),PrivateNamespace(null,"184"),PackageNamespace("NetworkData"),PackageInternalNs("NetworkData"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("NetworkData:Client"),StaticProtectedNs("NetworkData:Client")])
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"p")
+                  pushbyte 1
+                  getlocal 4
+                  setproperty MultinameL([PrivateNamespace(null,"183"),PackageNamespace(""),PrivateNamespace(null,"184"),PackageNamespace("NetworkData"),PackageInternalNs("NetworkData"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("NetworkData:Client"),StaticProtectedNs("NetworkData:Client")])
+                  getlocal0
+                  getproperty QName(PackageNamespace(""),"p")
+                  pushbyte 2
+                  getlocal 5
+                  setproperty MultinameL([PrivateNamespace(null,"183"),PackageNamespace(""),PrivateNamespace(null,"184"),PackageNamespace("NetworkData"),PackageInternalNs("NetworkData"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("NetworkData:Client"),StaticProtectedNs("NetworkData:Client")])
+                  getlocal0
+                  getlocal 6
+                  initproperty QName(PackageNamespace(""),"hasplayer")
+                  getlocal0
+                  getlocal 7
+                  initproperty QName(PackageNamespace(""),"pausegame")
+                  getlocal0
+                  getlocal 8
+                  initproperty QName(PackageNamespace(""),"page")
+                  getlocal0
+                  getlocal 9
+                  initproperty QName(PackageNamespace(""),"latency")
+                  getlocal0
+                  getlocal 10
+                  initproperty QName(PackageNamespace(""),"cc")
+                  getlocal0
+                  getlocal 11
+                  initproperty QName(PackageNamespace(""),"leave_f")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function ClearAll() : void
+      {
+         trait method QName(PackageNamespace(""),"ClearAll")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 8
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"p")
+                     pushbyte 0
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"p")
+                     pushbyte 1
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"p")
+                     pushbyte 2
+                     pushstring ""
+                     dup
+                     setlocal1
+                     setproperty MultinameL([PrivateNamespace(null,"183"),PackageNamespace(""),PrivateNamespace(null,"184"),PackageNamespace("NetworkData"),PackageInternalNs("NetworkData"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("NetworkData:Client"),StaticProtectedNs("NetworkData:Client")])
+                     getlocal1
+                     kill 1
+                     dup
+                     setlocal1
+                     setproperty MultinameL([PrivateNamespace(null,"183"),PackageNamespace(""),PrivateNamespace(null,"184"),PackageNamespace("NetworkData"),PackageInternalNs("NetworkData"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("NetworkData:Client"),StaticProtectedNs("NetworkData:Client")])
+                     getlocal1
+                     kill 1
+                     setproperty MultinameL([PrivateNamespace(null,"183"),PackageNamespace(""),PrivateNamespace(null,"184"),PackageNamespace("NetworkData"),PackageInternalNs("NetworkData"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("NetworkData:Client"),StaticProtectedNs("NetworkData:Client")])
+                     getlocal0
+                     getlocal0
+                     pushstring ""
+                     dup
+                     setlocal1
+                     initproperty QName(PackageNamespace(""),"page")
+                     getlocal1
+                     kill 1
+                     initproperty QName(PackageNamespace(""),"name")
+                     getlocal0
+                     pushfalse
+                     initproperty QName(PackageNamespace(""),"online")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("Client",[PackageNamespace("NetworkData")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 61
+            popscope
+            initproperty QName(PackageNamespace("NetworkData"),"Client")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

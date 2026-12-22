@@ -1,0 +1,57 @@
+package mx.logging
+{
+   public interface ILoggingTarget
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 0
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 3
+            
+            code
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      function get filters() : Array;
+      
+      function set filters(param1:Array) : void;
+      
+      function get level() : int;
+      
+      function set level(param1:int) : void;
+      
+      function addLogger(param1:ILogger) : void;
+      
+      function removeLogger(param1:ILogger) : void;
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 2
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("ILoggingTarget",[PackageNamespace("mx.logging")])
+         pushnull
+         newclass 87
+         initproperty QName(PackageNamespace("mx.logging"),"ILoggingTarget")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

@@ -1,0 +1,2134 @@
+package Game
+{
+   import Data.*;
+   import flash.display.BitmapData;
+   import flash.geom.Matrix;
+   import flash.text.*;
+   
+   public class ObjE extends Obj
+   {
+      
+      private static var loading:Boolean;
+      
+      private static var matrix:Matrix;
+      
+      private static var matrixH:Matrix;
+      
+      private static var refLoading:Boolean = false;
+      
+      private static var drawX:int = 0;
+      
+      private static var drawZ:int = 0;
+      
+      private static var refF:Frame;
+      
+      private static var refI:int;
+      
+      private static var lp:LP;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"32"),"matrix")
+               findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+               constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+               setproperty QName(PrivateNamespace(null,"32"),"matrix")
+               findproperty QName(PrivateNamespace(null,"32"),"matrixH")
+               findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+               constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+               setproperty QName(PrivateNamespace(null,"32"),"matrixH")
+               findproperty QName(PrivateNamespace(null,"32"),"refLoading")
+               pushfalse
+               setproperty QName(PrivateNamespace(null,"32"),"refLoading")
+               findproperty QName(PrivateNamespace(null,"32"),"drawX")
+               pushbyte 0
+               setproperty QName(PrivateNamespace(null,"32"),"drawX")
+               findproperty QName(PrivateNamespace(null,"32"),"drawZ")
+               pushbyte 0
+               setproperty QName(PrivateNamespace(null,"32"),"drawZ")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var rp:RenderedPic = null;
+      
+      public var blend:String = null;
+      
+      public var scale:Number = 1;
+      
+      public var followObj:Obj = null;
+      
+      public var gravitable:Boolean = false;
+      
+      public var startFi:int = 0;
+      
+      private var rPA:Array;
+      
+      private var rPAH:Array;
+      
+      private var ri:int;
+      
+      public function ObjE(param1:String, param2:World, param3:Spt, param4:Number = 1, param5:String = null)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace("Game"),"World")
+            param QName(PackageNamespace("Data"),"Spt")
+            param QName(PackageNamespace(""),"Number")
+            param QName(PackageNamespace(""),"String")
+            optional Integer(1)
+            optional Null()
+            returns null
+            
+            body
+               maxstack 4
+               localcount 6
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlocal 4
+                  initproperty QName(PackageNamespace(""),"scale")
+                  getlocal0
+                  getlocal 5
+                  initproperty QName(PackageNamespace(""),"blend")
+                  getlocal0
+                  getlocal1
+                  getlocal2
+                  getlocal3
+                  constructsuper 3
+                  getlex QName(PackageNamespace(""),"spt")
+                  getproperty QName(PackageNamespace(""),"renderedPic")
+                  pushstring "0"
+                  getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                  pushnull
+                  ifne ofs0033
+                  getlex QName(PackageNamespace(""),"spt")
+                  getproperty QName(PackageNamespace(""),"renderedPic")
+                  pushstring "0"
+                  newarray 0
+                  setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+         ofs0033:
+                  getlex QName(PackageNamespace(""),"spt")
+                  getproperty QName(PackageNamespace(""),"renderedPicH")
+                  pushstring "0"
+                  getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                  pushnull
+                  ifne ofs0052
+                  getlex QName(PackageNamespace(""),"spt")
+                  getproperty QName(PackageNamespace(""),"renderedPicH")
+                  pushstring "0"
+                  newarray 0
+                  setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+         ofs0052:
+                  getlocal0
+                  getlex QName(PackageNamespace(""),"spt")
+                  getproperty QName(PackageNamespace(""),"renderedPic")
+                  pushstring "0"
+                  getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                  initproperty QName(PrivateNamespace(null,"32"),"rPA")
+                  getlocal0
+                  getlex QName(PackageNamespace(""),"spt")
+                  getproperty QName(PackageNamespace(""),"renderedPicH")
+                  pushstring "0"
+                  getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                  initproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      final override public function DrawCombinedOnStage() : void
+      {
+         trait method QName(PackageNamespace(""),"DrawCombinedOnStage")
+            flag FINAL
+            flag OVERRIDE
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 7
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"startFi")
+                     getlex QName(PackageNamespace("Game"),"World")
+                     getproperty QName(PackageNamespace(""),"dustF")
+                     equals
+                     dup
+                     iffalse ofs001a
+                     pop
+                     getlex QName(PackageNamespace("Game"),"World")
+                     getproperty QName(PackageNamespace(""),"skipEff")
+                     pushbyte 0
+                     greaterthan
+            ofs001a:
+                     iffalse ofs001f
+                     returnvoid
+            ofs001f:
+                     findproperty QName(PrivateNamespace(null,"32"),"drawX")
+                     getlex QName(PackageNamespace(""),"x")
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclX")
+                     subtract
+                     setproperty QName(PrivateNamespace(null,"32"),"drawX")
+                     findproperty QName(PrivateNamespace(null,"32"),"drawZ")
+                     getlex QName(PackageNamespace(""),"z")
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclY")
+                     subtract
+                     setproperty QName(PrivateNamespace(null,"32"),"drawZ")
+                     getlex QName(PackageNamespace(""),"facing")
+                     pushbyte 0
+                     ifne ofs00af
+                     getlex QName(PackageNamespace(""),"x")
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dbx1")
+                     add
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclX2")
+                     greaterthan
+                     dup
+                     iftrue ofs0074
+                     pop
+                     getlex QName(PackageNamespace(""),"z")
+                     getlex QName(PackageNamespace(""),"y")
+                     add
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dby1")
+                     add
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclY2")
+                     greaterthan
+            ofs0074:
+                     dup
+                     iftrue ofs008b
+                     pop
+                     getlex QName(PackageNamespace(""),"x")
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dbx2")
+                     add
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclX")
+                     lessthan
+            ofs008b:
+                     dup
+                     iftrue ofs00a6
+                     pop
+                     getlex QName(PackageNamespace(""),"z")
+                     getlex QName(PackageNamespace(""),"y")
+                     add
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dby2")
+                     add
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclY")
+                     lessthan
+            ofs00a6:
+                     iffalse ofs00ab
+                     returnvoid
+            ofs00ab:
+                     jump ofs0112
+            ofs00af:
+                     getlex QName(PackageNamespace(""),"x")
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dbx2")
+                     subtract
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclX2")
+                     greaterthan
+                     dup
+                     iftrue ofs00db
+                     pop
+                     getlex QName(PackageNamespace(""),"z")
+                     getlex QName(PackageNamespace(""),"y")
+                     add
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dby1")
+                     add
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclY2")
+                     greaterthan
+            ofs00db:
+                     dup
+                     iftrue ofs00f2
+                     pop
+                     getlex QName(PackageNamespace(""),"x")
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dbx1")
+                     subtract
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclX")
+                     lessthan
+            ofs00f2:
+                     dup
+                     iftrue ofs010d
+                     pop
+                     getlex QName(PackageNamespace(""),"z")
+                     getlex QName(PackageNamespace(""),"y")
+                     add
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"dby2")
+                     add
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"sclY")
+                     lessthan
+            ofs010d:
+                     iffalse ofs0112
+                     returnvoid
+            ofs0112:
+                     findproperty QName(PrivateNamespace(null,"32"),"loading")
+                     pushfalse
+                     setproperty QName(PrivateNamespace(null,"32"),"loading")
+                     getlocal0
+                     pushnull
+                     initproperty QName(PrivateNamespace(null,"32"),"rp")
+                     getlex QName(PackageNamespace(""),"f")
+                     pushnull
+                     ifne ofs0127
+                     returnvoid
+            ofs0127:
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"ref")
+                     pushnull
+                     ifne ofs0260
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getlex QName(PackageNamespace(""),"fi")
+                     getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                     pushnull
+                     ifne ofs0155
+                     getlex QName(PackageNamespace(""),"spt")
+                     pushstring "0"
+                     getlex QName(PackageNamespace(""),"fi")
+                     pushtrue
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"r")
+                     callpropvoid QName(PackageNamespace(""),"RenderFrameRootXYonly"), 4
+            ofs0155:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     pushnull
+                     equals
+                     not
+                     dup
+                     iffalse ofs016d
+                     pop
+                     getlex QName(PackageNamespace(""),"fi")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getproperty QName(PackageNamespace(""),"length")
+                     lessthan
+            ofs016d:
+                     dup
+                     iffalse ofs0180
+                     pop
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getlex QName(PackageNamespace(""),"fi")
+                     getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                     pushnull
+                     equals
+                     not
+            ofs0180:
+                     iffalse ofs0260
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getlex QName(PackageNamespace(""),"fi")
+                     getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                     getlex QName(PackageNamespace("Data"),"RenderedPic")
+                     astypelate
+                     initproperty QName(PrivateNamespace(null,"32"),"rp")
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     callpropvoid QName(PackageNamespace(""),"identity"), 0
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rp")
+                     getproperty QName(PackageNamespace(""),"rootX")
+                     negate
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rp")
+                     getproperty QName(PackageNamespace(""),"rootY")
+                     negate
+                     callpropvoid QName(PackageNamespace(""),"translate"), 2
+                     getlex QName(PackageNamespace(""),"o")
+                     pushbyte 0
+                     ifeq ofs01ce
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PackageNamespace(""),"o")
+                     getlex QName(PackageNamespace("Game"),"C")
+                     getproperty QName(PackageNamespace(""),"pi_180")
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"rotate"), 1
+            ofs01ce:
+                     getlex QName(PackageNamespace(""),"facing")
+                     pushbyte 1
+                     ifne ofs01fe
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     pushbyte -1
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"scale")
+                     multiply
+                     pushbyte 1
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"scale")
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"scale"), 2
+                     jump ofs0221
+            ofs01fe:
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     pushbyte 1
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"scale")
+                     multiply
+                     pushbyte 1
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"scale")
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"scale"), 2
+            ofs0221:
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PrivateNamespace(null,"32"),"drawX")
+                     getlex QName(PrivateNamespace(null,"32"),"drawZ")
+                     getlex QName(PackageNamespace(""),"y")
+                     add
+                     callpropvoid QName(PackageNamespace(""),"translate"), 2
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"scale")
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"scale")
+                     callpropvoid QName(PackageNamespace(""),"scale"), 2
+                     getlex QName(PackageNamespace(""),"spt")
+                     pushstring "0"
+                     getlex QName(PackageNamespace(""),"fi")
+                     pushtrue
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"r")
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"blend")
+                     callpropvoid QName(PackageNamespace(""),"DrawCombinedFrame"), 6
+            ofs0260:
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"ref")
+                     pushnull
+                     ifeq ofs042f
+                     findproperty QName(PrivateNamespace(null,"32"),"refF")
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"ref")
+                     setproperty QName(PrivateNamespace(null,"32"),"refF")
+                     findproperty QName(PrivateNamespace(null,"32"),"refI")
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"index")
+                     setproperty QName(PrivateNamespace(null,"32"),"refI")
+                     findproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                     pushfalse
+                     setproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getlex QName(PrivateNamespace(null,"32"),"refI")
+                     getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                     pushnull
+                     ifne ofs02ad
+                     getlex QName(PackageNamespace(""),"spt")
+                     pushstring "0"
+                     getlex QName(PrivateNamespace(null,"32"),"refI")
+                     pushtrue
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"r")
+                     callpropvoid QName(PackageNamespace(""),"RenderFrameRootXYonly"), 4
+            ofs02ad:
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     pushnull
+                     equals
+                     not
+                     dup
+                     iffalse ofs02c5
+                     pop
+                     getlex QName(PrivateNamespace(null,"32"),"refI")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getproperty QName(PackageNamespace(""),"length")
+                     lessthan
+            ofs02c5:
+                     dup
+                     iffalse ofs02d8
+                     pop
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getlex QName(PrivateNamespace(null,"32"),"refI")
+                     getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                     pushnull
+                     equals
+                     not
+            ofs02d8:
+                     dup
+                     iffalse ofs02e2
+                     pop
+                     getlex QName(PrivateNamespace(null,"32"),"refLoading")
+                     not
+            ofs02e2:
+                     iffalse ofs042f
+                     getlocal0
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                     getlex QName(PrivateNamespace(null,"32"),"refI")
+                     getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                     getlex QName(PackageNamespace("Data"),"RenderedPic")
+                     astypelate
+                     initproperty QName(PrivateNamespace(null,"32"),"rp")
+                     findproperty QName(PrivateNamespace(null,"32"),"matrix")
+                     findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                     constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                     setproperty QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rp")
+                     getproperty QName(PackageNamespace(""),"rootX")
+                     negate
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"32"),"rp")
+                     getproperty QName(PackageNamespace(""),"rootY")
+                     negate
+                     callpropvoid QName(PackageNamespace(""),"translate"), 2
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"lp1")
+                     pushnull
+                     ifeq ofs0397
+                     findproperty QName(PrivateNamespace(null,"32"),"lp")
+                     getlex QName(PackageNamespace(""),"f")
+                     getproperty QName(PackageNamespace(""),"lp1")
+                     setproperty QName(PrivateNamespace(null,"32"),"lp")
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PrivateNamespace(null,"32"),"lp")
+                     getproperty QName(PackageNamespace(""),"xScale")
+                     getlex QName(PrivateNamespace(null,"32"),"lp")
+                     getproperty QName(PackageNamespace(""),"yScale")
+                     callpropvoid QName(PackageNamespace(""),"scale"), 2
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PrivateNamespace(null,"32"),"lp")
+                     getproperty QName(PackageNamespace(""),"rotation")
+                     getlex QName(PackageNamespace("Game"),"C")
+                     getproperty QName(PackageNamespace(""),"pi_180")
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"rotate"), 1
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PrivateNamespace(null,"32"),"lp")
+                     getproperty QName(PackageNamespace(""),"dpx")
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"r")
+                     multiply
+                     getlex QName(PrivateNamespace(null,"32"),"lp")
+                     getproperty QName(PackageNamespace(""),"dpy")
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"r")
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"translate"), 2
+                     getlex QName(PackageNamespace(""),"o")
+                     pushbyte 0
+                     ifeq ofs0393
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PackageNamespace(""),"o")
+                     getlex QName(PackageNamespace("Game"),"C")
+                     getproperty QName(PackageNamespace(""),"pi_180")
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"rotate"), 1
+            ofs0393:
+                     jump ofs03b1
+            ofs0397:
+                     getlex QName(PackageNamespace(""),"o")
+                     pushbyte 0
+                     ifeq ofs03b1
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PackageNamespace(""),"o")
+                     getlex QName(PackageNamespace("Game"),"C")
+                     getproperty QName(PackageNamespace(""),"pi_180")
+                     multiply
+                     callpropvoid QName(PackageNamespace(""),"rotate"), 1
+            ofs03b1:
+                     getlex QName(PackageNamespace(""),"facing")
+                     pushbyte 1
+                     ifne ofs03d7
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     pushbyte -1
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     pushbyte 1
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     callpropvoid QName(PackageNamespace(""),"scale"), 2
+                     jump ofs03f0
+            ofs03d7:
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     pushbyte 1
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     pushbyte 1
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"r")
+                     divide
+                     callpropvoid QName(PackageNamespace(""),"scale"), 2
+            ofs03f0:
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PrivateNamespace(null,"32"),"drawX")
+                     getlex QName(PrivateNamespace(null,"32"),"drawZ")
+                     getlex QName(PackageNamespace(""),"y")
+                     add
+                     callpropvoid QName(PackageNamespace(""),"translate"), 2
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"scale")
+                     getlex QName(PackageNamespace(""),"world")
+                     getproperty QName(PackageNamespace(""),"scale")
+                     callpropvoid QName(PackageNamespace(""),"scale"), 2
+                     getlex QName(PackageNamespace(""),"spt")
+                     pushstring "0"
+                     getlex QName(PrivateNamespace(null,"32"),"refI")
+                     pushtrue
+                     getlex QName(PrivateNamespace(null,"32"),"refF")
+                     getproperty QName(PackageNamespace(""),"r")
+                     getlex QName(PrivateNamespace(null,"32"),"matrix")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"blend")
+                     callpropvoid QName(PackageNamespace(""),"DrawCombinedFrame"), 6
+            ofs042f:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function Draw(param1:BitmapData) : void
+         {
+            trait method QName(PackageNamespace(""),"Draw")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("flash.display"),"BitmapData")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 7
+                     localcount 2
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"startFi")
+                        getlex QName(PackageNamespace("Game"),"World")
+                        getproperty QName(PackageNamespace(""),"dustF")
+                        equals
+                        dup
+                        iffalse ofs001a
+                        pop
+                        getlex QName(PackageNamespace("Game"),"World")
+                        getproperty QName(PackageNamespace(""),"skipEff")
+                        pushbyte 0
+                        greaterthan
+               ofs001a:
+                        iffalse ofs001f
+                        returnvoid
+               ofs001f:
+                        findproperty QName(PrivateNamespace(null,"32"),"drawX")
+                        getlex QName(PackageNamespace(""),"x")
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclX")
+                        subtract
+                        setproperty QName(PrivateNamespace(null,"32"),"drawX")
+                        findproperty QName(PrivateNamespace(null,"32"),"drawZ")
+                        getlex QName(PackageNamespace(""),"z")
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclY")
+                        subtract
+                        setproperty QName(PrivateNamespace(null,"32"),"drawZ")
+                        getlex QName(PackageNamespace(""),"facing")
+                        pushbyte 0
+                        ifne ofs00af
+                        getlex QName(PackageNamespace(""),"x")
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dbx1")
+                        add
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclX2")
+                        greaterthan
+                        dup
+                        iftrue ofs0074
+                        pop
+                        getlex QName(PackageNamespace(""),"z")
+                        getlex QName(PackageNamespace(""),"y")
+                        add
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dby1")
+                        add
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclY2")
+                        greaterthan
+               ofs0074:
+                        dup
+                        iftrue ofs008b
+                        pop
+                        getlex QName(PackageNamespace(""),"x")
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dbx2")
+                        add
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclX")
+                        lessthan
+               ofs008b:
+                        dup
+                        iftrue ofs00a6
+                        pop
+                        getlex QName(PackageNamespace(""),"z")
+                        getlex QName(PackageNamespace(""),"y")
+                        add
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dby2")
+                        add
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclY")
+                        lessthan
+               ofs00a6:
+                        iffalse ofs00ab
+                        returnvoid
+               ofs00ab:
+                        jump ofs0112
+               ofs00af:
+                        getlex QName(PackageNamespace(""),"x")
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dbx2")
+                        subtract
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclX2")
+                        greaterthan
+                        dup
+                        iftrue ofs00db
+                        pop
+                        getlex QName(PackageNamespace(""),"z")
+                        getlex QName(PackageNamespace(""),"y")
+                        add
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dby1")
+                        add
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclY2")
+                        greaterthan
+               ofs00db:
+                        dup
+                        iftrue ofs00f2
+                        pop
+                        getlex QName(PackageNamespace(""),"x")
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dbx1")
+                        subtract
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclX")
+                        lessthan
+               ofs00f2:
+                        dup
+                        iftrue ofs010d
+                        pop
+                        getlex QName(PackageNamespace(""),"z")
+                        getlex QName(PackageNamespace(""),"y")
+                        add
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"dby2")
+                        add
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"sclY")
+                        lessthan
+               ofs010d:
+                        iffalse ofs0112
+                        returnvoid
+               ofs0112:
+                        findproperty QName(PrivateNamespace(null,"32"),"loading")
+                        pushfalse
+                        setproperty QName(PrivateNamespace(null,"32"),"loading")
+                        getlocal0
+                        pushnull
+                        initproperty QName(PrivateNamespace(null,"32"),"rp")
+                        getlex QName(PackageNamespace(""),"f")
+                        pushnull
+                        ifne ofs0127
+                        returnvoid
+               ofs0127:
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"ref")
+                        pushnull
+                        ifne ofs0284
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"rendered")
+                        pushstring "0"
+                        getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                        getlex QName(PackageNamespace(""),"undefined")
+                        ifne ofs0173
+                        findproperty QName(PrivateNamespace(null,"32"),"loading")
+                        getlex QName(PackageNamespace(""),"spt")
+                        pushstring "0"
+                        getlex QName(PackageNamespace(""),"fi")
+                        pushtrue
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"r")
+                        callproperty QName(PackageNamespace(""),"RenderFrame"), 4
+                        setproperty QName(PrivateNamespace(null,"32"),"loading")
+                        getlex QName(PrivateNamespace(null,"32"),"loading")
+                        iftrue ofs0173
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"rendered")
+                        pushstring "0"
+                        pushtrue
+                        setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+               ofs0173:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        pushnull
+                        equals
+                        not
+                        dup
+                        iffalse ofs018b
+                        pop
+                        getlex QName(PackageNamespace(""),"fi")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        getproperty QName(PackageNamespace(""),"length")
+                        lessthan
+               ofs018b:
+                        dup
+                        iffalse ofs019e
+                        pop
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        getlex QName(PackageNamespace(""),"fi")
+                        getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                        pushnull
+                        equals
+                        not
+               ofs019e:
+                        dup
+                        iffalse ofs01a8
+                        pop
+                        getlex QName(PrivateNamespace(null,"32"),"loading")
+                        not
+               ofs01a8:
+                        iffalse ofs0275
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        getlex QName(PackageNamespace(""),"fi")
+                        getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                        getlex QName(PackageNamespace("Data"),"RenderedPic")
+                        astypelate
+                        initproperty QName(PrivateNamespace(null,"32"),"rp")
+                        findproperty QName(PrivateNamespace(null,"32"),"matrix")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                        constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                        setproperty QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rp")
+                        getproperty QName(PackageNamespace(""),"rootX")
+                        negate
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rp")
+                        getproperty QName(PackageNamespace(""),"rootY")
+                        negate
+                        callpropvoid QName(PackageNamespace(""),"translate"), 2
+                        getlex QName(PackageNamespace(""),"o")
+                        pushbyte 0
+                        ifeq ofs01fa
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PackageNamespace(""),"o")
+                        getlex QName(PackageNamespace("Game"),"C")
+                        getproperty QName(PackageNamespace(""),"pi_180")
+                        multiply
+                        callpropvoid QName(PackageNamespace(""),"rotate"), 1
+               ofs01fa:
+                        getlex QName(PackageNamespace(""),"facing")
+                        pushbyte 1
+                        ifne ofs022a
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        pushbyte -1
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"scale")
+                        multiply
+                        pushbyte 1
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"scale")
+                        multiply
+                        callpropvoid QName(PackageNamespace(""),"scale"), 2
+                        jump ofs024d
+               ofs022a:
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        pushbyte 1
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"scale")
+                        multiply
+                        pushbyte 1
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"scale")
+                        multiply
+                        callpropvoid QName(PackageNamespace(""),"scale"), 2
+               ofs024d:
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PrivateNamespace(null,"32"),"drawX")
+                        getlex QName(PrivateNamespace(null,"32"),"drawZ")
+                        getlex QName(PackageNamespace(""),"y")
+                        add
+                        callpropvoid QName(PackageNamespace(""),"translate"), 2
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"scale")
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"scale")
+                        callpropvoid QName(PackageNamespace(""),"scale"), 2
+                        jump ofs0284
+               ofs0275:
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"rendered")
+                        pushstring "0"
+                        getlex QName(PackageNamespace(""),"undefined")
+                        setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+               ofs0284:
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"ref")
+                        pushnull
+                        ifeq ofs0438
+                        findproperty QName(PrivateNamespace(null,"32"),"refF")
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"ref")
+                        setproperty QName(PrivateNamespace(null,"32"),"refF")
+                        findproperty QName(PrivateNamespace(null,"32"),"refI")
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"index")
+                        setproperty QName(PrivateNamespace(null,"32"),"refI")
+                        findproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                        pushfalse
+                        setproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"rendered")
+                        pushstring "0"
+                        getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                        getlex QName(PackageNamespace(""),"undefined")
+                        ifne ofs02ef
+                        findproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                        getlex QName(PackageNamespace(""),"spt")
+                        pushstring "0"
+                        getlex QName(PrivateNamespace(null,"32"),"refI")
+                        pushtrue
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"r")
+                        callproperty QName(PackageNamespace(""),"RenderFrame"), 4
+                        setproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                        getlex QName(PrivateNamespace(null,"32"),"refLoading")
+                        iftrue ofs02ef
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"rendered")
+                        pushstring "0"
+                        pushtrue
+                        setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+               ofs02ef:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        pushnull
+                        equals
+                        not
+                        dup
+                        iffalse ofs0307
+                        pop
+                        getlex QName(PrivateNamespace(null,"32"),"refI")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        getproperty QName(PackageNamespace(""),"length")
+                        lessthan
+               ofs0307:
+                        dup
+                        iffalse ofs031a
+                        pop
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        getlex QName(PrivateNamespace(null,"32"),"refI")
+                        getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                        pushnull
+                        equals
+                        not
+               ofs031a:
+                        dup
+                        iffalse ofs0324
+                        pop
+                        getlex QName(PrivateNamespace(null,"32"),"refLoading")
+                        not
+               ofs0324:
+                        iffalse ofs0438
+                        getlocal0
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                        getlex QName(PrivateNamespace(null,"32"),"refI")
+                        getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                        getlex QName(PackageNamespace("Data"),"RenderedPic")
+                        astypelate
+                        initproperty QName(PrivateNamespace(null,"32"),"rp")
+                        findproperty QName(PrivateNamespace(null,"32"),"matrix")
+                        findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                        constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                        setproperty QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rp")
+                        getproperty QName(PackageNamespace(""),"rootX")
+                        negate
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rp")
+                        getproperty QName(PackageNamespace(""),"rootY")
+                        negate
+                        callpropvoid QName(PackageNamespace(""),"translate"), 2
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"lp1")
+                        pushnull
+                        ifeq ofs03bb
+                        findproperty QName(PrivateNamespace(null,"32"),"lp")
+                        getlex QName(PackageNamespace(""),"f")
+                        getproperty QName(PackageNamespace(""),"lp1")
+                        setproperty QName(PrivateNamespace(null,"32"),"lp")
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PrivateNamespace(null,"32"),"lp")
+                        getproperty QName(PackageNamespace(""),"xScale")
+                        getlex QName(PrivateNamespace(null,"32"),"lp")
+                        getproperty QName(PackageNamespace(""),"yScale")
+                        callpropvoid QName(PackageNamespace(""),"scale"), 2
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PrivateNamespace(null,"32"),"lp")
+                        getproperty QName(PackageNamespace(""),"rotation")
+                        getlex QName(PackageNamespace("Game"),"C")
+                        getproperty QName(PackageNamespace(""),"pi_180")
+                        multiply
+                        callpropvoid QName(PackageNamespace(""),"rotate"), 1
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PrivateNamespace(null,"32"),"lp")
+                        getproperty QName(PackageNamespace(""),"dpx")
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"r")
+                        multiply
+                        getlex QName(PrivateNamespace(null,"32"),"lp")
+                        getproperty QName(PackageNamespace(""),"dpy")
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"r")
+                        multiply
+                        callpropvoid QName(PackageNamespace(""),"translate"), 2
+               ofs03bb:
+                        getlex QName(PackageNamespace(""),"o")
+                        pushbyte 0
+                        ifeq ofs03d5
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PackageNamespace(""),"o")
+                        getlex QName(PackageNamespace("Game"),"C")
+                        getproperty QName(PackageNamespace(""),"pi_180")
+                        multiply
+                        callpropvoid QName(PackageNamespace(""),"rotate"), 1
+               ofs03d5:
+                        getlex QName(PackageNamespace(""),"facing")
+                        pushbyte 1
+                        ifne ofs03fb
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        pushbyte -1
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        pushbyte 1
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        callpropvoid QName(PackageNamespace(""),"scale"), 2
+                        jump ofs0414
+               ofs03fb:
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        pushbyte 1
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        pushbyte 1
+                        getlex QName(PrivateNamespace(null,"32"),"refF")
+                        getproperty QName(PackageNamespace(""),"r")
+                        divide
+                        callpropvoid QName(PackageNamespace(""),"scale"), 2
+               ofs0414:
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PrivateNamespace(null,"32"),"drawX")
+                        getlex QName(PrivateNamespace(null,"32"),"drawZ")
+                        getlex QName(PackageNamespace(""),"y")
+                        add
+                        callpropvoid QName(PackageNamespace(""),"translate"), 2
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"scale")
+                        getlex QName(PackageNamespace(""),"world")
+                        getproperty QName(PackageNamespace(""),"scale")
+                        callpropvoid QName(PackageNamespace(""),"scale"), 2
+               ofs0438:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rp")
+                        pushnull
+                        ifeq ofs0457
+                        getlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"32"),"rp")
+                        getproperty QName(PackageNamespace(""),"bitmap")
+                        getlex QName(PrivateNamespace(null,"32"),"matrix")
+                        pushnull
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"blend")
+                        pushnull
+                        pushfalse
+                        callpropvoid QName(PackageNamespace(""),"draw"), 6
+               ofs0457:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            override public function DrawH(param1:BitmapData) : void
+            {
+               trait method QName(PackageNamespace(""),"DrawH")
+                  flag OVERRIDE
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("flash.display"),"BitmapData")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 7
+                        localcount 2
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"startFi")
+                           getlex QName(PackageNamespace("Game"),"World")
+                           getproperty QName(PackageNamespace(""),"dustF")
+                           equals
+                           dup
+                           iffalse ofs001a
+                           pop
+                           getlex QName(PackageNamespace("Game"),"World")
+                           getproperty QName(PackageNamespace(""),"skipEff")
+                           pushbyte 0
+                           greaterthan
+                  ofs001a:
+                           iffalse ofs001f
+                           returnvoid
+                  ofs001f:
+                           findproperty QName(PrivateNamespace(null,"32"),"drawX")
+                           getlex QName(PackageNamespace(""),"x")
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclX")
+                           subtract
+                           setproperty QName(PrivateNamespace(null,"32"),"drawX")
+                           findproperty QName(PrivateNamespace(null,"32"),"drawZ")
+                           getlex QName(PackageNamespace(""),"z")
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclY")
+                           subtract
+                           setproperty QName(PrivateNamespace(null,"32"),"drawZ")
+                           getlex QName(PackageNamespace(""),"facing")
+                           pushbyte 0
+                           ifne ofs00af
+                           getlex QName(PackageNamespace(""),"x")
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dbx1")
+                           add
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclX2")
+                           greaterthan
+                           dup
+                           iftrue ofs0074
+                           pop
+                           getlex QName(PackageNamespace(""),"z")
+                           getlex QName(PackageNamespace(""),"y")
+                           add
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dby1")
+                           add
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclY2")
+                           greaterthan
+                  ofs0074:
+                           dup
+                           iftrue ofs008b
+                           pop
+                           getlex QName(PackageNamespace(""),"x")
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dbx2")
+                           add
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclX")
+                           lessthan
+                  ofs008b:
+                           dup
+                           iftrue ofs00a6
+                           pop
+                           getlex QName(PackageNamespace(""),"z")
+                           getlex QName(PackageNamespace(""),"y")
+                           add
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dby2")
+                           add
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclY")
+                           lessthan
+                  ofs00a6:
+                           iffalse ofs00ab
+                           returnvoid
+                  ofs00ab:
+                           jump ofs0112
+                  ofs00af:
+                           getlex QName(PackageNamespace(""),"x")
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dbx2")
+                           subtract
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclX2")
+                           greaterthan
+                           dup
+                           iftrue ofs00db
+                           pop
+                           getlex QName(PackageNamespace(""),"z")
+                           getlex QName(PackageNamespace(""),"y")
+                           add
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dby1")
+                           add
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclY2")
+                           greaterthan
+                  ofs00db:
+                           dup
+                           iftrue ofs00f2
+                           pop
+                           getlex QName(PackageNamespace(""),"x")
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dbx1")
+                           subtract
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclX")
+                           lessthan
+                  ofs00f2:
+                           dup
+                           iftrue ofs010d
+                           pop
+                           getlex QName(PackageNamespace(""),"z")
+                           getlex QName(PackageNamespace(""),"y")
+                           add
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"dby2")
+                           add
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"sclY")
+                           lessthan
+                  ofs010d:
+                           iffalse ofs0112
+                           returnvoid
+                  ofs0112:
+                           findproperty QName(PrivateNamespace(null,"32"),"loading")
+                           pushfalse
+                           setproperty QName(PrivateNamespace(null,"32"),"loading")
+                           getlocal0
+                           pushnull
+                           initproperty QName(PrivateNamespace(null,"32"),"rp")
+                           getlex QName(PackageNamespace(""),"f")
+                           pushnull
+                           ifne ofs0127
+                           returnvoid
+                  ofs0127:
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"ref")
+                           pushnull
+                           ifne ofs037e
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"rendered")
+                           pushstring "0"
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace(""),"undefined")
+                           ifne ofs0173
+                           findproperty QName(PrivateNamespace(null,"32"),"loading")
+                           getlex QName(PackageNamespace(""),"spt")
+                           pushstring "0"
+                           getlex QName(PackageNamespace(""),"fi")
+                           pushtrue
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"r")
+                           callproperty QName(PackageNamespace(""),"RenderFrame"), 4
+                           setproperty QName(PrivateNamespace(null,"32"),"loading")
+                           getlex QName(PrivateNamespace(null,"32"),"loading")
+                           iftrue ofs0173
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"rendered")
+                           pushstring "0"
+                           pushtrue
+                           setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                  ofs0173:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           pushnull
+                           equals
+                           not
+                           dup
+                           iffalse ofs018b
+                           pop
+                           getlex QName(PackageNamespace(""),"fi")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getproperty QName(PackageNamespace(""),"length")
+                           lessthan
+                  ofs018b:
+                           dup
+                           iffalse ofs019e
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           pushnull
+                           equals
+                           not
+                  ofs019e:
+                           dup
+                           iffalse ofs01a8
+                           pop
+                           getlex QName(PrivateNamespace(null,"32"),"loading")
+                           not
+                  ofs01a8:
+                           iffalse ofs036f
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           pushnull
+                           ifne ofs02a0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PackageNamespace(""),"fi")
+                           findpropstrict QName(PackageNamespace("Data"),"RenderedPic")
+                           constructprop QName(PackageNamespace("Data"),"RenderedPic"), 0
+                           setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"rootX")
+                           pushbyte 2
+                           divide
+                           setproperty QName(PackageNamespace(""),"rootX")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"rootY")
+                           pushbyte 2
+                           divide
+                           setproperty QName(PackageNamespace(""),"rootY")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           findpropstrict QName(PackageNamespace("flash.display"),"BitmapData")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getproperty QName(PackageNamespace(""),"width")
+                           pushbyte 2
+                           divide
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getproperty QName(PackageNamespace(""),"height")
+                           pushbyte 2
+                           divide
+                           pushtrue
+                           pushbyte 0
+                           constructprop QName(PackageNamespace("flash.display"),"BitmapData"), 4
+                           setproperty QName(PackageNamespace(""),"bitmap")
+                           findproperty QName(PrivateNamespace(null,"32"),"matrixH")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                           constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                           setproperty QName(PrivateNamespace(null,"32"),"matrixH")
+                           getlex QName(PrivateNamespace(null,"32"),"matrixH")
+                           pushdouble 0.5
+                           pushdouble 0.5
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getlex QName(PrivateNamespace(null,"32"),"matrixH")
+                           pushnull
+                           pushnull
+                           pushnull
+                           pushtrue
+                           callpropvoid QName(PackageNamespace(""),"draw"), 6
+                  ofs02a0:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PackageNamespace(""),"fi")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           initproperty QName(PrivateNamespace(null,"32"),"rp")
+                           findproperty QName(PrivateNamespace(null,"32"),"matrix")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                           constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                           setproperty QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rp")
+                           getproperty QName(PackageNamespace(""),"rootX")
+                           negate
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rp")
+                           getproperty QName(PackageNamespace(""),"rootY")
+                           negate
+                           callpropvoid QName(PackageNamespace(""),"translate"), 2
+                           getlex QName(PackageNamespace(""),"o")
+                           pushbyte 0
+                           ifeq ofs02ee
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PackageNamespace(""),"o")
+                           getlex QName(PackageNamespace("Game"),"C")
+                           getproperty QName(PackageNamespace(""),"pi_180")
+                           multiply
+                           callpropvoid QName(PackageNamespace(""),"rotate"), 1
+                  ofs02ee:
+                           getlex QName(PackageNamespace(""),"facing")
+                           pushbyte 1
+                           ifne ofs031e
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           pushbyte -1
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"scale")
+                           multiply
+                           pushbyte 1
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"scale")
+                           multiply
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                           jump ofs0341
+                  ofs031e:
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           pushbyte 1
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"scale")
+                           multiply
+                           pushbyte 1
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"scale")
+                           multiply
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                  ofs0341:
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PrivateNamespace(null,"32"),"drawX")
+                           pushbyte 2
+                           divide
+                           getlex QName(PrivateNamespace(null,"32"),"drawZ")
+                           getlex QName(PackageNamespace(""),"y")
+                           add
+                           pushbyte 2
+                           divide
+                           callpropvoid QName(PackageNamespace(""),"translate"), 2
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"scale")
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"scale")
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                           jump ofs037e
+                  ofs036f:
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"rendered")
+                           pushstring "0"
+                           getlex QName(PackageNamespace(""),"undefined")
+                           setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                  ofs037e:
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"ref")
+                           pushnull
+                           ifeq ofs0632
+                           findproperty QName(PrivateNamespace(null,"32"),"refF")
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"ref")
+                           setproperty QName(PrivateNamespace(null,"32"),"refF")
+                           findproperty QName(PrivateNamespace(null,"32"),"refI")
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"index")
+                           setproperty QName(PrivateNamespace(null,"32"),"refI")
+                           findproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                           pushfalse
+                           setproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"rendered")
+                           pushstring "0"
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace(""),"undefined")
+                           ifne ofs03e9
+                           findproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                           getlex QName(PackageNamespace(""),"spt")
+                           pushstring "0"
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           pushtrue
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"r")
+                           callproperty QName(PackageNamespace(""),"RenderFrame"), 4
+                           setproperty QName(PrivateNamespace(null,"32"),"refLoading")
+                           getlex QName(PrivateNamespace(null,"32"),"refLoading")
+                           iftrue ofs03e9
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"rendered")
+                           pushstring "0"
+                           pushtrue
+                           setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                  ofs03e9:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           pushnull
+                           equals
+                           not
+                           dup
+                           iffalse ofs0401
+                           pop
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getproperty QName(PackageNamespace(""),"length")
+                           lessthan
+                  ofs0401:
+                           dup
+                           iffalse ofs0414
+                           pop
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           pushnull
+                           equals
+                           not
+                  ofs0414:
+                           dup
+                           iffalse ofs041e
+                           pop
+                           getlex QName(PrivateNamespace(null,"32"),"refLoading")
+                           not
+                  ofs041e:
+                           iffalse ofs0632
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           pushnull
+                           ifne ofs0516
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           findpropstrict QName(PackageNamespace("Data"),"RenderedPic")
+                           constructprop QName(PackageNamespace("Data"),"RenderedPic"), 0
+                           setproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"rootX")
+                           pushbyte 2
+                           divide
+                           setproperty QName(PackageNamespace(""),"rootX")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"rootY")
+                           pushbyte 2
+                           divide
+                           setproperty QName(PackageNamespace(""),"rootY")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           findpropstrict QName(PackageNamespace("flash.display"),"BitmapData")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getproperty QName(PackageNamespace(""),"width")
+                           pushbyte 2
+                           divide
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getproperty QName(PackageNamespace(""),"height")
+                           pushbyte 2
+                           divide
+                           pushtrue
+                           pushbyte 0
+                           constructprop QName(PackageNamespace("flash.display"),"BitmapData"), 4
+                           setproperty QName(PackageNamespace(""),"bitmap")
+                           findproperty QName(PrivateNamespace(null,"32"),"matrixH")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                           constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                           setproperty QName(PrivateNamespace(null,"32"),"matrixH")
+                           getlex QName(PrivateNamespace(null,"32"),"matrixH")
+                           pushdouble 0.5
+                           pushdouble 0.5
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPA")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getlex QName(PrivateNamespace(null,"32"),"matrixH")
+                           pushnull
+                           pushnull
+                           pushnull
+                           pushtrue
+                           callpropvoid QName(PackageNamespace(""),"draw"), 6
+                  ofs0516:
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rPAH")
+                           getlex QName(PrivateNamespace(null,"32"),"refI")
+                           getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                           getlex QName(PackageNamespace("Data"),"RenderedPic")
+                           astypelate
+                           initproperty QName(PrivateNamespace(null,"32"),"rp")
+                           findproperty QName(PrivateNamespace(null,"32"),"matrix")
+                           findpropstrict QName(PackageNamespace("flash.geom"),"Matrix")
+                           constructprop QName(PackageNamespace("flash.geom"),"Matrix"), 0
+                           setproperty QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rp")
+                           getproperty QName(PackageNamespace(""),"rootX")
+                           negate
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rp")
+                           getproperty QName(PackageNamespace(""),"rootY")
+                           negate
+                           callpropvoid QName(PackageNamespace(""),"translate"), 2
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"lp1")
+                           pushnull
+                           ifeq ofs05af
+                           findproperty QName(PrivateNamespace(null,"32"),"lp")
+                           getlex QName(PackageNamespace(""),"f")
+                           getproperty QName(PackageNamespace(""),"lp1")
+                           setproperty QName(PrivateNamespace(null,"32"),"lp")
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PrivateNamespace(null,"32"),"lp")
+                           getproperty QName(PackageNamespace(""),"xScale")
+                           getlex QName(PrivateNamespace(null,"32"),"lp")
+                           getproperty QName(PackageNamespace(""),"yScale")
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PrivateNamespace(null,"32"),"lp")
+                           getproperty QName(PackageNamespace(""),"rotation")
+                           getlex QName(PackageNamespace("Game"),"C")
+                           getproperty QName(PackageNamespace(""),"pi_180")
+                           multiply
+                           callpropvoid QName(PackageNamespace(""),"rotate"), 1
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PrivateNamespace(null,"32"),"lp")
+                           getproperty QName(PackageNamespace(""),"dpx")
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"r")
+                           multiply
+                           pushbyte 2
+                           divide
+                           getlex QName(PrivateNamespace(null,"32"),"lp")
+                           getproperty QName(PackageNamespace(""),"dpy")
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"r")
+                           multiply
+                           pushbyte 2
+                           divide
+                           callpropvoid QName(PackageNamespace(""),"translate"), 2
+                  ofs05af:
+                           getlex QName(PackageNamespace(""),"o")
+                           pushbyte 0
+                           ifeq ofs05c9
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PackageNamespace(""),"o")
+                           getlex QName(PackageNamespace("Game"),"C")
+                           getproperty QName(PackageNamespace(""),"pi_180")
+                           multiply
+                           callpropvoid QName(PackageNamespace(""),"rotate"), 1
+                  ofs05c9:
+                           getlex QName(PackageNamespace(""),"facing")
+                           pushbyte 1
+                           ifne ofs05ef
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           pushbyte -1
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           pushbyte 1
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                           jump ofs0608
+                  ofs05ef:
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           pushbyte 1
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           pushbyte 1
+                           getlex QName(PrivateNamespace(null,"32"),"refF")
+                           getproperty QName(PackageNamespace(""),"r")
+                           divide
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                  ofs0608:
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PrivateNamespace(null,"32"),"drawX")
+                           pushbyte 2
+                           divide
+                           getlex QName(PrivateNamespace(null,"32"),"drawZ")
+                           getlex QName(PackageNamespace(""),"y")
+                           add
+                           pushbyte 2
+                           divide
+                           callpropvoid QName(PackageNamespace(""),"translate"), 2
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"scale")
+                           getlex QName(PackageNamespace(""),"world")
+                           getproperty QName(PackageNamespace(""),"scale")
+                           callpropvoid QName(PackageNamespace(""),"scale"), 2
+                  ofs0632:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rp")
+                           pushnull
+                           ifeq ofs0651
+                           getlocal1
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"32"),"rp")
+                           getproperty QName(PackageNamespace(""),"bitmap")
+                           getlex QName(PrivateNamespace(null,"32"),"matrix")
+                           pushnull
+                           getlocal0
+                           getproperty QName(PackageNamespace(""),"blend")
+                           pushnull
+                           pushfalse
+                           callpropvoid QName(PackageNamespace(""),"draw"), 6
+                  ofs0651:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               override public function Delete() : void
+               {
+                  trait method QName(PackageNamespace(""),"Delete")
+                     flag OVERRIDE
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 1
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              pushnull
+                              initproperty QName(PrivateNamespace(null,"32"),"rp")
+                              getlocal0
+                              pushnull
+                              initproperty QName(PackageNamespace(""),"followObj")
+                              getlocal0
+                              pushnull
+                              initproperty QName(PrivateNamespace(null,"32"),"rPA")
+                              getlocal0
+                              callsupervoid QName(PackageNamespace(""),"Delete"), 0
+                              getlex QName(PackageNamespace(""),"inObjZ")
+                              iftrue ofs0026
+                              getlocal0
+                              pushtrue
+                              setproperty QName(PackageNamespace(""),"deleted")
+                              jump ofs003f
+                     ofs0026:
+                              getlex QName(PackageNamespace(""),"world")
+                              getproperty QName(PackageNamespace(""),"objZ")
+                              getlex QName(PackageNamespace(""),"world")
+                              getproperty QName(PackageNamespace(""),"r0")
+                              pushbyte 1
+                              callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+                              findproperty QName(PackageNamespace(""),"inObjZ")
+                              pushfalse
+                              initproperty QName(PackageNamespace(""),"inObjZ")
+                     ofs003f:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function Physics() : Boolean
+                  {
+                     trait method QName(PrivateNamespace(null,"32"),"Physics")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Boolean")
+                           
+                           body
+                              maxstack 3
+                              localcount 1
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 findproperty QName(PackageNamespace(""),"x")
+                                 getlex QName(PackageNamespace(""),"x")
+                                 getlex QName(PackageNamespace(""),"vx")
+                                 add
+                                 initproperty QName(PackageNamespace(""),"x")
+                                 findproperty QName(PackageNamespace(""),"z")
+                                 getlex QName(PackageNamespace(""),"z")
+                                 getlex QName(PackageNamespace(""),"vz")
+                                 add
+                                 initproperty QName(PackageNamespace(""),"z")
+                                 findproperty QName(PackageNamespace(""),"y")
+                                 getlex QName(PackageNamespace(""),"y")
+                                 getlex QName(PackageNamespace(""),"vy")
+                                 add
+                                 initproperty QName(PackageNamespace(""),"y")
+                                 findproperty QName(PackageNamespace(""),"o")
+                                 getlex QName(PackageNamespace(""),"o")
+                                 getlex QName(PackageNamespace(""),"vo")
+                                 add
+                                 initproperty QName(PackageNamespace(""),"o")
+                                 findproperty QName(PackageNamespace(""),"vy")
+                                 getlex QName(PackageNamespace(""),"vy")
+                                 getlex QName(PackageNamespace(""),"world")
+                                 getproperty QName(PackageNamespace(""),"gravity")
+                                 add
+                                 initproperty QName(PackageNamespace(""),"vy")
+                                 getlex QName(PackageNamespace(""),"y")
+                                 getlex QName(PackageNamespace(""),"f")
+                                 getproperty QName(PackageNamespace(""),"footY")
+                                 add
+                                 getlex QName(PackageNamespace(""),"landY")
+                                 ifnge ofs005e
+                                 getlocal0
+                                 callpropvoid QName(PackageNamespace(""),"Delete"), 0
+                                 pushfalse
+                                 returnvalue
+                        ofs005e:
+                                 pushtrue
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     override public function Run() : void
+                     {
+                        trait method QName(PackageNamespace(""),"Run")
+                           flag OVERRIDE
+                           dispid 0
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 3
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"followObj")
+                                    pushnull
+                                    ifeq ofs0029
+                                    findproperty QName(PackageNamespace(""),"x")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"followObj")
+                                    getproperty QName(PackageNamespace(""),"x")
+                                    initproperty QName(PackageNamespace(""),"x")
+                                    findproperty QName(PackageNamespace(""),"z")
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"followObj")
+                                    getproperty QName(PackageNamespace(""),"z")
+                                    initproperty QName(PackageNamespace(""),"z")
+                                    jump ofs005b
+                           ofs0029:
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"gravitable")
+                                    iffalse ofs003f
+                                    getlocal0
+                                    callproperty QName(PrivateNamespace(null,"32"),"Physics"), 0
+                                    iftrue ofs003b
+                                    returnvoid
+                           ofs003b:
+                                    jump ofs005b
+                           ofs003f:
+                                    getlex QName(PackageNamespace(""),"f")
+                                    getproperty QName(PackageNamespace(""),"vy")
+                                    pushbyte 0
+                                    ifeq ofs005b
+                                    findproperty QName(PackageNamespace(""),"y")
+                                    getlex QName(PackageNamespace(""),"y")
+                                    getlex QName(PackageNamespace(""),"f")
+                                    getproperty QName(PackageNamespace(""),"vy")
+                                    add
+                                    initproperty QName(PackageNamespace(""),"y")
+                           ofs005b:
+                                    findpropstrict QName(PackageNamespace(""),"dur")
+                                    dup
+                                    setlocal1
+                                    getproperty QName(PackageNamespace(""),"dur")
+                                    increment_i
+                                    setlocal2
+                                    getlocal1
+                                    getlocal2
+                                    setproperty QName(PackageNamespace(""),"dur")
+                                    kill 2
+                                    kill 1
+                                    getlex QName(PackageNamespace(""),"dur")
+                                    getlex QName(PackageNamespace(""),"f")
+                                    getproperty QName(PackageNamespace(""),"duration")
+                                    ifngt ofs00e7
+                                    findproperty QName(PackageNamespace(""),"dur")
+                                    pushbyte 0
+                                    initproperty QName(PackageNamespace(""),"dur")
+                                    getlex QName(PackageNamespace(""),"f")
+                                    getproperty QName(PackageNamespace(""),"last")
+                                    iftrue ofs00da
+                                    findpropstrict QName(PackageNamespace(""),"fi")
+                                    dup
+                                    setlocal1
+                                    getproperty QName(PackageNamespace(""),"fi")
+                                    increment_i
+                                    setlocal2
+                                    getlocal1
+                                    getlocal2
+                                    setproperty QName(PackageNamespace(""),"fi")
+                                    kill 2
+                                    kill 1
+                                    findproperty QName(PackageNamespace(""),"f")
+                                    getlex QName(PackageNamespace(""),"spt")
+                                    getproperty QName(PackageNamespace(""),"frame")
+                                    getlex QName(PackageNamespace(""),"fi")
+                                    getproperty MultinameL([PrivateNamespace(null,"32"),PackageNamespace(""),PrivateNamespace(null,"225"),PackageNamespace("Game"),PackageInternalNs("Game"),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("Data"),PackageNamespace("flash.text"),ProtectedNamespace("Game:ObjE"),StaticProtectedNs("Game:ObjE"),StaticProtectedNs("Game:Obj")])
+                                    getlex QName(PackageNamespace("Data"),"Frame")
+                                    astypelate
+                                    initproperty QName(PackageNamespace(""),"f")
+                                    getlex QName(PackageNamespace(""),"f")
+                                    pushnull
+                                    ifne ofs00d6
+                                    findpropstrict QName(PackageNamespace(""),"trace")
+                                    pushstring "Frame not defined ["
+                                    getlex QName(PackageNamespace(""),"fi")
+                                    add
+                                    pushstring "] in spt "
+                                    add
+                                    getlex QName(PackageNamespace(""),"spt")
+                                    getproperty QName(PackageNamespace(""),"name")
+                                    add
+                                    callpropvoid QName(PackageNamespace(""),"trace"), 1
+                           ofs00d6:
+                                    jump ofs00e7
+                           ofs00da:
+                                    getlocal0
+                                    getproperty QName(PackageNamespace(""),"gravitable")
+                                    iftrue ofs00e7
+                                    getlocal0
+                                    callpropvoid QName(PackageNamespace(""),"Delete"), 0
+                           ofs00e7:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("ObjE",[PackageNamespace("Game")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace("Game"),"Obj")
+                           pushscope
+                           getlex QName(PackageNamespace("Game"),"Obj")
+                           newclass 165
+                           popscope
+                           popscope
+                           initproperty QName(PackageNamespace("Game"),"ObjE")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

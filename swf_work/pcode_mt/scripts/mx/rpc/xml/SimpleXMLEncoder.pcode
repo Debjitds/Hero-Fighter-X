@@ -1,0 +1,767 @@
+package mx.rpc.xml
+{
+   import flash.xml.XMLDocument;
+   import flash.xml.XMLNode;
+   import mx.utils.ObjectUtil;
+   
+   public class SimpleXMLEncoder
+   {
+      
+      private static const NUMBER_TYPE:uint = 0;
+      
+      private static const STRING_TYPE:uint = 1;
+      
+      private static const OBJECT_TYPE:uint = 2;
+      
+      private static const DATE_TYPE:uint = 3;
+      
+      private static const BOOLEAN_TYPE:uint = 4;
+      
+      private static const XML_TYPE:uint = 5;
+      
+      private static const ARRAY_TYPE:uint = 6;
+      
+      private static const MAP_TYPE:uint = 7;
+      
+      private static const ANY_TYPE:uint = 8;
+      
+      private static const ROWSET_TYPE:uint = 11;
+      
+      private static const QBEAN_TYPE:uint = 12;
+      
+      private static const DOC_TYPE:uint = 13;
+      
+      private static const SCHEMA_TYPE:uint = 14;
+      
+      private static const FUNCTION_TYPE:uint = 15;
+      
+      private static const ELEMENT_TYPE:uint = 16;
+      
+      private static const BASE64_BINARY_TYPE:uint = 17;
+      
+      private static const HEX_BINARY_TYPE:uint = 18;
+      
+      private static const CLASS_INFO_OPTIONS:Object;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 5
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PrivateNamespace(null,"14"),"NUMBER_TYPE")
+               pushbyte 0
+               initproperty QName(PrivateNamespace(null,"14"),"NUMBER_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"STRING_TYPE")
+               pushbyte 1
+               initproperty QName(PrivateNamespace(null,"14"),"STRING_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"OBJECT_TYPE")
+               pushbyte 2
+               initproperty QName(PrivateNamespace(null,"14"),"OBJECT_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"DATE_TYPE")
+               pushbyte 3
+               initproperty QName(PrivateNamespace(null,"14"),"DATE_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"BOOLEAN_TYPE")
+               pushbyte 4
+               initproperty QName(PrivateNamespace(null,"14"),"BOOLEAN_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"XML_TYPE")
+               pushbyte 5
+               initproperty QName(PrivateNamespace(null,"14"),"XML_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"ARRAY_TYPE")
+               pushbyte 6
+               initproperty QName(PrivateNamespace(null,"14"),"ARRAY_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"MAP_TYPE")
+               pushbyte 7
+               initproperty QName(PrivateNamespace(null,"14"),"MAP_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"ANY_TYPE")
+               pushbyte 8
+               initproperty QName(PrivateNamespace(null,"14"),"ANY_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"ROWSET_TYPE")
+               pushbyte 11
+               initproperty QName(PrivateNamespace(null,"14"),"ROWSET_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"QBEAN_TYPE")
+               pushbyte 12
+               initproperty QName(PrivateNamespace(null,"14"),"QBEAN_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"DOC_TYPE")
+               pushbyte 13
+               initproperty QName(PrivateNamespace(null,"14"),"DOC_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"SCHEMA_TYPE")
+               pushbyte 14
+               initproperty QName(PrivateNamespace(null,"14"),"SCHEMA_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"FUNCTION_TYPE")
+               pushbyte 15
+               initproperty QName(PrivateNamespace(null,"14"),"FUNCTION_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"ELEMENT_TYPE")
+               pushbyte 16
+               initproperty QName(PrivateNamespace(null,"14"),"ELEMENT_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"BASE64_BINARY_TYPE")
+               pushbyte 17
+               initproperty QName(PrivateNamespace(null,"14"),"BASE64_BINARY_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"HEX_BINARY_TYPE")
+               pushbyte 18
+               initproperty QName(PrivateNamespace(null,"14"),"HEX_BINARY_TYPE")
+               findproperty QName(PrivateNamespace(null,"14"),"CLASS_INFO_OPTIONS")
+               pushstring "includeReadOnly"
+               pushfalse
+               pushstring "includeTransient"
+               pushfalse
+               newobject 2
+               initproperty QName(PrivateNamespace(null,"14"),"CLASS_INFO_OPTIONS")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var myXMLDoc:XMLDocument;
+      
+      public function SimpleXMLEncoder(param1:XMLDocument)
+      {
+         method
+            name null
+            param QName(PackageNamespace("flash.xml"),"XMLDocument")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  iffalse ofs0012
+                  getlocal1
+                  coerce QName(PackageNamespace("flash.xml"),"XMLDocument")
+                  jump ofs0019
+         ofs0012:
+                  findpropstrict QName(PackageNamespace("flash.xml"),"XMLDocument")
+                  constructprop QName(PackageNamespace("flash.xml"),"XMLDocument"), 0
+                  coerce QName(PackageNamespace("flash.xml"),"XMLDocument")
+         ofs0019:
+                  initproperty QName(PrivateNamespace(null,"14"),"myXMLDoc")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      internal static function encodeDate(param1:Date, param2:String) : String
+      {
+         trait method QName(PackageInternalNs("mx.rpc.xml"),"encodeDate")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"Date")
+               param QName(PackageNamespace(""),"String")
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 3
+                  localcount 5
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     pushnan
+                     setlocal 4
+                     findpropstrict QName(PackageNamespace(""),"String")
+                     constructprop QName(PackageNamespace(""),"String"), 0
+                     coerce_s
+                     setlocal3
+                     getlocal2
+                     pushstring "dateTime"
+                     equals
+                     dup
+                     iftrue ofs001c
+                     pop
+                     getlocal2
+                     pushstring "date"
+                     equals
+            ofs001c:
+                     iffalse ofs0079
+                     getlocal3
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getUTCFullYear"), 0
+                     pushstring "-"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 2
+                     coerce_s
+                     setlocal3
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getUTCMonth"), 0
+                     pushbyte 1
+                     add
+                     convert_d
+                     dup
+                     setlocal 4
+                     pushbyte 10
+                     ifnlt ofs004b
+                     getlocal3
+                     pushstring "0"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs004b:
+                     getlocal3
+                     getlocal 4
+                     pushstring "-"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 2
+                     coerce_s
+                     setlocal3
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getUTCDate"), 0
+                     convert_d
+                     dup
+                     setlocal 4
+                     pushbyte 10
+                     ifnlt ofs0070
+                     getlocal3
+                     pushstring "0"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs0070:
+                     getlocal3
+                     getlocal 4
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs0079:
+                     getlocal2
+                     pushstring "dateTime"
+                     ifne ofs008b
+                     getlocal3
+                     pushstring "T"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs008b:
+                     getlocal2
+                     pushstring "dateTime"
+                     equals
+                     dup
+                     iftrue ofs009b
+                     pop
+                     getlocal2
+                     pushstring "time"
+                     equals
+            ofs009b:
+                     iffalse ofs0146
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getUTCHours"), 0
+                     convert_d
+                     dup
+                     setlocal 4
+                     pushbyte 10
+                     ifnlt ofs00b8
+                     getlocal3
+                     pushstring "0"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs00b8:
+                     getlocal3
+                     getlocal 4
+                     pushstring ":"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 2
+                     coerce_s
+                     setlocal3
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getUTCMinutes"), 0
+                     convert_d
+                     dup
+                     setlocal 4
+                     pushbyte 10
+                     ifnlt ofs00dd
+                     getlocal3
+                     pushstring "0"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs00dd:
+                     getlocal3
+                     getlocal 4
+                     pushstring ":"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 2
+                     coerce_s
+                     setlocal3
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getUTCSeconds"), 0
+                     convert_d
+                     dup
+                     setlocal 4
+                     pushbyte 10
+                     ifnlt ofs0102
+                     getlocal3
+                     pushstring "0"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs0102:
+                     getlocal3
+                     getlocal 4
+                     pushstring "."
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 2
+                     coerce_s
+                     setlocal3
+                     getlocal1
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"getUTCMilliseconds"), 0
+                     convert_d
+                     dup
+                     setlocal 4
+                     pushbyte 10
+                     ifnlt ofs012b
+                     getlocal3
+                     pushstring "00"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+                     jump ofs013d
+            ofs012b:
+                     getlocal 4
+                     pushbyte 100
+                     ifnlt ofs013d
+                     getlocal3
+                     pushstring "0"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs013d:
+                     getlocal3
+                     getlocal 4
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+            ofs0146:
+                     getlocal3
+                     pushstring "Z"
+                     callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"concat"), 1
+                     coerce_s
+                     setlocal3
+                     getlocal3
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function encodeValue(param1:Object, param2:QName, param3:XMLNode) : XMLNode
+         {
+            trait method QName(PackageNamespace(""),"encodeValue")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Object")
+                  param QName(PackageNamespace(""),"QName")
+                  param QName(PackageNamespace("flash.xml"),"XMLNode")
+                  returns QName(PackageNamespace("flash.xml"),"XMLNode")
+                  
+                  body
+                     maxstack 4
+                     localcount 19
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce QName(PackageNamespace("flash.xml"),"XMLNode")
+                        setlocal 4
+                        pushnull
+                        coerce QName(PackageNamespace(""),"Object")
+                        setlocal 6
+                        pushnull
+                        coerce QName(PackageNamespace(""),"Array")
+                        setlocal 7
+                        pushbyte 0
+                        convert_u
+                        setlocal 8
+                        pushbyte 0
+                        convert_u
+                        setlocal 9
+                        pushnull
+                        coerce_s
+                        setlocal 10
+                        pushnull
+                        coerce QName(PackageNamespace(""),"QName")
+                        setlocal 11
+                        pushbyte 0
+                        convert_u
+                        setlocal 12
+                        pushnull
+                        coerce QName(PackageNamespace(""),"QName")
+                        setlocal 13
+                        pushbyte 0
+                        convert_u
+                        setlocal 14
+                        pushnull
+                        coerce_s
+                        setlocal 15
+                        pushnull
+                        coerce QName(PackageNamespace("flash.xml"),"XMLNode")
+                        setlocal 16
+                        pushnull
+                        coerce_s
+                        setlocal 17
+                        pushnull
+                        coerce_s
+                        setlocal 18
+                        getlocal1
+                        pushnull
+                        ifne ofs004c
+                        pushnull
+                        returnvalue
+               ofs004c:
+                        getlocal0
+                        getlocal1
+                        callproperty QName(PrivateNamespace(null,"14"),"getDataTypeFromObject"), 1
+                        convert_u
+                        dup
+                        setlocal 5
+                        getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                        getproperty QName(PrivateNamespace(null,"14"),"FUNCTION_TYPE")
+                        ifne ofs0062
+                        pushnull
+                        returnvalue
+               ofs0062:
+                        getlocal 5
+                        getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                        getproperty QName(PrivateNamespace(null,"14"),"XML_TYPE")
+                        ifne ofs0082
+                        getlocal1
+                        pushtrue
+                        callproperty Multiname("cloneNode",[PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")]), 1
+                        coerce QName(PackageNamespace("flash.xml"),"XMLNode")
+                        setlocal 4
+                        getlocal3
+                        getlocal 4
+                        callpropvoid QName(PackageNamespace(""),"appendChild"), 1
+                        getlocal 4
+                        returnvalue
+               ofs0082:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"14"),"myXMLDoc")
+                        pushstring "foo"
+                        callproperty QName(PackageNamespace(""),"createElement"), 1
+                        coerce QName(PackageNamespace("flash.xml"),"XMLNode")
+                        dup
+                        setlocal 4
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"localName")
+                        setproperty QName(PackageNamespace(""),"nodeName")
+                        getlocal3
+                        getlocal 4
+                        callpropvoid QName(PackageNamespace(""),"appendChild"), 1
+                        getlocal 5
+                        getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                        getproperty QName(PrivateNamespace(null,"14"),"OBJECT_TYPE")
+                        ifne ofs010d
+                        getlex QName(PackageNamespace("mx.utils"),"ObjectUtil")
+                        getlocal1
+                        pushnull
+                        getlex QName(PrivateNamespace(null,"14"),"CLASS_INFO_OPTIONS")
+                        callproperty QName(PackageNamespace(""),"getClassInfo"), 3
+                        coerce QName(PackageNamespace(""),"Object")
+                        dup
+                        setlocal 6
+                        getproperty Multiname("properties",[PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")])
+                        coerce QName(PackageNamespace(""),"Array")
+                        dup
+                        setlocal 7
+                        getproperty QName(PackageNamespace(""),"length")
+                        convert_u
+                        setlocal 8
+                        pushbyte 0
+                        convert_u
+                        setlocal 9
+                        jump ofs0101
+               ofs00d4:
+                        label
+                        getlocal 7
+                        getlocal 9
+                        getproperty MultinameL([PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")])
+                        coerce_s
+                        setlocal 10
+                        findpropstrict QName(PackageNamespace(""),"QName")
+                        pushstring ""
+                        getlocal 10
+                        constructprop QName(PackageNamespace(""),"QName"), 2
+                        coerce QName(PackageNamespace(""),"QName")
+                        setlocal 11
+                        getlocal0
+                        getlocal1
+                        getlocal 10
+                        getproperty MultinameL([PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")])
+                        getlocal 11
+                        getlocal 4
+                        callpropvoid QName(PackageNamespace(""),"encodeValue"), 3
+                        getlocal 9
+                        increment
+                        convert_u
+                        setlocal 9
+               ofs0101:
+                        getlocal 9
+                        getlocal 8
+                        iflt ofs00d4
+                        jump ofs0210
+               ofs010d:
+                        getlocal 5
+                        getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                        getproperty QName(PrivateNamespace(null,"14"),"ARRAY_TYPE")
+                        ifne ofs0159
+                        getlocal1
+                        getproperty Multiname("length",[PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")])
+                        convert_u
+                        setlocal 12
+                        findpropstrict QName(PackageNamespace(""),"QName")
+                        pushstring ""
+                        pushstring "item"
+                        constructprop QName(PackageNamespace(""),"QName"), 2
+                        coerce QName(PackageNamespace(""),"QName")
+                        setlocal 13
+                        pushbyte 0
+                        convert_u
+                        setlocal 14
+                        jump ofs014d
+               ofs0137:
+                        label
+                        getlocal0
+                        getlocal1
+                        getlocal 14
+                        getproperty MultinameL([PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")])
+                        getlocal 13
+                        getlocal 4
+                        callpropvoid QName(PackageNamespace(""),"encodeValue"), 3
+                        getlocal 14
+                        increment
+                        convert_u
+                        setlocal 14
+               ofs014d:
+                        getlocal 14
+                        getlocal 12
+                        iflt ofs0137
+                        jump ofs0210
+               ofs0159:
+                        getlocal 5
+                        getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                        getproperty QName(PrivateNamespace(null,"14"),"DATE_TYPE")
+                        ifne ofs017a
+                        findpropstrict QName(PackageInternalNs("mx.rpc.xml"),"encodeDate")
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"Date")
+                        astypelate
+                        pushstring "dateTime"
+                        callproperty QName(PackageInternalNs("mx.rpc.xml"),"encodeDate"), 2
+                        coerce_s
+                        setlocal 15
+                        jump ofs01fa
+               ofs017a:
+                        getlocal 5
+                        getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                        getproperty QName(PrivateNamespace(null,"14"),"NUMBER_TYPE")
+                        ifne ofs01f2
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"Number")
+                        getproperty QName(PackageNamespace(""),"POSITIVE_INFINITY")
+                        ifne ofs0199
+                        pushstring "INF"
+                        setlocal 15
+                        jump ofs01ee
+               ofs0199:
+                        getlocal1
+                        getlex QName(PackageNamespace(""),"Number")
+                        getproperty QName(PackageNamespace(""),"NEGATIVE_INFINITY")
+                        ifne ofs01ac
+                        pushstring "-INF"
+                        setlocal 15
+                        jump ofs01ee
+               ofs01ac:
+                        getlocal1
+                        callproperty Multiname("toString",[PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")]), 0
+                        coerce_s
+                        dup
+                        setlocal 17
+                        pushbyte 0
+                        pushbyte 2
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substr"), 2
+                        coerce_s
+                        dup
+                        setlocal 18
+                        pushstring "0X"
+                        equals
+                        dup
+                        iftrue ofs01d1
+                        pop
+                        getlocal 18
+                        pushstring "0x"
+                        equals
+               ofs01d1:
+                        iffalse ofs01e9
+                        findpropstrict QName(PackageNamespace(""),"parseInt")
+                        getlocal 17
+                        callproperty QName(PackageNamespace(""),"parseInt"), 1
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"toString"), 0
+                        coerce_s
+                        setlocal 15
+                        jump ofs01ee
+               ofs01e9:
+                        getlocal 17
+                        coerce_s
+                        setlocal 15
+               ofs01ee:
+                        jump ofs01fa
+               ofs01f2:
+                        getlocal1
+                        callproperty Multiname("toString",[PrivateNamespace(null,"14"),PackageNamespace(""),Namespace("http://adobe.com/AS3/2006/builtin"),PackageNamespace("mx.rpc.xml"),PrivateNamespace(null,"192"),PackageInternalNs("mx.rpc.xml"),ProtectedNamespace("mx.rpc.xml:SimpleXMLEncoder"),StaticProtectedNs("mx.rpc.xml:SimpleXMLEncoder")]), 0
+                        coerce_s
+                        setlocal 15
+               ofs01fa:
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"14"),"myXMLDoc")
+                        getlocal 15
+                        callproperty QName(PackageNamespace(""),"createTextNode"), 1
+                        coerce QName(PackageNamespace("flash.xml"),"XMLNode")
+                        setlocal 16
+                        getlocal 4
+                        getlocal 16
+                        callpropvoid QName(PackageNamespace(""),"appendChild"), 1
+               ofs0210:
+                        getlocal 4
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            private function getDataTypeFromObject(param1:Object) : uint
+            {
+               trait method QName(PrivateNamespace(null,"14"),"getDataTypeFromObject")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace(""),"Object")
+                     returns QName(PackageNamespace(""),"uint")
+                     
+                     body
+                        maxstack 2
+                        localcount 2
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"Number")
+                           istypelate
+                           iffalse ofs0011
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"NUMBER_TYPE")
+                           returnvalue
+                  ofs0011:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"Boolean")
+                           istypelate
+                           iffalse ofs0020
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"BOOLEAN_TYPE")
+                           returnvalue
+                  ofs0020:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"String")
+                           istypelate
+                           iffalse ofs002f
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"STRING_TYPE")
+                           returnvalue
+                  ofs002f:
+                           getlocal1
+                           getlex QName(PackageNamespace("flash.xml"),"XMLDocument")
+                           istypelate
+                           iffalse ofs003e
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"XML_TYPE")
+                           returnvalue
+                  ofs003e:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"Date")
+                           istypelate
+                           iffalse ofs004d
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"DATE_TYPE")
+                           returnvalue
+                  ofs004d:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"Array")
+                           istypelate
+                           iffalse ofs005c
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"ARRAY_TYPE")
+                           returnvalue
+                  ofs005c:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"Function")
+                           istypelate
+                           iffalse ofs006b
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"FUNCTION_TYPE")
+                           returnvalue
+                  ofs006b:
+                           getlocal1
+                           getlex QName(PackageNamespace(""),"Object")
+                           istypelate
+                           iffalse ofs007a
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"OBJECT_TYPE")
+                           returnvalue
+                  ofs007a:
+                           getlex QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                           getproperty QName(PrivateNamespace(null,"14"),"STRING_TYPE")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+            }
+         }
+         
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 1
+               maxscopedepth 3
+               
+               code
+                  getlocal0
+                  pushscope
+                  findpropstrict Multiname("SimpleXMLEncoder",[PackageNamespace("mx.rpc.xml")])
+                  getlex QName(PackageNamespace(""),"Object")
+                  pushscope
+                  getlex QName(PackageNamespace(""),"Object")
+                  newclass 70
+                  popscope
+                  initproperty QName(PackageNamespace("mx.rpc.xml"),"SimpleXMLEncoder")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+         

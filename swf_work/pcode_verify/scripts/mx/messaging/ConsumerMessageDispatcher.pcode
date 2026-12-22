@@ -1,0 +1,514 @@
+package mx.messaging
+{
+   import flash.utils.Dictionary;
+   import mx.core.mx_internal;
+   import mx.logging.Log;
+   import mx.messaging.events.MessageEvent;
+   
+   use namespace mx_internal;
+   
+   public class ConsumerMessageDispatcher
+   {
+      
+      private static var _instance:ConsumerMessageDispatcher;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private const _consumers:Object;
+      
+      private const _channelSetRefCounts:Dictionary;
+      
+      private const _consumerDuplicateMessageBarrier:Object;
+      
+      public function ConsumerMessageDispatcher()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  newobject 0
+                  initproperty QName(PrivateNamespace(null,"22"),"_consumers")
+                  getlocal0
+                  findpropstrict QName(PackageNamespace("flash.utils"),"Dictionary")
+                  constructprop QName(PackageNamespace("flash.utils"),"Dictionary"), 0
+                  initproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                  getlocal0
+                  newobject 0
+                  initproperty QName(PrivateNamespace(null,"22"),"_consumerDuplicateMessageBarrier")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function getInstance() : ConsumerMessageDispatcher
+      {
+         trait method QName(PackageNamespace(""),"getInstance")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace("mx.messaging"),"ConsumerMessageDispatcher")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PrivateNamespace(null,"22"),"_instance")
+                     iftrue ofs0012
+                     findproperty QName(PrivateNamespace(null,"22"),"_instance")
+                     getlocal0
+                     construct 0
+                     setproperty QName(PrivateNamespace(null,"22"),"_instance")
+            ofs0012:
+                     getlex QName(PrivateNamespace(null,"22"),"_instance")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function isChannelUsedForSubscriptions(param1:Channel) : Boolean
+         {
+            trait method QName(PackageNamespace(""),"isChannelUsedForSubscriptions")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("mx.messaging"),"Channel")
+                  returns QName(PackageNamespace(""),"Boolean")
+                  
+                  body
+                     maxstack 2
+                     localcount 6
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"channelSets")
+                        coerce QName(PackageNamespace(""),"Array")
+                        setlocal2
+                        pushnull
+                        coerce QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                        setlocal3
+                        getlocal2
+                        getproperty QName(PackageNamespace(""),"length")
+                        convert_i
+                        setlocal 4
+                        pushbyte 0
+                        setlocal 5
+                        jump ofs0045
+               ofs001c:
+                        label
+                        getlocal2
+                        getlocal 5
+                        getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                        coerce QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                        setlocal3
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                        getlocal3
+                        getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                        pushnull
+                        equals
+                        not
+                        dup
+                        iffalse ofs003d
+                        pop
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"currentChannel")
+                        getlocal1
+                        equals
+               ofs003d:
+                        iffalse ofs0043
+                        pushtrue
+                        returnvalue
+               ofs0043:
+                        inclocal_i 5
+               ofs0045:
+                        getlocal 5
+                        getlocal 4
+                        iflt ofs001c
+                        pushfalse
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function registerSubscription(param1:AbstractConsumer) : void
+            {
+               trait method QName(PackageNamespace(""),"registerSubscription")
+                  dispid 0
+                  method
+                     name null
+                     param QName(PackageNamespace("mx.messaging"),"AbstractConsumer")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 5
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"22"),"_consumers")
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"clientId")
+                           getlocal1
+                           setproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"channelSet")
+                           getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                           pushnull
+                           ifne ofs0040
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"channelSet")
+                           getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                           getproperty QName(PackageNamespace(""),"MESSAGE")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"22"),"messageHandler")
+                           callpropvoid QName(PackageNamespace(""),"addEventListener"), 2
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"channelSet")
+                           pushbyte 1
+                           setproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                           jump ofs005f
+                  ofs0040:
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                           dup
+                           setlocal2
+                           getlocal1
+                           getproperty QName(PackageNamespace(""),"channelSet")
+                           dup
+                           setlocal3
+                           getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                           increment
+                           setlocal 4
+                           getlocal2
+                           getlocal3
+                           getlocal 4
+                           setproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                           kill 4
+                           kill 2
+                           kill 3
+                  ofs005f:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function unregisterSubscription(param1:AbstractConsumer) : void
+               {
+                  trait method QName(PackageNamespace(""),"unregisterSubscription")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace("mx.messaging"),"AbstractConsumer")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 3
+                           localcount 3
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"22"),"_consumers")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"clientId")
+                              deleteproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                              pop
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"channelSet")
+                              getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                              convert_i
+                              setlocal2
+                              getlocal2
+                              decrement_i
+                              dup
+                              convert_i
+                              setlocal2
+                              pushbyte 0
+                              ifne ofs0063
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"channelSet")
+                              getlex QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                              getproperty QName(PackageNamespace(""),"MESSAGE")
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"22"),"messageHandler")
+                              callpropvoid QName(PackageNamespace(""),"removeEventListener"), 2
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"channelSet")
+                              deleteproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                              pop
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"22"),"_consumerDuplicateMessageBarrier")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"id")
+                              getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                              pushnull
+                              ifeq ofs005f
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"22"),"_consumerDuplicateMessageBarrier")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"id")
+                              deleteproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                              pop
+                     ofs005f:
+                              jump ofs006f
+                     ofs0063:
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                              getlocal1
+                              getproperty QName(PackageNamespace(""),"channelSet")
+                              getlocal2
+                              setproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                     ofs006f:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  private function messageHandler(param1:MessageEvent) : void
+                  {
+                     trait method QName(PrivateNamespace(null,"22"),"messageHandler")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace("mx.messaging.events"),"MessageEvent")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 6
+                              localcount 9
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushbyte 0
+                                 setlocal3
+                                 pushnull
+                                 coerce QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                                 setlocal 4
+                                 pushnull
+                                 coerce QName(PackageNamespace(""),"Array")
+                                 setlocal 5
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"22"),"_consumers")
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"message")
+                                 getproperty QName(Namespace("mx.messaging.messages:IMessage"),"clientId")
+                                 getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 coerce QName(PackageNamespace("mx.messaging"),"AbstractConsumer")
+                                 setlocal2
+                                 getlocal2
+                                 pushnull
+                                 ifne ofs004e
+                                 getlex QName(PackageNamespace("mx.logging"),"Log")
+                                 callproperty QName(PackageNamespace(""),"isDebug"), 0
+                                 iffalse ofs004d
+                                 getlex QName(PackageNamespace("mx.logging"),"Log")
+                                 pushstring "mx.messaging.Consumer"
+                                 callproperty QName(PackageNamespace(""),"getLogger"), 1
+                                 pushstring "\'{0}\' received pushed message for consumer but no longer subscribed: {1}"
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"message")
+                                 getproperty QName(Namespace("mx.messaging.messages:IMessage"),"clientId")
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"message")
+                                 callpropvoid QName(Namespace("mx.logging:ILogger"),"debug"), 3
+                        ofs004d:
+                                 returnvoid
+                        ofs004e:
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"target")
+                                 getproperty Multiname("currentChannel",[PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 getproperty Multiname("channelSets",[PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 getproperty Multiname("length",[PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 pushbyte 1
+                                 ifngt ofs011d
+                                 pushbyte 0
+                                 setlocal3
+                                 pushbyte 0
+                                 setlocal 6
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"target")
+                                 getproperty Multiname("currentChannel",[PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 getproperty Multiname("channelSets",[PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 coerce_a
+                                 setlocal 7
+                                 jump ofs0093
+                        ofs0079:
+                                 label
+                                 getlocal 7
+                                 getlocal 6
+                                 nextvalue
+                                 coerce QName(PackageNamespace("mx.messaging"),"ChannelSet")
+                                 setlocal 4
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"22"),"_channelSetRefCounts")
+                                 getlocal 4
+                                 getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 pushnull
+                                 ifeq ofs0093
+                                 inclocal_i 3
+                        ofs0093:
+                                 hasnext2 7, 6
+                                 iftrue ofs0079
+                                 kill 7
+                                 kill 6
+                                 getlocal3
+                                 pushbyte 1
+                                 ifngt ofs011d
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"22"),"_consumerDuplicateMessageBarrier")
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"id")
+                                 getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 pushnull
+                                 ifne ofs00cd
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"22"),"_consumerDuplicateMessageBarrier")
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"id")
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"messageId")
+                                 getlocal3
+                                 newarray 2
+                                 setproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 getlocal2
+                                 getlocal1
+                                 callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"messageHandler"), 1
+                        ofs00cd:
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"22"),"_consumerDuplicateMessageBarrier")
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"id")
+                                 getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 coerce QName(PackageNamespace(""),"Array")
+                                 dup
+                                 setlocal 5
+                                 pushbyte 0
+                                 getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 getlocal1
+                                 getproperty QName(PackageNamespace(""),"messageId")
+                                 ifne ofs011c
+                                 getlocal 5
+                                 dup
+                                 setlocal 6
+                                 pushbyte 1
+                                 dup
+                                 setlocal 7
+                                 getproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 decrement_i
+                                 dup
+                                 setlocal 8
+                                 getlocal 6
+                                 getlocal 7
+                                 getlocal 8
+                                 setproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 kill 8
+                                 kill 6
+                                 kill 7
+                                 pushbyte 0
+                                 ifne ofs011c
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"22"),"_consumerDuplicateMessageBarrier")
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"id")
+                                 deleteproperty MultinameL([PrivateNamespace(null,"22"),PackageNamespace("mx.messaging"),PackageNamespace(""),PrivateNamespace(null,"209"),PackageInternalNs("mx.messaging"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.messaging:ConsumerMessageDispatcher"),StaticProtectedNs("mx.messaging:ConsumerMessageDispatcher")])
+                                 pop
+                        ofs011c:
+                                 returnvoid
+                        ofs011d:
+                                 getlocal2
+                                 getlocal1
+                                 callpropvoid QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"messageHandler"), 1
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                  }
+               }
+               
+               method
+                  name null
+                  returns null
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 1
+                     maxscopedepth 3
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict Multiname("ConsumerMessageDispatcher",[PackageNamespace("mx.messaging")])
+                        getlex QName(PackageNamespace(""),"Object")
+                        pushscope
+                        getlex QName(PackageNamespace(""),"Object")
+                        newclass 110
+                        popscope
+                        initproperty QName(PackageNamespace("mx.messaging"),"ConsumerMessageDispatcher")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+               

@@ -1,0 +1,335 @@
+package mx.rpc
+{
+   import mx.core.mx_internal;
+   
+   use namespace mx_internal;
+   
+   public class ActiveCalls
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var calls:Object;
+      
+      private var callOrder:Array;
+      
+      public function ActiveCalls()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  newobject 0
+                  initproperty QName(PrivateNamespace(null,"13"),"calls")
+                  getlocal0
+                  newarray 0
+                  initproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function addCall(param1:String, param2:AsyncToken) : void
+      {
+         trait method QName(PackageNamespace(""),"addCall")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"String")
+               param QName(PackageNamespace("mx.rpc"),"AsyncToken")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"13"),"calls")
+                     getlocal1
+                     getlocal2
+                     setproperty MultinameL([PrivateNamespace(null,"13"),PrivateNamespace(null,"189"),PackageNamespace(""),PackageNamespace("mx.rpc"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:ActiveCalls"),StaticProtectedNs("mx.rpc:ActiveCalls")])
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                     getlocal1
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function getAllMessages() : Array
+         {
+            trait method QName(PackageNamespace(""),"getAllMessages")
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Array")
+                  
+                  body
+                     maxstack 3
+                     localcount 5
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce_s
+                        setlocal2
+                        newarray 0
+                        coerce QName(PackageNamespace(""),"Array")
+                        setlocal1
+                        pushbyte 0
+                        setlocal3
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"13"),"calls")
+                        coerce_a
+                        setlocal 4
+                        jump ofs002c
+               ofs0018:
+                        label
+                        getlocal 4
+                        getlocal3
+                        nextname
+                        coerce_s
+                        setlocal2
+                        getlocal1
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"13"),"calls")
+                        getlocal2
+                        getproperty MultinameL([PrivateNamespace(null,"13"),PrivateNamespace(null,"189"),PackageNamespace(""),PackageNamespace("mx.rpc"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:ActiveCalls"),StaticProtectedNs("mx.rpc:ActiveCalls")])
+                        callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+               ofs002c:
+                        hasnext2 4, 3
+                        iftrue ofs0018
+                        kill 4
+                        kill 3
+                        getlocal1
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function cancelLast() : AsyncToken
+            {
+               trait method QName(PackageNamespace(""),"cancelLast")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                     
+                     body
+                        maxstack 4
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                           getproperty QName(PackageNamespace(""),"length")
+                           pushbyte 0
+                           ifngt ofs0027
+                           getlocal0
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                           getproperty QName(PackageNamespace(""),"length")
+                           decrement
+                           getproperty MultinameL([PrivateNamespace(null,"13"),PrivateNamespace(null,"189"),PackageNamespace(""),PackageNamespace("mx.rpc"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:ActiveCalls"),StaticProtectedNs("mx.rpc:ActiveCalls")])
+                           getlex QName(PackageNamespace(""),"String")
+                           astypelate
+                           callproperty QName(PackageNamespace(""),"removeCall"), 1
+                           returnvalue
+                  ofs0027:
+                           pushnull
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function hasActiveCalls() : Boolean
+               {
+                  trait method QName(PackageNamespace(""),"hasActiveCalls")
+                     dispid 0
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Boolean")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                              getproperty QName(PackageNamespace(""),"length")
+                              pushbyte 0
+                              greaterthan
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function removeCall(param1:String) : AsyncToken
+                  {
+                     trait method QName(PackageNamespace(""),"removeCall")
+                        dispid 0
+                        method
+                           name null
+                           param QName(PackageNamespace(""),"String")
+                           returns QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                           
+                           body
+                              maxstack 3
+                              localcount 3
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"13"),"calls")
+                                 getlocal1
+                                 getproperty MultinameL([PrivateNamespace(null,"13"),PrivateNamespace(null,"189"),PackageNamespace(""),PackageNamespace("mx.rpc"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:ActiveCalls"),StaticProtectedNs("mx.rpc:ActiveCalls")])
+                                 coerce QName(PackageNamespace("mx.rpc"),"AsyncToken")
+                                 setlocal2
+                                 getlocal2
+                                 pushnull
+                                 ifeq ofs002f
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"13"),"calls")
+                                 getlocal1
+                                 deleteproperty MultinameL([PrivateNamespace(null,"13"),PrivateNamespace(null,"189"),PackageNamespace(""),PackageNamespace("mx.rpc"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:ActiveCalls"),StaticProtectedNs("mx.rpc:ActiveCalls")])
+                                 pop
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                                 getlocal1
+                                 callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"lastIndexOf"), 1
+                                 pushbyte 1
+                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+                        ofs002f:
+                                 getlocal2
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function wasLastCall(param1:String) : Boolean
+                     {
+                        trait method QName(PackageNamespace(""),"wasLastCall")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace(""),"Boolean")
+                              
+                              body
+                                 maxstack 3
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    pushbyte 0
+                                    ifngt ofs0021
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                                    getlocal0
+                                    getproperty QName(PrivateNamespace(null,"13"),"callOrder")
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    decrement
+                                    getproperty MultinameL([PrivateNamespace(null,"13"),PrivateNamespace(null,"189"),PackageNamespace(""),PackageNamespace("mx.rpc"),PackageInternalNs("mx.rpc"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),ProtectedNamespace("mx.rpc:ActiveCalls"),StaticProtectedNs("mx.rpc:ActiveCalls")])
+                                    getlocal1
+                                    equals
+                                    returnvalue
+                           ofs0021:
+                                    pushfalse
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                     }
+                  }
+                  
+                  method
+                     name null
+                     returns null
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 1
+                        maxscopedepth 3
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           findpropstrict Multiname("ActiveCalls",[PackageNamespace("mx.rpc")])
+                           getlex QName(PackageNamespace(""),"Object")
+                           pushscope
+                           getlex QName(PackageNamespace(""),"Object")
+                           newclass 68
+                           popscope
+                           initproperty QName(PackageNamespace("mx.rpc"),"ActiveCalls")
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+                  

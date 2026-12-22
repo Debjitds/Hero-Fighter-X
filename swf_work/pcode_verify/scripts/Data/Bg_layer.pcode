@@ -1,0 +1,113 @@
+package Data
+{
+   import Game.ObjI;
+   
+   public class Bg_layer
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var id:String;
+      
+      public var x:int;
+      
+      public var y:int;
+      
+      public var w:int;
+      
+      public var h:int;
+      
+      public var z:int = 0;
+      
+      public var ss:Number = 1;
+      
+      public var ssy:Number = 0;
+      
+      public var isItem:Boolean = false;
+      
+      public var manual:Boolean = false;
+      
+      public var itemObj:ObjI = null;
+      
+      public var xDiv:int;
+      
+      public var yDiv:int = 0;
+      
+      public var yCenter:int = 0;
+      
+      public var xEnd:int;
+      
+      public var xOffset:int;
+      
+      public var xRepeatNo:int = 0;
+      
+      public var cap:Bg_workspaceCap;
+      
+      public var groupId:String = "0";
+      
+      public function Bg_layer()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("Bg_layer",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 56
+         popscope
+         initproperty QName(PackageNamespace("Data"),"Bg_layer")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

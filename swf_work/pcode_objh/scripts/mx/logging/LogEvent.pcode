@@ -1,0 +1,248 @@
+package mx.logging
+{
+   import flash.events.Event;
+   import mx.core.mx_internal;
+   
+   use namespace mx_internal;
+   
+   public class LogEvent extends Event
+   {
+      
+      mx_internal static const VERSION:String = "4.6.0.23201";
+      
+      public static const LOG:String = "log";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               pushstring "4.6.0.23201"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               findproperty QName(PackageNamespace(""),"LOG")
+               pushstring "log"
+               initproperty QName(PackageNamespace(""),"LOG")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var level:int;
+      
+      public var message:String;
+      
+      public function LogEvent(param1:String = "", param2:int = 0)
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            param QName(PackageNamespace(""),"int")
+            optional Utf8("")
+            optional Integer(0)
+            returns null
+            
+            body
+               maxstack 4
+               localcount 3
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.logging"),"LogEvent")
+                  getproperty QName(PackageNamespace(""),"LOG")
+                  pushfalse
+                  pushfalse
+                  constructsuper 3
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"message")
+                  getlocal0
+                  getlocal2
+                  initproperty QName(PackageNamespace(""),"level")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function getLevelString(param1:uint) : String
+      {
+         trait method QName(PackageNamespace(""),"getLevelString")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace(""),"uint")
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     jump ofs0029
+            ofs0006:
+                     label
+                     pushstring "INFO"
+                     returnvalue
+            ofs000b:
+                     label
+                     pushstring "DEBUG"
+                     returnvalue
+            ofs0010:
+                     label
+                     pushstring "ERROR"
+                     returnvalue
+            ofs0015:
+                     label
+                     pushstring "WARN"
+                     returnvalue
+            ofs001a:
+                     label
+                     pushstring "FATAL"
+                     returnvalue
+            ofs001f:
+                     label
+                     pushstring "ALL"
+                     returnvalue
+            ofs0024:
+                     label
+                     jump ofs00b9
+            ofs0029:
+                     getlocal1
+                     setlocal2
+                     getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                     getproperty QName(PackageNamespace(""),"INFO")
+                     getlocal2
+                     ifstrictne ofs003c
+                     pushbyte 0
+                     jump ofs009d
+            ofs003c:
+                     getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                     getproperty QName(PackageNamespace(""),"DEBUG")
+                     getlocal2
+                     ifstrictne ofs004d
+                     pushbyte 1
+                     jump ofs009d
+            ofs004d:
+                     getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                     getproperty QName(PackageNamespace(""),"ERROR")
+                     getlocal2
+                     ifstrictne ofs005e
+                     pushbyte 2
+                     jump ofs009d
+            ofs005e:
+                     getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                     getproperty QName(PackageNamespace(""),"WARN")
+                     getlocal2
+                     ifstrictne ofs006f
+                     pushbyte 3
+                     jump ofs009d
+            ofs006f:
+                     getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                     getproperty QName(PackageNamespace(""),"FATAL")
+                     getlocal2
+                     ifstrictne ofs0080
+                     pushbyte 4
+                     jump ofs009d
+            ofs0080:
+                     getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                     getproperty QName(PackageNamespace(""),"ALL")
+                     getlocal2
+                     ifstrictne ofs0091
+                     pushbyte 5
+                     jump ofs009d
+            ofs0091:
+                     jump ofs009b
+                     pushbyte 6
+                     jump ofs009b
+            ofs009b:
+                     pushbyte 6
+            ofs009d:
+                     kill 2
+                     lookupswitch ofs0024, [ofs0006, ofs000b, ofs0010, ofs0015, ofs001a, ofs001f, ofs0024]
+            ofs00b9:
+                     pushstring "UNKNOWN"
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         override public function clone() : Event
+         {
+            trait method QName(PackageNamespace(""),"clone")
+               flag OVERRIDE
+               dispid 0
+               method
+                  name null
+                  returns QName(PackageNamespace("flash.events"),"Event")
+                  
+                  body
+                     maxstack 3
+                     localcount 1
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        findpropstrict QName(PackageNamespace("mx.logging"),"LogEvent")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"message")
+                        getlocal0
+                        getproperty QName(PackageNamespace(""),"level")
+                        constructprop QName(PackageNamespace("mx.logging"),"LogEvent"), 2
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("LogEvent",[PackageNamespace("mx.logging")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace("flash.events"),"Event")
+               pushscope
+               getlex QName(PackageNamespace("flash.events"),"Event")
+               newclass 159
+               popscope
+               popscope
+               initproperty QName(PackageNamespace("mx.logging"),"LogEvent")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

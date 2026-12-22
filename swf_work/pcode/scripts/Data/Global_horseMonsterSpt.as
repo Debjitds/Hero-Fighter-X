@@ -1,0 +1,15 @@
+package Data
+{
+   import mx.core.ByteArrayAsset;
+   
+   [Embed(source="/_assets/796_Data.Global_horseMonsterSpt.bin", mimeType="application/octet-stream")]
+   public class Global_horseMonsterSpt extends ByteArrayAsset
+   {
+      
+      public function Global_horseMonsterSpt()
+      {
+         super();
+      }
+   }
+}
+

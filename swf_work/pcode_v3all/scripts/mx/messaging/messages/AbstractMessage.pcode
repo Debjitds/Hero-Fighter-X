@@ -1,0 +1,1427 @@
+package mx.messaging.messages
+{
+   import flash.utils.ByteArray;
+   import flash.utils.IDataInput;
+   import flash.utils.IDataOutput;
+   import flash.utils.getQualifiedClassName;
+   import mx.core.mx_internal;
+   import mx.utils.RPCObjectUtil;
+   import mx.utils.RPCStringUtil;
+   import mx.utils.RPCUIDUtil;
+   
+   use namespace mx_internal;
+   
+   public class AbstractMessage implements IMessage
+   {
+      
+      public static const DESTINATION_CLIENT_ID_HEADER:String = "DSDstClientId";
+      
+      public static const ENDPOINT_HEADER:String = "DSEndpoint";
+      
+      public static const FLEX_CLIENT_ID_HEADER:String = "DSId";
+      
+      public static const PRIORITY_HEADER:String = "DSPriority";
+      
+      public static const REMOTE_CREDENTIALS_HEADER:String = "DSRemoteCredentials";
+      
+      public static const REMOTE_CREDENTIALS_CHARSET_HEADER:String = "DSRemoteCredentialsCharset";
+      
+      public static const REQUEST_TIMEOUT_HEADER:String = "DSRequestTimeout";
+      
+      public static const STATUS_CODE_HEADER:String = "DSStatusCode";
+      
+      private static const HAS_NEXT_FLAG:uint = 128;
+      
+      private static const BODY_FLAG:uint = 1;
+      
+      private static const CLIENT_ID_FLAG:uint = 2;
+      
+      private static const DESTINATION_FLAG:uint = 4;
+      
+      private static const HEADERS_FLAG:uint = 8;
+      
+      private static const MESSAGE_ID_FLAG:uint = 16;
+      
+      private static const TIMESTAMP_FLAG:uint = 32;
+      
+      private static const TIME_TO_LIVE_FLAG:uint = 64;
+      
+      private static const CLIENT_ID_BYTES_FLAG:uint = 1;
+      
+      private static const MESSAGE_ID_BYTES_FLAG:uint = 2;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"DESTINATION_CLIENT_ID_HEADER")
+               pushstring "DSDstClientId"
+               initproperty QName(PackageNamespace(""),"DESTINATION_CLIENT_ID_HEADER")
+               findproperty QName(PackageNamespace(""),"ENDPOINT_HEADER")
+               pushstring "DSEndpoint"
+               initproperty QName(PackageNamespace(""),"ENDPOINT_HEADER")
+               findproperty QName(PackageNamespace(""),"FLEX_CLIENT_ID_HEADER")
+               pushstring "DSId"
+               initproperty QName(PackageNamespace(""),"FLEX_CLIENT_ID_HEADER")
+               findproperty QName(PackageNamespace(""),"PRIORITY_HEADER")
+               pushstring "DSPriority"
+               initproperty QName(PackageNamespace(""),"PRIORITY_HEADER")
+               findproperty QName(PackageNamespace(""),"REMOTE_CREDENTIALS_HEADER")
+               pushstring "DSRemoteCredentials"
+               initproperty QName(PackageNamespace(""),"REMOTE_CREDENTIALS_HEADER")
+               findproperty QName(PackageNamespace(""),"REMOTE_CREDENTIALS_CHARSET_HEADER")
+               pushstring "DSRemoteCredentialsCharset"
+               initproperty QName(PackageNamespace(""),"REMOTE_CREDENTIALS_CHARSET_HEADER")
+               findproperty QName(PackageNamespace(""),"REQUEST_TIMEOUT_HEADER")
+               pushstring "DSRequestTimeout"
+               initproperty QName(PackageNamespace(""),"REQUEST_TIMEOUT_HEADER")
+               findproperty QName(PackageNamespace(""),"STATUS_CODE_HEADER")
+               pushstring "DSStatusCode"
+               initproperty QName(PackageNamespace(""),"STATUS_CODE_HEADER")
+               findproperty QName(PrivateNamespace(null,"35"),"HAS_NEXT_FLAG")
+               pushshort 128
+               initproperty QName(PrivateNamespace(null,"35"),"HAS_NEXT_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"BODY_FLAG")
+               pushbyte 1
+               initproperty QName(PrivateNamespace(null,"35"),"BODY_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"CLIENT_ID_FLAG")
+               pushbyte 2
+               initproperty QName(PrivateNamespace(null,"35"),"CLIENT_ID_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"DESTINATION_FLAG")
+               pushbyte 4
+               initproperty QName(PrivateNamespace(null,"35"),"DESTINATION_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"HEADERS_FLAG")
+               pushbyte 8
+               initproperty QName(PrivateNamespace(null,"35"),"HEADERS_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"MESSAGE_ID_FLAG")
+               pushbyte 16
+               initproperty QName(PrivateNamespace(null,"35"),"MESSAGE_ID_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"TIMESTAMP_FLAG")
+               pushbyte 32
+               initproperty QName(PrivateNamespace(null,"35"),"TIMESTAMP_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"TIME_TO_LIVE_FLAG")
+               pushbyte 64
+               initproperty QName(PrivateNamespace(null,"35"),"TIME_TO_LIVE_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"CLIENT_ID_BYTES_FLAG")
+               pushbyte 1
+               initproperty QName(PrivateNamespace(null,"35"),"CLIENT_ID_BYTES_FLAG")
+               findproperty QName(PrivateNamespace(null,"35"),"MESSAGE_ID_BYTES_FLAG")
+               pushbyte 2
+               initproperty QName(PrivateNamespace(null,"35"),"MESSAGE_ID_BYTES_FLAG")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var _body:Object;
+      
+      private var _clientId:String;
+      
+      private var clientIdBytes:ByteArray;
+      
+      private var _destination:String = "";
+      
+      private var _headers:Object;
+      
+      private var _messageId:String;
+      
+      private var messageIdBytes:ByteArray;
+      
+      private var _timestamp:Number = 0;
+      
+      private var _timeToLive:Number = 0;
+      
+      public function AbstractMessage()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 2
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  newobject 0
+                  initproperty QName(PrivateNamespace(null,"35"),"_body")
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get body() : Object
+      {
+         trait getter QName(PackageNamespace(""),"body")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"Object")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"35"),"_body")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set body(param1:Object) : void
+         {
+            trait setter QName(PackageNamespace(""),"body")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"Object")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        initproperty QName(PrivateNamespace(null,"35"),"_body")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function get clientId() : String
+            {
+               trait getter QName(PackageNamespace(""),"clientId")
+                  dispid 0
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"String")
+                     
+                     body
+                        maxstack 1
+                        localcount 1
+                        initscopedepth 4
+                        maxscopedepth 5
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlocal0
+                           getproperty QName(PrivateNamespace(null,"35"),"_clientId")
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function set clientId(param1:String) : void
+               {
+                  trait setter QName(PackageNamespace(""),"clientId")
+                     dispid 0
+                     method
+                        name null
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 2
+                           localcount 2
+                           initscopedepth 4
+                           maxscopedepth 5
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlocal0
+                              getlocal1
+                              initproperty QName(PrivateNamespace(null,"35"),"_clientId")
+                              getlocal0
+                              pushnull
+                              initproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function get destination() : String
+                  {
+                     trait getter QName(PackageNamespace(""),"destination")
+                        dispid 0
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"String")
+                           
+                           body
+                              maxstack 1
+                              localcount 1
+                              initscopedepth 4
+                              maxscopedepth 5
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlocal0
+                                 getproperty QName(PrivateNamespace(null,"35"),"_destination")
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function set destination(param1:String) : void
+                     {
+                        trait setter QName(PackageNamespace(""),"destination")
+                           dispid 0
+                           method
+                              name null
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 2
+                                 initscopedepth 4
+                                 maxscopedepth 5
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlocal0
+                                    getlocal1
+                                    initproperty QName(PrivateNamespace(null,"35"),"_destination")
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function get headers() : Object
+                        {
+                           trait getter QName(PackageNamespace(""),"headers")
+                              dispid 0
+                              method
+                                 name null
+                                 returns QName(PackageNamespace(""),"Object")
+                                 
+                                 body
+                                    maxstack 2
+                                    localcount 1
+                                    initscopedepth 4
+                                    maxscopedepth 5
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"35"),"_headers")
+                                       pushnull
+                                       ifne ofs0011
+                                       getlocal0
+                                       newobject 0
+                                       initproperty QName(PrivateNamespace(null,"35"),"_headers")
+                              ofs0011:
+                                       getlocal0
+                                       getproperty QName(PrivateNamespace(null,"35"),"_headers")
+                                       returnvalue
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public function set headers(param1:Object) : void
+                           {
+                              trait setter QName(PackageNamespace(""),"headers")
+                                 dispid 0
+                                 method
+                                    name null
+                                    param QName(PackageNamespace(""),"Object")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 2
+                                       localcount 2
+                                       initscopedepth 4
+                                       maxscopedepth 5
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          getlocal0
+                                          getlocal1
+                                          initproperty QName(PrivateNamespace(null,"35"),"_headers")
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public function get messageId() : String
+                              {
+                                 trait getter QName(PackageNamespace(""),"messageId")
+                                    dispid 0
+                                    method
+                                       name null
+                                       returns QName(PackageNamespace(""),"String")
+                                       
+                                       body
+                                          maxstack 2
+                                          localcount 1
+                                          initscopedepth 4
+                                          maxscopedepth 5
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"35"),"_messageId")
+                                             pushnull
+                                             ifne ofs0016
+                                             getlocal0
+                                             getlex QName(PackageNamespace("mx.utils"),"RPCUIDUtil")
+                                             callproperty QName(PackageNamespace(""),"createUID"), 0
+                                             initproperty QName(PrivateNamespace(null,"35"),"_messageId")
+                                    ofs0016:
+                                             getlocal0
+                                             getproperty QName(PrivateNamespace(null,"35"),"_messageId")
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public function set messageId(param1:String) : void
+                                 {
+                                    trait setter QName(PackageNamespace(""),"messageId")
+                                       dispid 0
+                                       method
+                                          name null
+                                          param QName(PackageNamespace(""),"String")
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 2
+                                             initscopedepth 4
+                                             maxscopedepth 5
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                getlocal0
+                                                getlocal1
+                                                initproperty QName(PrivateNamespace(null,"35"),"_messageId")
+                                                getlocal0
+                                                pushnull
+                                                initproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public function get timestamp() : Number
+                                    {
+                                       trait getter QName(PackageNamespace(""),"timestamp")
+                                          dispid 0
+                                          method
+                                             name null
+                                             returns QName(PackageNamespace(""),"Number")
+                                             
+                                             body
+                                                maxstack 1
+                                                localcount 1
+                                                initscopedepth 4
+                                                maxscopedepth 5
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal0
+                                                   getproperty QName(PrivateNamespace(null,"35"),"_timestamp")
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       public function set timestamp(param1:Number) : void
+                                       {
+                                          trait setter QName(PackageNamespace(""),"timestamp")
+                                             dispid 0
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"Number")
+                                                returns QName(PackageNamespace(""),"void")
+                                                
+                                                body
+                                                   maxstack 2
+                                                   localcount 2
+                                                   initscopedepth 4
+                                                   maxscopedepth 5
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      getlocal0
+                                                      getlocal1
+                                                      initproperty QName(PrivateNamespace(null,"35"),"_timestamp")
+                                                      returnvoid
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          public function get timeToLive() : Number
+                                          {
+                                             trait getter QName(PackageNamespace(""),"timeToLive")
+                                                dispid 0
+                                                method
+                                                   name null
+                                                   returns QName(PackageNamespace(""),"Number")
+                                                   
+                                                   body
+                                                      maxstack 1
+                                                      localcount 1
+                                                      initscopedepth 4
+                                                      maxscopedepth 5
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         getlocal0
+                                                         getproperty QName(PrivateNamespace(null,"35"),"_timeToLive")
+                                                         returnvalue
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             public function set timeToLive(param1:Number) : void
+                                             {
+                                                trait setter QName(PackageNamespace(""),"timeToLive")
+                                                   dispid 0
+                                                   method
+                                                      name null
+                                                      param QName(PackageNamespace(""),"Number")
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 2
+                                                         initscopedepth 4
+                                                         maxscopedepth 5
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlocal0
+                                                            getlocal1
+                                                            initproperty QName(PrivateNamespace(null,"35"),"_timeToLive")
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                                
+                                                public function readExternal(param1:IDataInput) : void
+                                                {
+                                                   trait method QName(PackageNamespace(""),"readExternal")
+                                                      dispid 0
+                                                      method
+                                                         name null
+                                                         param QName(PackageNamespace("flash.utils"),"IDataInput")
+                                                         returns QName(PackageNamespace(""),"void")
+                                                         
+                                                         body
+                                                            maxstack 3
+                                                            localcount 7
+                                                            initscopedepth 4
+                                                            maxscopedepth 5
+                                                            
+                                                            code
+                                                               getlocal0
+                                                               pushscope
+                                                               pushbyte 0
+                                                               convert_u
+                                                               setlocal 4
+                                                               pushbyte 0
+                                                               convert_u
+                                                               setlocal 5
+                                                               pushbyte 0
+                                                               convert_u
+                                                               setlocal 6
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"readFlags"), 1
+                                                               coerce QName(PackageNamespace(""),"Array")
+                                                               setlocal2
+                                                               pushbyte 0
+                                                               convert_u
+                                                               setlocal3
+                                                               jump ofs017c
+                                                      ofs0022:
+                                                               label
+                                                               getlocal2
+                                                               getlocal3
+                                                               getproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                               getlex QName(PackageNamespace(""),"uint")
+                                                               astypelate
+                                                               convert_u
+                                                               setlocal 4
+                                                               pushbyte 0
+                                                               convert_u
+                                                               setlocal 5
+                                                               getlocal3
+                                                               pushbyte 0
+                                                               ifne ofs00e8
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"BODY_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs0050
+                                                               getlocal0
+                                                               getlocal1
+                                                               callpropvoid QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"readExternalBody"), 1
+                                                               jump ofs0055
+                                                      ofs0050:
+                                                               getlocal0
+                                                               pushnull
+                                                               initproperty QName(PackageNamespace(""),"body")
+                                                      ofs0055:
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"CLIENT_ID_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs006a
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               initproperty QName(PackageNamespace(""),"clientId")
+                                                      ofs006a:
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"DESTINATION_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs0082
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               getlex QName(PackageNamespace(""),"String")
+                                                               astypelate
+                                                               initproperty QName(PackageNamespace(""),"destination")
+                                                      ofs0082:
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"HEADERS_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs0097
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               initproperty QName(PackageNamespace(""),"headers")
+                                                      ofs0097:
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"MESSAGE_ID_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs00af
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               getlex QName(PackageNamespace(""),"String")
+                                                               astypelate
+                                                               initproperty QName(PackageNamespace(""),"messageId")
+                                                      ofs00af:
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"TIMESTAMP_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs00c7
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               getlex QName(PackageNamespace(""),"Number")
+                                                               astypelate
+                                                               initproperty QName(PackageNamespace(""),"timestamp")
+                                                      ofs00c7:
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"TIME_TO_LIVE_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs00df
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               getlex QName(PackageNamespace(""),"Number")
+                                                               astypelate
+                                                               initproperty QName(PackageNamespace(""),"timeToLive")
+                                                      ofs00df:
+                                                               pushbyte 7
+                                                               convert_u
+                                                               setlocal 5
+                                                               jump ofs0142
+                                                      ofs00e8:
+                                                               getlocal3
+                                                               pushbyte 1
+                                                               ifne ofs0142
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"CLIENT_ID_BYTES_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs0116
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               getlex QName(PackageNamespace("flash.utils"),"ByteArray")
+                                                               astypelate
+                                                               initproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                               getlocal0
+                                                               getlex QName(PackageNamespace("mx.utils"),"RPCUIDUtil")
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                               callproperty QName(PackageNamespace(""),"fromByteArray"), 1
+                                                               initproperty QName(PackageNamespace(""),"clientId")
+                                                      ofs0116:
+                                                               getlocal 4
+                                                               getlex QName(PrivateNamespace(null,"35"),"MESSAGE_ID_BYTES_FLAG")
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs013d
+                                                               getlocal0
+                                                               getlocal1
+                                                               callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                               getlex QName(PackageNamespace("flash.utils"),"ByteArray")
+                                                               astypelate
+                                                               initproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                               getlocal0
+                                                               getlex QName(PackageNamespace("mx.utils"),"RPCUIDUtil")
+                                                               getlocal0
+                                                               getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                               callproperty QName(PackageNamespace(""),"fromByteArray"), 1
+                                                               initproperty QName(PackageNamespace(""),"messageId")
+                                                      ofs013d:
+                                                               pushbyte 2
+                                                               convert_u
+                                                               setlocal 5
+                                                      ofs0142:
+                                                               getlocal 4
+                                                               getlocal 5
+                                                               rshift
+                                                               pushbyte 0
+                                                               ifeq ofs0178
+                                                               getlocal 5
+                                                               convert_u
+                                                               setlocal 6
+                                                               jump ofs0170
+                                                      ofs0156:
+                                                               label
+                                                               getlocal 4
+                                                               getlocal 6
+                                                               rshift
+                                                               pushbyte 1
+                                                               bitand
+                                                               pushbyte 0
+                                                               ifeq ofs016a
+                                                               getlocal1
+                                                               callpropvoid QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                      ofs016a:
+                                                               getlocal 6
+                                                               increment
+                                                               convert_u
+                                                               setlocal 6
+                                                      ofs0170:
+                                                               getlocal 6
+                                                               pushbyte 6
+                                                               iflt ofs0156
+                                                      ofs0178:
+                                                               getlocal3
+                                                               increment
+                                                               convert_u
+                                                               setlocal3
+                                                      ofs017c:
+                                                               getlocal3
+                                                               getlocal2
+                                                               getproperty QName(PackageNamespace(""),"length")
+                                                               iflt ofs0022
+                                                               returnvoid
+                                                            end ; code
+                                                         end ; body
+                                                      end ; method
+                                                   }
+                                                   
+                                                   public function toString() : String
+                                                   {
+                                                      trait method QName(PackageNamespace(""),"toString")
+                                                         dispid 0
+                                                         method
+                                                            name null
+                                                            returns QName(PackageNamespace(""),"String")
+                                                            
+                                                            body
+                                                               maxstack 2
+                                                               localcount 1
+                                                               initscopedepth 4
+                                                               maxscopedepth 5
+                                                               
+                                                               code
+                                                                  getlocal0
+                                                                  pushscope
+                                                                  getlex QName(PackageNamespace("mx.utils"),"RPCObjectUtil")
+                                                                  getlocal0
+                                                                  callproperty QName(PackageNamespace(""),"toString"), 1
+                                                                  returnvalue
+                                                               end ; code
+                                                            end ; body
+                                                         end ; method
+                                                      }
+                                                      
+                                                      public function writeExternal(param1:IDataOutput) : void
+                                                      {
+                                                         trait method QName(PackageNamespace(""),"writeExternal")
+                                                            dispid 0
+                                                            method
+                                                               name null
+                                                               param QName(PackageNamespace("flash.utils"),"IDataOutput")
+                                                               returns QName(PackageNamespace(""),"void")
+                                                               
+                                                               body
+                                                                  maxstack 3
+                                                                  localcount 4
+                                                                  initscopedepth 4
+                                                                  maxscopedepth 5
+                                                                  
+                                                                  code
+                                                                     getlocal0
+                                                                     pushscope
+                                                                     pushbyte 0
+                                                                     convert_u
+                                                                     setlocal2
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"messageId")
+                                                                     coerce_s
+                                                                     setlocal3
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                                     pushnull
+                                                                     ifne ofs0024
+                                                                     getlocal0
+                                                                     getlex QName(PackageNamespace("mx.utils"),"RPCUIDUtil")
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"_clientId")
+                                                                     callproperty QName(PackageNamespace(""),"toByteArray"), 1
+                                                                     initproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                            ofs0024:
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                                     pushnull
+                                                                     ifne ofs003c
+                                                                     getlocal0
+                                                                     getlex QName(PackageNamespace("mx.utils"),"RPCUIDUtil")
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"_messageId")
+                                                                     callproperty QName(PackageNamespace(""),"toByteArray"), 1
+                                                                     initproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                            ofs003c:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"body")
+                                                                     pushnull
+                                                                     ifeq ofs004c
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"BODY_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs004c:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"clientId")
+                                                                     pushnull
+                                                                     equals
+                                                                     not
+                                                                     dup
+                                                                     iffalse ofs005f
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                                     pushnull
+                                                                     equals
+                                                            ofs005f:
+                                                                     iffalse ofs006a
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"CLIENT_ID_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs006a:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"destination")
+                                                                     pushnull
+                                                                     ifeq ofs007a
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"DESTINATION_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs007a:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"headers")
+                                                                     pushnull
+                                                                     ifeq ofs008a
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"HEADERS_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs008a:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"messageId")
+                                                                     pushnull
+                                                                     equals
+                                                                     not
+                                                                     dup
+                                                                     iffalse ofs009d
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                                     pushnull
+                                                                     equals
+                                                            ofs009d:
+                                                                     iffalse ofs00a8
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"MESSAGE_ID_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs00a8:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"timestamp")
+                                                                     pushbyte 0
+                                                                     ifeq ofs00b9
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"TIMESTAMP_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs00b9:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"timeToLive")
+                                                                     pushbyte 0
+                                                                     ifeq ofs00ca
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"TIME_TO_LIVE_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs00ca:
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                                     pushnull
+                                                                     equals
+                                                                     not
+                                                                     dup
+                                                                     iftrue ofs00de
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                                     pushnull
+                                                                     equals
+                                                                     not
+                                                            ofs00de:
+                                                                     iffalse ofs00e9
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"HAS_NEXT_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs00e9:
+                                                                     getlocal1
+                                                                     getlocal2
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeByte"), 1
+                                                                     pushbyte 0
+                                                                     convert_u
+                                                                     setlocal2
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                                     pushnull
+                                                                     ifeq ofs0103
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"CLIENT_ID_BYTES_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs0103:
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                                     pushnull
+                                                                     ifeq ofs0113
+                                                                     getlocal2
+                                                                     getlex QName(PrivateNamespace(null,"35"),"MESSAGE_ID_BYTES_FLAG")
+                                                                     bitor
+                                                                     convert_u
+                                                                     setlocal2
+                                                            ofs0113:
+                                                                     getlocal2
+                                                                     pushbyte 0
+                                                                     ifeq ofs0120
+                                                                     getlocal1
+                                                                     getlocal2
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeByte"), 1
+                                                            ofs0120:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"body")
+                                                                     pushnull
+                                                                     ifeq ofs012f
+                                                                     getlocal0
+                                                                     getlocal1
+                                                                     callpropvoid QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"writeExternalBody"), 1
+                                                            ofs012f:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"clientId")
+                                                                     pushnull
+                                                                     equals
+                                                                     not
+                                                                     dup
+                                                                     iffalse ofs0142
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                                     pushnull
+                                                                     equals
+                                                            ofs0142:
+                                                                     iffalse ofs014f
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"clientId")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs014f:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"destination")
+                                                                     pushnull
+                                                                     ifeq ofs0161
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"destination")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs0161:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"headers")
+                                                                     pushnull
+                                                                     ifeq ofs0173
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"headers")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs0173:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"messageId")
+                                                                     pushnull
+                                                                     equals
+                                                                     not
+                                                                     dup
+                                                                     iffalse ofs0186
+                                                                     pop
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                                     pushnull
+                                                                     equals
+                                                            ofs0186:
+                                                                     iffalse ofs0193
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"messageId")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs0193:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"timestamp")
+                                                                     pushbyte 0
+                                                                     ifeq ofs01a6
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"timestamp")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs01a6:
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"timeToLive")
+                                                                     pushbyte 0
+                                                                     ifeq ofs01b9
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PackageNamespace(""),"timeToLive")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs01b9:
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                                     pushnull
+                                                                     ifeq ofs01cb
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"clientIdBytes")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs01cb:
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                                     pushnull
+                                                                     ifeq ofs01dd
+                                                                     getlocal1
+                                                                     getlocal0
+                                                                     getproperty QName(PrivateNamespace(null,"35"),"messageIdBytes")
+                                                                     callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                            ofs01dd:
+                                                                     returnvoid
+                                                                  end ; code
+                                                               end ; body
+                                                            end ; method
+                                                         }
+                                                         
+                                                         protected function addDebugAttributes(param1:Object) : void
+                                                         {
+                                                            trait method QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"addDebugAttributes")
+                                                               dispid 0
+                                                               method
+                                                                  name null
+                                                                  param QName(PackageNamespace(""),"Object")
+                                                                  returns QName(PackageNamespace(""),"void")
+                                                                  
+                                                                  body
+                                                                     maxstack 3
+                                                                     localcount 2
+                                                                     initscopedepth 4
+                                                                     maxscopedepth 5
+                                                                     
+                                                                     code
+                                                                        getlocal0
+                                                                        pushscope
+                                                                        getlocal1
+                                                                        pushstring "body"
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"body")
+                                                                        setproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                        getlocal1
+                                                                        pushstring "clientId"
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"clientId")
+                                                                        setproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                        getlocal1
+                                                                        pushstring "destination"
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"destination")
+                                                                        setproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                        getlocal1
+                                                                        pushstring "headers"
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"headers")
+                                                                        setproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                        getlocal1
+                                                                        pushstring "messageId"
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"messageId")
+                                                                        setproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                        getlocal1
+                                                                        pushstring "timestamp"
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"timestamp")
+                                                                        setproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                        getlocal1
+                                                                        pushstring "timeToLive"
+                                                                        getlocal0
+                                                                        getproperty QName(PackageNamespace(""),"timeToLive")
+                                                                        setproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                        returnvoid
+                                                                     end ; code
+                                                                  end ; body
+                                                               end ; method
+                                                            }
+                                                            
+                                                            final protected function getDebugString() : String
+                                                            {
+                                                               trait method QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"getDebugString")
+                                                                  flag FINAL
+                                                                  dispid 0
+                                                                  method
+                                                                     name null
+                                                                     returns QName(PackageNamespace(""),"String")
+                                                                     
+                                                                     body
+                                                                        maxstack 5
+                                                                        localcount 10
+                                                                        initscopedepth 4
+                                                                        maxscopedepth 5
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           pushnull
+                                                                           coerce_s
+                                                                           setlocal 4
+                                                                           pushbyte 0
+                                                                           convert_u
+                                                                           setlocal 5
+                                                                           pushnull
+                                                                           coerce_s
+                                                                           setlocal 6
+                                                                           pushnull
+                                                                           coerce_s
+                                                                           setlocal 7
+                                                                           pushstring "("
+                                                                           findpropstrict QName(PackageNamespace("flash.utils"),"getQualifiedClassName")
+                                                                           getlocal0
+                                                                           callproperty QName(PackageNamespace("flash.utils"),"getQualifiedClassName"), 1
+                                                                           add
+                                                                           pushstring ")"
+                                                                           add
+                                                                           setlocal1
+                                                                           newobject 0
+                                                                           coerce QName(PackageNamespace(""),"Object")
+                                                                           setlocal2
+                                                                           getlocal0
+                                                                           getlocal2
+                                                                           callpropvoid QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"addDebugAttributes"), 1
+                                                                           newarray 0
+                                                                           coerce QName(PackageNamespace(""),"Array")
+                                                                           setlocal3
+                                                                           pushbyte 0
+                                                                           setlocal 8
+                                                                           getlocal2
+                                                                           coerce_a
+                                                                           setlocal 9
+                                                                           jump ofs0050
+                                                                  ofs0040:
+                                                                           label
+                                                                           getlocal 9
+                                                                           getlocal 8
+                                                                           nextname
+                                                                           coerce_s
+                                                                           setlocal 4
+                                                                           getlocal3
+                                                                           getlocal 4
+                                                                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                                  ofs0050:
+                                                                           hasnext2 9, 8
+                                                                           iftrue ofs0040
+                                                                           kill 9
+                                                                           kill 8
+                                                                           getlocal3
+                                                                           callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"sort"), 0
+                                                                           pushbyte 0
+                                                                           convert_u
+                                                                           setlocal 5
+                                                                           jump ofs00a0
+                                                                  ofs0069:
+                                                                           label
+                                                                           findpropstrict QName(PackageNamespace(""),"String")
+                                                                           getlocal3
+                                                                           getlocal 5
+                                                                           getproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                           callproperty QName(PackageNamespace(""),"String"), 1
+                                                                           coerce_s
+                                                                           setlocal 6
+                                                                           getlex QName(PackageNamespace("mx.utils"),"RPCObjectUtil")
+                                                                           getlocal2
+                                                                           getlocal 6
+                                                                           getproperty MultinameL([PrivateNamespace(null,"35"),PackageNamespace(""),ProtectedNamespace("mx.messaging.messages:AbstractMessage"),PrivateNamespace(null,"227"),PackageNamespace("mx.messaging.messages"),PackageInternalNs("mx.messaging.messages"),Namespace("http://adobe.com/AS3/2006/builtin"),Namespace("http://www.adobe.com/2006/flex/mx/internal"),StaticProtectedNs("mx.messaging.messages:AbstractMessage")])
+                                                                           callproperty QName(PackageNamespace(""),"toString"), 1
+                                                                           coerce_s
+                                                                           setlocal 7
+                                                                           getlocal1
+                                                                           getlex QName(PackageNamespace("mx.utils"),"RPCStringUtil")
+                                                                           pushstring "\n  {0}={1}"
+                                                                           getlocal 6
+                                                                           getlocal 7
+                                                                           callproperty QName(PackageNamespace(""),"substitute"), 3
+                                                                           add
+                                                                           coerce_s
+                                                                           setlocal1
+                                                                           getlocal 5
+                                                                           increment
+                                                                           convert_u
+                                                                           setlocal 5
+                                                                  ofs00a0:
+                                                                           getlocal 5
+                                                                           getlocal3
+                                                                           getproperty QName(PackageNamespace(""),"length")
+                                                                           iflt ofs0069
+                                                                           getlocal1
+                                                                           returnvalue
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                               }
+                                                               
+                                                               protected function readExternalBody(param1:IDataInput) : void
+                                                               {
+                                                                  trait method QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"readExternalBody")
+                                                                     dispid 0
+                                                                     method
+                                                                        name null
+                                                                        param QName(PackageNamespace("flash.utils"),"IDataInput")
+                                                                        returns QName(PackageNamespace(""),"void")
+                                                                        
+                                                                        body
+                                                                           maxstack 2
+                                                                           localcount 2
+                                                                           initscopedepth 4
+                                                                           maxscopedepth 5
+                                                                           
+                                                                           code
+                                                                              getlocal0
+                                                                              pushscope
+                                                                              getlocal0
+                                                                              getlocal1
+                                                                              callproperty QName(Namespace("flash.utils:IDataInput"),"readObject"), 0
+                                                                              initproperty QName(PackageNamespace(""),"body")
+                                                                              returnvoid
+                                                                           end ; code
+                                                                        end ; body
+                                                                     end ; method
+                                                                  }
+                                                                  
+                                                                  protected function readFlags(param1:IDataInput) : Array
+                                                                  {
+                                                                     trait method QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"readFlags")
+                                                                        dispid 0
+                                                                        method
+                                                                           name null
+                                                                           param QName(PackageNamespace("flash.utils"),"IDataInput")
+                                                                           returns QName(PackageNamespace(""),"Array")
+                                                                           
+                                                                           body
+                                                                              maxstack 2
+                                                                              localcount 5
+                                                                              initscopedepth 4
+                                                                              maxscopedepth 5
+                                                                              
+                                                                              code
+                                                                                 getlocal0
+                                                                                 pushscope
+                                                                                 pushbyte 0
+                                                                                 convert_u
+                                                                                 setlocal 4
+                                                                                 pushtrue
+                                                                                 setlocal2
+                                                                                 newarray 0
+                                                                                 coerce QName(PackageNamespace(""),"Array")
+                                                                                 setlocal3
+                                                                                 jump ofs0036
+                                                                        ofs0012:
+                                                                                 label
+                                                                                 getlocal1
+                                                                                 callproperty QName(Namespace("flash.utils:IDataInput"),"readUnsignedByte"), 0
+                                                                                 convert_u
+                                                                                 setlocal 4
+                                                                                 getlocal3
+                                                                                 getlocal 4
+                                                                                 callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                                                                 getlocal 4
+                                                                                 getlex QName(PrivateNamespace(null,"35"),"HAS_NEXT_FLAG")
+                                                                                 bitand
+                                                                                 pushbyte 0
+                                                                                 ifeq ofs0034
+                                                                                 pushtrue
+                                                                                 setlocal2
+                                                                                 jump ofs0036
+                                                                        ofs0034:
+                                                                                 pushfalse
+                                                                                 setlocal2
+                                                                        ofs0036:
+                                                                                 getlocal2
+                                                                                 convert_b
+                                                                                 dup
+                                                                                 iffalse ofs0045
+                                                                                 pop
+                                                                                 getlocal1
+                                                                                 getproperty QName(Namespace("flash.utils:IDataInput"),"bytesAvailable")
+                                                                                 pushbyte 0
+                                                                                 greaterthan
+                                                                        ofs0045:
+                                                                                 iftrue ofs0012
+                                                                                 getlocal3
+                                                                                 returnvalue
+                                                                              end ; code
+                                                                           end ; body
+                                                                        end ; method
+                                                                     }
+                                                                     
+                                                                     protected function writeExternalBody(param1:IDataOutput) : void
+                                                                     {
+                                                                        trait method QName(ProtectedNamespace("mx.messaging.messages:AbstractMessage"),"writeExternalBody")
+                                                                           dispid 0
+                                                                           method
+                                                                              name null
+                                                                              param QName(PackageNamespace("flash.utils"),"IDataOutput")
+                                                                              returns QName(PackageNamespace(""),"void")
+                                                                              
+                                                                              body
+                                                                                 maxstack 2
+                                                                                 localcount 2
+                                                                                 initscopedepth 4
+                                                                                 maxscopedepth 5
+                                                                                 
+                                                                                 code
+                                                                                    getlocal0
+                                                                                    pushscope
+                                                                                    getlocal1
+                                                                                    getlocal0
+                                                                                    getproperty QName(PackageNamespace(""),"body")
+                                                                                    callpropvoid QName(Namespace("flash.utils:IDataOutput"),"writeObject"), 1
+                                                                                    returnvoid
+                                                                                 end ; code
+                                                                              end ; body
+                                                                           end ; method
+                                                                        }
+                                                                     }
+                                                                  }
+                                                                  
+                                                                  method
+                                                                     name null
+                                                                     returns null
+                                                                     
+                                                                     body
+                                                                        maxstack 2
+                                                                        localcount 1
+                                                                        initscopedepth 1
+                                                                        maxscopedepth 3
+                                                                        
+                                                                        code
+                                                                           getlocal0
+                                                                           pushscope
+                                                                           findpropstrict Multiname("AbstractMessage",[PackageNamespace("mx.messaging.messages")])
+                                                                           getlex QName(PackageNamespace(""),"Object")
+                                                                           pushscope
+                                                                           getlex QName(PackageNamespace(""),"Object")
+                                                                           newclass 176
+                                                                           popscope
+                                                                           initproperty QName(PackageNamespace("mx.messaging.messages"),"AbstractMessage")
+                                                                           returnvoid
+                                                                        end ; code
+                                                                     end ; body
+                                                                  end ; method
+                                                                  

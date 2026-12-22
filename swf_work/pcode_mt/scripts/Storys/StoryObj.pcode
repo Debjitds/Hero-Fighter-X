@@ -1,0 +1,592 @@
+package Storys
+{
+   public class StoryObj
+   {
+      
+      private static var i:int;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var id:Array = null;
+      
+      public var hp:int = 100;
+      
+      public var mp:int = 0;
+      
+      public var mmp:int = 0;
+      
+      public var times:int = 1;
+      
+      public var allowsom:Boolean = true;
+      
+      public var n:String = null;
+      
+      public var wk:String = null;
+      
+      public var lie_invincible:Boolean = false;
+      
+      public var facing:int;
+      
+      public var x1:int;
+      
+      public var x:int;
+      
+      public var y:int = 0;
+      
+      public var z:int;
+      
+      public var zr:int = 0;
+      
+      public var a:String = null;
+      
+      public var h:String = null;
+      
+      public var po:String = null;
+      
+      public var ratio:Array = null;
+      
+      public var grp:int = 0;
+      
+      public var bossGrp:int = -1;
+      
+      public var isBoss:Boolean = false;
+      
+      public var toHire:Boolean = false;
+      
+      public function StoryObj()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function LoadObj(param1:XML) : void
+      {
+         trait method QName(PackageNamespace(""),"LoadObj")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"XML")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 4
+                  localcount 4
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     getproperty Multiname("id",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs005e
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"Array")
+                     constructprop QName(PackageNamespace(""),"Array"), 0
+                     setproperty QName(PackageNamespace(""),"id")
+                     findproperty QName(PrivateNamespace(null,"106"),"i")
+                     pushbyte 0
+                     setproperty QName(PrivateNamespace(null,"106"),"i")
+                     jump ofs004f
+            ofs0025:
+                     label
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"id")
+                     getlocal1
+                     getproperty Multiname("id",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     getlex QName(PrivateNamespace(null,"106"),"i")
+                     getproperty MultinameL([PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     findpropstrict QName(PrivateNamespace(null,"106"),"i")
+                     dup
+                     setlocal2
+                     getproperty QName(PrivateNamespace(null,"106"),"i")
+                     increment_i
+                     setlocal3
+                     getlocal2
+                     getlocal3
+                     setproperty QName(PrivateNamespace(null,"106"),"i")
+                     kill 3
+                     kill 2
+            ofs004f:
+                     getlex QName(PrivateNamespace(null,"106"),"i")
+                     getlocal1
+                     getproperty Multiname("id",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     iflt ofs0025
+            ofs005e:
+                     getlocal1
+                     getproperty Multiname("hp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs007d
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("hp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"hp")
+                     jump ofs0083
+            ofs007d:
+                     getlocal0
+                     pushbyte 100
+                     setproperty QName(PackageNamespace(""),"hp")
+            ofs0083:
+                     getlocal1
+                     getproperty Multiname("nosom",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs009a
+                     getlocal0
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"allowsom")
+                     jump ofs009f
+            ofs009a:
+                     getlocal0
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"allowsom")
+            ofs009f:
+                     getlocal1
+                     getproperty Multiname("mp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs00be
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("mp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"mp")
+                     jump ofs00c4
+            ofs00be:
+                     getlocal0
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"mp")
+            ofs00c4:
+                     getlocal1
+                     getproperty Multiname("mmp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs00e3
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("mmp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"mmp")
+                     jump ofs00e9
+            ofs00e3:
+                     getlocal0
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"mmp")
+            ofs00e9:
+                     getlocal1
+                     getproperty Multiname("h",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs0107
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("h",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"h")
+                     jump ofs010c
+            ofs0107:
+                     getlocal0
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"h")
+            ofs010c:
+                     getlocal1
+                     getproperty Multiname("n",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs012a
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("n",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"n")
+                     jump ofs012f
+            ofs012a:
+                     getlocal0
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"n")
+            ofs012f:
+                     getlocal1
+                     getproperty Multiname("po",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs014d
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("po",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"po")
+                     jump ofs0152
+            ofs014d:
+                     getlocal0
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"po")
+            ofs0152:
+                     getlocal1
+                     getproperty Multiname("a",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs0170
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("a",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"a")
+                     jump ofs0175
+            ofs0170:
+                     getlocal0
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"a")
+            ofs0175:
+                     getlocal1
+                     getproperty Multiname("times",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs0194
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("times",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"times")
+                     jump ofs019a
+            ofs0194:
+                     getlocal0
+                     pushbyte 1
+                     setproperty QName(PackageNamespace(""),"times")
+            ofs019a:
+                     getlocal1
+                     getproperty Multiname("facing",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs01b9
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("facing",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"facing")
+                     jump ofs01bf
+            ofs01b9:
+                     getlocal0
+                     pushbyte 1
+                     setproperty QName(PackageNamespace(""),"facing")
+            ofs01bf:
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("x",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"x")
+                     getlocal1
+                     getproperty Multiname("x1",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs01eb
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("x1",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"x1")
+                     jump ofs01f1
+            ofs01eb:
+                     getlocal0
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"x1")
+            ofs01f1:
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("z",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"z")
+                     getlocal1
+                     getproperty Multiname("y",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs021d
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("y",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"y")
+                     jump ofs0223
+            ofs021d:
+                     getlocal0
+                     pushbyte 0
+                     setproperty QName(PackageNamespace(""),"y")
+            ofs0223:
+                     getlocal1
+                     getproperty Multiname("zr",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs023e
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("zr",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"zr")
+            ofs023e:
+                     getlocal1
+                     getproperty Multiname("grp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs0259
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("grp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"grp")
+            ofs0259:
+                     getlocal1
+                     getproperty Multiname("bossGrp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs0274
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("bossGrp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"bossGrp")
+            ofs0274:
+                     getlocal1
+                     getproperty Multiname("toHire",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs028b
+                     getlocal0
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"toHire")
+                     jump ofs0290
+            ofs028b:
+                     getlocal0
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"toHire")
+            ofs0290:
+                     getlocal1
+                     getproperty Multiname("linv",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs02a7
+                     getlocal0
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"lie_invincible")
+                     jump ofs02ac
+            ofs02a7:
+                     getlocal0
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"lie_invincible")
+            ofs02ac:
+                     getlocal1
+                     getproperty Multiname("wk",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs02fc
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("wk",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"wk")
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("wk",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"a")
+                     getlocal0
+                     pushbyte 50
+                     setproperty QName(PackageNamespace(""),"hp")
+                     getlocal0
+                     pushfalse
+                     setproperty QName(PackageNamespace(""),"allowsom")
+                     getlocal1
+                     getproperty Multiname("hp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs02f8
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("hp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"hp")
+            ofs02f8:
+                     jump ofs0351
+            ofs02fc:
+                     getlocal1
+                     getproperty Multiname("wks",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs034c
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("wks",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"wk")
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("wks",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     setproperty QName(PackageNamespace(""),"a")
+                     getlocal0
+                     pushbyte 50
+                     setproperty QName(PackageNamespace(""),"hp")
+                     getlocal0
+                     pushtrue
+                     setproperty QName(PackageNamespace(""),"allowsom")
+                     getlocal1
+                     getproperty Multiname("hp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs0348
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("hp",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"hp")
+            ofs0348:
+                     jump ofs0351
+            ofs034c:
+                     getlocal0
+                     pushnull
+                     setproperty QName(PackageNamespace(""),"wk")
+            ofs0351:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"x")
+                     pushbyte 0
+                     ifne ofs0375
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"facing")
+                     pushbyte 0
+                     ifne ofs036f
+                     getlocal0
+                     pushbyte 1
+                     initproperty QName(PackageNamespace(""),"x")
+                     jump ofs0375
+            ofs036f:
+                     getlocal0
+                     pushbyte -1
+                     initproperty QName(PackageNamespace(""),"x")
+            ofs0375:
+                     getlocal1
+                     getproperty Multiname("ratio",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     pushbyte 0
+                     ifngt ofs03d2
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"Array")
+                     constructprop QName(PackageNamespace(""),"Array"), 0
+                     setproperty QName(PackageNamespace(""),"ratio")
+                     findproperty QName(PrivateNamespace(null,"106"),"i")
+                     pushbyte 0
+                     setproperty QName(PrivateNamespace(null,"106"),"i")
+                     jump ofs03c3
+            ofs0398:
+                     label
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"ratio")
+                     findpropstrict QName(PackageNamespace(""),"Number")
+                     getlocal1
+                     getproperty Multiname("ratio",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     getlex QName(PrivateNamespace(null,"106"),"i")
+                     getproperty MultinameL([PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     constructprop QName(PackageNamespace(""),"Number"), 1
+                     callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                     findpropstrict QName(PrivateNamespace(null,"106"),"i")
+                     dup
+                     setlocal2
+                     getproperty QName(PrivateNamespace(null,"106"),"i")
+                     increment_i
+                     setlocal3
+                     getlocal2
+                     getlocal3
+                     setproperty QName(PrivateNamespace(null,"106"),"i")
+                     kill 3
+                     kill 2
+            ofs03c3:
+                     getlex QName(PrivateNamespace(null,"106"),"i")
+                     getlocal1
+                     getproperty Multiname("ratio",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"106"),PrivateNamespace(null,"147"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:StoryObj"),StaticProtectedNs("Storys:StoryObj")]), 0
+                     iflt ofs0398
+            ofs03d2:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("StoryObj",[PackageNamespace("Storys")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 6
+            popscope
+            initproperty QName(PackageNamespace("Storys"),"StoryObj")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

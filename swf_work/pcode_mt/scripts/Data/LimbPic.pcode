@@ -1,0 +1,189 @@
+package Data
+{
+   import flash.display.BitmapData;
+   import flash.utils.ByteArray;
+   
+   public class LimbPic
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var index:int;
+      
+      public var filename:String;
+      
+      public var bitmap:BitmapData;
+      
+      public var ref:LimbPic;
+      
+      public var refIndex:int;
+      
+      public var bmRef:LimbPic;
+      
+      public var bmRefIndex:int;
+      
+      public var disabled:Boolean = false;
+      
+      public var embeded:Boolean = false;
+      
+      public var ba:ByteArray = null;
+      
+      public var cx:int = 0;
+      
+      public var cy:int = 0;
+      
+      public var j:Array;
+      
+      public var r0:Number = 1;
+      
+      public var r:Number = 1;
+      
+      public function LimbPic(param1:String = "untitled")
+      {
+         method
+            name null
+            flag HAS_OPTIONAL
+            param QName(PackageNamespace(""),"String")
+            optional Utf8("untitled")
+            returns null
+            
+            body
+               maxstack 5
+               localcount 2
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  pushbyte -1
+                  initproperty QName(PackageNamespace(""),"index")
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PackageNamespace(""),"filename")
+                  getlocal0
+                  pushbyte -1
+                  initproperty QName(PackageNamespace(""),"refIndex")
+                  getlocal0
+                  pushbyte -1
+                  initproperty QName(PackageNamespace(""),"bmRefIndex")
+                  getlocal0
+                  pushnull
+                  initproperty QName(PackageNamespace(""),"ref")
+                  getlocal0
+                  pushstring "x"
+                  pushbyte 0
+                  pushstring "y"
+                  pushbyte 0
+                  newobject 2
+                  newarray 1
+                  initproperty QName(PackageNamespace(""),"j")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get Jlen() : uint
+      {
+         trait getter QName(PackageNamespace(""),"Jlen")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"uint")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"j")
+                     pushnull
+                     ifne ofs000e
+                     pushbyte 0
+                     returnvalue
+            ofs000e:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"j")
+                     getproperty QName(PackageNamespace(""),"length")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set Jlen(param1:uint) : void
+         {
+            trait setter QName(PackageNamespace(""),"Jlen")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"uint")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 1
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 3
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("LimbPic",[PackageNamespace("Data")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace(""),"Object")
+               newclass 33
+               popscope
+               initproperty QName(PackageNamespace("Data"),"LimbPic")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

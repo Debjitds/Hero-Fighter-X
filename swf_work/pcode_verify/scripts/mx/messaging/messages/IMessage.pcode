@@ -1,0 +1,75 @@
+package mx.messaging.messages
+{
+   public interface IMessage
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 0
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 3
+            
+            code
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      function get body() : Object;
+      
+      function set body(param1:Object) : void;
+      
+      function get clientId() : String;
+      
+      function set clientId(param1:String) : void;
+      
+      function get destination() : String;
+      
+      function set destination(param1:String) : void;
+      
+      function get headers() : Object;
+      
+      function set headers(param1:Object) : void;
+      
+      function get messageId() : String;
+      
+      function set messageId(param1:String) : void;
+      
+      function get timestamp() : Number;
+      
+      function set timestamp(param1:Number) : void;
+      
+      function get timeToLive() : Number;
+      
+      function set timeToLive(param1:Number) : void;
+      
+      function toString() : String;
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 2
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("IMessage",[PackageNamespace("mx.messaging.messages")])
+         pushnull
+         newclass 67
+         initproperty QName(PackageNamespace("mx.messaging.messages"),"IMessage")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

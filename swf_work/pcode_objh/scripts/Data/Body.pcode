@@ -1,0 +1,103 @@
+package Data
+{
+   public class Body
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var l:int = 1;
+      
+      public var j:int = 0;
+      
+      public var x1:int = 0;
+      
+      public var x2:int = 110;
+      
+      public var y1:int = 0;
+      
+      public var y2:int = 240;
+      
+      public var z1:int = 60;
+      
+      public var z2:int;
+      
+      public var cx:int = 0;
+      
+      public var cy:int = 0;
+      
+      public var w:int = 0;
+      
+      public var h:int = 0;
+      
+      public var t:int = 0;
+      
+      public var g0:Number = 0;
+      
+      public var g1:Number = 0;
+      
+      public function Body()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+   }
+}
+
+method
+   name null
+   returns null
+   
+   body
+      maxstack 2
+      localcount 1
+      initscopedepth 1
+      maxscopedepth 3
+      
+      code
+         getlocal0
+         pushscope
+         findpropstrict Multiname("Body",[PackageNamespace("Data")])
+         getlex QName(PackageNamespace(""),"Object")
+         pushscope
+         getlex QName(PackageNamespace(""),"Object")
+         newclass 44
+         popscope
+         initproperty QName(PackageNamespace("Data"),"Body")
+         returnvoid
+      end ; code
+   end ; body
+end ; method
+

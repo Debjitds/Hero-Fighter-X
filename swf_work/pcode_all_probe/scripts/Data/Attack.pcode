@@ -1,0 +1,393 @@
+package Data
+{
+   public class Attack
+   {
+      
+      public static const effectNormal:int = 0;
+      
+      public static const effectAttackToCatch:int = 1;
+      
+      public static const effectCatch:int = 2;
+      
+      public static const effectRide:int = 3;
+      
+      public static const effectCanBePicked:int = 4;
+      
+      public static const effectPick:int = 5;
+      
+      public static const effectCanBeStanded:int = 6;
+      
+      public static const effectAttackItemOnly:int = 7;
+      
+      public static const effectAttackNonBlastOnly:int = 8;
+      
+      public static const effectSinanCircle:int = 9;
+      
+      public static const effectHeal:int = 100;
+      
+      public static const effectBeHired:int = 200;
+      
+      public static const typeSword:int = 0;
+      
+      public static const typeFist:int = 1;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"effectNormal")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"effectNormal")
+               findproperty QName(PackageNamespace(""),"effectAttackToCatch")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"effectAttackToCatch")
+               findproperty QName(PackageNamespace(""),"effectCatch")
+               pushbyte 2
+               initproperty QName(PackageNamespace(""),"effectCatch")
+               findproperty QName(PackageNamespace(""),"effectRide")
+               pushbyte 3
+               initproperty QName(PackageNamespace(""),"effectRide")
+               findproperty QName(PackageNamespace(""),"effectCanBePicked")
+               pushbyte 4
+               initproperty QName(PackageNamespace(""),"effectCanBePicked")
+               findproperty QName(PackageNamespace(""),"effectPick")
+               pushbyte 5
+               initproperty QName(PackageNamespace(""),"effectPick")
+               findproperty QName(PackageNamespace(""),"effectCanBeStanded")
+               pushbyte 6
+               initproperty QName(PackageNamespace(""),"effectCanBeStanded")
+               findproperty QName(PackageNamespace(""),"effectAttackItemOnly")
+               pushbyte 7
+               initproperty QName(PackageNamespace(""),"effectAttackItemOnly")
+               findproperty QName(PackageNamespace(""),"effectAttackNonBlastOnly")
+               pushbyte 8
+               initproperty QName(PackageNamespace(""),"effectAttackNonBlastOnly")
+               findproperty QName(PackageNamespace(""),"effectSinanCircle")
+               pushbyte 9
+               initproperty QName(PackageNamespace(""),"effectSinanCircle")
+               findproperty QName(PackageNamespace(""),"effectHeal")
+               pushbyte 100
+               initproperty QName(PackageNamespace(""),"effectHeal")
+               findproperty QName(PackageNamespace(""),"effectBeHired")
+               pushshort 200
+               initproperty QName(PackageNamespace(""),"effectBeHired")
+               findproperty QName(PackageNamespace(""),"typeSword")
+               pushbyte 0
+               initproperty QName(PackageNamespace(""),"typeSword")
+               findproperty QName(PackageNamespace(""),"typeFist")
+               pushbyte 1
+               initproperty QName(PackageNamespace(""),"typeFist")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var name:String = "no name";
+      
+      public var i:int = -1;
+      
+      public var l:int = 1;
+      
+      public var j:int = 0;
+      
+      public var x1:int = 0;
+      
+      public var x2:int = 150;
+      
+      public var y1:int = 0;
+      
+      public var y2:int = 150;
+      
+      public var z1:int = 60;
+      
+      public var z2:int;
+      
+      public var hp:int = 30;
+      
+      public var fall:int = 60;
+      
+      public var dizzy:int = 30;
+      
+      public var brk:int = 0;
+      
+      public var effect:int = 0;
+      
+      public var type:int = 0;
+      
+      public var stun:int = 4;
+      
+      public var selfStun:int = 2;
+      
+      public var vx:Number = 10;
+      
+      public var vy:Number = 0;
+      
+      public var vz:Number = 0;
+      
+      public var dx:Number = 0;
+      
+      public var dxMirror:Boolean = false;
+      
+      public var aaa:Boolean = true;
+      
+      public var ref:int = -1;
+      
+      public var refName:String = null;
+      
+      public function Attack()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public static function CopyRefAttributes(param1:Attack, param2:Attack) : void
+      {
+         trait method QName(PackageNamespace(""),"CopyRefAttributes")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               param QName(PackageNamespace("Data"),"Attack")
+               param QName(PackageNamespace("Data"),"Attack")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 2
+                  localcount 3
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"hp")
+                     setproperty QName(PackageNamespace(""),"hp")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"fall")
+                     setproperty QName(PackageNamespace(""),"fall")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"brk")
+                     setproperty QName(PackageNamespace(""),"brk")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"dizzy")
+                     setproperty QName(PackageNamespace(""),"dizzy")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"effect")
+                     setproperty QName(PackageNamespace(""),"effect")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"stun")
+                     setproperty QName(PackageNamespace(""),"stun")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"selfStun")
+                     setproperty QName(PackageNamespace(""),"selfStun")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"vx")
+                     setproperty QName(PackageNamespace(""),"vx")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"vy")
+                     setproperty QName(PackageNamespace(""),"vy")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"vz")
+                     setproperty QName(PackageNamespace(""),"vz")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"dx")
+                     setproperty QName(PackageNamespace(""),"dx")
+                     getlocal1
+                     getlocal2
+                     getproperty QName(PackageNamespace(""),"aaa")
+                     setproperty QName(PackageNamespace(""),"aaa")
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function AttackWN(param1:AttackWithName) : void
+         {
+            trait method QName(PackageNamespace(""),"AttackWN")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace("Data"),"AttackWithName")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 2
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"name")
+                        setproperty QName(PackageNamespace(""),"name")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"i")
+                        setproperty QName(PackageNamespace(""),"i")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"l")
+                        setproperty QName(PackageNamespace(""),"l")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"x1")
+                        setproperty QName(PackageNamespace(""),"x1")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"x2")
+                        setproperty QName(PackageNamespace(""),"x2")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"y1")
+                        setproperty QName(PackageNamespace(""),"y1")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"y2")
+                        setproperty QName(PackageNamespace(""),"y2")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"z1")
+                        setproperty QName(PackageNamespace(""),"z1")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"z2")
+                        setproperty QName(PackageNamespace(""),"z2")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"hp")
+                        setproperty QName(PackageNamespace(""),"hp")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"fall")
+                        setproperty QName(PackageNamespace(""),"fall")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"dizzy")
+                        setproperty QName(PackageNamespace(""),"dizzy")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"brk")
+                        setproperty QName(PackageNamespace(""),"brk")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"effect")
+                        setproperty QName(PackageNamespace(""),"effect")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"type")
+                        setproperty QName(PackageNamespace(""),"type")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"stun")
+                        setproperty QName(PackageNamespace(""),"stun")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"selfStun")
+                        setproperty QName(PackageNamespace(""),"selfStun")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"vx")
+                        setproperty QName(PackageNamespace(""),"vx")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"vy")
+                        setproperty QName(PackageNamespace(""),"vy")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"vz")
+                        setproperty QName(PackageNamespace(""),"vz")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"dx")
+                        setproperty QName(PackageNamespace(""),"dx")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"dxMirror")
+                        setproperty QName(PackageNamespace(""),"dxMirror")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"aaa")
+                        setproperty QName(PackageNamespace(""),"aaa")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"ref")
+                        setproperty QName(PackageNamespace(""),"ref")
+                        getlocal0
+                        getlocal1
+                        getproperty QName(PackageNamespace(""),"refName")
+                        setproperty QName(PackageNamespace(""),"refName")
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 3
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("Attack",[PackageNamespace("Data")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace(""),"Object")
+               newclass 45
+               popscope
+               initproperty QName(PackageNamespace("Data"),"Attack")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

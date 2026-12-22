@@ -1,0 +1,228 @@
+package Storys
+{
+   public class DramaA
+   {
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 1
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var id:String;
+      
+      public var f:int = -1;
+      
+      public var x:int = -1;
+      
+      public var y:int = -1;
+      
+      public var z:int = 0;
+      
+      public var t:int = -2;
+      
+      public var c:int = -1;
+      
+      public var ac:String = null;
+      
+      public var wac:String = null;
+      
+      public function DramaA()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function LoadDramaA(param1:XML) : void
+      {
+         trait method QName(PackageNamespace(""),"LoadDramaA")
+            dispid 0
+            method
+               name null
+               param QName(PackageNamespace(""),"XML")
+               returns QName(PackageNamespace(""),"void")
+               
+               body
+                  maxstack 3
+                  localcount 2
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("id",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     setproperty QName(PackageNamespace(""),"id")
+                     getlocal1
+                     getproperty Multiname("f",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     pushbyte 0
+                     ifngt ofs002d
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("f",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"f")
+                     jump ofs0033
+            ofs002d:
+                     getlocal0
+                     pushbyte -1
+                     setproperty QName(PackageNamespace(""),"f")
+            ofs0033:
+                     getlocal1
+                     getproperty Multiname("x",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     pushbyte 0
+                     ifngt ofs0052
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("x",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"x")
+                     jump ofs0058
+            ofs0052:
+                     getlocal0
+                     pushbyte -1
+                     setproperty QName(PackageNamespace(""),"x")
+            ofs0058:
+                     getlocal1
+                     getproperty Multiname("y",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     pushbyte 0
+                     ifngt ofs0077
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("y",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"y")
+                     jump ofs007d
+            ofs0077:
+                     getlocal0
+                     pushbyte -1
+                     setproperty QName(PackageNamespace(""),"y")
+            ofs007d:
+                     getlocal1
+                     getproperty Multiname("t",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     pushbyte 0
+                     ifngt ofs009c
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("t",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"t")
+                     jump ofs00a2
+            ofs009c:
+                     getlocal0
+                     pushbyte -2
+                     setproperty QName(PackageNamespace(""),"t")
+            ofs00a2:
+                     getlocal1
+                     getproperty Multiname("c",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     pushbyte 0
+                     ifngt ofs00bd
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("c",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"c")
+            ofs00bd:
+                     getlocal0
+                     findpropstrict QName(PackageNamespace(""),"int")
+                     getlocal1
+                     getproperty Multiname("z",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     constructprop QName(PackageNamespace(""),"int"), 1
+                     setproperty QName(PackageNamespace(""),"z")
+                     getlocal1
+                     getproperty Multiname("ac",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     pushbyte 0
+                     ifngt ofs00e4
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("ac",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     setproperty QName(PackageNamespace(""),"ac")
+            ofs00e4:
+                     getlocal1
+                     getproperty Multiname("wac",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("length",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     pushbyte 0
+                     ifngt ofs00fe
+                     getlocal0
+                     getlocal1
+                     getproperty Multiname("wac",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")])
+                     callproperty Multiname("toString",[PrivateNamespace(null,"170"),PrivateNamespace(null,"171"),PackageNamespace(""),PackageNamespace("Storys"),PackageInternalNs("Storys"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Storys:DramaA"),StaticProtectedNs("Storys:DramaA")]), 0
+                     setproperty QName(PackageNamespace(""),"wac")
+            ofs00fe:
+                     returnvoid
+                  end ; code
+               end ; body
+            end ; method
+         }
+      }
+   }
+   
+   method
+      name null
+      returns null
+      
+      body
+         maxstack 2
+         localcount 1
+         initscopedepth 1
+         maxscopedepth 3
+         
+         code
+            getlocal0
+            pushscope
+            findpropstrict Multiname("DramaA",[PackageNamespace("Storys")])
+            getlex QName(PackageNamespace(""),"Object")
+            pushscope
+            getlex QName(PackageNamespace(""),"Object")
+            newclass 40
+            popscope
+            initproperty QName(PackageNamespace("Storys"),"DramaA")
+            returnvoid
+         end ; code
+      end ; body
+   end ; method
+   

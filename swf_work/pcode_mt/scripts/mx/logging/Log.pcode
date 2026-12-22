@@ -1,0 +1,910 @@
+package mx.logging
+{
+   import mx.core.mx_internal;
+   import mx.logging.errors.InvalidCategoryError;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   
+   use namespace mx_internal;
+   
+   public class Log
+   {
+      
+      mx_internal static const VERSION:String = "4.6.0.23201";
+      
+      private static var NONE:int = 2147483647;
+      
+      private static var _targetLevel:int;
+      
+      private static var _loggers:Array;
+      
+      private static var _targets:Array;
+      
+      private static var _resourceManager:IResourceManager;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               pushstring "4.6.0.23201"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               findproperty QName(PrivateNamespace(null,"116"),"NONE")
+               getlex QName(PackageNamespace(""),"int")
+               getproperty QName(PackageNamespace(""),"MAX_VALUE")
+               setproperty QName(PrivateNamespace(null,"116"),"NONE")
+               findproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+               getlex QName(PrivateNamespace(null,"116"),"NONE")
+               setproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+               findproperty QName(PrivateNamespace(null,"116"),"_targets")
+               newarray 0
+               setproperty QName(PrivateNamespace(null,"116"),"_targets")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public function Log()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      private static function get resourceManager() : IResourceManager
+      {
+         trait getter QName(PrivateNamespace(null,"116"),"resourceManager")
+            flag FINAL
+            dispid 3
+            method
+               name null
+               returns QName(PackageNamespace("mx.resources"),"IResourceManager")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 3
+                  maxscopedepth 4
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PrivateNamespace(null,"116"),"_resourceManager")
+                     iftrue ofs0016
+                     findproperty QName(PrivateNamespace(null,"116"),"_resourceManager")
+                     getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                     callproperty QName(PackageNamespace(""),"getInstance"), 0
+                     setproperty QName(PrivateNamespace(null,"116"),"_resourceManager")
+            ofs0016:
+                     getlex QName(PrivateNamespace(null,"116"),"_resourceManager")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public static function isFatal() : Boolean
+         {
+            trait method QName(PackageNamespace(""),"isFatal")
+               flag FINAL
+               dispid 4
+               method
+                  name null
+                  returns QName(PackageNamespace(""),"Boolean")
+                  
+                  body
+                     maxstack 2
+                     localcount 1
+                     initscopedepth 3
+                     maxscopedepth 4
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        getlex QName(PrivateNamespace(null,"116"),"_targetLevel")
+                        getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                        getproperty QName(PackageNamespace(""),"FATAL")
+                        ifnle ofs0014
+                        pushtrue
+                        jump ofs0015
+               ofs0014:
+                        pushfalse
+               ofs0015:
+                        returnvalue
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public static function isError() : Boolean
+            {
+               trait method QName(PackageNamespace(""),"isError")
+                  flag FINAL
+                  dispid 5
+                  method
+                     name null
+                     returns QName(PackageNamespace(""),"Boolean")
+                     
+                     body
+                        maxstack 2
+                        localcount 1
+                        initscopedepth 3
+                        maxscopedepth 4
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           getlex QName(PrivateNamespace(null,"116"),"_targetLevel")
+                           getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                           getproperty QName(PackageNamespace(""),"ERROR")
+                           ifnle ofs0014
+                           pushtrue
+                           jump ofs0015
+                  ofs0014:
+                           pushfalse
+                  ofs0015:
+                           returnvalue
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public static function isWarn() : Boolean
+               {
+                  trait method QName(PackageNamespace(""),"isWarn")
+                     flag FINAL
+                     dispid 6
+                     method
+                        name null
+                        returns QName(PackageNamespace(""),"Boolean")
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 3
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              getlex QName(PrivateNamespace(null,"116"),"_targetLevel")
+                              getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                              getproperty QName(PackageNamespace(""),"WARN")
+                              ifnle ofs0014
+                              pushtrue
+                              jump ofs0015
+                     ofs0014:
+                              pushfalse
+                     ofs0015:
+                              returnvalue
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public static function isInfo() : Boolean
+                  {
+                     trait method QName(PackageNamespace(""),"isInfo")
+                        flag FINAL
+                        dispid 7
+                        method
+                           name null
+                           returns QName(PackageNamespace(""),"Boolean")
+                           
+                           body
+                              maxstack 2
+                              localcount 1
+                              initscopedepth 3
+                              maxscopedepth 4
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 getlex QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                 getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                                 getproperty QName(PackageNamespace(""),"INFO")
+                                 ifnle ofs0014
+                                 pushtrue
+                                 jump ofs0015
+                        ofs0014:
+                                 pushfalse
+                        ofs0015:
+                                 returnvalue
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public static function isDebug() : Boolean
+                     {
+                        trait method QName(PackageNamespace(""),"isDebug")
+                           flag FINAL
+                           dispid 8
+                           method
+                              name null
+                              returns QName(PackageNamespace(""),"Boolean")
+                              
+                              body
+                                 maxstack 2
+                                 localcount 1
+                                 initscopedepth 3
+                                 maxscopedepth 4
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    getlex QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                    getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                                    getproperty QName(PackageNamespace(""),"DEBUG")
+                                    ifnle ofs0014
+                                    pushtrue
+                                    jump ofs0015
+                           ofs0014:
+                                    pushfalse
+                           ofs0015:
+                                    returnvalue
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public static function addTarget(param1:ILoggingTarget) : void
+                        {
+                           trait method QName(PackageNamespace(""),"addTarget")
+                              flag FINAL
+                              dispid 9
+                              method
+                                 name null
+                                 param QName(PackageNamespace("mx.logging"),"ILoggingTarget")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 4
+                                    localcount 8
+                                    initscopedepth 3
+                                    maxscopedepth 4
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushnull
+                                       coerce QName(PackageNamespace(""),"Array")
+                                       setlocal2
+                                       pushnull
+                                       coerce QName(PackageNamespace("mx.logging"),"ILogger")
+                                       setlocal3
+                                       pushnull
+                                       coerce_s
+                                       setlocal 4
+                                       pushnull
+                                       coerce_s
+                                       setlocal 5
+                                       getlocal1
+                                       iffalse ofs0099
+                                       getlocal1
+                                       getproperty QName(Namespace("mx.logging:ILoggingTarget"),"filters")
+                                       coerce QName(PackageNamespace(""),"Array")
+                                       setlocal2
+                                       pushbyte 0
+                                       setlocal 6
+                                       getlex QName(PrivateNamespace(null,"116"),"_loggers")
+                                       coerce_a
+                                       setlocal 7
+                                       jump ofs0055
+                              ofs002c:
+                                       label
+                                       getlocal 7
+                                       getlocal 6
+                                       nextname
+                                       coerce_s
+                                       setlocal 4
+                                       findpropstrict QName(PrivateNamespace(null,"116"),"categoryMatchInFilterList")
+                                       getlocal 4
+                                       getlocal2
+                                       callproperty QName(PrivateNamespace(null,"116"),"categoryMatchInFilterList"), 2
+                                       iffalse ofs0055
+                                       getlocal1
+                                       findpropstrict QName(PackageNamespace("mx.logging"),"ILogger")
+                                       getlex QName(PrivateNamespace(null,"116"),"_loggers")
+                                       getlocal 4
+                                       getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                       callproperty QName(PackageNamespace("mx.logging"),"ILogger"), 1
+                                       callpropvoid QName(Namespace("mx.logging:ILoggingTarget"),"addLogger"), 1
+                              ofs0055:
+                                       hasnext2 7, 6
+                                       iftrue ofs002c
+                                       kill 7
+                                       kill 6
+                                       getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                       getlocal1
+                                       callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"push"), 1
+                                       getlex QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                       getlex QName(PrivateNamespace(null,"116"),"NONE")
+                                       ifne ofs0080
+                                       findproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                       getlocal1
+                                       getproperty QName(Namespace("mx.logging:ILoggingTarget"),"level")
+                                       setproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                       jump ofs0095
+                              ofs0080:
+                                       getlocal1
+                                       getproperty QName(Namespace("mx.logging:ILoggingTarget"),"level")
+                                       getlex QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                       ifnlt ofs0095
+                                       findproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                       getlocal1
+                                       getproperty QName(Namespace("mx.logging:ILoggingTarget"),"level")
+                                       setproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                              ofs0095:
+                                       jump ofs00b3
+                              ofs0099:
+                                       getlex QName(PrivateNamespace(null,"116"),"resourceManager")
+                                       pushstring "logging"
+                                       pushstring "invalidTarget"
+                                       callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                       coerce_s
+                                       setlocal 5
+                                       findpropstrict QName(PackageNamespace(""),"ArgumentError")
+                                       getlocal 5
+                                       constructprop QName(PackageNamespace(""),"ArgumentError"), 1
+                                       throw
+                              ofs00b3:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                           
+                           public static function removeTarget(param1:ILoggingTarget) : void
+                           {
+                              trait method QName(PackageNamespace(""),"removeTarget")
+                                 flag FINAL
+                                 dispid 10
+                                 method
+                                    name null
+                                    param QName(PackageNamespace("mx.logging"),"ILoggingTarget")
+                                    returns QName(PackageNamespace(""),"void")
+                                    
+                                    body
+                                       maxstack 4
+                                       localcount 9
+                                       initscopedepth 3
+                                       maxscopedepth 4
+                                       
+                                       code
+                                          getlocal0
+                                          pushscope
+                                          pushnull
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          setlocal2
+                                          pushnull
+                                          coerce QName(PackageNamespace("mx.logging"),"ILogger")
+                                          setlocal3
+                                          pushnull
+                                          coerce_s
+                                          setlocal 4
+                                          pushbyte 0
+                                          setlocal 5
+                                          pushnull
+                                          coerce_s
+                                          setlocal 6
+                                          getlocal1
+                                          iffalse ofs00a3
+                                          getlocal1
+                                          getproperty QName(Namespace("mx.logging:ILoggingTarget"),"filters")
+                                          coerce QName(PackageNamespace(""),"Array")
+                                          setlocal2
+                                          pushbyte 0
+                                          setlocal 7
+                                          getlex QName(PrivateNamespace(null,"116"),"_loggers")
+                                          coerce_a
+                                          setlocal 8
+                                          jump ofs0059
+                                 ofs0030:
+                                          label
+                                          getlocal 8
+                                          getlocal 7
+                                          nextname
+                                          coerce_s
+                                          setlocal 4
+                                          findpropstrict QName(PrivateNamespace(null,"116"),"categoryMatchInFilterList")
+                                          getlocal 4
+                                          getlocal2
+                                          callproperty QName(PrivateNamespace(null,"116"),"categoryMatchInFilterList"), 2
+                                          iffalse ofs0059
+                                          getlocal1
+                                          findpropstrict QName(PackageNamespace("mx.logging"),"ILogger")
+                                          getlex QName(PrivateNamespace(null,"116"),"_loggers")
+                                          getlocal 4
+                                          getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                          callproperty QName(PackageNamespace("mx.logging"),"ILogger"), 1
+                                          callpropvoid QName(Namespace("mx.logging:ILoggingTarget"),"removeLogger"), 1
+                                 ofs0059:
+                                          hasnext2 8, 7
+                                          iftrue ofs0030
+                                          kill 8
+                                          kill 7
+                                          pushbyte 0
+                                          setlocal 5
+                                          jump ofs008c
+                                 ofs006c:
+                                          label
+                                          getlocal1
+                                          getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                          getlocal 5
+                                          getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                          ifne ofs008a
+                                          getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                          getlocal 5
+                                          pushbyte 1
+                                          callpropvoid QName(Namespace("http://adobe.com/AS3/2006/builtin"),"splice"), 2
+                                          getlocal 5
+                                          decrement_i
+                                          setlocal 5
+                                 ofs008a:
+                                          inclocal_i 5
+                                 ofs008c:
+                                          getlocal 5
+                                          getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                          getproperty QName(PackageNamespace(""),"length")
+                                          iflt ofs006c
+                                          findpropstrict QName(PrivateNamespace(null,"116"),"resetTargetLevel")
+                                          callpropvoid QName(PrivateNamespace(null,"116"),"resetTargetLevel"), 0
+                                          jump ofs00bd
+                                 ofs00a3:
+                                          getlex QName(PrivateNamespace(null,"116"),"resourceManager")
+                                          pushstring "logging"
+                                          pushstring "invalidTarget"
+                                          callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                          coerce_s
+                                          setlocal 6
+                                          findpropstrict QName(PackageNamespace(""),"ArgumentError")
+                                          getlocal 6
+                                          constructprop QName(PackageNamespace(""),"ArgumentError"), 1
+                                          throw
+                                 ofs00bd:
+                                          returnvoid
+                                       end ; code
+                                    end ; body
+                                 end ; method
+                              }
+                              
+                              public static function getLogger(param1:String) : ILogger
+                              {
+                                 trait method QName(PackageNamespace(""),"getLogger")
+                                    flag FINAL
+                                    dispid 11
+                                    method
+                                       name null
+                                       param QName(PackageNamespace(""),"String")
+                                       returns QName(PackageNamespace("mx.logging"),"ILogger")
+                                       
+                                       body
+                                          maxstack 3
+                                          localcount 5
+                                          initscopedepth 3
+                                          maxscopedepth 4
+                                          
+                                          code
+                                             getlocal0
+                                             pushscope
+                                             pushnull
+                                             coerce QName(PackageNamespace("mx.logging"),"ILoggingTarget")
+                                             setlocal3
+                                             findpropstrict QName(PrivateNamespace(null,"116"),"checkCategory")
+                                             getlocal1
+                                             callpropvoid QName(PrivateNamespace(null,"116"),"checkCategory"), 1
+                                             getlex QName(PrivateNamespace(null,"116"),"_loggers")
+                                             iftrue ofs001d
+                                             findproperty QName(PrivateNamespace(null,"116"),"_loggers")
+                                             newarray 0
+                                             setproperty QName(PrivateNamespace(null,"116"),"_loggers")
+                                    ofs001d:
+                                             getlex QName(PrivateNamespace(null,"116"),"_loggers")
+                                             getlocal1
+                                             getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                             coerce QName(PackageNamespace("mx.logging"),"ILogger")
+                                             setlocal2
+                                             getlocal2
+                                             pushnull
+                                             ifne ofs0040
+                                             findpropstrict QName(PackageNamespace("mx.logging"),"LogLogger")
+                                             getlocal1
+                                             constructprop QName(PackageNamespace("mx.logging"),"LogLogger"), 1
+                                             coerce QName(PackageNamespace("mx.logging"),"ILogger")
+                                             setlocal2
+                                             getlex QName(PrivateNamespace(null,"116"),"_loggers")
+                                             getlocal1
+                                             getlocal2
+                                             setproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                    ofs0040:
+                                             pushbyte 0
+                                             setlocal 4
+                                             jump ofs0071
+                                    ofs0048:
+                                             label
+                                             findpropstrict QName(PackageNamespace("mx.logging"),"ILoggingTarget")
+                                             getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                             getlocal 4
+                                             getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                             callproperty QName(PackageNamespace("mx.logging"),"ILoggingTarget"), 1
+                                             coerce QName(PackageNamespace("mx.logging"),"ILoggingTarget")
+                                             setlocal3
+                                             findpropstrict QName(PrivateNamespace(null,"116"),"categoryMatchInFilterList")
+                                             getlocal1
+                                             getlocal3
+                                             getproperty QName(Namespace("mx.logging:ILoggingTarget"),"filters")
+                                             callproperty QName(PrivateNamespace(null,"116"),"categoryMatchInFilterList"), 2
+                                             iffalse ofs006f
+                                             getlocal3
+                                             getlocal2
+                                             callpropvoid QName(Namespace("mx.logging:ILoggingTarget"),"addLogger"), 1
+                                    ofs006f:
+                                             inclocal_i 4
+                                    ofs0071:
+                                             getlocal 4
+                                             getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                             getproperty QName(PackageNamespace(""),"length")
+                                             iflt ofs0048
+                                             getlocal2
+                                             returnvalue
+                                          end ; code
+                                       end ; body
+                                    end ; method
+                                 }
+                                 
+                                 public static function flush() : void
+                                 {
+                                    trait method QName(PackageNamespace(""),"flush")
+                                       flag FINAL
+                                       dispid 12
+                                       method
+                                          name null
+                                          returns QName(PackageNamespace(""),"void")
+                                          
+                                          body
+                                             maxstack 2
+                                             localcount 1
+                                             initscopedepth 3
+                                             maxscopedepth 4
+                                             
+                                             code
+                                                getlocal0
+                                                pushscope
+                                                findproperty QName(PrivateNamespace(null,"116"),"_loggers")
+                                                newarray 0
+                                                setproperty QName(PrivateNamespace(null,"116"),"_loggers")
+                                                findproperty QName(PrivateNamespace(null,"116"),"_targets")
+                                                newarray 0
+                                                setproperty QName(PrivateNamespace(null,"116"),"_targets")
+                                                findproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                                getlex QName(PrivateNamespace(null,"116"),"NONE")
+                                                setproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                                returnvoid
+                                             end ; code
+                                          end ; body
+                                       end ; method
+                                    }
+                                    
+                                    public static function hasIllegalCharacters(param1:String) : Boolean
+                                    {
+                                       trait method QName(PackageNamespace(""),"hasIllegalCharacters")
+                                          flag FINAL
+                                          dispid 13
+                                          method
+                                             name null
+                                             param QName(PackageNamespace(""),"String")
+                                             returns QName(PackageNamespace(""),"Boolean")
+                                             
+                                             body
+                                                maxstack 3
+                                                localcount 2
+                                                initscopedepth 3
+                                                maxscopedepth 4
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   getlocal1
+                                                   getlex QName(PackageNamespace(""),"RegExp")
+                                                   pushstring "[\\[\\]\\~\\$\\^\\&\\\\(\\)\\{\\}\\+\\?\\/=`!@#%,:;\'\"<>\\s]"
+                                                   construct 1
+                                                   callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"search"), 1
+                                                   pushbyte -1
+                                                   equals
+                                                   not
+                                                   returnvalue
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                       }
+                                       
+                                       private static function categoryMatchInFilterList(param1:String, param2:Array) : Boolean
+                                       {
+                                          trait method QName(PrivateNamespace(null,"116"),"categoryMatchInFilterList")
+                                             flag FINAL
+                                             dispid 14
+                                             method
+                                                name null
+                                                param QName(PackageNamespace(""),"String")
+                                                param QName(PackageNamespace(""),"Array")
+                                                returns QName(PackageNamespace(""),"Boolean")
+                                                
+                                                body
+                                                   maxstack 4
+                                                   localcount 8
+                                                   initscopedepth 3
+                                                   maxscopedepth 4
+                                                   
+                                                   code
+                                                      getlocal0
+                                                      pushscope
+                                                      pushnull
+                                                      coerce_s
+                                                      setlocal 4
+                                                      pushfalse
+                                                      setlocal3
+                                                      pushbyte -1
+                                                      setlocal 5
+                                                      pushbyte 0
+                                                      convert_u
+                                                      setlocal 6
+                                                      jump ofs0075
+                                             ofs0015:
+                                                      label
+                                                      getlocal2
+                                                      getlocal 6
+                                                      getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                                      coerce_s
+                                                      dup
+                                                      setlocal 4
+                                                      pushstring "*"
+                                                      callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                                      convert_i
+                                                      dup
+                                                      setlocal 5
+                                                      pushbyte 0
+                                                      ifne ofs0033
+                                                      pushtrue
+                                                      returnvalue
+                                             ofs0033:
+                                                      getlocal 5
+                                                      pushbyte 0
+                                                      lessthan
+                                                      iffalse ofs004f
+                                                      getlocal1
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      dup
+                                                      setlocal 7
+                                                      convert_i
+                                                      setlocal 5
+                                                      getlocal 7
+                                                      kill 7
+                                                      convert_i
+                                                      jump ofs0053
+                                             ofs004f:
+                                                      getlocal 5
+                                                      decrement
+                                                      convert_i
+                                             ofs0053:
+                                                      convert_i
+                                                      setlocal 5
+                                                      getlocal1
+                                                      pushbyte 0
+                                                      getlocal 5
+                                                      callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substring"), 2
+                                                      getlocal 4
+                                                      pushbyte 0
+                                                      getlocal 5
+                                                      callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"substring"), 2
+                                                      ifne ofs006f
+                                                      pushtrue
+                                                      returnvalue
+                                             ofs006f:
+                                                      getlocal 6
+                                                      increment
+                                                      convert_u
+                                                      setlocal 6
+                                             ofs0075:
+                                                      getlocal 6
+                                                      getlocal2
+                                                      getproperty QName(PackageNamespace(""),"length")
+                                                      iflt ofs0015
+                                                      pushfalse
+                                                      returnvalue
+                                                   end ; code
+                                                end ; body
+                                             end ; method
+                                          }
+                                          
+                                          private static function checkCategory(param1:String) : void
+                                          {
+                                             trait method QName(PrivateNamespace(null,"116"),"checkCategory")
+                                                flag FINAL
+                                                dispid 15
+                                                method
+                                                   name null
+                                                   param QName(PackageNamespace(""),"String")
+                                                   returns QName(PackageNamespace(""),"void")
+                                                   
+                                                   body
+                                                      maxstack 3
+                                                      localcount 3
+                                                      initscopedepth 3
+                                                      maxscopedepth 4
+                                                      
+                                                      code
+                                                         getlocal0
+                                                         pushscope
+                                                         pushnull
+                                                         coerce_s
+                                                         setlocal2
+                                                         getlocal1
+                                                         pushnull
+                                                         equals
+                                                         dup
+                                                         iftrue ofs0015
+                                                         pop
+                                                         getlocal1
+                                                         getproperty QName(PackageNamespace(""),"length")
+                                                         pushbyte 0
+                                                         equals
+                                                ofs0015:
+                                                         iffalse ofs0031
+                                                         getlex QName(PrivateNamespace(null,"116"),"resourceManager")
+                                                         pushstring "logging"
+                                                         pushstring "invalidLen"
+                                                         callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                         coerce_s
+                                                         setlocal2
+                                                         findpropstrict QName(PackageNamespace("mx.logging.errors"),"InvalidCategoryError")
+                                                         getlocal2
+                                                         constructprop QName(PackageNamespace("mx.logging.errors"),"InvalidCategoryError"), 1
+                                                         throw
+                                                ofs0031:
+                                                         findpropstrict QName(PackageNamespace(""),"hasIllegalCharacters")
+                                                         getlocal1
+                                                         callproperty QName(PackageNamespace(""),"hasIllegalCharacters"), 1
+                                                         convert_b
+                                                         dup
+                                                         iftrue ofs004c
+                                                         pop
+                                                         getlocal1
+                                                         pushstring "*"
+                                                         callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"indexOf"), 1
+                                                         pushbyte -1
+                                                         equals
+                                                         not
+                                                ofs004c:
+                                                         iffalse ofs0068
+                                                         getlex QName(PrivateNamespace(null,"116"),"resourceManager")
+                                                         pushstring "logging"
+                                                         pushstring "invalidChars"
+                                                         callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                                                         coerce_s
+                                                         setlocal2
+                                                         findpropstrict QName(PackageNamespace("mx.logging.errors"),"InvalidCategoryError")
+                                                         getlocal2
+                                                         constructprop QName(PackageNamespace("mx.logging.errors"),"InvalidCategoryError"), 1
+                                                         throw
+                                                ofs0068:
+                                                         returnvoid
+                                                      end ; code
+                                                   end ; body
+                                                end ; method
+                                             }
+                                             
+                                             private static function resetTargetLevel() : void
+                                             {
+                                                trait method QName(PrivateNamespace(null,"116"),"resetTargetLevel")
+                                                   flag FINAL
+                                                   dispid 16
+                                                   method
+                                                      name null
+                                                      returns QName(PackageNamespace(""),"void")
+                                                      
+                                                      body
+                                                         maxstack 2
+                                                         localcount 3
+                                                         initscopedepth 3
+                                                         maxscopedepth 4
+                                                         
+                                                         code
+                                                            getlocal0
+                                                            pushscope
+                                                            getlex QName(PrivateNamespace(null,"116"),"NONE")
+                                                            convert_i
+                                                            setlocal1
+                                                            pushbyte 0
+                                                            setlocal2
+                                                            jump ofs0038
+                                                   ofs000e:
+                                                            label
+                                                            getlocal1
+                                                            getlex QName(PrivateNamespace(null,"116"),"NONE")
+                                                            equals
+                                                            dup
+                                                            iftrue ofs0026
+                                                            pop
+                                                            getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                                            getlocal2
+                                                            getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                                            getproperty Multiname("level",[PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                                            getlocal1
+                                                            lessthan
+                                                   ofs0026:
+                                                            iffalse ofs0036
+                                                            getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                                            getlocal2
+                                                            getproperty MultinameL([PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                                            getproperty Multiname("level",[PrivateNamespace(null,"116"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"194"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:Log"),StaticProtectedNs("mx.logging:Log")])
+                                                            convert_i
+                                                            setlocal1
+                                                   ofs0036:
+                                                            inclocal_i 2
+                                                   ofs0038:
+                                                            getlocal2
+                                                            getlex QName(PrivateNamespace(null,"116"),"_targets")
+                                                            getproperty QName(PackageNamespace(""),"length")
+                                                            iflt ofs000e
+                                                            findproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                                            getlocal1
+                                                            setproperty QName(PrivateNamespace(null,"116"),"_targetLevel")
+                                                            returnvoid
+                                                         end ; code
+                                                      end ; body
+                                                   end ; method
+                                                }
+                                             }
+                                          }
+                                          
+                                          method
+                                             name null
+                                             returns null
+                                             
+                                             body
+                                                maxstack 2
+                                                localcount 1
+                                                initscopedepth 1
+                                                maxscopedepth 3
+                                                
+                                                code
+                                                   getlocal0
+                                                   pushscope
+                                                   findpropstrict Multiname("Log",[PackageNamespace("mx.logging")])
+                                                   getlex QName(PackageNamespace(""),"Object")
+                                                   pushscope
+                                                   getlex QName(PackageNamespace(""),"Object")
+                                                   newclass 74
+                                                   popscope
+                                                   initproperty QName(PackageNamespace("mx.logging"),"Log")
+                                                   returnvoid
+                                                end ; code
+                                             end ; body
+                                          end ; method
+                                          

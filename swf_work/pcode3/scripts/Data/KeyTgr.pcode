@@ -1,0 +1,187 @@
+package Data
+{
+   public class KeyTgr
+   {
+      
+      public static var fromActionFlagNames:Array;
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 14
+            localcount 1
+            initscopedepth 3
+            maxscopedepth 4
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(PackageNamespace(""),"fromActionFlagNames")
+               pushstring "land"
+               pushstring "land - Run"
+               pushstring "land - BasicGuard/Catch"
+               pushstring "land - BasicGuard/Catch - Run"
+               pushstring "land + Landing"
+               pushstring "land + Landing - Run"
+               pushstring "jump + dash_back + dash(+air)"
+               pushstring "jump + dash_back"
+               pushstring "dash(+air)"
+               pushstring "land + Attack1,2,3,4"
+               pushstring "land + Attack1,2,3,4 - Run"
+               pushstring "lie"
+               pushstring "Attack1,2,3,4"
+               newarray 13
+               setproperty QName(PackageNamespace(""),"fromActionFlagNames")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      public var fromGroupFlag:String = "";
+      
+      public var fromActionFlag:int = -1;
+      
+      public var fromActionName:String = "";
+      
+      public var toGroupFlag:String = "";
+      
+      public var toActionName:String = "";
+      
+      public var keys:String = "";
+      
+      public var reqKeyTgr:Boolean = false;
+      
+      public var autoTurnFace:Boolean = false;
+      
+      public var mp:int;
+      
+      public var hp:int;
+      
+      public var pollhp:int = 0;
+      
+      public function KeyTgr()
+      {
+         method
+            name null
+            returns null
+            
+            body
+               maxstack 1
+               localcount 1
+               initscopedepth 4
+               maxscopedepth 5
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  constructsuper 0
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get fromActionFlagName() : String
+      {
+         trait getter QName(PackageNamespace(""),"fromActionFlagName")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 2
+                  localcount 1
+                  initscopedepth 4
+                  maxscopedepth 5
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlex QName(PackageNamespace("Data"),"Global")
+                     getproperty QName(PackageNamespace(""),"nowSaving")
+                     iffalse ofs000e
+                     pushnull
+                     returnvalue
+            ofs000e:
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"fromActionFlag")
+                     pushbyte 0
+                     greaterequals
+                     dup
+                     iffalse ofs0026
+                     pop
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"fromActionFlag")
+                     getlex QName(PackageNamespace(""),"fromActionFlagNames")
+                     getproperty QName(PackageNamespace(""),"length")
+                     lessthan
+            ofs0026:
+                     iffalse ofs0035
+                     getlex QName(PackageNamespace(""),"fromActionFlagNames")
+                     getlocal0
+                     getproperty QName(PackageNamespace(""),"fromActionFlag")
+                     getproperty MultinameL([PrivateNamespace(null,"148"),PackageNamespace(""),PackageNamespace("Data"),PrivateNamespace(null,"149"),PackageInternalNs("Data"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("Data:KeyTgr"),StaticProtectedNs("Data:KeyTgr")])
+                     returnvalue
+            ofs0035:
+                     pushstring ""
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function set fromActionFlagName(param1:String) : void
+         {
+            trait setter QName(PackageNamespace(""),"fromActionFlagName")
+               dispid 0
+               method
+                  name null
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 1
+                     localcount 2
+                     initscopedepth 4
+                     maxscopedepth 5
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+         }
+      }
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 1
+            maxscopedepth 3
+            
+            code
+               getlocal0
+               pushscope
+               findpropstrict Multiname("KeyTgr",[PackageNamespace("Data")])
+               getlex QName(PackageNamespace(""),"Object")
+               pushscope
+               getlex QName(PackageNamespace(""),"Object")
+               newclass 8
+               popscope
+               initproperty QName(PackageNamespace("Data"),"KeyTgr")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      

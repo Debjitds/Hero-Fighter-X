@@ -1,0 +1,540 @@
+package mx.logging
+{
+   import flash.events.EventDispatcher;
+   import mx.core.mx_internal;
+   import mx.resources.IResourceManager;
+   import mx.resources.ResourceManager;
+   
+   use namespace mx_internal;
+   
+   public class LogLogger extends EventDispatcher implements ILogger
+   {
+      
+      mx_internal static const VERSION:String = "4.6.0.23201";
+      
+      method
+         name null
+         returns null
+         
+         body
+            maxstack 2
+            localcount 1
+            initscopedepth 4
+            maxscopedepth 5
+            
+            code
+               getlocal0
+               pushscope
+               findproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               pushstring "4.6.0.23201"
+               initproperty QName(Namespace("http://www.adobe.com/2006/flex/mx/internal"),"VERSION")
+               returnvoid
+            end ; code
+         end ; body
+      end ; method
+      
+      private var resourceManager:IResourceManager;
+      
+      private var _category:String;
+      
+      public function LogLogger(param1:String)
+      {
+         method
+            name null
+            param QName(PackageNamespace(""),"String")
+            returns null
+            
+            body
+               maxstack 2
+               localcount 2
+               initscopedepth 5
+               maxscopedepth 6
+               
+               code
+                  getlocal0
+                  pushscope
+                  getlocal0
+                  getlex QName(PackageNamespace("mx.resources"),"ResourceManager")
+                  callproperty QName(PackageNamespace(""),"getInstance"), 0
+                  initproperty QName(PrivateNamespace(null,"54"),"resourceManager")
+                  getlocal0
+                  constructsuper 0
+                  getlocal0
+                  getlocal1
+                  initproperty QName(PrivateNamespace(null,"54"),"_category")
+                  returnvoid
+               end ; code
+            end ; body
+         end ; method
+      }
+      
+      public function get category() : String
+      {
+         trait getter QName(PackageNamespace(""),"category")
+            dispid 0
+            method
+               name null
+               returns QName(PackageNamespace(""),"String")
+               
+               body
+                  maxstack 1
+                  localcount 1
+                  initscopedepth 5
+                  maxscopedepth 6
+                  
+                  code
+                     getlocal0
+                     pushscope
+                     getlocal0
+                     getproperty QName(PrivateNamespace(null,"54"),"_category")
+                     returnvalue
+                  end ; code
+               end ; body
+            end ; method
+         }
+         
+         public function log(param1:int, param2:String, ... rest) : void
+         {
+            trait method QName(PackageNamespace(""),"log")
+               dispid 0
+               method
+                  name null
+                  flag NEED_REST
+                  param QName(PackageNamespace(""),"int")
+                  param QName(PackageNamespace(""),"String")
+                  returns QName(PackageNamespace(""),"void")
+                  
+                  body
+                     maxstack 4
+                     localcount 6
+                     initscopedepth 5
+                     maxscopedepth 6
+                     
+                     code
+                        getlocal0
+                        pushscope
+                        pushnull
+                        coerce_s
+                        setlocal 4
+                        pushbyte 0
+                        setlocal 5
+                        getlocal1
+                        getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                        getproperty QName(PackageNamespace(""),"DEBUG")
+                        ifnlt ofs0030
+                        getlocal0
+                        getproperty QName(PrivateNamespace(null,"54"),"resourceManager")
+                        pushstring "logging"
+                        pushstring "levelLimit"
+                        callproperty QName(Namespace("mx.resources:IResourceManager"),"getString"), 2
+                        coerce_s
+                        setlocal 4
+                        findpropstrict QName(PackageNamespace(""),"ArgumentError")
+                        getlocal 4
+                        constructprop QName(PackageNamespace(""),"ArgumentError"), 1
+                        throw
+               ofs0030:
+                        findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                        getlex QName(PackageNamespace("mx.logging"),"LogEvent")
+                        getproperty QName(PackageNamespace(""),"LOG")
+                        callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                        iffalse ofs0087
+                        pushbyte 0
+                        setlocal 5
+                        jump ofs006d
+               ofs0049:
+                        label
+                        getlocal2
+                        findpropstrict QName(PackageNamespace(""),"RegExp")
+                        pushstring "\\{"
+                        getlocal 5
+                        add
+                        pushstring "\\}"
+                        add
+                        pushstring "g"
+                        constructprop QName(PackageNamespace(""),"RegExp"), 2
+                        getlocal3
+                        getlocal 5
+                        getproperty MultinameL([PrivateNamespace(null,"54"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"240"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:LogLogger"),StaticProtectedNs("mx.logging:LogLogger"),StaticProtectedNs("flash.events:EventDispatcher")])
+                        callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                        coerce_s
+                        setlocal2
+                        inclocal_i 5
+               ofs006d:
+                        getlocal 5
+                        getlocal3
+                        getproperty QName(PackageNamespace(""),"length")
+                        iflt ofs0049
+                        findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                        findpropstrict QName(PackageNamespace("mx.logging"),"LogEvent")
+                        getlocal2
+                        getlocal1
+                        constructprop QName(PackageNamespace("mx.logging"),"LogEvent"), 2
+                        callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+               ofs0087:
+                        returnvoid
+                     end ; code
+                  end ; body
+               end ; method
+            }
+            
+            public function debug(param1:String, ... rest) : void
+            {
+               trait method QName(PackageNamespace(""),"debug")
+                  dispid 0
+                  method
+                     name null
+                     flag NEED_REST
+                     param QName(PackageNamespace(""),"String")
+                     returns QName(PackageNamespace(""),"void")
+                     
+                     body
+                        maxstack 4
+                        localcount 4
+                        initscopedepth 5
+                        maxscopedepth 6
+                        
+                        code
+                           getlocal0
+                           pushscope
+                           pushbyte 0
+                           setlocal3
+                           findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                           getlex QName(PackageNamespace("mx.logging"),"LogEvent")
+                           getproperty QName(PackageNamespace(""),"LOG")
+                           callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                           iffalse ofs005d
+                           pushbyte 0
+                           setlocal3
+                           jump ofs003f
+                  ofs001d:
+                           label
+                           getlocal1
+                           findpropstrict QName(PackageNamespace(""),"RegExp")
+                           pushstring "\\{"
+                           getlocal3
+                           add
+                           pushstring "\\}"
+                           add
+                           pushstring "g"
+                           constructprop QName(PackageNamespace(""),"RegExp"), 2
+                           getlocal2
+                           getlocal3
+                           getproperty MultinameL([PrivateNamespace(null,"54"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"240"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:LogLogger"),StaticProtectedNs("mx.logging:LogLogger"),StaticProtectedNs("flash.events:EventDispatcher")])
+                           callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                           coerce_s
+                           setlocal1
+                           inclocal_i 3
+                  ofs003f:
+                           getlocal3
+                           getlocal2
+                           getproperty QName(PackageNamespace(""),"length")
+                           iflt ofs001d
+                           findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                           findpropstrict QName(PackageNamespace("mx.logging"),"LogEvent")
+                           getlocal1
+                           getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                           getproperty QName(PackageNamespace(""),"DEBUG")
+                           constructprop QName(PackageNamespace("mx.logging"),"LogEvent"), 2
+                           callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                  ofs005d:
+                           returnvoid
+                        end ; code
+                     end ; body
+                  end ; method
+               }
+               
+               public function error(param1:String, ... rest) : void
+               {
+                  trait method QName(PackageNamespace(""),"error")
+                     dispid 0
+                     method
+                        name null
+                        flag NEED_REST
+                        param QName(PackageNamespace(""),"String")
+                        returns QName(PackageNamespace(""),"void")
+                        
+                        body
+                           maxstack 4
+                           localcount 4
+                           initscopedepth 5
+                           maxscopedepth 6
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              pushbyte 0
+                              setlocal3
+                              findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                              getlex QName(PackageNamespace("mx.logging"),"LogEvent")
+                              getproperty QName(PackageNamespace(""),"LOG")
+                              callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                              iffalse ofs005d
+                              pushbyte 0
+                              setlocal3
+                              jump ofs003f
+                     ofs001d:
+                              label
+                              getlocal1
+                              findpropstrict QName(PackageNamespace(""),"RegExp")
+                              pushstring "\\{"
+                              getlocal3
+                              add
+                              pushstring "\\}"
+                              add
+                              pushstring "g"
+                              constructprop QName(PackageNamespace(""),"RegExp"), 2
+                              getlocal2
+                              getlocal3
+                              getproperty MultinameL([PrivateNamespace(null,"54"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"240"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:LogLogger"),StaticProtectedNs("mx.logging:LogLogger"),StaticProtectedNs("flash.events:EventDispatcher")])
+                              callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                              coerce_s
+                              setlocal1
+                              inclocal_i 3
+                     ofs003f:
+                              getlocal3
+                              getlocal2
+                              getproperty QName(PackageNamespace(""),"length")
+                              iflt ofs001d
+                              findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                              findpropstrict QName(PackageNamespace("mx.logging"),"LogEvent")
+                              getlocal1
+                              getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                              getproperty QName(PackageNamespace(""),"ERROR")
+                              constructprop QName(PackageNamespace("mx.logging"),"LogEvent"), 2
+                              callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                     ofs005d:
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                  }
+                  
+                  public function fatal(param1:String, ... rest) : void
+                  {
+                     trait method QName(PackageNamespace(""),"fatal")
+                        dispid 0
+                        method
+                           name null
+                           flag NEED_REST
+                           param QName(PackageNamespace(""),"String")
+                           returns QName(PackageNamespace(""),"void")
+                           
+                           body
+                              maxstack 4
+                              localcount 4
+                              initscopedepth 5
+                              maxscopedepth 6
+                              
+                              code
+                                 getlocal0
+                                 pushscope
+                                 pushbyte 0
+                                 setlocal3
+                                 findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                                 getlex QName(PackageNamespace("mx.logging"),"LogEvent")
+                                 getproperty QName(PackageNamespace(""),"LOG")
+                                 callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                                 iffalse ofs005d
+                                 pushbyte 0
+                                 setlocal3
+                                 jump ofs003f
+                        ofs001d:
+                                 label
+                                 getlocal1
+                                 findpropstrict QName(PackageNamespace(""),"RegExp")
+                                 pushstring "\\{"
+                                 getlocal3
+                                 add
+                                 pushstring "\\}"
+                                 add
+                                 pushstring "g"
+                                 constructprop QName(PackageNamespace(""),"RegExp"), 2
+                                 getlocal2
+                                 getlocal3
+                                 getproperty MultinameL([PrivateNamespace(null,"54"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"240"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:LogLogger"),StaticProtectedNs("mx.logging:LogLogger"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                 callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                                 coerce_s
+                                 setlocal1
+                                 inclocal_i 3
+                        ofs003f:
+                                 getlocal3
+                                 getlocal2
+                                 getproperty QName(PackageNamespace(""),"length")
+                                 iflt ofs001d
+                                 findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                 findpropstrict QName(PackageNamespace("mx.logging"),"LogEvent")
+                                 getlocal1
+                                 getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                                 getproperty QName(PackageNamespace(""),"FATAL")
+                                 constructprop QName(PackageNamespace("mx.logging"),"LogEvent"), 2
+                                 callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                        ofs005d:
+                                 returnvoid
+                              end ; code
+                           end ; body
+                        end ; method
+                     }
+                     
+                     public function info(param1:String, ... rest) : void
+                     {
+                        trait method QName(PackageNamespace(""),"info")
+                           dispid 0
+                           method
+                              name null
+                              flag NEED_REST
+                              param QName(PackageNamespace(""),"String")
+                              returns QName(PackageNamespace(""),"void")
+                              
+                              body
+                                 maxstack 4
+                                 localcount 4
+                                 initscopedepth 5
+                                 maxscopedepth 6
+                                 
+                                 code
+                                    getlocal0
+                                    pushscope
+                                    pushbyte 0
+                                    setlocal3
+                                    findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                                    getlex QName(PackageNamespace("mx.logging"),"LogEvent")
+                                    getproperty QName(PackageNamespace(""),"LOG")
+                                    callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                                    iffalse ofs005d
+                                    pushbyte 0
+                                    setlocal3
+                                    jump ofs003f
+                           ofs001d:
+                                    label
+                                    getlocal1
+                                    findpropstrict QName(PackageNamespace(""),"RegExp")
+                                    pushstring "\\{"
+                                    getlocal3
+                                    add
+                                    pushstring "\\}"
+                                    add
+                                    pushstring "g"
+                                    constructprop QName(PackageNamespace(""),"RegExp"), 2
+                                    getlocal2
+                                    getlocal3
+                                    getproperty MultinameL([PrivateNamespace(null,"54"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"240"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:LogLogger"),StaticProtectedNs("mx.logging:LogLogger"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                    callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                                    coerce_s
+                                    setlocal1
+                                    inclocal_i 3
+                           ofs003f:
+                                    getlocal3
+                                    getlocal2
+                                    getproperty QName(PackageNamespace(""),"length")
+                                    iflt ofs001d
+                                    findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                    findpropstrict QName(PackageNamespace("mx.logging"),"LogEvent")
+                                    getlocal1
+                                    getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                                    getproperty QName(PackageNamespace(""),"INFO")
+                                    constructprop QName(PackageNamespace("mx.logging"),"LogEvent"), 2
+                                    callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                           ofs005d:
+                                    returnvoid
+                                 end ; code
+                              end ; body
+                           end ; method
+                        }
+                        
+                        public function warn(param1:String, ... rest) : void
+                        {
+                           trait method QName(PackageNamespace(""),"warn")
+                              dispid 0
+                              method
+                                 name null
+                                 flag NEED_REST
+                                 param QName(PackageNamespace(""),"String")
+                                 returns QName(PackageNamespace(""),"void")
+                                 
+                                 body
+                                    maxstack 4
+                                    localcount 4
+                                    initscopedepth 5
+                                    maxscopedepth 6
+                                    
+                                    code
+                                       getlocal0
+                                       pushscope
+                                       pushbyte 0
+                                       setlocal3
+                                       findpropstrict QName(PackageNamespace(""),"hasEventListener")
+                                       getlex QName(PackageNamespace("mx.logging"),"LogEvent")
+                                       getproperty QName(PackageNamespace(""),"LOG")
+                                       callproperty QName(PackageNamespace(""),"hasEventListener"), 1
+                                       iffalse ofs005d
+                                       pushbyte 0
+                                       setlocal3
+                                       jump ofs003f
+                              ofs001d:
+                                       label
+                                       getlocal1
+                                       findpropstrict QName(PackageNamespace(""),"RegExp")
+                                       pushstring "\\{"
+                                       getlocal3
+                                       add
+                                       pushstring "\\}"
+                                       add
+                                       pushstring "g"
+                                       constructprop QName(PackageNamespace(""),"RegExp"), 2
+                                       getlocal2
+                                       getlocal3
+                                       getproperty MultinameL([PrivateNamespace(null,"54"),PackageNamespace(""),PackageNamespace("mx.logging"),PrivateNamespace(null,"240"),PackageInternalNs("mx.logging"),Namespace("http://adobe.com/AS3/2006/builtin"),ProtectedNamespace("mx.logging:LogLogger"),StaticProtectedNs("mx.logging:LogLogger"),StaticProtectedNs("flash.events:EventDispatcher")])
+                                       callproperty QName(Namespace("http://adobe.com/AS3/2006/builtin"),"replace"), 2
+                                       coerce_s
+                                       setlocal1
+                                       inclocal_i 3
+                              ofs003f:
+                                       getlocal3
+                                       getlocal2
+                                       getproperty QName(PackageNamespace(""),"length")
+                                       iflt ofs001d
+                                       findpropstrict QName(PackageNamespace(""),"dispatchEvent")
+                                       findpropstrict QName(PackageNamespace("mx.logging"),"LogEvent")
+                                       getlocal1
+                                       getlex QName(PackageNamespace("mx.logging"),"LogEventLevel")
+                                       getproperty QName(PackageNamespace(""),"WARN")
+                                       constructprop QName(PackageNamespace("mx.logging"),"LogEvent"), 2
+                                       callpropvoid QName(PackageNamespace(""),"dispatchEvent"), 1
+                              ofs005d:
+                                       returnvoid
+                                    end ; code
+                                 end ; body
+                              end ; method
+                           }
+                        }
+                     }
+                     
+                     method
+                        name null
+                        returns null
+                        
+                        body
+                           maxstack 2
+                           localcount 1
+                           initscopedepth 1
+                           maxscopedepth 4
+                           
+                           code
+                              getlocal0
+                              pushscope
+                              findpropstrict Multiname("LogLogger",[PackageNamespace("mx.logging")])
+                              getlex QName(PackageNamespace(""),"Object")
+                              pushscope
+                              getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                              pushscope
+                              getlex QName(PackageNamespace("flash.events"),"EventDispatcher")
+                              newclass 245
+                              popscope
+                              popscope
+                              initproperty QName(PackageNamespace("mx.logging"),"LogLogger")
+                              returnvoid
+                           end ; code
+                        end ; body
+                     end ; method
+                     
