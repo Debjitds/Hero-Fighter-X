@@ -1,0 +1,117 @@
+.class public final Lcom/google/android/gms/internal/s;
+.super Ljava/lang/Object;
+
+
+# instance fields
+.field private final ep:Ljava/lang/Runnable;
+
+.field private eq:Lcom/google/android/gms/internal/v;
+
+.field private er:Z
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/r;)V
+    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/google/android/gms/internal/s;->er:Z
+
+    new-instance v0, Lcom/google/android/gms/internal/s$1;
+
+    invoke-direct {v0, p0, p1}, Lcom/google/android/gms/internal/s$1;-><init>(Lcom/google/android/gms/internal/s;Lcom/google/android/gms/internal/r;)V
+
+    iput-object v0, p0, Lcom/google/android/gms/internal/s;->ep:Ljava/lang/Runnable;
+
+    return-void
+.end method
+
+.method static synthetic a(Lcom/google/android/gms/internal/s;)Lcom/google/android/gms/internal/v;
+    .locals 0
+
+    iget-object p0, p0, Lcom/google/android/gms/internal/s;->eq:Lcom/google/android/gms/internal/v;
+
+    return-object p0
+.end method
+
+.method static synthetic a(Lcom/google/android/gms/internal/s;Z)Z
+    .locals 0
+
+    iput-boolean p1, p0, Lcom/google/android/gms/internal/s;->er:Z
+
+    return p1
+.end method
+
+
+# virtual methods
+.method public a(Lcom/google/android/gms/internal/v;J)V
+    .locals 2
+
+    iget-boolean v0, p0, Lcom/google/android/gms/internal/s;->er:Z
+
+    if-eqz v0, :cond_0
+
+    const-string p1, "An ad refresh is already scheduled."
+
+    invoke-static {p1}, Lcom/google/android/gms/internal/ct;->v(Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Scheduling ad refresh "
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, p2, p3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v1, " milliseconds from now."
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/ct;->t(Ljava/lang/String;)V
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/s;->eq:Lcom/google/android/gms/internal/v;
+
+    const/4 p1, 0x1
+
+    iput-boolean p1, p0, Lcom/google/android/gms/internal/s;->er:Z
+
+    sget-object p1, Lcom/google/android/gms/internal/cs;->iI:Landroid/os/Handler;
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/s;->ep:Ljava/lang/Runnable;
+
+    invoke-virtual {p1, v0, p2, p3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    return-void
+.end method
+
+.method public cancel()V
+    .locals 2
+
+    sget-object v0, Lcom/google/android/gms/internal/cs;->iI:Landroid/os/Handler;
+
+    iget-object v1, p0, Lcom/google/android/gms/internal/s;->ep:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    return-void
+.end method
+
+.method public d(Lcom/google/android/gms/internal/v;)V
+    .locals 2
+
+    const-wide/32 v0, 0xea60
+
+    invoke-virtual {p0, p1, v0, v1}, Lcom/google/android/gms/internal/s;->a(Lcom/google/android/gms/internal/v;J)V
+
+    return-void
+.end method

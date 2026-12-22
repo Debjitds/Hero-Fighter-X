@@ -1,0 +1,33 @@
+<extension xmlns="http://ns.adobe.com/air/extension/16.0">
+	<id>com.chartboost.plugin.air</id>
+	<versionNumber>5.5.0</versionNumber>
+	<platforms>
+		<platform name="Android-ARM">
+			<applicationDeployment>
+				<nativeLibrary>libChartboostAir.jar</nativeLibrary>
+				<initializer>com.chartboost.plugin.air.ChartboostExtension</initializer>
+				<finalizer>com.chartboost.plugin.air.ChartboostExtension</finalizer>
+			</applicationDeployment>
+		</platform>
+		<platform name="Android-ARM64">
+			<applicationDeployment>
+				<nativeLibrary>libChartboostAir.jar</nativeLibrary>
+				<initializer>com.chartboost.plugin.air.ChartboostExtension</initializer>
+				<finalizer>com.chartboost.plugin.air.ChartboostExtension</finalizer>
+			</applicationDeployment>
+		</platform>
+		<!--
+		<platform name="iPhone-ARM">
+			<applicationDeployment>
+				<nativeLibrary>libChartboostAir.a</nativeLibrary>
+				<initializer>ChartboostExtInitializer</initializer>
+				<finalizer>ChartboostExtFinalizer</finalizer>
+			</applicationDeployment>
+		</platform>
+        -->
+        <platform name="default">
+            <applicationDeployment/>
+        </platform>
+		
+	</platforms>
+</extension>

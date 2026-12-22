@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:installLocation="auto" package="air.com.martialstudio.herofighterx1" platformBuildVersionCode="36" platformBuildVersionName="16">
+    <queries>
+        <package android:name="com.harman.air.scout.companion"/>
+    </queries>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.android.vending.BILLING"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <application android:allowAudioPlaybackCapture="true" android:extractNativeLibs="false" android:hardwareAccelerated="false" android:icon="@mipmap/icon" android:isGame="true" android:label="@string/app_name" android:name="androidx.multidex.MultiDexApplication">
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|fontScale" android:exported="true" android:label="@string/app_name" android:launchMode="singleTask" android:name="air.com.martialstudio.herofighterx1.AIRAppEntry" android:screenOrientation="user" android:theme="@style/Theme.NoShadow" android:windowSoftInputMode="stateHidden|adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data android:name="embeddedFonts" android:value="false"/>
+            <meta-data android:name="namespaceVersion" android:value="51.2"/>
+            <meta-data android:name="aspectRatio" android:value="landscape"/>
+            <meta-data android:name="autoOrients" android:value="true"/>
+            <meta-data android:name="orientationAnimation" android:value="standard"/>
+            <meta-data android:name="fullScreen" android:value="true"/>
+            <meta-data android:name="uniqueappversionid" android:value="89cc3e55-c105-416c-b5ef-4ae92d43e0b5"/>
+            <meta-data android:name="initialcontent" android:value="HeroFighterX_FullVer.swf"/>
+            <meta-data android:name="containsVideo" android:value="false"/>
+            <meta-data android:name="webContentsDebuggingEnabled" android:value="false"/>
+            <meta-data android:name="webViewAllowFileAccess" android:value="false"/>
+            <meta-data android:name="disableMediaCodec" android:value="false"/>
+        </activity>
+        <provider android:authorities="air.com.martialstudio.herofighterx1.provider" android:exported="false" android:grantUriPermissions="true" android:name="com.adobe.air.CameraUIProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/provider_paths"/>
+        </provider>
+        <provider android:authorities="air.com.martialstudio.herofighterx1.air_file_provider" android:exported="false" android:grantUriPermissions="true" android:name="com.adobe.air.AIRFileProvider"/>
+        <meta-data android:name="android.max_aspect" android:value="3.4"/>
+        <meta-data android:name="__ChartboostAir__AppID" android:value="55d6213fc909a6369ec3b478"/>
+        <meta-data android:name="__ChartboostAir__AppSignature" android:value="89be8fba950c80e78a65385b57af2a8927ef00c2"/>
+        <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:excludeFromRecents="true" android:name="com.chartboost.sdk.CBImpressionActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:name="com.google.ads.AdActivity"/>
+        <receiver android:name="com.milkmangames.extensions.android.CMLocalNotificationReceiver"/>
+        <receiver android:exported="false" android:name="com.milkmangames.extensions.android.CMBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:name="com.jirbo.adcolony.AdColonyOverlay" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" android:windowSoftInputMode="adjustNothing"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:name="com.jirbo.adcolony.AdColonyFullscreen" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:name="com.jirbo.adcolony.AdColonyBrowser" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+        <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+    </application>
+</manifest>

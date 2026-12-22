@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<application xmlns="http://ns.adobe.com/air/application/51.2">
+    <id>com.martialstudio.herofighterx1</id>
+    <versionNumber>1.091</versionNumber>
+    <filename>Hero Fighter X</filename>
+    <description></description>
+    <!-- To localize the description, use the following format for the description element.
+	<description>
+		<text xml:lang="en">English App description goes here</text>
+		<text xml:lang="fr">French App description goes here</text>
+		<text xml:lang="ja">Japanese App description goes here</text>
+	</description>
+	-->
+    <name>Hero Fighter X</name>
+    <!-- To localize the name, use the following format for the name element.
+     <name>
+     <text xml:lang="en">Hero Fighter X</text>
+     <text xml:lang="zh">英雄大作戰 X</text>
+     </name>
+	-->
+    <copyright>Martial Studio Limited</copyright>
+    <initialWindow>
+        <content>HeroFighterX_FullVer.swf</content>
+        <systemChrome>standard</systemChrome>
+        <transparent>false</transparent>
+        <visible>true</visible>
+        <fullScreen>true</fullScreen>
+        <autoOrients>true</autoOrients>
+        <aspectRatio>landscape</aspectRatio>
+        <renderMode>gpu</renderMode>
+        <maximizable>true</maximizable>
+        <minimizable>true</minimizable>
+        <resizable>true</resizable>
+    </initialWindow>
+    <customUpdateUI>false</customUpdateUI>
+    <allowBrowserInvocation>false</allowBrowserInvocation>
+    <icon>
+        <image36x36>_Pic_Gen/icon_android/36.png</image36x36>
+        <image48x48>_Pic_Gen/icon_android/48.png</image48x48>
+        <image72x72>_Pic_Gen/icon_android/72.png</image72x72>
+        <image96x96>_Pic_Gen/icon_android/96.png</image96x96>
+    </icon>
+    <iPhone>
+        <requestedDisplayResolution excludeDevices="iPad3">high</requestedDisplayResolution>
+        <InfoAdditions><![CDATA[
+    <key>UIDeviceFamily</key>
+    <array><string>1</string><string>2</string></array>
+    <key>UIPrerenderedIcon</key><true/>
+    <key>MinimumOSVersion</key><string>6.0</string>
+]]></InfoAdditions>
+    </iPhone>
+    <android>
+        <manifestAdditions><![CDATA[
+            <manifest android:installLocation="auto">
+			<!-- MangaD - https://developer.android.com/tools/releases/platforms -->
+            <uses-sdk android:targetSdkVersion="36"/>
+            <uses-sdk android:minSdkVersion="9"/>
+            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+            <!-- The WakeLock permission is required to use local notifications. -->
+            <uses-permission android:name="android.permission.WAKE_LOCK"/>
+            <!-- The Vibrate permission is required to use the vibration, and/or local notifications. -->
+            <uses-permission android:name="android.permission.VIBRATE"/>
+            <!-- this permissions is required by CoreMobile, if you use notifications and want them to
+            survive a reboot-->
+            <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+            <uses-permission android:name="com.android.vending.BILLING" />
+
+            <!-- MangaD - added isGame and allowAudioPlaybackCapture -->
+            <application
+                android:isGame="true"
+                android:allowAudioPlaybackCapture="true">
+            
+            <!-- The app ID and signature for the Android version of your AIR app must be placed here. -->
+            <meta-data android:name="__ChartboostAir__AppID" android:value="55d6213fc909a6369ec3b478" />
+            <meta-data android:name="__ChartboostAir__AppSignature" android:value="89be8fba950c80e78a65385b57af2a8927ef00c2" />
+            <!-- Also required for the Chartboost SDK. -->
+            <activity android:name="com.chartboost.sdk.CBImpressionActivity"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="fontScale|keyboard|keyboardHidden|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen" />
+            <!-- For Google Play Services (required by Chartboost) -->
+            <meta-data android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+            
+            
+            <activity android:name="com.google.ads.AdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
+            <receiver android:name="com.milkmangames.extensions.android.CMLocalNotificationReceiver"/>
+			
+			<!-- MangaD - add android:exported because Android 12 requires it for receivers with intent-filters -->
+            <receiver android:name="com.milkmangames.extensions.android.CMBootReceiver" android:exported="false">
+				<intent-filter>
+					<action android:name="android.intent.action.BOOT_COMPLETED"/>
+				</intent-filter>
+            </receiver>
+            <activity android:name="com.jirbo.adcolony.AdColonyOverlay" android:windowSoftInputMode="adjustNothing" android:configChanges="keyboardHidden|orientation|screenSize" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+            <activity android:name="com.jirbo.adcolony.AdColonyFullscreen" android:configChanges="keyboardHidden|orientation|screenSize" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+            <activity android:name="com.jirbo.adcolony.AdColonyBrowser" android:configChanges="keyboardHidden|orientation|screenSize" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+			
+			<!-- MangaD - because of https://stackoverflow.com/a/50794266/3049315 -->
+			<uses-library android:name="org.apache.http.legacy" android:required="false"/>
+			
+            </application>
+</manifest>]]></manifestAdditions>
+
+		<!-- MangaD: This is to work with the latest Adobe AIR. See: https://github.com/airsdk/Adobe-Runtime-Support/issues/1527#issuecomment-1007293682 -->
+		<!--<BuildLegacyAPK>true</BuildLegacyAPK>-->
+    </android>
+    <versionLabel></versionLabel>
+    <supportedLanguages>en zh</supportedLanguages>
+    <extensions>
+        <extensionID>com.milkmangames.extensions.CoreMobile</extensionID>
+        <extensionID>com.adobe.ane.social</extensionID>
+        <extensionID>com.chartboost.plugin.air</extensionID>
+        <extensionID>com.jirbo.airadc.AirAdColony</extensionID>
+        <extensionID>com.milkmangames.extensions.GoViral</extensionID>
+        <extensionID>com.milkmangames.extensions.AndroidIAB</extensionID>
+    </extensions>
+</application>

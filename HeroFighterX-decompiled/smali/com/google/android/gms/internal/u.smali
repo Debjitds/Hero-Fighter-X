@@ -1,0 +1,173 @@
+.class public final Lcom/google/android/gms/internal/u;
+.super Lcom/google/android/gms/dynamic/e;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/android/gms/dynamic/e<",
+        "Lcom/google/android/gms/internal/ad;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field private static final ew:Lcom/google/android/gms/internal/u;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lcom/google/android/gms/internal/u;
+
+    invoke-direct {v0}, Lcom/google/android/gms/internal/u;-><init>()V
+
+    sput-object v0, Lcom/google/android/gms/internal/u;->ew:Lcom/google/android/gms/internal/u;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 1
+
+    const-string v0, "com.google.android.gms.ads.AdManagerCreatorImpl"
+
+    invoke-direct {p0, v0}, Lcom/google/android/gms/dynamic/e;-><init>(Ljava/lang/String;)V
+
+    return-void
+.end method
+
+.method public static a(Landroid/content/Context;Lcom/google/android/gms/internal/x;Ljava/lang/String;Lcom/google/android/gms/internal/ba;)Lcom/google/android/gms/internal/ac;
+    .locals 7
+
+    invoke-static {p0}, Lcom/google/android/gms/common/GooglePlayServicesUtil;->isGooglePlayServicesAvailable(Landroid/content/Context;)I
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    sget-object v0, Lcom/google/android/gms/internal/u;->ew:Lcom/google/android/gms/internal/u;
+
+    invoke-direct {v0, p0, p1, p2, p3}, Lcom/google/android/gms/internal/u;->b(Landroid/content/Context;Lcom/google/android/gms/internal/x;Ljava/lang/String;Lcom/google/android/gms/internal/ba;)Lcom/google/android/gms/internal/ac;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    return-object v0
+
+    :cond_1
+    :goto_0
+    const-string v0, "Using AdManager from the client jar."
+
+    invoke-static {v0}, Lcom/google/android/gms/internal/ct;->r(Ljava/lang/String;)V
+
+    new-instance v6, Lcom/google/android/gms/internal/cu;
+
+    const/4 v0, 0x1
+
+    const v1, 0x40ba50
+
+    invoke-direct {v6, v1, v1, v0}, Lcom/google/android/gms/internal/cu;-><init>(IIZ)V
+
+    new-instance v1, Lcom/google/android/gms/internal/r;
+
+    move-object v2, p0
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    move-object v5, p3
+
+    invoke-direct/range {v1 .. v6}, Lcom/google/android/gms/internal/r;-><init>(Landroid/content/Context;Lcom/google/android/gms/internal/x;Ljava/lang/String;Lcom/google/android/gms/internal/bb;Lcom/google/android/gms/internal/cu;)V
+
+    return-object v1
+.end method
+
+.method private b(Landroid/content/Context;Lcom/google/android/gms/internal/x;Ljava/lang/String;Lcom/google/android/gms/internal/ba;)Lcom/google/android/gms/internal/ac;
+    .locals 9
+
+    const-string v1, "Could not create remote AdManager."
+
+    const/4 v2, 0x0
+
+    :try_start_0
+    invoke-static {p1}, Lcom/google/android/gms/dynamic/c;->h(Ljava/lang/Object;)Lcom/google/android/gms/dynamic/b;
+
+    move-result-object v4
+
+    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/u;->t(Landroid/content/Context;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    move-object v3, p1
+
+    check-cast v3, Lcom/google/android/gms/internal/ad;
+
+    const v8, 0x40ba50
+
+    move-object v5, p2
+
+    move-object v6, p3
+
+    move-object v7, p4
+
+    invoke-interface/range {v3 .. v8}, Lcom/google/android/gms/internal/ad;->a(Lcom/google/android/gms/dynamic/b;Lcom/google/android/gms/internal/x;Ljava/lang/String;Lcom/google/android/gms/internal/bb;I)Landroid/os/IBinder;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lcom/google/android/gms/internal/ac$a;->f(Landroid/os/IBinder;)Lcom/google/android/gms/internal/ac;
+
+    move-result-object p1
+    :try_end_0
+    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Lcom/google/android/gms/dynamic/e$a; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p1
+
+    :catch_0
+    move-exception v0
+
+    move-object p1, v0
+
+    invoke-static {v1, p1}, Lcom/google/android/gms/internal/ct;->b(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    return-object v2
+
+    :catch_1
+    move-exception v0
+
+    move-object p1, v0
+
+    invoke-static {v1, p1}, Lcom/google/android/gms/internal/ct;->b(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    return-object v2
+.end method
+
+
+# virtual methods
+.method protected c(Landroid/os/IBinder;)Lcom/google/android/gms/internal/ad;
+    .locals 0
+
+    invoke-static {p1}, Lcom/google/android/gms/internal/ad$a;->g(Landroid/os/IBinder;)Lcom/google/android/gms/internal/ad;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method protected synthetic d(Landroid/os/IBinder;)Ljava/lang/Object;
+    .locals 0
+
+    invoke-virtual {p0, p1}, Lcom/google/android/gms/internal/u;->c(Landroid/os/IBinder;)Lcom/google/android/gms/internal/ad;
+
+    move-result-object p1
+
+    return-object p1
+.end method

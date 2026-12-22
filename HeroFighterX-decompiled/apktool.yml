@@ -1,0 +1,23 @@
+version: 2.12.1
+apkFileName: HeroFighterX_FullVer-armv8.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 21
+  targetSdkVersion: 36
+packageInfo:
+  forcedPackageId: 127
+versionInfo:
+  versionCode: 1091000
+  versionName: 1.091
+doNotCompress:
+- arsc
+- gif
+- jpg
+- png
+- so
+- androidsupportmultidexversion.txt
+- res/raw/debugger.info
+- res/raw/debuginfo
+- res/raw/rgba8888
